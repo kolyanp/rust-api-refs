@@ -97,14 +97,14 @@ internal sealed class ImageWriter : BinaryStreamWriter
 
 	private void BuildSections()
 	{
-		bool num = win32_resources != null;
-		if (num)
+		bool flag = win32_resources != null;
+		if (flag)
 		{
 			sections++;
 		}
 		text = CreateSection(".text", text_map.GetLength(), null);
 		Section previous = text;
-		if (num)
+		if (flag)
 		{
 			rsrc = CreateSection(".rsrc", (uint)win32_resources.length, previous);
 			PatchWin32Resources(win32_resources);
@@ -180,10 +180,10 @@ internal sealed class ImageWriter : BinaryStreamWriter
 	{
 		return module.Architecture switch
 		{
-			TargetArchitecture.I386 => 332, 
-			TargetArchitecture.AMD64 => 34404, 
-			TargetArchitecture.IA64 => 512, 
-			TargetArchitecture.ARMv7 => 452, 
+			TargetArchitecture.I386 => (ushort)332, 
+			TargetArchitecture.AMD64 => (ushort)34404, 
+			TargetArchitecture.IA64 => (ushort)512, 
+			TargetArchitecture.ARMv7 => (ushort)452, 
 			_ => throw new NotSupportedException(), 
 		};
 	}

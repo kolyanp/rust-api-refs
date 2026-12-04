@@ -300,8 +300,8 @@ public class BaseMetalDetector : HeldEntity
 		}
 	}
 
-	[RPC_Server.FromOwner]
 	[RPC_Server]
+	[RPC_Server.FromOwner]
 	[RPC_Server.CallsPerSecond(6uL)]
 	public void SV_SetSweetspotScanning(RPCMessage msg)
 	{

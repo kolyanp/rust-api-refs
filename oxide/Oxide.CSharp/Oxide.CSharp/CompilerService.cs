@@ -295,7 +295,7 @@ internal class CompilerService
 			}
 			else
 			{
-				ThreadPool.QueueUserWorkItem(delegate
+				ThreadPool.QueueUserWorkItem((object _) =>
 				{
 					if (endedProcess.WaitForExit(10000))
 					{
@@ -432,7 +432,7 @@ internal class CompilerService
 			break;
 		}
 		}
-		Interface.Oxide.NextTick(delegate
+		Interface.Oxide.NextTick(() =>
 		{
 			ResetIdleTimer();
 		});
@@ -445,7 +445,7 @@ internal class CompilerService
 
 	private void OnProcessExited(object sender, EventArgs eventArgs)
 	{
-		Interface.Oxide.NextTick(delegate
+		Interface.Oxide.NextTick(() =>
 		{
 			OnCompilerFailed("compiler was closed unexpectedly");
 			string environmentVariable = Environment.GetEnvironmentVariable("PATH");
@@ -470,7 +470,7 @@ internal class CompilerService
 		}
 		if (Interface.Oxide.Config.Compiler.IdleShutdown)
 		{
-			idleTimer = Interface.Oxide.GetLibrary<Oxide.Core.Libraries.Timer>().Once(Interface.Oxide.Config.Compiler.IdleTimeout, delegate
+			idleTimer = Interface.Oxide.GetLibrary<Oxide.Core.Libraries.Timer>().Once(Interface.Oxide.Config.Compiler.IdleTimeout, () =>
 			{
 				Stop(synchronous: false, "idle shutdown");
 			});
@@ -482,7 +482,7 @@ internal class CompilerService
 		int num = lastId++;
 		Compilation compilation = new Compilation(num, callback, plugins);
 		compilations[num] = compilation;
-		compilation.Prepare(delegate
+		compilation.Prepare(() =>
 		{
 			EnqueueCompilation(compilation);
 		});

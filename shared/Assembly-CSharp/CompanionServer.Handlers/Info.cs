@@ -22,8 +22,45 @@ public class Info : BasePlayerHandler<AppEmpty>
 		val.players = (uint)BasePlayer.activePlayerList.Count;
 		val.maxPlayers = (uint)ConVar.Server.maxplayers;
 		val.queuedPlayers = (uint)SingletonComponent<ServerMgr>.Instance.connectionQueue.Queued;
-		val.seed = (uint)World.Timestamp;
 		val.camerasEnabled = CameraRenderer.enabled;
+		BuildInfo current = BuildInfo.Current;
+		object obj;
+		if (current == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			ScmInfo scm = current.Scm;
+			obj = ((scm != null) ? scm.ChangeId : null);
+		}
+		if (obj == null)
+		{
+			obj = "";
+		}
+		val.changeset = (string)obj;
+		BuildInfo current2 = BuildInfo.Current;
+		object obj2;
+		if (current2 == null)
+		{
+			obj2 = null;
+		}
+		else
+		{
+			ScmInfo scm2 = current2.Scm;
+			obj2 = ((scm2 != null) ? scm2.Branch : null);
+		}
+		if (obj2 == null)
+		{
+			obj2 = "";
+		}
+		val.branch = (string)obj2;
+		BuildInfo current3 = BuildInfo.Current;
+		val.buildDate = ((current3 != null) ? current3.Date : 0);
+		bool flag = !ConVar.Server.mapenabled || ConVar.Server.fogofwar;
+		val.levelUrl = (flag ? "" : ConVar.Server.levelurl);
+		val.mapImageUrl = (flag ? "" : (MapUploader.ImageUrl ?? ""));
+		val.seed = ((!flag) ? World.Seed : 0u);
 		if (NexusServer.Started)
 		{
 			int? nexusId = NexusServer.NexusId;

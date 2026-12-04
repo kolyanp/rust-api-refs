@@ -1123,7 +1123,7 @@ public class TerrainTexturing : TerrainExtension
 		}
 	}
 
-	private void Update()
+	public void Update()
 	{
 		if (initialized)
 		{

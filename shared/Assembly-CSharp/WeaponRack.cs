@@ -9,7 +9,7 @@ using Rust;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-public class WeaponRack : StorageContainer
+public class WeaponRack : StorageContainer, IChildIOEntityProvider
 {
 	[Serializable]
 	public enum RackType
@@ -68,6 +68,10 @@ public class WeaponRack : StorageContainer
 	public Transform CustomCenter;
 
 	private static HashSet<int> usedSlots = new HashSet<int>();
+
+	GameObjectRef IChildIOEntityProvider.ChildIOEntityPrefab => LightPrefab;
+
+	Transform IChildIOEntityProvider.ChildIOEntityAnchor => LightPoints[0];
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{
@@ -526,9 +530,9 @@ public class WeaponRack : StorageContainer
 		}
 	}
 
-	[RPC_Server.MaxDistance(2f)]
 	[RPC_Server]
 	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.MaxDistance(2f)]
 	[RPC_Server.CallsPerSecond(5uL)]
 	private void ReqTakeWeapon(RPCMessage msg)
 	{
@@ -595,10 +599,10 @@ public class WeaponRack : StorageContainer
 		Interface.CallHook("OnRackedWeaponTaken", slot, player, this);
 	}
 
-	[RPC_Server.CallsPerSecond(5uL)]
-	[RPC_Server.MaxDistance(2f)]
 	[RPC_Server]
 	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.MaxDistance(2f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	private void ReqTakeAll(RPCMessage msg)
 	{
 		int num = msg.read.Int32();
@@ -631,9 +635,9 @@ public class WeaponRack : StorageContainer
 		SendNetworkUpdateImmediate();
 	}
 
-	[RPC_Server.MaxDistance(2f)]
 	[RPC_Server]
 	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.MaxDistance(2f)]
 	[RPC_Server.CallsPerSecond(5uL)]
 	private void ReqUnloadWeapon(RPCMessage msg)
 	{
@@ -676,10 +680,10 @@ public class WeaponRack : StorageContainer
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
-	[RPC_Server.CallsPerSecond(5uL)]
+	[RPC_Server.IsVisible(3f)]
 	[RPC_Server.MaxDistance(2f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	private void ReqMountWeapon(RPCMessage msg)
 	{
 		if (inventory.itemList.Count != inventory.capacity)
@@ -710,10 +714,10 @@ public class WeaponRack : StorageContainer
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
-	[RPC_Server.CallsPerSecond(5uL)]
+	[RPC_Server.IsVisible(3f)]
 	[RPC_Server.MaxDistance(2f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	private void ReqMountBackSlot(RPCMessage msg)
 	{
 		if (inventory.itemList.Count != inventory.capacity)

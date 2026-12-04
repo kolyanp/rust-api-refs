@@ -13,31 +13,31 @@ public sealed class MySqlDbColumn : DbColumn
 {
 	public MySqlDbType ProviderType { get; }
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	internal MySqlDbColumn(int ordinal, ColumnDefinitionPayload column, bool allowZeroDateTime, MySqlDbType mySqlDbType)
 	{
 		ColumnTypeMetadata columnTypeMetadata = TypeMapper.Instance.GetColumnTypeMetadata(mySqlDbType);
 		Type clrType = columnTypeMetadata.DbTypeMapping.ClrType;
 		long num = ((clrType == typeof(string) || clrType == typeof(Guid)) ? (column.ColumnLength / ProtocolUtility.GetBytesPerCharacter(column.CharacterSet)) : column.ColumnLength);
-		base.AllowDBNull = (column.ColumnFlags & ColumnFlags.NotNull) == 0;
-		base.BaseCatalogName = null;
-		base.BaseColumnName = column.PhysicalName;
-		base.BaseSchemaName = column.SchemaName;
-		base.BaseTableName = column.PhysicalTable;
-		base.ColumnName = column.Name;
-		base.ColumnOrdinal = ordinal;
-		base.ColumnSize = (int)((num > int.MaxValue) ? int.MaxValue : num);
-		base.DataType = ((allowZeroDateTime && clrType == typeof(DateTime)) ? typeof(MySqlDateTime) : clrType);
-		base.DataTypeName = columnTypeMetadata.SimpleDataTypeName;
+		AllowDBNull = (column.ColumnFlags & ColumnFlags.NotNull) == 0;
+		BaseCatalogName = null;
+		BaseColumnName = column.PhysicalName;
+		BaseSchemaName = column.SchemaName;
+		BaseTableName = column.PhysicalTable;
+		ColumnName = column.Name;
+		ColumnOrdinal = ordinal;
+		ColumnSize = (int)((num > int.MaxValue) ? int.MaxValue : num);
+		DataType = ((allowZeroDateTime && clrType == typeof(DateTime)) ? typeof(MySqlDateTime) : clrType);
+		DataTypeName = columnTypeMetadata.SimpleDataTypeName;
 		if (mySqlDbType == MySqlDbType.String)
 		{
-			base.DataTypeName += string.Format(CultureInfo.InvariantCulture, "({0})", num);
+			DataTypeName += string.Format(CultureInfo.InvariantCulture, "({0})", num);
 		}
-		base.IsAliased = column.PhysicalName != column.Name;
-		base.IsAutoIncrement = (column.ColumnFlags & ColumnFlags.AutoIncrement) != 0;
-		base.IsExpression = false;
-		base.IsHidden = false;
-		base.IsKey = (column.ColumnFlags & ColumnFlags.PrimaryKey) != 0;
+		IsAliased = column.PhysicalName != column.Name;
+		IsAutoIncrement = (column.ColumnFlags & ColumnFlags.AutoIncrement) != 0;
+		IsExpression = false;
+		IsHidden = false;
+		IsKey = (column.ColumnFlags & ColumnFlags.PrimaryKey) != 0;
 		bool flag = column.ColumnLength > 255;
 		ColumnType columnType;
 		if (flag)
@@ -50,23 +50,23 @@ public sealed class MySqlDbColumn : DbColumn
 			}
 			flag = flag2;
 		}
-		base.IsLong = flag;
-		base.IsReadOnly = false;
-		base.IsUnique = (column.ColumnFlags & ColumnFlags.UniqueKey) != 0;
+		IsLong = flag;
+		IsReadOnly = false;
+		IsUnique = (column.ColumnFlags & ColumnFlags.UniqueKey) != 0;
 		columnType = column.ColumnType;
 		if ((columnType == ColumnType.Decimal || columnType == ColumnType.NewDecimal) ? true : false)
 		{
-			base.NumericPrecision = (int)column.ColumnLength;
+			NumericPrecision = (int)column.ColumnLength;
 			if ((column.ColumnFlags & ColumnFlags.Unsigned) == 0)
 			{
-				base.NumericPrecision--;
+				NumericPrecision--;
 			}
 			if (column.Decimals > 0)
 			{
-				base.NumericPrecision--;
+				NumericPrecision--;
 			}
 		}
-		base.NumericScale = column.Decimals;
+		NumericScale = column.Decimals;
 		ProviderType = mySqlDbType;
 	}
 }

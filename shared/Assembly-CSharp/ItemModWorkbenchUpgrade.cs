@@ -71,7 +71,7 @@ public class ItemModWorkbenchUpgrade : ItemMod
 		ItemContainer inventory = workbench.inventory;
 		if (inventory != null)
 		{
-			for (int i = 2; i < workbench.RequiredInventorySlots; i++)
+			for (int i = 0; i < workbench.RequiredInventorySlots; i++)
 			{
 				if (i != targetSlot)
 				{

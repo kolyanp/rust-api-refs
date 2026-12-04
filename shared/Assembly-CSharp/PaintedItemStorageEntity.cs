@@ -11,7 +11,7 @@ using Rust;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-public class PaintedItemStorageEntity : BaseEntity, IServerFileReceiver, IUGCBrowserEntity
+public class PaintedItemStorageEntity : BaseEntity, IServerFileReceiver, IUGCBrowserEntity, ICensorableContent
 {
 	public uint _currentImageCrc;
 

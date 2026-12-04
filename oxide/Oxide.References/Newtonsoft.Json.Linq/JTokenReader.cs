@@ -21,7 +21,7 @@ public class JTokenReader : JsonReader, IJsonLineInfo
 	{
 		get
 		{
-			if (base.CurrentState == State.Start)
+			if (CurrentState == State.Start)
 			{
 				return 0;
 			}
@@ -33,7 +33,7 @@ public class JTokenReader : JsonReader, IJsonLineInfo
 	{
 		get
 		{
-			if (base.CurrentState == State.Start)
+			if (CurrentState == State.Start)
 			{
 				return 0;
 			}
@@ -76,7 +76,7 @@ public class JTokenReader : JsonReader, IJsonLineInfo
 
 	public override bool Read()
 	{
-		if (base.CurrentState != State.Start)
+		if (CurrentState != State.Start)
 		{
 			if (_current == null)
 			{
@@ -124,7 +124,7 @@ public class JTokenReader : JsonReader, IJsonLineInfo
 	{
 		return c.Type switch
 		{
-			JTokenType.Object => JsonToken.EndObject, 
+			JTokenType.Object => (JsonToken?)JsonToken.EndObject, 
 			JTokenType.Array => JsonToken.EndArray, 
 			JTokenType.Constructor => JsonToken.EndConstructor, 
 			JTokenType.Property => null, 
@@ -235,7 +235,7 @@ public class JTokenReader : JsonReader, IJsonLineInfo
 
 	bool IJsonLineInfo.HasLineInfo()
 	{
-		if (base.CurrentState == State.Start)
+		if (CurrentState == State.Start)
 		{
 			return false;
 		}

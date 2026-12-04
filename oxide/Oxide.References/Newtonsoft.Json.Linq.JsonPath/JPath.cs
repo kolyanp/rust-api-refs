@@ -161,7 +161,7 @@ internal class JPath
 			}));
 			filters.Add(item3);
 		}
-		else if (flag3 && (flag5 || query))
+		else if (flag3 && (flag5 | query))
 		{
 			throw new JsonException("Unexpected end while parsing path.");
 		}

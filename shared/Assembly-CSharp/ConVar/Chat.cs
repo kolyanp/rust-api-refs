@@ -58,8 +58,8 @@ public class Chat : ConsoleSystem
 	[ReplicatedVar]
 	public static bool hideChatInTutorial = true;
 
-	[ClientVar(Help = "(Generated) When enabled, this system is globally active; disable to deactivate the system for the current session")]
 	[ServerVar(Help = "(Generated) When enabled, this system is globally active; disable to deactivate the system for the current session")]
+	[ClientVar(Help = "(Generated) When enabled, this system is globally active; disable to deactivate the system for the current session")]
 	public static bool enabled = true;
 
 	[ServerVar(Help = "Number of messages to keep in memory for chat history")]
@@ -316,17 +316,17 @@ public class Chat : ConsoleSystem
 		strChatText = StringEx.EscapeRichText(strChatText, false);
 		if (Server.emojiOwnershipCheck && strChatText.Contains(":") && (Object)(object)player != (Object)null)
 		{
-			List<(TmProEmojiRedirector.EmojiSub, int)> list = Pool.Get<List<(TmProEmojiRedirector.EmojiSub, int)>>();
-			TmProEmojiRedirector.FindEmojiSubstitutions(strChatText, RustEmojiLibrary.Instance, list, richText: false, isServer: true);
-			foreach (var item in list)
+			List<EmojiMatch> list = Pool.Get<List<EmojiMatch>>();
+			ChatEmoji.Find(strChatText, RustEmojiLibrary.Instance, list, richText: false, isServer: true);
+			foreach (EmojiMatch item in list)
 			{
-				RustEmojiLibrary.EmojiSource targetEmojiResult = item.Item1.targetEmojiResult;
-				if (!targetEmojiResult.CanBeUsedBy(player, player.userID))
+				RustEmojiLibrary.EmojiSource source = item.Source;
+				if (!source.CanBeUsedBy(player, player.userID))
 				{
-					strChatText = strChatText.Replace(":" + item.Item1.targetEmoji + ":", string.Empty);
+					strChatText = strChatText.Replace(":" + item.Name + ":", string.Empty);
 				}
 			}
-			Pool.FreeUnmanaged<(TmProEmojiRedirector.EmojiSub, int)>(ref list);
+			Pool.FreeUnmanaged<EmojiMatch>(ref list);
 			if (strChatText.Length <= 0)
 			{
 				return false;
@@ -338,6 +338,7 @@ public class Chat : ConsoleSystem
 		}
 		string strName = StringEx.EscapeRichText(username, false);
 		string nameColor = GetNameColor(userId, player);
+		bool flag = PremiumSubscription.IsSubscribed(userId);
 		Record(new ChatEntry
 		{
 			Channel = targetChannel,
@@ -368,13 +369,13 @@ public class Chat : ConsoleSystem
 			baseCardGameEntity.GameController?.GetConnectionsInGame(list2);
 			if (list2.Count > 0)
 			{
-				ConsoleNetwork.SendClientCommand(list2, "chat.add2", 3, userId, strChatText, strName, nameColor, 1f);
+				ConsoleNetwork.SendClientCommand(list2, "chat.add2", 3, userId, strChatText, strName, nameColor, 1f, "", flag);
 			}
 			Pool.FreeUnmanaged<Network.Connection>(ref list2);
 			return true;
 		}
 		case ChatChannel.Global:
-			ConsoleNetwork.BroadcastToAllClients("chat.add2", 0, userId, strChatText, strName, nameColor, 1f);
+			ConsoleNetwork.BroadcastToAllClients("chat.add2", 0, userId, strChatText, strName, nameColor, 1f, "", flag);
 			return true;
 		case ChatChannel.Local:
 		{
@@ -393,7 +394,7 @@ public class Chat : ConsoleSystem
 					float sqrMagnitude = val3.sqrMagnitude;
 					if (!(sqrMagnitude > num))
 					{
-						ConsoleNetwork.SendClientCommand(current2.net.connection, "chat.add2", 4, userId, strChatText, strName, nameColor, Mathf.Clamp01(sqrMagnitude / num + 0.2f));
+						ConsoleNetwork.SendClientCommand(current2.net.connection, "chat.add2", 4, userId, strChatText, strName, nameColor, Mathf.Clamp01(sqrMagnitude / num + 0.2f), "", flag);
 					}
 				}
 			}
@@ -413,7 +414,7 @@ public class Chat : ConsoleSystem
 			List<Network.Connection> onlineMemberConnections = playerTeam.GetOnlineMemberConnections();
 			if (onlineMemberConnections != null)
 			{
-				ConsoleNetwork.SendClientCommand(onlineMemberConnections, "chat.add2", 1, userId, strChatText, strName, nameColor, 1f);
+				ConsoleNetwork.SendClientCommand(onlineMemberConnections, "chat.add2", 1, userId, strChatText, strName, nameColor, 1f, "", flag);
 			}
 			playerTeam.BroadcastTeamChat(userId, strName, strChatText, nameColor);
 			return true;
@@ -453,8 +454,8 @@ public class Chat : ConsoleSystem
 		return false;
 	}
 
-	[Help("Return the last x lines of the console. Default is 200")]
 	[ServerVar]
+	[Help("Return the last x lines of the console. Default is 200")]
 	public static IEnumerable<ChatEntry> tail(Arg arg)
 	{
 		int num = arg.GetInt(0, 200);

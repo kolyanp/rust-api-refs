@@ -17,6 +17,8 @@ public class PushRequest : IPooled
 
 	public Dictionary<string, string> Data;
 
+	public bool ReportUnreachable;
+
 	public void EnterPool()
 	{
 		Pool.FreeUnmanaged<ulong>(ref SteamIds);
@@ -24,6 +26,7 @@ public class PushRequest : IPooled
 		Title = null;
 		Body = null;
 		Data = null;
+		ReportUnreachable = false;
 	}
 
 	public void LeavePool()

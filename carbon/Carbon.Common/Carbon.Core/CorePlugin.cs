@@ -320,6 +320,18 @@ public class CorePlugin : CarbonPlugin
 	[AuthLevel(2)]
 	public long DefaultServerChatId = -1L;
 
+	private static readonly Dictionary<string, Func<CorePlugin, bool>> AutoHooks = new Dictionary<string, Func<CorePlugin, bool>>
+	{
+		["IRecyclerThinkSpeed"] = (CorePlugin core) => core.RecycleTickMultiplier != -1f || core.SafezoneRecycleTickMultiplier != -1f,
+		["ICraftDurationMultiplier"] = (CorePlugin core) => core.CraftingSpeedMultiplierNoWB != -1f || core.CraftingSpeedMultiplierWB1 != -1f || core.CraftingSpeedMultiplierWB2 != -1f || core.CraftingSpeedMultiplierWB3 != -1f,
+		["IMixingSpeedMultiplier"] = (CorePlugin core) => core.MixingSpeedMultiplier != -1f,
+		["IVendingBuyDuration"] = (CorePlugin core) => core.VendingMachineBuyDurationMultiplier != -1f,
+		["IOnExcavatorInit"] = (CorePlugin core) => core.ExcavatorResourceTickRateMultiplier != -1f || core.ExcavatorTimeForFullResourcesMultiplier != -1f || core.ExcavatorBeltSpeedMaxMultiplier != -1f,
+		["IOvenSmeltSpeedMultiplier"] = (CorePlugin core) => core.OvenSpeedMultiplier != -1f || core.OvenBlacklistSpeedMultiplier != -1f,
+		["IResearchDuration"] = (CorePlugin core) => core.ResearchDurationMultiplier != -1f,
+		["CanUnlockTechTreeNode"] = (CorePlugin core) => core.NoTechTreeUnlockCache
+	};
+
 	public static MonoProfiler.Sample ProfileSample = MonoProfiler.Sample.Create();
 
 	private string _pluginProfile;
@@ -934,6 +946,31 @@ public class CorePlugin : CarbonPlugin
 	private bool IsWebControlPanelServerConnected => WebControlPanel.server?.IsConnected() ?? false;
 
 	public static List<ProcessableFile> ProcessableFiles { get; } = new List<ProcessableFile>();
+
+	internal static bool IsAutoHook(string hookName)
+	{
+		return AutoHooks.ContainsKey(hookName);
+	}
+
+	public void RefreshAutoHooks()
+	{
+		IPatchManager patchManager = Community.Runtime?.HookManager;
+		if (patchManager == null)
+		{
+			return;
+		}
+		foreach (KeyValuePair<string, Func<CorePlugin, bool>> autoHook in AutoHooks)
+		{
+			if (autoHook.Value(this))
+			{
+				patchManager.Subscribe(autoHook.Key, Name);
+			}
+			else
+			{
+				patchManager.Unsubscribe(autoHook.Key, Name);
+			}
+		}
+	}
 
 	[Conditional("!MINIMAL")]
 	internal object IRecyclerThinkSpeed(Recycler recycler)
@@ -1611,32 +1648,30 @@ public class CorePlugin : CarbonPlugin
 		IAnalyticsManager analytics = Community.Runtime.Analytics;
 		if (arg.IsServerside)
 		{
-			arg.ReplyWith("Carbon" + string.Format(" {0}/{1}/{2} [{3}] [{4}] on Rust {5}/{6} ({7}) {8}", new object[9]
+			arg.ReplyWith("Carbon" + string.Format(" {0}/{1}/{2} [{3}] [{4}] on Rust {5}/{6} ({7})", new object[8]
 			{
 				analytics.Version,
 				analytics.Platform,
 				analytics.Protocol,
 				Build.Git.Branch,
 				Build.Git.Tag,
-				BuildInfo.Current.Build.Number,
+				BuildInfo.Current.Scm.ChangeId,
 				Protocol.printable,
-				BuildInfo.Current.BuildDate,
-				BuildInfo.Current.Scm.ChangeId
+				BuildInfo.Current.BuildDate
 			}));
 		}
 		else
 		{
-			arg.ReplyWith("Carbon" + string.Format(" <color=#d14419>{0}/{1}/{2}</color> [{3}] [{4}] on Rust <color=#d14419>{5}/{6}</color> ({7}) {8}.", new object[9]
+			arg.ReplyWith("Carbon" + string.Format(" <color=#d14419>{0}/{1}/{2}</color> [{3}] [{4}] on Rust <color=#d14419>{5}/{6}</color> ({7})", new object[8]
 			{
 				analytics.Version,
 				analytics.Platform,
 				analytics.Protocol,
 				Build.Git.Branch,
 				Build.Git.Tag,
-				BuildInfo.Current.Build.Number,
+				BuildInfo.Current.Scm.ChangeId,
 				Protocol.printable,
-				BuildInfo.Current.BuildDate,
-				BuildInfo.Current.Scm.ChangeId
+				BuildInfo.Current.BuildDate
 			}));
 		}
 	}
@@ -4694,26 +4729,13 @@ public class CorePlugin : CarbonPlugin
 		SenseComponent val = (SenseComponent)((source is SenseComponent) ? source : null);
 		if (val == null)
 		{
-			if (!(source is WildlifeHazard) && !(source is BoatAI))
+			if (source is WildlifeHazard || source is BoatAI)
 			{
-				BaseNpc val2 = (BaseNpc)((source is BaseNpc) ? source : null);
-				if (val2 != null)
+				if (HookCaller.CallStaticHook(1066895325u, source, target) != null)
 				{
-					if (HookCaller.CallStaticHook(1066895325u, val2, target) != null)
-					{
-						val2.SetFact((Facts)0, (byte)0, true, true);
-						val2.SetFact((Facts)1, (byte)3, true, true);
-						val2.SetFact((Facts)20, (byte)1, true, true);
-						val2.playerTargetDecisionStartTime = 0f;
-						return Cache.DefaultSingle;
-					}
-					return null;
+					return Cache.False;
 				}
 				return null;
-			}
-			if (HookCaller.CallStaticHook(1066895325u, source, target) != null)
-			{
-				return Cache.False;
 			}
 			return null;
 		}
@@ -4930,8 +4952,8 @@ public class CorePlugin : CarbonPlugin
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
 		_defaultLogTrace = Application.GetStackTraceLogType((LogType)3);
 		_defaultWarningTrace = Application.GetStackTraceLogType((LogType)2);
 		_defaultErrorTrace = Application.GetStackTraceLogType((LogType)0);
@@ -4945,7 +4967,10 @@ public class CorePlugin : CarbonPlugin
 		{
 			if (Community.Runtime.HookManager.IsHook(methodInfo.Name))
 			{
-				Community.Runtime.HookManager.Subscribe(methodInfo.Name, Name);
+				if (!IsAutoHook(methodInfo.Name))
+				{
+					Community.Runtime.HookManager.Subscribe(methodInfo.Name, Name);
+				}
 				uint orAdd = HookStringPool.GetOrAdd(methodInfo.Name);
 				if (!Hooks.Contains(orAdd))
 				{

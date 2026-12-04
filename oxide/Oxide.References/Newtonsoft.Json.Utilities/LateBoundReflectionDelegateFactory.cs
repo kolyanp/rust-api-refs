@@ -37,7 +37,7 @@ internal class LateBoundReflectionDelegateFactory : ReflectionDelegateFactory
 	public override Func<T> CreateDefaultConstructor<T>(Type type)
 	{
 		ValidationUtils.ArgumentNotNull(type, "type");
-		if (type.IsValueType())
+		if (TypeExtensions.IsValueType(type))
 		{
 			return () => (T)Activator.CreateInstance(type);
 		}
@@ -60,7 +60,7 @@ internal class LateBoundReflectionDelegateFactory : ReflectionDelegateFactory
 	public override Action<T, object> CreateSet<T>(FieldInfo fieldInfo)
 	{
 		ValidationUtils.ArgumentNotNull(fieldInfo, "fieldInfo");
-		return delegate(T o, object v)
+		return (T o, object v) =>
 		{
 			fieldInfo.SetValue(o, v);
 		};
@@ -69,7 +69,7 @@ internal class LateBoundReflectionDelegateFactory : ReflectionDelegateFactory
 	public override Action<T, object> CreateSet<T>(PropertyInfo propertyInfo)
 	{
 		ValidationUtils.ArgumentNotNull(propertyInfo, "propertyInfo");
-		return delegate(T o, object v)
+		return (T o, object v) =>
 		{
 			propertyInfo.SetValue(o, v, null);
 		};

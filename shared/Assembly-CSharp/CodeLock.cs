@@ -38,11 +38,11 @@ public class CodeLock : BaseLock, IReskinCallback
 
 	public GameObjectRef effectShock;
 
-	public bool hasCode;
-
 	public const Flags Flag_CodeEntryBlocked = Flags.Reserved11;
 
 	public static readonly Phrase blockwarning = new Phrase("codelock.blockwarning", "Further failed attempts will block code entry for some time");
+
+	public bool hasCode;
 
 	[ServerVar(Help = "(Generated) Maximum number of failed code entry attempts on a code lock before the player is locked out; default 8")]
 	public static float maxFailedAttempts = 8f;

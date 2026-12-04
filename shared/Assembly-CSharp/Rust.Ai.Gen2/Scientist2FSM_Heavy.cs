@@ -1,10 +1,11 @@
+using System;
 using UnityEngine;
 
 namespace Rust.Ai.Gen2;
 
-[SoftRequireComponent(typeof(NpcZoneComponent), typeof(NPCEncounterTimer), typeof(NpcShootingComponent))]
-[SoftRequireComponent(typeof(BlackboardComponent), typeof(NpcBarkManager))]
 [SoftRequireComponent(typeof(RustNavMeshAgent), typeof(RootMotionPlayer), typeof(SenseComponent))]
+[SoftRequireComponent(typeof(NpcZoneComponent), typeof(NPCEncounterTimer), typeof(NpcShootingComponent))]
+[SoftRequireComponent(typeof(BlackboardComponent))]
 public class Scientist2FSM_Heavy : FSMComponent
 {
 	public State_PatrolIdle idle = new State_PatrolIdle();
@@ -21,11 +22,8 @@ public class Scientist2FSM_Heavy : FSMComponent
 
 	private Trans_Triggerable_HitInfo HurtTrans;
 
+	[NonSerialized]
 	public Trans_Triggerable RushPositionTrans;
-
-	private NpcBarkComponent _barkComponent;
-
-	private bool spokeDistractedByHeavyVoiceline;
 
 	public GameObjectRef explosionPrefab;
 
@@ -36,8 +34,6 @@ public class Scientist2FSM_Heavy : FSMComponent
 	public float bulletSpeed = 35f;
 
 	public float backPackHealth = 110f;
-
-	private NpcBarkComponent BarkComponent => _barkComponent ?? (_barkComponent = ((Component)baseEntity).GetComponent<NpcBarkComponent>());
 
 	protected override AliveLayout BuildAlive(State_Nothing onNavmesh)
 	{
@@ -86,10 +82,7 @@ public class Scientist2FSM_Heavy : FSMComponent
 		{
 			cooldown = 5f
 		} & fSMTransitionBase & new Trans_HeardNoise())
-			.AddFailureTransition(patrol) + state_Search.AddEndTransition(search, new Trans_Bark
-		{
-			category = ENPCVoicelineCategory.Search
-		}) + search));
+			.AddFailureTransition(patrol) + state_Search.AddEndTransition(search) + search));
 		return new AliveLayout
 		{
 			entry = patrol,
@@ -112,10 +105,6 @@ public class Scientist2FSM_Heavy : FSMComponent
 				hitInfo.damageTypes.Add(DamageType.Explosion, 99999f);
 				GameManager.server.CreateEntity(explosionPrefab.resourcePath, hitInfo.HitPositionWorld, Quaternion.LookRotation(hitInfo.HitNormalWorld)).Spawn();
 			}
-		}
-		else if (!spokeDistractedByHeavyVoiceline && (hitInfo.damageTypes.Has(DamageType.Bullet) || hitInfo.damageTypes.Has(DamageType.Arrow)) && BarkComponent.PlayVoicelineFromCategory(ENPCVoicelineCategory.DistractedByHeavy))
-		{
-			spokeDistractedByHeavyVoiceline = true;
 		}
 	}
 }

@@ -112,7 +112,7 @@ internal sealed class PropertyDecorator : ProtoDecoratorBase
 			using (Local local2 = new Local(ctx, property.PropertyType))
 			{
 				ctx.StoreValue(local2);
-				CodeLabel label = default(CodeLabel);
+				CodeLabel label = default;
 				if (!propertyType.IsValueType)
 				{
 					label = ctx.DefineLabel();

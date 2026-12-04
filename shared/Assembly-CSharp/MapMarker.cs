@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CompanionServer;
+using CompanionServer.Handlers;
 using Development.Attributes;
 using Facepunch;
 using ProtoBuf;
@@ -19,8 +20,11 @@ public class MapMarker : BaseEntity
 
 	public static readonly List<MapMarker> serverMapMarkers = new List<MapMarker>();
 
+	private uint _appMarkerId;
+
 	public override void InitShared()
 	{
+		_appMarkerId = 0u;
 		if (isServer && !serverMapMarkers.Contains(this))
 		{
 			serverMapMarkers.Add(this);
@@ -52,15 +56,17 @@ public class MapMarker : BaseEntity
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		AppMarker val = Pool.Get<AppMarker>();
 		Vector2 val2 = CompanionServer.Util.WorldToMap(((Component)this).transform.position);
-		val.id = net.ID;
+		if (_appMarkerId == 0)
+		{
+			_appMarkerId = MapMarkers.NewMarkerId();
+		}
+		val.id = _appMarkerId;
 		val.type = appType;
 		val.x = val2.x;
 		val.y = val2.y;

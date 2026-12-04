@@ -1,0 +1,102 @@
+using System.Collections.Generic;
+using Rust.UI;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+[ExecuteInEditMode]
+public class PieMenuUGui : UIBehaviour
+{
+	private const float AIMDELTA_MAGNITUDE = 32f;
+
+	private const float AIMDELTA_MAGNITUDE_SQR = 1024f;
+
+	public static PieMenuUGui Instance;
+
+	public Image middleBox;
+
+	public PieShape pieBackgroundBlur;
+
+	public PieShape pieBackground;
+
+	public PieShape pieSelection;
+
+	public GameObject pieOptionPrefab;
+
+	public GameObject optionsCanvas;
+
+	public List<PieMenu.MenuOption> options = new List<PieMenu.MenuOption>();
+
+	public GameObject scaleTarget;
+
+	public CanvasGroup arrowLeft;
+
+	public CanvasGroup arrowRight;
+
+	public RustText arrowLeftText;
+
+	public RustText arrowRightText;
+
+	public GameObject arrowLeftIcon;
+
+	public GameObject arrowRightIcon;
+
+	public Image arrowLeftGlyph;
+
+	public Image arrowRightGlyph;
+
+	public UIEscapeCapture escapeCapture;
+
+	public BindingPrompt chooseHint;
+
+	public BindingPrompt navigateHint;
+
+	public BindingPrompt cancelHint;
+
+	public float sliceGaps = 10f;
+
+	[Range(0f, 1f)]
+	public float outerSize = 1f;
+
+	[Range(0f, 1f)]
+	public float innerSize = 0.5f;
+
+	[Range(0f, 1f)]
+	public float iconSize = 0.8f;
+
+	[Range(0f, 360f)]
+	public float startRadius;
+
+	[Range(0f, 360f)]
+	public float radiusSize = 360f;
+
+	public Image middleImage;
+
+	public RustText middleTitle;
+
+	public RustText middleDesc;
+
+	public RustText middleRequired;
+
+	public Color colorIconActive;
+
+	public Color colorIconHovered;
+
+	public Color colorIconDisabled;
+
+	public Color colorBackgroundDisabled;
+
+	public SoundDefinition clipOpen;
+
+	public SoundDefinition clipCancel;
+
+	public SoundDefinition clipChanged;
+
+	public SoundDefinition clipSelected;
+
+	public PieMenu.MenuOption defaultOption;
+
+	public Material IconMaterial;
+
+	public bool IsOpen { get; private set; }
+}

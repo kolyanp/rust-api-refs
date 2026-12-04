@@ -1106,7 +1106,7 @@ public static class WebControlPanel
 				NetworkOut = (int)((Net.sv != null) ? ((BaseNetwork)Net.sv).GetStat((Connection)null, (StatTypeLong)1) : 0),
 				Restarting = SingletonComponent<ServerMgr>.Instance.Restarting,
 				SaveCreatedTime = SaveRestore.SaveCreatedTime.ToString(CultureInfo.CurrentCulture),
-				Version = 2636,
+				Version = 2637,
 				Protocol = Protocol.printable
 			};
 		}
@@ -2502,17 +2502,16 @@ public static class WebControlPanel
 	private static void RPC_CarbonInfo(BridgeRead read)
 	{
 		IAnalyticsManager analytics = Community.Runtime.Analytics;
-		RpcResponse(read, "Carbon" + string.Format(" {0}/{1}/{2} [{3}] [{4}] on Rust {5}/{6} ({7}) {8}", new object[9]
+		RpcResponse(read, "Carbon" + string.Format(" {0}/{1}/{2} [{3}] [{4}] on Rust {5}/{6} ({7})", new object[8]
 		{
 			analytics.Version,
 			analytics.Platform,
 			analytics.Protocol,
 			Build.Git.Branch,
 			Build.Git.Tag,
-			BuildInfo.Current.Build.Number,
+			BuildInfo.Current.Scm.ChangeId,
 			Protocol.printable,
-			BuildInfo.Current.BuildDate,
-			BuildInfo.Current.Scm.ChangeId
+			BuildInfo.Current.BuildDate
 		}));
 	}
 

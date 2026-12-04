@@ -212,9 +212,10 @@ public class GameManager
 
 	public static void Destroy(Component component, float delay = 0f)
 	{
-		if ((component as BaseEntity).IsValid())
+		BaseEntity baseEntity = component as BaseEntity;
+		if (baseEntity.IsValid())
 		{
-			Debug.LogError((object)("Trying to destroy an entity without killing it first: " + ((Object)component).name));
+			Debug.LogError((object)("Trying to destroy an entity without killing it first: " + baseEntity.PrefabName));
 		}
 		Object.Destroy((Object)(object)component, delay);
 	}
@@ -223,9 +224,10 @@ public class GameManager
 	{
 		if (Object.op_Implicit((Object)(object)instance))
 		{
-			if (instance.GetComponent<BaseEntity>().IsValid())
+			BaseEntity component = instance.GetComponent<BaseEntity>();
+			if (component.IsValid())
 			{
-				Debug.LogError((object)("Trying to destroy an entity without killing it first: " + ((Object)instance).name));
+				Debug.LogError((object)("Trying to destroy an entity without killing it first: " + component.PrefabName));
 			}
 			Object.Destroy((Object)(object)instance, delay);
 		}
@@ -233,18 +235,20 @@ public class GameManager
 
 	public static void DestroyImmediate(Component component, bool allowDestroyingAssets = false)
 	{
-		if ((component as BaseEntity).IsValid())
+		BaseEntity baseEntity = component as BaseEntity;
+		if (baseEntity.IsValid())
 		{
-			Debug.LogError((object)("Trying to destroy an entity without killing it first: " + ((Object)component).name));
+			Debug.LogError((object)("Trying to destroy an entity without killing it first: " + baseEntity.PrefabName));
 		}
 		Object.DestroyImmediate((Object)(object)component, allowDestroyingAssets);
 	}
 
 	public static void DestroyImmediate(GameObject instance, bool allowDestroyingAssets = false)
 	{
-		if (instance.GetComponent<BaseEntity>().IsValid())
+		BaseEntity component = instance.GetComponent<BaseEntity>();
+		if (component.IsValid())
 		{
-			Debug.LogError((object)("Trying to destroy an entity without killing it first: " + ((Object)instance).name));
+			Debug.LogError((object)("Trying to destroy an entity without killing it first: " + component.PrefabName));
 		}
 		Object.DestroyImmediate((Object)(object)instance, allowDestroyingAssets);
 	}
@@ -257,9 +261,10 @@ public class GameManager
 		}
 		using (TimeWarning.New("GameManager.Retire"))
 		{
-			if (instance.GetComponent<BaseEntity>().IsValid())
+			BaseEntity component = instance.GetComponent<BaseEntity>();
+			if (component.IsValid())
 			{
-				Debug.LogError((object)("Trying to retire an entity without killing it first: " + ((Object)instance).name));
+				Debug.LogError((object)("Trying to retire an entity without killing it first: " + component.PrefabName));
 			}
 			if (!Application.isUnloadingWorld && LevelManager.isLoaded && Pool.enabled && PoolableEx.SupportsPooling(instance))
 			{

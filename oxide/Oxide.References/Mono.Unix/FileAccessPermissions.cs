@@ -17,6 +17,6 @@ public enum FileAccessPermissions
 	OtherRead = 4,
 	OtherWrite = 2,
 	OtherExecute = 1,
-	DefaultPermissions = 0x1B6,
-	AllPermissions = 0x1FF
+	DefaultPermissions = UserRead | UserWrite | GroupRead | GroupWrite | OtherRead | OtherWrite,
+	AllPermissions = DefaultPermissions | UserExecute | GroupExecute | OtherExecute
 }

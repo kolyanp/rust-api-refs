@@ -86,11 +86,15 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public AudioSource answeringMachineSound;
 
+	[NonSerialized]
 	public EntityRef currentPlayerRef;
 
+	[NonSerialized]
 	public List<VoicemailEntry> savedVoicemail;
 
 	public Telephone.CallState serverState { get; set; }
+
+	public bool IsCallingNPC => activeNPCNumber != null;
 
 	private int ConnectedCallNumber
 	{
@@ -271,15 +275,14 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 			OnDialFailed(Telephone.DialFailReason.CallSelf);
 			return;
 		}
-		if (TelephoneManager.GetCurrentActiveCalls() + 1 > TelephoneManager.MaxConcurrentCalls)
-		{
-			OnDialFailed(Telephone.DialFailReason.NetworkBusy);
-			return;
-		}
 		PhoneController telephone = TelephoneManager.GetTelephone(number);
 		if ((Object)(object)telephone != (Object)null)
 		{
-			if (Interface.CallHook("OnPhoneDial", this, telephone, currentPlayer) == null)
+			if (TelephoneManager.GetCurrentActiveCalls() + 1 > TelephoneManager.MaxConcurrentCalls)
+			{
+				OnDialFailed(Telephone.DialFailReason.NetworkBusy);
+			}
+			else if (Interface.CallHook("OnPhoneDial", this, telephone, currentPlayer) == null)
 			{
 				if (telephone.serverState == Telephone.CallState.Idle && telephone.CanReceiveCall())
 				{

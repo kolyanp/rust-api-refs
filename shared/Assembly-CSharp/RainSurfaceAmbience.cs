@@ -16,5 +16,6 @@ public class RainSurfaceAmbience : SingletonComponent<RainSurfaceAmbience>, ICli
 
 	public GameObjectRef emitterPrefab;
 
+	[NonSerialized]
 	public Dictionary<ParticlePatch, AmbienceEmitter> spawnedEmitters = new Dictionary<ParticlePatch, AmbienceEmitter>();
 }

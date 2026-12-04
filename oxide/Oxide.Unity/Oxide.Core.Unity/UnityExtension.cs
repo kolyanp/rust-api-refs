@@ -32,7 +32,7 @@ public class UnityExtension : Extension
 	public override void Load()
 	{
 		Interface.Oxide.LogInfo("Unity version: " + Application.unityVersion);
-		base.Manager.RegisterPluginLoader(new UnityPluginLoader());
+		Manager.RegisterPluginLoader(new UnityPluginLoader());
 		Interface.Oxide.RegisterEngineClock(() => UnityScript.RealtimeSinceStartup);
 		UnityScript.Create();
 	}

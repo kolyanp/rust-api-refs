@@ -11,8 +11,8 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 public sealed class MySqlBatch : ICancellableCommand, IDisposable
 {
 	private readonly int m_commandId;
@@ -33,11 +33,11 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 
 	public MySqlTransaction Transaction { get; set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	public MySqlBatchCommandCollection BatchCommands
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 		get;
 	}
 
@@ -96,26 +96,26 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		m_commandId = ICancellableCommandExtensions.GetNextId();
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public MySqlDataReader ExecuteReader(CommandBehavior commandBehavior = CommandBehavior.Default)
 	{
 		return (MySqlDataReader)ExecuteDbDataReader(commandBehavior);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public async Task<MySqlDataReader> ExecuteReaderAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return (MySqlDataReader)(await ExecuteDbDataReaderAsync(CommandBehavior.Default, cancellationToken).ConfigureAwait(continueOnCapturedContext: false));
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	private DbDataReader ExecuteDbDataReader(CommandBehavior behavior)
 	{
 		this.ResetCommandTimeout();
 		return ExecuteReaderAsync(behavior, IOBehavior.Synchronous, CancellationToken.None).Result;
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	private async Task<DbDataReader> ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
 	{
 		this.ResetCommandTimeout();
@@ -125,7 +125,7 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		}
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	private ValueTask<MySqlDataReader> ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		if (!IsValid(out var exception))
@@ -151,13 +151,13 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		return ExecuteScalarAsync(IOBehavior.Synchronous, CancellationToken.None).GetAwaiter().GetResult();
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public Task<int> ExecuteNonQueryAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return ExecuteNonQueryAsync(AsyncIOBehavior, cancellationToken);
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2 })]
 	public Task<object> ExecuteScalarAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return ExecuteScalarAsync(AsyncIOBehavior, cancellationToken);
@@ -174,11 +174,11 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		}
 		else
 		{
-			DoPrepareAsync(IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+			DoPrepareAsync(IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public Task PrepareAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return PrepareAsync(AsyncIOBehavior, cancellationToken);
@@ -198,7 +198,7 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 	{
 		if (!cancellationToken.CanBeCanceled)
 		{
-			return default(CancellationTokenRegistration);
+			return default;
 		}
 		if (m_cancelAction == null)
 		{
@@ -230,7 +230,7 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		Cancel();
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	private async Task<int> ExecuteNonQueryAsync(IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		this.ResetCommandTimeout();
@@ -244,7 +244,7 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		}
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2 })]
 	private async Task<object> ExecuteScalarAsync(IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		this.ResetCommandTimeout();
@@ -270,7 +270,7 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		}
 	}
 
-	private bool IsValid([_003Ce940fe46_002D60b5_002D4fb7_002D817f_002D6effabbc4d82_003ENotNullWhen(false)] out Exception exception)
+	private bool IsValid([_003Ce5dd0393_002D5a3a_002D419d_002D80bb_002D0a28e4cac813_003ENotNullWhen(false)] out Exception exception)
 	{
 		if (m_isDisposed)
 		{
@@ -352,7 +352,7 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		return null;
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	private Task PrepareAsync(IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		if (!NeedsPrepare(out var exception))
@@ -366,7 +366,7 @@ public sealed class MySqlBatch : ICancellableCommand, IDisposable
 		return DoPrepareAsync(ioBehavior, cancellationToken);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	private async Task DoPrepareAsync(IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		foreach (MySqlBatchCommand batchCommand in BatchCommands)

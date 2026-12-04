@@ -19,7 +19,7 @@ public enum MethodAttributes : ushort
 	HideBySig = 0x80,
 	VtableLayoutMask = 0x100,
 	ReuseSlot = 0,
-	NewSlot = 0x100,
+	NewSlot = VtableLayoutMask,
 	CheckAccessOnOverride = 0x200,
 	Abstract = 0x400,
 	SpecialName = 0x800,

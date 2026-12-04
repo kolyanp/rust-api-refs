@@ -15,7 +15,7 @@ internal sealed class ArrayMemoryPool<T> : MemoryPool<T>
 				T[] array = _array;
 				if (array == null)
 				{
-					_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowObjectDisposedException_ArrayMemoryPoolBuffer();
+					_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowObjectDisposedException_ArrayMemoryPoolBuffer();
 				}
 				return new Memory<T>(array);
 			}
@@ -49,7 +49,7 @@ internal sealed class ArrayMemoryPool<T> : MemoryPool<T>
 		}
 		else if ((uint)minimumBufferSize > 2147483647u)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.minimumBufferSize);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.minimumBufferSize);
 		}
 		return new ArrayMemoryPoolBuffer(minimumBufferSize);
 	}

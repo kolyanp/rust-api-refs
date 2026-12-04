@@ -669,8 +669,7 @@ public class LivestockAnimalFSM : FSMComponent
 				BasePlayer basePlayer = leadingPlayer.Get(Owner.isServer);
 				if (basePlayer != null && LeaderWalksOffBehind(livestockAnimal, Agent, basePlayer, out var toLeader))
 				{
-					LivestockAnimalFSM livestockAnimalFSM = default;
-					if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+					if (Fsm is LivestockAnimalFSM livestockAnimalFSM)
 					{
 						return livestockAnimalFSM.turnToLeader.CanTurnTowards(toLeader);
 					}
@@ -726,16 +725,6 @@ public class LivestockAnimalFSM : FSMComponent
 	{
 		protected override bool EvaluateInternal(ref FSMPayload payload)
 		{
-			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh)
-			{
-				NavHit hitNS;
-				if ((Object)(object)SingletonComponent<DynamicNavMesh>.Instance != (Object)null && !SingletonComponent<DynamicNavMesh>.Instance.IsBuilding)
-				{
-					return !Agent.SamplePosition(Agent.WorldToNavSpace(((Component)Owner).transform.position), out hitNS, 2f);
-				}
-				return false;
-			}
 			if (Agent.IsNavMeshBuilt)
 			{
 				return !Agent.isOnNavMesh;
@@ -784,6 +773,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return Record(EFSMStateStatus.Failure);
 			}
+			GetRootFSM<FSMComponent>().TakeATurnAtLeastEvery(0.1f);
 			return Record(base.OnStateEnter(payload));
 		}
 
@@ -794,14 +784,14 @@ public class LivestockAnimalFSM : FSMComponent
 
 		public override void OnStateExit()
 		{
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 			if (Owner is LivestockAnimal livestockAnimal)
 			{
 				livestockAnimal.StopCuriousFollow();
+				GetRootFSM<FSMComponent>().TakeATurnAtLeastEvery(livestockAnimal.IsLeading() ? 0.1f : 0f);
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (walkFailed && ((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (walkFailed && Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
 				livestockAnimalFSM.NextCuriousFollow = TimeUntil.op_Implicit(retryDelay);
 			}
@@ -825,8 +815,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) && TimeUntil.op_Implicit(livestockAnimalFSM.NextCuriousFollow) > 0f)
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM && TimeUntil.op_Implicit(livestockAnimalFSM.NextCuriousFollow) > 0f)
 			{
 				return false;
 			}
@@ -839,8 +828,7 @@ public class LivestockAnimalFSM : FSMComponent
 	{
 		protected override bool EvaluateInternal(ref FSMPayload payload)
 		{
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
 				return livestockAnimalFSM.kick.HasAnimation;
 			}
@@ -853,8 +841,7 @@ public class LivestockAnimalFSM : FSMComponent
 	{
 		protected override bool EvaluateInternal(ref FSMPayload payload)
 		{
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
 				return livestockAnimalFSM.turnCantering.HasTurnAnimation;
 			}
@@ -923,8 +910,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) || !livestockAnimalFSM.kickBehind.HasAnimation)
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM) || !livestockAnimalFSM.kickBehind.HasAnimation)
 			{
 				return false;
 			}
@@ -999,14 +985,14 @@ public class LivestockAnimalFSM : FSMComponent
 			public float Score;
 		}
 
-		[SerializeField]
 		[FormerlySerializedAs("grassRetryDelay")]
 		[FormerlySerializedAs("waterRetryDelay")]
+		[SerializeField]
 		private float retryDelay = 30f;
 
+		[FormerlySerializedAs("grazeTopology")]
 		[FormerlySerializedAs("drinkTopology")]
 		[SerializeField]
-		[FormerlySerializedAs("grazeTopology")]
 		private Enum topology;
 
 		private TimeUntil nextTerrainSearch;
@@ -1085,8 +1071,7 @@ public class LivestockAnimalFSM : FSMComponent
 				terrainFirstThisMeal = null;
 				return false;
 			}
-			LivestockAnimalFSM fsm = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref fsm))
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM))
 			{
 				return false;
 			}
@@ -1098,9 +1083,9 @@ public class LivestockAnimalFSM : FSMComponent
 			}
 			if (terrainFirstThisMeal == false || !TerrainCanFeed(self))
 			{
-				return FindDeployableThenTerrain(self, fsm);
+				return FindDeployableThenTerrain(self, livestockAnimalFSM);
 			}
-			if (TryFindTerrain(self, fsm, out var searched))
+			if (TryFindTerrain(self, livestockAnimalFSM, out var searched))
 			{
 				return true;
 			}
@@ -1108,7 +1093,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			DeployableSearch deployableSearch = TryFindDeployable(self, fsm);
+			DeployableSearch deployableSearch = TryFindDeployable(self, livestockAnimalFSM);
 			if (deployableSearch == DeployableSearch.Found)
 			{
 				return true;
@@ -1120,7 +1105,7 @@ public class LivestockAnimalFSM : FSMComponent
 			}
 			if (searched)
 			{
-				OnTerrainSearchFailed(fsm);
+				OnTerrainSearchFailed(livestockAnimalFSM);
 			}
 			return false;
 		}
@@ -1703,8 +1688,7 @@ public class LivestockAnimalFSM : FSMComponent
 			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
 			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) || !livestockAnimalFSM.ConsumeLocation.HasValue)
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM) || !livestockAnimalFSM.ConsumeLocation.HasValue)
 			{
 				return EFSMStateStatus.Failure;
 			}
@@ -1928,8 +1912,8 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class State_Drink : State_ConsumeAtLocation
 	{
-		[SerializeField]
 		[FormerlySerializedAs("drinkDurationRange")]
+		[SerializeField]
 		private Vector2 durationRange = new Vector2(5f, 15f);
 
 		protected override LivestockFeedingSlots.Serves Need => LivestockFeedingSlots.Serves.Water;
@@ -2536,8 +2520,8 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class Trans_CanBreed : FSMSlowTransitionBase
 	{
-		[SerializeField]
 		[Tooltip("How long (in seconds) before searching again after finding nobody worth walking to")]
+		[SerializeField]
 		private float retryDelay = 15f;
 
 		protected override bool EvaluateAtInterval(ref FSMPayload payload)
@@ -2562,8 +2546,7 @@ public class LivestockAnimalFSM : FSMComponent
 				{
 					return false;
 				}
-				LivestockAnimalFSM livestockAnimalFSM = default;
-				if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) || TimeUntil.op_Implicit(livestockAnimalFSM.NextMateSearch) > 0f)
+				if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM) || TimeUntil.op_Implicit(livestockAnimalFSM.NextMateSearch) > 0f)
 				{
 					return false;
 				}
@@ -2652,8 +2635,7 @@ public class LivestockAnimalFSM : FSMComponent
 			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 			using (TimeWarning.New("Trans_HasMateRequest"))
 			{
-				LivestockAnimalFSM livestockAnimalFSM = default;
-				if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) || TimeUntil.op_Implicit(livestockAnimalFSM.MateRequestExpiry) <= 0f)
+				if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM) || TimeUntil.op_Implicit(livestockAnimalFSM.MateRequestExpiry) <= 0f)
 				{
 					return false;
 				}
@@ -2681,8 +2663,8 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private float fullSpeedDistance = 20f;
 
-		[SerializeField]
 		[Tooltip("How close the male has to get before he has met her and leads her away")]
+		[SerializeField]
 		private float breedDistance = 2f;
 
 		[SerializeField]
@@ -2696,12 +2678,12 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private float withdrawClearance = 10f;
 
-		[SerializeField]
 		[Tooltip("Give up on the walk out and settle where they got to after this long. Counted in the 45 seconds a pair can be away from the herd before their Social runs down.")]
+		[SerializeField]
 		private float withdrawTimeout = 20f;
 
-		[SerializeField]
 		[Tooltip("How long (in seconds) after leaving this state before looking for a mate again")]
+		[SerializeField]
 		private float retryDelay = 15f;
 
 		private Phase phase;
@@ -2724,8 +2706,7 @@ public class LivestockAnimalFSM : FSMComponent
 			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 			mate = default;
 			handingOver = false;
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!(Owner is LivestockAnimal self) || !((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (!(Owner is LivestockAnimal self) || !(Fsm is LivestockAnimalFSM livestockAnimalFSM))
 			{
 				return EFSMStateStatus.Failure;
 			}
@@ -2853,8 +2834,7 @@ public class LivestockAnimalFSM : FSMComponent
 				}
 			}
 			mate = default;
-			LivestockAnimalFSM livestockAnimalFSM2 = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM2))
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM2)
 			{
 				livestockAnimalFSM2.NextMateSearch = TimeUntil.op_Implicit(retryDelay);
 				if (!handingOver)
@@ -2914,14 +2894,13 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private float repathTolerance = 3f;
 
-		[SerializeField]
 		[Tooltip("Distance at which she moves at maxSpeed; she eases off as she closes in")]
+		[SerializeField]
 		private float fullSpeedDistance = 15f;
 
 		public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 		{
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM))
 			{
 				return EFSMStateStatus.Failure;
 			}
@@ -2950,8 +2929,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return EFSMStateStatus.Failure;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) || TimeUntil.op_Implicit(livestockAnimalFSM.MateRequestExpiry) <= 0f)
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM) || TimeUntil.op_Implicit(livestockAnimalFSM.MateRequestExpiry) <= 0f)
 			{
 				return EFSMStateStatus.Failure;
 			}
@@ -3002,8 +2980,7 @@ public class LivestockAnimalFSM : FSMComponent
 	{
 		protected override bool EvaluateInternal(ref FSMPayload payload)
 		{
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM))
 			{
 				return false;
 			}
@@ -3035,8 +3012,7 @@ public class LivestockAnimalFSM : FSMComponent
 	{
 		protected override bool EvaluateInternal(ref FSMPayload payload)
 		{
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
 				return livestockAnimalFSM.WantsToBeAlone;
 			}
@@ -3047,12 +3023,12 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class State_Frolic : State_Circle
 	{
-		[SerializeField]
 		[Tooltip("How long (in seconds) the pair circle each other before they settle. Counted in the 45 seconds a pair can be away from the herd before their Social runs down.")]
+		[SerializeField]
 		private float duration = 12f;
 
-		[SerializeField]
 		[Tooltip("The gait for the stretches between canters.")]
+		[SerializeField]
 		private RustNavMeshAgent.Speeds walkGait = RustNavMeshAgent.Speeds.Walk;
 
 		[Tooltip("How long a stretch of cantering, or of walking, lasts before it swaps to the other. Rolled fresh each time.")]
@@ -3082,8 +3058,7 @@ public class LivestockAnimalFSM : FSMComponent
 			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 			canterGait = speed;
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!(Owner is LivestockAnimal livestockAnimal) || livestockAnimal.IsLeading() || !((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (!(Owner is LivestockAnimal livestockAnimal) || livestockAnimal.IsLeading() || !(Fsm is LivestockAnimalFSM livestockAnimalFSM))
 			{
 				return EFSMStateStatus.Failure;
 			}
@@ -3127,10 +3102,9 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return EFSMStateStatus.Failure;
 			}
-			LivestockAnimalFSM fsm = default;
-			if (TimeUntil.op_Implicit(nextGaitStretch) <= 0f && ((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref fsm))
+			if (TimeUntil.op_Implicit(nextGaitStretch) <= 0f && Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
-				StartStretch(livestockAnimal, fsm, !cantering);
+				StartStretch(livestockAnimal, livestockAnimalFSM, !cantering);
 			}
 			EFSMStateStatus eFSMStateStatus = base.OnStateUpdate(deltaTime);
 			if (eFSMStateStatus != EFSMStateStatus.Failure)
@@ -3167,8 +3141,7 @@ public class LivestockAnimalFSM : FSMComponent
 
 		private LivestockAnimal GetPartner()
 		{
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM))
 			{
 				return null;
 			}
@@ -3202,12 +3175,12 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private float closeTimeout = 10f;
 
-		[SerializeField]
 		[Tooltip("How long (in seconds) the pair stand together before she becomes pregnant")]
+		[SerializeField]
 		private float matingDuration = 3f;
 
-		[SerializeField]
 		[Tooltip("How long he stays with her afterwards, watching her go down, before he gets on with his day. Counted in the 45 seconds a pair can be away from the herd.")]
+		[SerializeField]
 		private float afterMatingLinger = 8f;
 
 		[Tooltip("How long (in seconds) after leaving this state before looking for a mate again")]
@@ -3231,8 +3204,7 @@ public class LivestockAnimalFSM : FSMComponent
 			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 			mate = default;
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!(Owner is LivestockAnimal livestockAnimal) || livestockAnimal.IsLeading() || !((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (!(Owner is LivestockAnimal livestockAnimal) || livestockAnimal.IsLeading() || !(Fsm is LivestockAnimalFSM livestockAnimalFSM))
 			{
 				return EFSMStateStatus.Failure;
 			}
@@ -3334,8 +3306,7 @@ public class LivestockAnimalFSM : FSMComponent
 				}
 			}
 			mate = default;
-			LivestockAnimalFSM livestockAnimalFSM2 = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM2))
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM2)
 			{
 				livestockAnimalFSM2.MatePartner = default;
 				livestockAnimalFSM2.NextMateSearch = TimeUntil.op_Implicit(retryDelay);
@@ -3360,12 +3331,12 @@ public class LivestockAnimalFSM : FSMComponent
 		[Tooltip("How long (in seconds) she stays sat after giving birth, so the animation has time to play out before she walks off.")]
 		public float StandUpDuration = 5f;
 
-		[SerializeField]
 		[Tooltip("How long (in seconds) she stays lying down after calving, before she gets up.")]
+		[SerializeField]
 		private float afterBirthLieDown = 8f;
 
-		[SerializeField]
 		[Tooltip("Longest (in seconds) she waits on a calf that is still down, on top of the stand up.")]
+		[SerializeField]
 		private float waitForCalfTimeout = 30f;
 
 		private float standUpTime;
@@ -3614,16 +3585,16 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class State_FriskyCanter : State_MoveToTarget
 	{
-		[SerializeField]
 		[Tooltip("Whether this species has the happy canter on its animator.")]
+		[SerializeField]
 		private bool hasFriskyCanter;
 
 		[Tooltip("How far short of whoever she is running to she pulls up.")]
 		[SerializeField]
 		private float standoff = 4f;
 
-		[SerializeField]
 		[Tooltip("How far off she runs when there is nobody to run to, picked in this range.")]
+		[SerializeField]
 		private Vector2 wanderRange = new Vector2(12f, 22f);
 
 		[Tooltip("Longest (in seconds) the canter lasts, however far the destination turned out to be.")]
@@ -3786,8 +3757,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) || !livestockAnimalFSM.friskyCanter.HasFriskyCanter)
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM) || !livestockAnimalFSM.friskyCanter.HasFriskyCanter)
 			{
 				return false;
 			}
@@ -3820,15 +3790,15 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private RustNavMeshAgent.Speeds dependentMaxSpeed = RustNavMeshAgent.Speeds.Walk;
 
-		[SerializeField]
 		[Tooltip("Distance at which the infant moves at maxSpeed; it eases off as it closes in")]
+		[SerializeField]
 		private float fullSpeedDistance = 25f;
 
 		[SerializeField]
 		private float reunitedDistance = 4f;
 
-		[SerializeField]
 		[Tooltip("Give up if the walk back takes this much longer than walking the distance at its gait should")]
+		[SerializeField]
 		private float returnTimeout = 30f;
 
 		[Tooltip("How long (in seconds) after a failed walk back before trying again")]
@@ -3923,8 +3893,7 @@ public class LivestockAnimalFSM : FSMComponent
 			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 			Agent.ResetPath();
 			companion = default;
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (walkFailed && ((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (walkFailed && Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
 				livestockAnimalFSM.NextCompanionSearch = TimeUntil.op_Implicit(retryDelay);
 			}
@@ -3978,8 +3947,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
 				if (TimeUntil.op_Implicit(livestockAnimalFSM.NextCompanionSearch) > 0f)
 				{
@@ -4002,15 +3970,15 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class Trans_StrayedFromMother : FSMTransitionBase
 	{
-		[SerializeField]
 		[Tooltip("How far (in metres) an infant can get from its mother before it heads back to her.")]
+		[SerializeField]
 		private float strayDistance = 15f;
 
 		protected override bool EvaluateInternal(ref FSMPayload payload)
 		{
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
 			if (!(Owner is LivestockAnimal livestockAnimal) || !livestockAnimal.IsInfant())
 			{
 				return false;
@@ -4019,8 +3987,8 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) && TimeUntil.op_Implicit(livestockAnimalFSM.NextCompanionSearch) > 0f)
+			LivestockAnimalFSM livestockAnimalFSM = Fsm as LivestockAnimalFSM;
+			if ((Object)(object)livestockAnimalFSM != (Object)null && TimeUntil.op_Implicit(livestockAnimalFSM.NextCompanionSearch) > 0f)
 			{
 				return false;
 			}
@@ -4050,12 +4018,12 @@ public class LivestockAnimalFSM : FSMComponent
 
 		public float WakeDuration = 10f;
 
-		[SerializeField]
 		[Tooltip("How long (in seconds) the animal spends walking in to the herd before giving up and lying down where it stands.")]
+		[SerializeField]
 		private float gatherTimeout = 20f;
 
-		[SerializeField]
 		[Tooltip("How long (in seconds) the walk home at dusk gets before the animal gives up and beds down where it stands. Longer than the herd gather, because home can be the whole roaming radius away while a companion is only metres off.")]
+		[SerializeField]
 		private float homeTimeout = 90f;
 
 		private float wakeTime;
@@ -4066,8 +4034,8 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private RustNavMeshAgent.Speeds gatherMaxSpeed = RustNavMeshAgent.Speeds.Walk;
 
-		[SerializeField]
 		[Tooltip("How far out the walk in to the herd runs at full speed before easing down.")]
+		[SerializeField]
 		private float gatherFullSpeedDistance = 10f;
 
 		private Phase phase;
@@ -4278,8 +4246,8 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class Trans_WantsBedtimeRest : FSMTransitionBase
 	{
-		[Range(0f, 1f)]
 		[Tooltip("Chance an animal dozes before dropping off rather than going straight to sleep.")]
+		[Range(0f, 1f)]
 		[SerializeField]
 		private float chance = 0.5f;
 
@@ -4298,8 +4266,7 @@ public class LivestockAnimalFSM : FSMComponent
 				rolled = false;
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) || !livestockAnimalFSM.rest.HasRestingPose)
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM) || !livestockAnimalFSM.rest.HasRestingPose)
 			{
 				return false;
 			}
@@ -4349,8 +4316,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) && TimeSince.op_Implicit(livestockAnimalFSM.LastFoodSearchFailed) < window)
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM && TimeSince.op_Implicit(livestockAnimalFSM.LastFoodSearchFailed) < window)
 			{
 				return StillWants(animal, livestockAnimalFSM);
 			}
@@ -4415,8 +4381,8 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private Vector2 durationRange = new Vector2(40f, 70f);
 
-		[SerializeField]
 		[Tooltip("How long (in seconds) a sleepy adult stays down, picked in this range. Long, so a sleepy animal spends most of its day lying down.")]
+		[SerializeField]
 		private Vector2 sleepyDurationRange = new Vector2(120f, 240f);
 
 		[Tooltip("How long (in seconds) a sleepy adult walks to its spot away from the herd before it gives up and lies down where it stands.")]
@@ -4508,8 +4474,7 @@ public class LivestockAnimalFSM : FSMComponent
 		private bool WalkToALonelySpot(LivestockAnimal animal)
 		{
 			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			float homeRadius = (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) ? livestockAnimalFSM.roam.HomeRadius : 0f);
+			float homeRadius = ((Fsm is LivestockAnimalFSM livestockAnimalFSM) ? livestockAnimalFSM.roam.HomeRadius : 0f);
 			if (animal.TryFindLonelyRestingSpot(homeRadius, out var spot))
 			{
 				return Agent.SetDestinationWithParams(spot, autoBraking: true, RustNavMeshAgent.Speeds.Walk);
@@ -4660,8 +4625,7 @@ public class LivestockAnimalFSM : FSMComponent
 				return false;
 			}
 			nextSearch = TimeUntil.op_Implicit(Livestock.starvedSearchInterval);
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM))
 			{
 				return false;
 			}
@@ -4697,8 +4661,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
 				return livestockAnimalFSM.rest.HasRestingPose;
 			}
@@ -4713,17 +4676,17 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private float minimumTimeStanding = 30f;
 
-		[SerializeField]
 		[Tooltip("How long (in seconds) after getting up before a sleepy adult will lie down again. Shorter than minimumTimeStanding, so a sleepy animal is soon back down.")]
+		[SerializeField]
 		private float sleepyMinimumTimeStanding = 10f;
 
-		[SerializeField]
 		[Tooltip("How long (in seconds) a food search that found nothing lets a hungry animal lie down anyway.")]
+		[SerializeField]
 		private float foodSearchFailedMemory = 60f;
 
-		[SerializeField]
-		[Range(0f, 1f)]
 		[Tooltip("Chance that an animal on its way to bed, or just woken up, lies down for a while first instead.")]
+		[Range(0f, 1f)]
+		[SerializeField]
 		private float aroundBedtimeChance = 0.5f;
 
 		[Tooltip("How long (in seconds) that lie down around bedtime lasts, picked in this range.")]
@@ -4741,8 +4704,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (!((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) || !livestockAnimalFSM.rest.HasRestingPose)
+			if (!(Fsm is LivestockAnimalFSM livestockAnimalFSM) || !livestockAnimalFSM.rest.HasRestingPose)
 			{
 				return false;
 			}
@@ -4868,8 +4830,8 @@ public class LivestockAnimalFSM : FSMComponent
 		[Tooltip("Gait once he is in position between the threat and whoever he is shielding.")]
 		public RustNavMeshAgent.Speeds speed = RustNavMeshAgent.Speeds.Walk;
 
-		[SerializeField]
 		[Tooltip("How close to the threat a cow or calf has to be for him to put himself in front of it. Zero makes him only stand his ground.")]
+		[SerializeField]
 		private float shieldSearchRadius = 20f;
 
 		[Tooltip("How often the search for someone to shield runs, in seconds.")]
@@ -4889,8 +4851,8 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private RustNavMeshAgent.Speeds repositionSpeed = RustNavMeshAgent.Speeds.Run;
 
-		[SerializeField]
 		[Tooltip("How far off his shielding spot counts as out of position, and worth hurrying.")]
+		[SerializeField]
 		private float inPositionTolerance = 1f;
 
 		[Tooltip("How much room he leaves in front of the animal he is guarding, so he stands off her shoulder rather than in her.")]
@@ -5075,8 +5037,8 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class State_SquareUpApproach : State_MoveToTarget
 	{
-		[SerializeField]
 		[Tooltip("Hand over once the target is within this many degrees of our forward.")]
+		[SerializeField]
 		private float faceAngle = 25f;
 
 		[Tooltip("Longest he spends walking in.")]
@@ -5146,12 +5108,12 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private float keepRunningWithin = 12f;
 
-		[SerializeField]
 		[Tooltip("Longest (in seconds) that persistence lasts.")]
+		[SerializeField]
 		private float maxPersistence = 20f;
 
-		[SerializeField]
 		[Tooltip("How far a startled animal moves off, instead of the full flee distance.")]
+		[SerializeField]
 		private float startleDistance = 6f;
 
 		private const float StopShortStep = 1f;
@@ -5674,8 +5636,7 @@ public class LivestockAnimalFSM : FSMComponent
 			{
 				return false;
 			}
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			if (((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM))
+			if (Fsm is LivestockAnimalFSM livestockAnimalFSM)
 			{
 				livestockAnimalFSM.StartledOutOfSleep = livestockAnimal.IsSleeping();
 			}
@@ -5686,12 +5647,12 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class State_GetUp : State_PlayAnimation
 	{
-		[SerializeField]
 		[Tooltip("Scrambles straight from the sleeping pose to standing, replacing the animator's slower wake and stand. Must be authored from the sleeping pose.")]
+		[SerializeField]
 		private AnimationClip scrambleFromSleep;
 
-		[SerializeField]
 		[Tooltip("The same for a daytime lie down. Must be authored from the lying pose, not the sleeping one.")]
+		[SerializeField]
 		private AnimationClip scrambleFromRest;
 
 		public bool HasSleepScramble => (Object)(object)scrambleFromSleep != (Object)null;
@@ -5701,8 +5662,7 @@ public class LivestockAnimalFSM : FSMComponent
 		public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 		{
 			Agent.ResetPath();
-			LivestockAnimalFSM livestockAnimalFSM = default;
-			bool flag = ((Component)Owner).TryGetComponent<LivestockAnimalFSM>(ref livestockAnimalFSM) && livestockAnimalFSM.StartledOutOfSleep;
+			bool flag = Fsm is LivestockAnimalFSM livestockAnimalFSM && livestockAnimalFSM.StartledOutOfSleep;
 			Animation = (flag ? scrambleFromSleep : scrambleFromRest);
 			if (Owner is LivestockAnimal livestockAnimal)
 			{
@@ -5812,8 +5772,8 @@ public class LivestockAnimalFSM : FSMComponent
 	[Serializable]
 	public class State_TurnAndRun : State_PlayAnimationRM
 	{
-		[SerializeField]
 		[Tooltip("Turns away to the animal's left, for a threat on its right.")]
+		[SerializeField]
 		private RootMotionData TurnLeft;
 
 		[Tooltip("Turns away to the animal's right, for a threat on its left.")]
@@ -5824,13 +5784,13 @@ public class LivestockAnimalFSM : FSMComponent
 		[SerializeField]
 		private RootMotionData TurnAbout;
 
-		[SerializeField]
 		[Tooltip("Only bridges from a standstill. Already moving faster than this and the animal can just run, a turn montage would snap it back to a stop.")]
+		[SerializeField]
 		private float maxSpeedToTurn = 1f;
 
+		[Tooltip("How far off dead ahead a hit can land and still read as frontal, as a dot product against the animal's forward. 0 is straight to the side.")]
 		[Range(0f, 1f)]
 		[SerializeField]
-		[Tooltip("How far off dead ahead a hit can land and still read as frontal, as a dot product against the animal's forward. 0 is straight to the side.")]
 		private float frontalDot = 0.35f;
 
 		public bool HasTurnAnimation
@@ -6007,6 +5967,8 @@ public class LivestockAnimalFSM : FSMComponent
 	public Trans_StrayedFromHerd strayedFromHerdTransition = new Trans_StrayedFromHerd();
 
 	public State_LeaveSlot leaveSlot = new State_LeaveSlot();
+
+	public const float FollowingTurnGap = 0.1f;
 
 	[NonSerialized]
 	public Nullable ConsumeLocation;

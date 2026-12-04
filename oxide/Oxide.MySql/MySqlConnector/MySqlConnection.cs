@@ -23,8 +23,8 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 public sealed class MySqlConnection : DbConnection, ICloneable
 {
 	private static readonly StateChangeEventArgs s_stateChangeClosedConnecting = new StateChangeEventArgs(ConnectionState.Closed, ConnectionState.Connecting);
@@ -37,10 +37,10 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 
 	private static readonly Dictionary<Transaction, List<EnlistedTransactionBase>> s_transactionConnections = new Dictionary<Transaction, List<EnlistedTransactionBase>>();
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0 })]
 	private static readonly ReadOnlyMemory<byte>[] s_startTransactionPayloads = new ReadOnlyMemory<byte>[30];
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private readonly MySqlDataSource m_dataSource;
 
 	private readonly ILogger m_logger;
@@ -49,10 +49,10 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 
 	private string m_connectionString;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private ConnectionSettings m_connectionSettings;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private ServerSession m_session;
 
 	private ConnectionState m_connectionState;
@@ -61,16 +61,16 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 
 	private bool m_isDisposed;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 2 })]
 	private Dictionary<string, CachedProcedure> m_cachedProcedures;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private SchemaProvider m_schemaProvider;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private MySqlDataReader m_activeReader;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private EnlistedTransactionBase m_enlistedTransaction;
 
 	public override string ConnectionString
@@ -84,7 +84,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 			MySqlConnectionStringBuilder connectionStringBuilder = GetConnectionSettings().ConnectionStringBuilder;
 			return connectionStringBuilder.GetConnectionString(connectionStringBuilder.PersistSecurityInfo);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			if (m_connectionState == ConnectionState.Open)
@@ -107,33 +107,33 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 
 	public int ServerThread => Session.ConnectionId;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 	public Func<X509CertificateCollection, ValueTask> ProvideClientCertificatesCallback
 	{
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 		get;
-		[param: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+		[param: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 		set;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 1 })]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 1 })]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 1 })]
 	public Func<MySqlProvidePasswordContext, string> ProvidePasswordCallback
 	{
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 1 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 1 })]
 		get;
-		[param: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 1 })]
+		[param: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 1 })]
 		set;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public RemoteCertificateValidationCallback RemoteCertificateValidationCallback
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		set;
 	}
 
@@ -156,13 +156,13 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal MySqlTransaction CurrentTransaction
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		set;
 	}
 
@@ -242,9 +242,9 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 
 	internal SslProtocols SslProtocol => m_session.SslProtocol;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[method: _003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[method: _003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public event MySqlInfoMessageEventHandler InfoMessage;
 
 	public MySqlConnection()
@@ -252,7 +252,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 	{
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public MySqlConnection(string connectionString)
 		: this(connectionString ?? "", MySqlConnectorLoggingConfiguration.GlobalConfiguration)
 	{
@@ -275,43 +275,43 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 
 	public new MySqlTransaction BeginTransaction()
 	{
-		return BeginTransactionAsync(System.Data.IsolationLevel.Unspecified, null, IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		return BeginTransactionAsync(System.Data.IsolationLevel.Unspecified, null, IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
 	public new MySqlTransaction BeginTransaction(System.Data.IsolationLevel isolationLevel)
 	{
-		return BeginTransactionAsync(isolationLevel, null, IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		return BeginTransactionAsync(isolationLevel, null, IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
 	public MySqlTransaction BeginTransaction(System.Data.IsolationLevel isolationLevel, bool isReadOnly)
 	{
-		return BeginTransactionAsync(isolationLevel, isReadOnly, IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		return BeginTransactionAsync(isolationLevel, isReadOnly, IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
 	protected override DbTransaction BeginDbTransaction(System.Data.IsolationLevel isolationLevel)
 	{
-		return BeginTransactionAsync(isolationLevel, null, IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		return BeginTransactionAsync(isolationLevel, null, IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	public ValueTask<MySqlTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return BeginTransactionAsync(System.Data.IsolationLevel.Unspecified, null, AsyncIOBehavior, cancellationToken);
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	public ValueTask<MySqlTransaction> BeginTransactionAsync(System.Data.IsolationLevel isolationLevel, CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return BeginTransactionAsync(isolationLevel, null, AsyncIOBehavior, cancellationToken);
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	public ValueTask<MySqlTransaction> BeginTransactionAsync(System.Data.IsolationLevel isolationLevel, bool isReadOnly, CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return BeginTransactionAsync(isolationLevel, isReadOnly, AsyncIOBehavior, cancellationToken);
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	private async ValueTask<MySqlTransaction> BeginTransactionAsync(System.Data.IsolationLevel isolationLevel, bool? isReadOnly, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		if (State != ConnectionState.Open)
@@ -345,7 +345,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		return CurrentTransaction = new MySqlTransaction(this, isolationLevel, m_transactionLogger);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	internal static ReadOnlyMemory<byte> GetStartTransactionPayload(System.Data.IsolationLevel isolationLevel, bool? isReadOnly, bool supportsQueryAttributes)
 	{
 		int num = isolationLevel switch
@@ -439,7 +439,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		return s_startTransactionPayloads[num5];
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public override void EnlistTransaction(Transaction transaction)
 	{
 		if (State != ConnectionState.Open)
@@ -513,7 +513,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		}
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private MySqlConnection FindExistingEnlistedSession(Transaction transaction)
 	{
 		bool flag = false;
@@ -619,7 +619,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		return PingAsync(SimpleAsyncIOBehavior, cancellationToken).AsTask();
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	private async ValueTask<bool> PingAsync(IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		if (m_session == null)
@@ -771,17 +771,17 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 
 	public override DataTable GetSchema()
 	{
-		return GetSchemaProvider().GetSchemaAsync(IOBehavior.Synchronous, "MetaDataCollections", null, default(CancellationToken)).GetAwaiter().GetResult();
+		return GetSchemaProvider().GetSchemaAsync(IOBehavior.Synchronous, "MetaDataCollections", null, default).GetAwaiter().GetResult();
 	}
 
 	public override DataTable GetSchema(string collectionName)
 	{
-		return GetSchemaProvider().GetSchemaAsync(IOBehavior.Synchronous, collectionName, null, default(CancellationToken)).GetAwaiter().GetResult();
+		return GetSchemaProvider().GetSchemaAsync(IOBehavior.Synchronous, collectionName, null, default).GetAwaiter().GetResult();
 	}
 
-	public override DataTable GetSchema(string collectionName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2 })] string[] restrictionValues)
+	public override DataTable GetSchema(string collectionName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2 })] string[] restrictionValues)
 	{
-		return GetSchemaProvider().GetSchemaAsync(IOBehavior.Synchronous, collectionName, restrictionValues, default(CancellationToken)).GetAwaiter().GetResult();
+		return GetSchemaProvider().GetSchemaAsync(IOBehavior.Synchronous, collectionName, restrictionValues, default).GetAwaiter().GetResult();
 	}
 
 	public Task<DataTable> GetSchemaAsync(CancellationToken cancellationToken = default(CancellationToken))
@@ -794,7 +794,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		return GetSchemaProvider().GetSchemaAsync(AsyncIOBehavior, collectionName, null, cancellationToken).AsTask();
 	}
 
-	public Task<DataTable> GetSchemaAsync(string collectionName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2 })] string[] restrictionValues, CancellationToken cancellationToken = default(CancellationToken))
+	public Task<DataTable> GetSchemaAsync(string collectionName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2 })] string[] restrictionValues, CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return GetSchemaProvider().GetSchemaAsync(AsyncIOBehavior, collectionName, restrictionValues, cancellationToken).AsTask();
 	}
@@ -859,7 +859,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		}
 		string connectionString2 = mySqlConnectionStringBuilder.ConnectionString;
 		MySqlDataSource dataSource = ((connectionString2 == connectionStringBuilder.ConnectionString) ? m_dataSource : null);
-		return new MySqlConnection(this, dataSource, connectionString2, m_hasBeenOpened && flag && !connectionStringBuilder.PersistSecurityInfo);
+		return new MySqlConnection(this, dataSource, connectionString2, (m_hasBeenOpened & flag) && !connectionStringBuilder.PersistSecurityInfo);
 	}
 
 	internal void SetSessionFailed(Exception exception)
@@ -915,7 +915,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		}
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2 })]
 	internal async Task<CachedProcedure> GetCachedProcedure(string name, bool revalidateMissing, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		Log.GettingCachedProcedure(m_logger, m_session.Id, name);
@@ -941,7 +941,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		{
 			flag = cachedProcedures.TryGetValue(normalized.FullyQualified, out value);
 		}
-		if (!flag || (value == null && revalidateMissing))
+		if (!flag || ((value == null) & revalidateMissing))
 		{
 			value = await CachedProcedure.FillAsync(ioBehavior, this, normalized.Schema, normalized.Component, m_logger, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 			if (value == null)
@@ -988,7 +988,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 	{
 		m_session.FinishQuerying();
 		m_activeReader = null;
-		if (!hasWarnings || this.InfoMessage == null)
+		if (!hasWarnings || InfoMessage == null)
 		{
 			return;
 		}
@@ -1002,11 +1002,11 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 				list.Add(new MySqlError(mySqlDataReader.GetString(0), mySqlDataReader.GetInt32(1), mySqlDataReader.GetString(2)));
 			}
 		}
-		this.InfoMessage(this, new MySqlInfoMessageEventArgs(list));
+		InfoMessage(this, new MySqlInfoMessageEventArgs(list));
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	private async ValueTask<ServerSession> CreateSessionAsync(ConnectionPool pool, long startingTimestamp, Activity activity, IOBehavior? ioBehavior, CancellationToken cancellationToken)
 	{
 		MetricsReporter.AddPendingRequest(pool);
@@ -1042,7 +1042,7 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 			}
 			catch (Exception)
 			{
-				await session.DisposeAsync(actualIOBehavior, default(CancellationToken)).ConfigureAwait(continueOnCapturedContext: false);
+				await session.DisposeAsync(actualIOBehavior, default).ConfigureAwait(continueOnCapturedContext: false);
 				throw;
 			}
 		}
@@ -1076,12 +1076,24 @@ public sealed class MySqlConnection : DbConnection, ICloneable
 		{
 			ConnectionState connectionState = m_connectionState;
 			m_connectionState = newState;
-			StateChangeEventArgs stateChange = ((connectionState == ConnectionState.Closed && newState == ConnectionState.Connecting) ? s_stateChangeClosedConnecting : ((connectionState == ConnectionState.Connecting && newState == ConnectionState.Open) ? s_stateChangeConnectingOpen : ((connectionState == ConnectionState.Open && newState == ConnectionState.Closed) ? s_stateChangeOpenClosed : new StateChangeEventArgs(connectionState, newState))));
+			StateChangeEventArgs stateChange;
+			if (connectionState == ConnectionState.Closed && newState == ConnectionState.Connecting)
+			{
+				stateChange = s_stateChangeClosedConnecting;
+			}
+			else if (connectionState == ConnectionState.Connecting && newState == ConnectionState.Open)
+			{
+				stateChange = s_stateChangeConnectingOpen;
+			}
+			else
+			{
+				stateChange = ((connectionState == ConnectionState.Open && newState == ConnectionState.Closed) ? s_stateChangeOpenClosed : new StateChangeEventArgs(connectionState, newState));
+			}
 			OnStateChange(stateChange);
 		}
 	}
 
-	private MySqlConnection(MySqlConnection other, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] MySqlDataSource dataSource, string connectionString, bool hasBeenOpened)
+	private MySqlConnection(MySqlConnection other, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] MySqlDataSource dataSource, string connectionString, bool hasBeenOpened)
 		: this(connectionString, other.LoggingConfiguration)
 	{
 		m_dataSource = dataSource;

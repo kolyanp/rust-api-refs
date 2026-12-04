@@ -177,7 +177,7 @@ public sealed class EventDefinition : EventReference, IMemberDefinition, ICustom
 		}
 		lock (module.SyncRoot)
 		{
-			if (add_method == null && invoke_method == null && remove_method == null && module.HasImage())
+			if (add_method == null && invoke_method == null && remove_method == null && Mixin.HasImage(module))
 			{
 				module.Read(this, (EventDefinition @event, MetadataReader reader) => reader.ReadMethods(@event));
 			}

@@ -212,7 +212,7 @@ public sealed class HttpListenerRequest
 	{
 		string text = _headers["Host"];
 		bool flag = text == null || text.Length == 0;
-		if (_version > HttpVersion.Version10 && flag)
+		if ((_version > HttpVersion.Version10) & flag)
 		{
 			_context.ErrorMessage = "Invalid Host header";
 			return;

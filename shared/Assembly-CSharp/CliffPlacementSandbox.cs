@@ -149,8 +149,8 @@ public class CliffPlacementSandbox : MonoBehaviour
 	[Tooltip("Scene the 'Bake pre-cliff T0' button drives. Must be a full generator scene (engine bootstrap + generating World Setup), e.g. the shipped 'Procedural Map' scene.")]
 	public string GenerationScenePath = "Assets/Scenes/Release/Procedural Map.unity";
 
-	[Tooltip("The cliff prefab instance to place. Assign via the inspector dropdown or drag one in.")]
 	[Header("Placement")]
+	[Tooltip("The cliff prefab instance to place. Assign via the inspector dropdown or drag one in.")]
 	public Transform cliffRoot;
 
 	[Tooltip("Anchor solve mode. PlaceCliffs uses MaximizeHeight for the first cliff of a chain.")]
@@ -201,15 +201,15 @@ public class CliffPlacementSandbox : MonoBehaviour
 	[Tooltip("Click-to-select mode: instead of drawing every gizmo in range, left-click a cliff to toggle its gizmos on, click again to turn them off. Several cliffs can be selected at once.")]
 	public bool GizmoSelectionMode = true;
 
-	[Tooltip("Spawn a player-sized capsule to judge scale against the cliffs. Drop it under the aim with 'Marker where I'm looking' or the J key.")]
 	[Header("Scale reference")]
+	[Tooltip("Spawn a player-sized capsule to judge scale against the cliffs. Drop it under the aim with 'Marker where I'm looking' or the J key.")]
 	public bool ShowPlayerScaleReference = true;
 
 	[Tooltip("Height of the scale-reference capsule in metres (Rust player is about 1.8m).")]
 	public float PlayerReferenceHeight = 1.8f;
 
-	[Tooltip("Hold right-mouse in Game view to fly: WASD move, Q/E down/up, Shift sprint, scroll = speed.")]
 	[Header("Camera (play-mode freecam)")]
+	[Tooltip("Hold right-mouse in Game view to fly: WASD move, Q/E down/up, Shift sprint, scroll = speed.")]
 	public bool EnableFreecam = true;
 
 	[Tooltip("Base freecam move speed in metres/second (adjust live with the scroll wheel while flying).")]
@@ -1323,6 +1323,8 @@ public class CliffPlacementSandbox : MonoBehaviour
 
 	private int StableCliffKey(Transform root)
 	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)root == (Object)null)
 		{
 			return 0;
@@ -1332,7 +1334,7 @@ public class CliffPlacementSandbox : MonoBehaviour
 		{
 			return component.SandboxId;
 		}
-		return ((Object)root).GetInstanceID();
+		return ((object)((Object)root).GetEntityId()/*cast due to constrained. prefix*/).GetHashCode();
 	}
 
 	private void OnEnable()

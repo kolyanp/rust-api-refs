@@ -6,11 +6,11 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector.Core;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-internal sealed class StatementPreparer(string commandText, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)][field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] MySqlParameterCollection parameters, StatementPreparerOptions options)
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+internal sealed class StatementPreparer(string commandText, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)][field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] MySqlParameterCollection parameters, StatementPreparerOptions options)
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private sealed class ParameterSqlParser(StatementPreparer preparer, ByteBufferWriter writer) : SqlParser(preparer)
 	{
 		private int m_currentParameterIndex;
@@ -23,7 +23,7 @@ internal sealed class StatementPreparer(string commandText, [_003C63cbfc6b_002D8
 
 		protected override void OnNamedParameter(int index, int length)
 		{
-			int parameterIndex = base.Preparer.GetParameterIndex(base.Preparer.CommandText.Substring(index, length));
+			int parameterIndex = Preparer.GetParameterIndex(Preparer.CommandText.Substring(index, length));
 			if (parameterIndex != -1)
 			{
 				DoAppendParameter(parameterIndex, index, length);
@@ -38,19 +38,19 @@ internal sealed class StatementPreparer(string commandText, [_003C63cbfc6b_002D8
 
 		private void DoAppendParameter(int parameterIndex, int textIndex, int textLength)
 		{
-			Writer.Write(base.Preparer.CommandText, m_lastIndex, textIndex - m_lastIndex);
-			base.Preparer.GetInputParameter(parameterIndex).AppendSqlString(Writer, base.Preparer.Options);
+			Writer.Write(Preparer.CommandText, m_lastIndex, textIndex - m_lastIndex);
+			Preparer.GetInputParameter(parameterIndex).AppendSqlString(Writer, Preparer.Options);
 			m_lastIndex = textIndex + textLength;
 		}
 
 		protected override void OnParsed(FinalParseStates states)
 		{
-			Writer.Write(base.Preparer.CommandText, m_lastIndex, base.Preparer.CommandText.Length - m_lastIndex);
+			Writer.Write(Preparer.CommandText, m_lastIndex, Preparer.CommandText.Length - m_lastIndex);
 			if ((states & FinalParseStates.NeedsNewline) == FinalParseStates.NeedsNewline)
 			{
 				Writer.Write((byte)10);
 			}
-			if ((states & FinalParseStates.NeedsSemicolon) == FinalParseStates.NeedsSemicolon && (base.Preparer.Options & StatementPreparerOptions.AppendSemicolon) == StatementPreparerOptions.AppendSemicolon)
+			if ((states & FinalParseStates.NeedsSemicolon) == FinalParseStates.NeedsSemicolon && (Preparer.Options & StatementPreparerOptions.AppendSemicolon) == StatementPreparerOptions.AppendSemicolon)
 			{
 				Writer.Write((byte)59);
 			}
@@ -58,7 +58,7 @@ internal sealed class StatementPreparer(string commandText, [_003C63cbfc6b_002D8
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private sealed class PreparedCommandSqlParser(StatementPreparer preparer, List<ParsedStatement> statements, List<int> statementStartEndIndexes, ByteBufferWriter writer) : SqlParser(preparer)
 	{
 		private int m_currentParameterIndex;
@@ -81,7 +81,7 @@ internal sealed class StatementPreparer(string commandText, [_003C63cbfc6b_002D8
 
 		protected override void OnNamedParameter(int index, int length)
 		{
-			string parameterName = base.Preparer.CommandText.Substring(index, length);
+			string parameterName = Preparer.CommandText.Substring(index, length);
 			DoAppendParameter(parameterName, -1, index, length);
 		}
 
@@ -91,10 +91,10 @@ internal sealed class StatementPreparer(string commandText, [_003C63cbfc6b_002D8
 			m_currentParameterIndex++;
 		}
 
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		private void DoAppendParameter(string parameterName, int parameterIndex, int textIndex, int textLength)
 		{
-			Writer.Write(base.Preparer.CommandText, m_lastIndex, textIndex - m_lastIndex);
+			Writer.Write(Preparer.CommandText, m_lastIndex, textIndex - m_lastIndex);
 			m_lastIndex = textIndex + textLength;
 			Writer.Write((byte)63);
 			List<ParsedStatement> statements = Statements;
@@ -107,7 +107,7 @@ internal sealed class StatementPreparer(string commandText, [_003C63cbfc6b_002D8
 
 		protected override void OnStatementEnd(int index)
 		{
-			Writer.Write(base.Preparer.CommandText, m_lastIndex, index - m_lastIndex);
+			Writer.Write(Preparer.CommandText, m_lastIndex, index - m_lastIndex);
 			m_lastIndex = index;
 			StatementStartEndIndexes.Add(Writer.Position);
 		}

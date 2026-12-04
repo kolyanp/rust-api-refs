@@ -56,8 +56,8 @@ public class Admin : ConsoleSystem
 		public ulong TeamID;
 	}
 
-	[JsonModel]
 	[Preserve]
+	[JsonModel]
 	public struct PlayerIDInfo
 	{
 		public string SteamID;
@@ -116,8 +116,8 @@ public class Admin : ConsoleSystem
 		public string Protocol;
 	}
 
-	[JsonModel]
 	[Preserve]
+	[JsonModel]
 	public struct ServerConvarInfo
 	{
 		public string FullName;
@@ -127,8 +127,8 @@ public class Admin : ConsoleSystem
 		public string Help;
 	}
 
-	[JsonModel]
 	[Preserve]
+	[JsonModel]
 	public struct ServerUGCInfo(IUGCBrowserEntity fromEntity)
 	{
 		public ulong entityId = fromEntity.UgcEntity.net.ID.Value;
@@ -181,7 +181,7 @@ public class Admin : ConsoleSystem
 		if (!flag && text.Length == 0)
 		{
 			text2 = text2 + "hostname: " + Server.hostname + "\n";
-			text2 = text2 + "version : " + 2636 + " secure (secure mode enabled, connected to Steam3)\n";
+			text2 = text2 + "version : " + 2637 + " secure (secure mode enabled, connected to Steam3)\n";
 			text2 = text2 + "map     : " + Server.level + "\n";
 			text2 += string.Format("players : {0} ({1} max) ({2} queued) ({3} joining)\n\n", new object[4]
 			{
@@ -655,76 +655,15 @@ public class Admin : ConsoleSystem
 
 	public static BuildingGrade FindBuildingSkin(string name, out string error)
 	{
-		BuildingGrade buildingGrade = null;
 		error = null;
-		IEnumerable<BuildingGrade> source = from x in PrefabAttribute.server.FindAll<ConstructionGrade>(2194854973u)
-			select x.gradeBase;
-		switch (name)
+		string gradeName = BuildingGrade.FindNameFromCommand(name);
+		if (gradeName == null)
 		{
-		case "twig":
-		case "0":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "twigs");
-			break;
-		case "wood":
-		case "1":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "wood");
-			break;
-		case "stone":
-		case "2":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "stone");
-			break;
-		case "metal":
-		case "sheetmetal":
-		case "3":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "metal");
-			break;
-		case "hqm":
-		case "armored":
-		case "armoured":
-		case "4":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "toptier");
-			break;
-		case "adobe":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "adobe");
-			break;
-		case "shipping":
-		case "shippingcontainer":
-		case "container":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "shipping_container");
-			break;
-		case "scrap":
-		case "scrapking":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "scrap_king");
-			break;
-		case "brutal":
-		case "brutalist":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "brutalist");
-			break;
-		case "brick":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "brick");
-			break;
-		case "jungle":
-		case "jungleruin":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "jungle");
-			break;
-		case "crypt":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "crypt");
-			break;
-		case "frontier":
-		case "legacy":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "frontier");
-			break;
-		case "gingerbread":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "gingerbread");
-			break;
-		case "space":
-		case "spacestation":
-			buildingGrade = source.FirstOrDefault((BuildingGrade x) => ((Object)x).name == "space_station");
-			break;
-		default:
 			error = "Valid skins are:\ntwig\nwood | frontier | gingerbread\nstone | adobe | brick | brutalist | jungle | crypt\nmetal | shipping | scrapking\nhqm | space";
 			return null;
 		}
+		BuildingGrade? buildingGrade = (from x in PrefabAttribute.server.FindAll<ConstructionGrade>(2194854973u)
+			select x.gradeBase).FirstOrDefault((BuildingGrade x) => ((Object)x).name == gradeName);
 		if ((Object)(object)buildingGrade == (Object)null)
 		{
 			error = "Unable to find skin object for '" + name + "'";
@@ -2154,23 +2093,27 @@ public class Admin : ConsoleSystem
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_078c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0829: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0843: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_082c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0855: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0894: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0899: Unknown result type (might be due to invalid IL or missing references)
+		//IL_089b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_089d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_088b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08e3: Unknown result type (might be due to invalid IL or missing references)
 		BaseEntity baseEntity = BaseNetworkable.serverEntities.Find(ArgEx.GetEntityID(arg, 1)) as BaseEntity;
-		if ((Object)(object)baseEntity == (Object)null || baseEntity is BasePlayer || baseEntity is PointEntity)
+		if ((Object)(object)baseEntity == (Object)null)
 		{
 			return;
 		}
 		string text = arg.GetString(0);
+		if ((baseEntity is BasePlayer && !(text == "blur") && !(text == "unblur")) || baseEntity is PointEntity)
+		{
+			return;
+		}
 		if ((Object)(object)ArgEx.Player(arg) != (Object)null)
 		{
 			Debug.Log((object)string.Format("[ENTCMD] {0}/{1} used *{2}* on ent [{3}/{4}] at position {5}", new object[6]
@@ -2190,38 +2133,50 @@ public class Admin : ConsoleSystem
 			break;
 		case "lock":
 		{
-			using BaseEntity.FlagsUpdateScope flagsUpdateScope2 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
-			flagsUpdateScope2.Set(BaseEntity.Flags.Locked, b: true);
+			using BaseEntity.FlagsUpdateScope flagsUpdateScope = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
+			flagsUpdateScope.Set(BaseEntity.Flags.Locked, b: true);
 			break;
 		}
 		case "unlock":
 		{
-			using BaseEntity.FlagsUpdateScope flagsUpdateScope = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
-			flagsUpdateScope.Set(BaseEntity.Flags.Locked, b: false);
+			using BaseEntity.FlagsUpdateScope flagsUpdateScope4 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
+			flagsUpdateScope4.Set(BaseEntity.Flags.Locked, b: false);
 			break;
 		}
 		case "open":
 		{
-			using BaseEntity.FlagsUpdateScope flagsUpdateScope6 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
-			flagsUpdateScope6.Set(BaseEntity.Flags.Open, b: true);
+			using BaseEntity.FlagsUpdateScope flagsUpdateScope3 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
+			flagsUpdateScope3.Set(BaseEntity.Flags.Open, b: true);
 			break;
 		}
 		case "close":
 		{
-			using BaseEntity.FlagsUpdateScope flagsUpdateScope5 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
-			flagsUpdateScope5.Set(BaseEntity.Flags.Open, b: false);
+			using BaseEntity.FlagsUpdateScope flagsUpdateScope7 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
+			flagsUpdateScope7.Set(BaseEntity.Flags.Open, b: false);
 			break;
 		}
 		case "debug":
 		{
-			using BaseEntity.FlagsUpdateScope flagsUpdateScope4 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
-			flagsUpdateScope4.Set(BaseEntity.Flags.Debugging, b: true);
+			using BaseEntity.FlagsUpdateScope flagsUpdateScope6 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
+			flagsUpdateScope6.Set(BaseEntity.Flags.Debugging, b: true);
 			break;
 		}
 		case "undebug":
 		{
-			using BaseEntity.FlagsUpdateScope flagsUpdateScope3 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
-			flagsUpdateScope3.Set(BaseEntity.Flags.Debugging, b: false);
+			using BaseEntity.FlagsUpdateScope flagsUpdateScope5 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
+			flagsUpdateScope5.Set(BaseEntity.Flags.Debugging, b: false);
+			break;
+		}
+		case "blur":
+		case "unblur":
+		{
+			if (!(baseEntity is ICensorableContent))
+			{
+				arg.ReplyWith("Entity has no player-made content");
+				break;
+			}
+			using BaseEntity.FlagsUpdateScope flagsUpdateScope2 = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate_Flags);
+			flagsUpdateScope2.Set(BaseEntity.Flags.Reserved15, text == "blur");
 			break;
 		}
 		case "who":
@@ -2750,7 +2705,7 @@ public class Admin : ConsoleSystem
 			NetworkOut = (int)((Net.sv != null) ? Net.sv.GetStat(null, BaseNetwork.StatTypeLong.BytesSent_LastSecond) : 0),
 			Restarting = SingletonComponent<ServerMgr>.Instance.Restarting,
 			SaveCreatedTime = SaveRestore.SaveCreatedTime.ToString(),
-			Version = 2636,
+			Version = 2637,
 			Protocol = Protocol.printable
 		};
 	}

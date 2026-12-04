@@ -73,24 +73,27 @@ public class NPCNetworking : EntityComponent<BaseEntity>
 
 	public void Tick()
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-		Vector3 lookDirection = LookDirection;
-		float desiredSwimDepth = DesiredSwimDepth;
-		bool flag = baseEntity.HasFlag(BaseEntity.Flags.Reserved6);
-		Matrix4x4 eyeTransform = Senses.GetEyeTransform();
-		LookDirection = eyeTransform.rotation * Vector3.forward;
-		DesiredSwimDepth = Agent.desiredSwimDepth.Value;
-		bool flag2 = Senses.FindTarget(out var _);
-		if (baseEntity.net != null && baseEntity.net.group != null && baseEntity.net.group.subscribers != null && baseEntity.net.group.subscribers.Count > 0)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		if (baseEntity.net != null && baseEntity.net.group != null && baseEntity.net.group.subscribers != null && baseEntity.net.group.subscribers.Count != 0)
 		{
+			Vector3 lookDirection = LookDirection;
+			float desiredSwimDepth = DesiredSwimDepth;
+			bool flag = baseEntity.HasFlag(BaseEntity.Flags.Reserved6);
+			if (networkLookDirection)
+			{
+				Matrix4x4 eyeTransform = Senses.GetEyeTransform();
+				LookDirection = eyeTransform.rotation * Vector3.forward;
+			}
+			DesiredSwimDepth = Agent.desiredSwimDepth.Value;
+			bool flag2 = Senses.FindTarget(out var _);
 			if (desiredSwimDepth != DesiredSwimDepth || flag != flag2)
 			{
 				baseEntity.SetFlagLocal(BaseEntity.Flags.Reserved6, flag2);

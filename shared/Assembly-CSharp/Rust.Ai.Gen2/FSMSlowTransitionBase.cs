@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 
 namespace Rust.Ai.Gen2;
 
+[Serializable]
 public abstract class FSMSlowTransitionBase : FSMTransitionBase
 {
 	private bool cachedEvalResult;

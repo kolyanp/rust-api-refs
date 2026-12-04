@@ -1075,12 +1075,12 @@ internal sealed class MetadataReader : ByteBuffer
 		string name = ReadString();
 		uint signature = ReadBlobIndex();
 		SignatureReader signatureReader = ReadSignature(signature);
-		byte num = signatureReader.ReadByte();
-		if ((num & 8) == 0)
+		byte b = signatureReader.ReadByte();
+		if ((b & 8) == 0)
 		{
 			throw new NotSupportedException();
 		}
-		bool hasThis = (num & 0x20) != 0;
+		bool hasThis = (b & 0x20) != 0;
 		signatureReader.ReadCompressedUInt32();
 		PropertyDefinition propertyDefinition = new PropertyDefinition(name, attributes, signatureReader.ReadTypeSignature());
 		propertyDefinition.HasThis = hasThis;
@@ -1367,10 +1367,10 @@ internal sealed class MetadataReader : ByteBuffer
 		ParameterAttributes attributes = (ParameterAttributes)ReadUInt16();
 		ushort num = ReadUInt16();
 		string name = ReadString();
-		ParameterDefinition obj = ((num == 0) ? method.MethodReturnType.Parameter : method.Parameters[num - 1]);
-		obj.token = new MetadataToken(TokenType.Param, param_rid);
-		obj.Name = name;
-		obj.Attributes = attributes;
+		ParameterDefinition parameterDefinition = ((num == 0) ? method.MethodReturnType.Parameter : method.Parameters[num - 1]);
+		parameterDefinition.token = new MetadataToken(TokenType.Param, param_rid);
+		parameterDefinition.Name = name;
+		parameterDefinition.Attributes = attributes;
 	}
 
 	private void ReadMethodSignature(uint signature, IMethodSignature method)
@@ -1458,7 +1458,7 @@ internal sealed class MetadataReader : ByteBuffer
 	{
 		if (metadata.GenericParameters == null)
 		{
-			metadata.GenericParameters = InitializeRanges(Table.GenericParam, delegate
+			metadata.GenericParameters = InitializeRanges(Table.GenericParam, () =>
 			{
 				Advance(4);
 				MetadataToken result = ReadMetadataToken(CodedIndex.TypeOrMethodDef);
@@ -1927,7 +1927,7 @@ internal sealed class MetadataReader : ByteBuffer
 	{
 		if (metadata.CustomAttributes == null)
 		{
-			metadata.CustomAttributes = InitializeRanges(Table.CustomAttribute, delegate
+			metadata.CustomAttributes = InitializeRanges(Table.CustomAttribute, () =>
 			{
 				MetadataToken result = ReadMetadataToken(CodedIndex.HasCustomAttribute);
 				ReadMetadataToken(CodedIndex.CustomAttributeType);
@@ -2059,7 +2059,7 @@ internal sealed class MetadataReader : ByteBuffer
 	{
 		if (metadata.SecurityDeclarations == null)
 		{
-			metadata.SecurityDeclarations = InitializeRanges(Table.DeclSecurity, delegate
+			metadata.SecurityDeclarations = InitializeRanges(Table.DeclSecurity, () =>
 			{
 				ReadUInt16();
 				MetadataToken result = ReadMetadataToken(CodedIndex.HasDeclSecurity);

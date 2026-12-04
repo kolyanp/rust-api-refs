@@ -98,7 +98,7 @@ public class CompilableFile
 		LastCompiledAt = LastModifiedAt;
 		timeoutTimer?.Destroy();
 		timeoutTimer = null;
-		Interface.Oxide.NextTick(delegate
+		Interface.Oxide.NextTick(() =>
 		{
 			timeoutTimer?.Destroy();
 			timeoutTimer = timer.Once(Math.Max(30, Loader.LoadingPlugins.Count * 3), OnCompilationTimeout);
@@ -130,7 +130,7 @@ public class CompilableFile
 		timeoutTimer?.Destroy();
 		timeoutTimer = null;
 		CompilationQueuedAt = 0f;
-		LastCompiledAt = default(DateTime);
+		LastCompiledAt = default;
 		CompileCallback?.Invoke(obj: false);
 		IsCompilationNeeded = false;
 	}
@@ -153,7 +153,7 @@ public class CompilableFile
 	{
 		if (!File.Exists(ScriptPath))
 		{
-			LastModifiedAt = default(DateTime);
+			LastModifiedAt = default;
 			return;
 		}
 		DateTime lastModificationTime = GetLastModificationTime();
@@ -172,7 +172,7 @@ public class CompilableFile
 		catch (IOException ex)
 		{
 			Interface.Oxide.LogError("IOException while checking plugin: {0} ({1})", ScriptName, ex.Message);
-			return default(DateTime);
+			return default;
 		}
 	}
 

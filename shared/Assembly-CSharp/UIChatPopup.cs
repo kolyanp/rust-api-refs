@@ -12,7 +12,7 @@ public class UIChatPopup : MonoBehaviour
 
 	public static Phrase UnmutedGlobalChatPhrase = new Phrase("chat.unmutedglobal", "Unmuted global chat.");
 
-	public UIChat Chat;
+	public UIChatUGui Chat;
 
 	public RustText TextToggleMute;
 

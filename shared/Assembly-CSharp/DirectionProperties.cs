@@ -101,9 +101,10 @@ public class DirectionProperties : PrefabAttribute
 			{
 				continue;
 			}
-			foreach (EntityLink connection in entityLink.connections)
+			ReadOnlySpan<EntityLink> connections = entityLink.connections;
+			for (int i = 0; i < connections.Length; i++)
 			{
-				if (connection.owner is BuildingBlock buildingBlock && (buildingBlock.ShortPrefabName == "roof" || buildingBlock.ShortPrefabName == "roof.triangle"))
+				if (connections[i].owner is BuildingBlock buildingBlock && (buildingBlock.ShortPrefabName == "roof" || buildingBlock.ShortPrefabName == "roof.triangle"))
 				{
 					return false;
 				}

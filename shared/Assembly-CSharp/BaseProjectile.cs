@@ -111,8 +111,8 @@ public class BaseProjectile : AttackEntity
 	[Header("NPC Info")]
 	public float NoiseRadius = 100f;
 
-	[Tooltip("Scales the damage of the projectile across all ranges.")]
 	[Header("Projectile")]
+	[Tooltip("Scales the damage of the projectile across all ranges.")]
 	public float damageScale = 1f;
 
 	[Tooltip("Scales the damage falloff window of the projectile.")]
@@ -137,8 +137,8 @@ public class BaseProjectile : AttackEntity
 
 	public float turretReloadDurationOverride = -1f;
 
-	[Tooltip("How far away this attack effect can be heard")]
 	[Header("Effects")]
+	[Tooltip("How far away this attack effect can be heard")]
 	public float maxAttackEffectDistance = 400f;
 
 	public GameObjectRef attackFX;
@@ -1409,17 +1409,6 @@ public class BaseProjectile : AttackEntity
 		}
 	}
 
-	public override float AntiHackLimbReach()
-	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		BasePlayer ownerPlayer = GetOwnerPlayer();
-		if (!((Object)(object)ownerPlayer != (Object)null) || !(TimeSince.op_Implicit(ownerPlayer.timeSinceAiming) < ConVar.AntiHack.limbreachgrace))
-		{
-			return 0f;
-		}
-		return ConVar.AntiHack.limbreach;
-	}
-
 	public override void SetLightsOn(bool isOn)
 	{
 		base.SetLightsOn(isOn);
@@ -1660,9 +1649,9 @@ public class BaseProjectile : AttackEntity
 		return HasFlag(Flags.Reserved6) == defaultOn;
 	}
 
-	[RPC_Server.CallsPerSecond(2uL)]
 	[RPC_Server]
 	[RPC_Server.IsActiveItem]
+	[RPC_Server.CallsPerSecond(2uL)]
 	private void ToggleFireMode(RPCMessage msg)
 	{
 		if (canChangeFireModes && IsBurstEligable())
@@ -1756,8 +1745,8 @@ public class BaseProjectile : AttackEntity
 		UpdateAttachmentsState();
 	}
 
-	[RPC_Server.IsActiveItem]
 	[RPC_Server]
+	[RPC_Server.IsActiveItem]
 	private void StartReload(RPCMessage msg)
 	{
 		ProcessStartReload(msg, VerifyClientRPC(msg.player));

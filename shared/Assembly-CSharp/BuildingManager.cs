@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
-using ConVar;
 using Development.Attributes;
 using Facepunch;
 using Spatial;
 using UnityEngine;
-using UnityEngine.AI;
 
 [ResetStaticFields]
 public abstract class BuildingManager
@@ -62,14 +60,6 @@ public abstract class BuildingManager
 		public ListHashSet<DecayEntity> decayEntities = new ListHashSet<DecayEntity>();
 
 		public ListHashSet<Door> doors = new ListHashSet<Door>();
-
-		public NavMeshObstacle buildingNavMeshObstacle;
-
-		public ListHashSet<NavMeshObstacle> navmeshCarvers;
-
-		public bool isNavMeshCarvingDirty;
-
-		public bool isNavMeshCarveOptimized;
 
 		public List<ItemAmount> GetCachedUpkeepCost(Upkeep.Category category)
 		{
@@ -182,57 +172,17 @@ public abstract class BuildingManager
 
 		public void AddBuildingBlock(BuildingBlock ent)
 		{
-			if ((Object)(object)ent == (Object)null || buildingBlocks.Contains(ent))
+			if (!((Object)(object)ent == (Object)null) && !buildingBlocks.Contains(ent))
 			{
-				return;
-			}
-			buildingBlocks.Add(ent);
-			if (!AI.useUnityNavmesh || !AI.nav_carve_use_building_optimization)
-			{
-				return;
-			}
-			NavMeshObstacle component = ((Component)ent).GetComponent<NavMeshObstacle>();
-			if ((Object)(object)component != (Object)null)
-			{
-				isNavMeshCarvingDirty = true;
-				if (navmeshCarvers == null)
-				{
-					navmeshCarvers = new ListHashSet<NavMeshObstacle>();
-				}
-				navmeshCarvers.Add(component);
+				buildingBlocks.Add(ent);
 			}
 		}
 
 		public void RemoveBuildingBlock(BuildingBlock ent)
 		{
-			if ((Object)(object)ent == (Object)null)
+			if (!((Object)(object)ent == (Object)null))
 			{
-				return;
-			}
-			buildingBlocks.Remove(ent);
-			if (!AI.useUnityNavmesh || !AI.nav_carve_use_building_optimization || navmeshCarvers == null)
-			{
-				return;
-			}
-			NavMeshObstacle component = ((Component)ent).GetComponent<NavMeshObstacle>();
-			if (!((Object)(object)component != (Object)null))
-			{
-				return;
-			}
-			navmeshCarvers.Remove(component);
-			if (navmeshCarvers.Count == 0)
-			{
-				navmeshCarvers = null;
-			}
-			isNavMeshCarvingDirty = true;
-			if (navmeshCarvers == null)
-			{
-				Building building = ent.GetBuilding();
-				if (building != null)
-				{
-					int ticks = 2;
-					server.UpdateNavMeshCarver(building, ref ticks, 0);
-				}
+				buildingBlocks.Remove(ent);
 			}
 		}
 
@@ -313,8 +263,8 @@ public abstract class BuildingManager
 		}
 	}
 
-	[ClientVar(Help = "Whether building privilege lookups use the cache instead of physics queries")]
 	[ServerVar(Help = "Whether building privilege lookups use the cache instead of physics queries")]
+	[ClientVar(Help = "Whether building privilege lookups use the cache instead of physics queries")]
 	public static bool PrivilegeCache = true;
 
 	private SortedGrid<PrivilegeCandidate> buildingBlockGrid = new SortedGrid<PrivilegeCandidate>(16, 8096f);
@@ -549,6 +499,7 @@ public abstract class BuildingManager
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
@@ -604,7 +555,7 @@ public abstract class BuildingManager
 		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
 		Color color = (((Object)(object)bestPriv != (Object)null) ? Color.green : Color.red);
-		string id = $"privilegequery{((Object)querier).GetInstanceID()}";
+		string id = $"privilegequery{((Object)querier).GetEntityId()}";
 		DebugDrawClear(id);
 		float num = searchRadius + maxBuildingBlockExtent;
 		int num2 = default;

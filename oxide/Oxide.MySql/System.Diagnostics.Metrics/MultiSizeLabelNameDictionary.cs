@@ -70,7 +70,7 @@ internal sealed class MultiSizeLabelNameDictionary<TAggregator> where TAggregato
 
 	public FixedSizeLabelNameDictionary<TStringSequence, TObjectSequence, TAggregator> GetFixedSizeLabelNameDictionary<TStringSequence, TObjectSequence>() where TStringSequence : IStringSequence, IEquatable<TStringSequence> where TObjectSequence : IObjectSequence, IEquatable<TObjectSequence>
 	{
-		TStringSequence val = default(TStringSequence);
+		TStringSequence val = default;
 		if (!(val is StringSequence1))
 		{
 			if (!(val is StringSequence2))

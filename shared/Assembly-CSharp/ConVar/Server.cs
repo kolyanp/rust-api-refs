@@ -179,6 +179,9 @@ public class Server : ConsoleSystem
 	[ReplicatedVar(Saved = true, ShowInAdminUI = true)]
 	public static string motd = "";
 
+	[ReplicatedVar(Saved = true, ShowInAdminUI = true, Help = "Allow player character customisation on this server. When off, everyone gets their SteamID-derived look")]
+	public static bool charactercustomisation = true;
+
 	[ServerVar(Saved = true, Help = "(Generated) Global multiplier for all melee weapon damage dealt; 1.0 = default, 2.0 = double damage, 0.5 = half damage")]
 	public static float meleedamage = 1f;
 
@@ -539,8 +542,8 @@ public class Server : ConsoleSystem
 	[ServerVar(Help = "If true hot air balloons can be shot down with homing missiles")]
 	public static bool homingMissileTargetsHab = false;
 
-	[ServerVar(Help = "Require a premium status account to connect to this server")]
-	public static bool premium = false;
+	[ServerVar(Help = "Require a verified account to connect to this server")]
+	public static bool verified = false;
 
 	[ReplicatedVar(Help = "Whether to run the food spoiling system")]
 	public static bool foodSpoiling = true;
@@ -560,17 +563,17 @@ public class Server : ConsoleSystem
 	[ServerVar(Help = "Whether to run local avoidance for chickens, disabling might get a slight performance improvement but chickens will clip", Saved = true, ShowInAdminUI = true)]
 	public static bool farmChickenLocalAvoidance = true;
 
-	[ServerVar(Help = "Endpoint to use to check if players have premium status")]
-	public static string premiumVerifyEndpoint = "https://rust-api.facepunch.com/api/premium/verify";
+	[ServerVar(Help = "Endpoint to use to check if players are verified")]
+	public static string verifiedCheckEndpoint = "https://rust-api.facepunch.com/api/premium/verify";
 
-	[ServerVar(Help = "Minimum time to recheck premium status for already connected players (in seconds)")]
-	public static float premiumRecheckMinSeconds = 300f;
+	[ServerVar(Help = "Minimum time to recheck verified status for already connected players (in seconds)")]
+	public static float verifiedRecheckMinSeconds = 300f;
 
-	[ServerVar(Help = "How often to do premium status rechecks")]
-	public static float premiumRecheckInterval = 300f;
+	[ServerVar(Help = "How often to do verified status rechecks")]
+	public static float verifiedRecheckInterval = 300f;
 
 	[ServerVar(Help = "Maximum number of players to recheck at a time")]
-	public static int premiumRecheckMaxBatchSize = 100;
+	public static int verifiedRecheckMaxBatchSize = 100;
 
 	[ServerVar(Saved = true, Help = "(Generated) When true, vine tree variants are included during world generation; disable to remove all climbable vine trees from the map")]
 	public static bool spawnVineTrees = true;

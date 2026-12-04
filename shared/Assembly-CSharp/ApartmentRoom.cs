@@ -32,6 +32,7 @@ public class ApartmentRoom : BaseEntity
 		EnterApartment
 	}
 
+	[NonSerialized]
 	public NetworkableId UpkeepTerminalId;
 
 	private ApartmentUpkeepTerminal apartmentUpkeepTerminal;
@@ -91,8 +92,6 @@ public class ApartmentRoom : BaseEntity
 	private List<FurnitureSpawn> furnitureSpawns = new List<FurnitureSpawn>();
 
 	private TriggerSafeZoneOverride safeZoneOverrideTrigger;
-
-	private ulong breakInIntruder;
 
 	private EntityRef<ApartmentBuilding> __sync_Building;
 
@@ -574,15 +573,26 @@ public class ApartmentRoom : BaseEntity
 		return val.Contains(((Component)player).transform.position);
 	}
 
+	private ApartmentDoor FindChildDoor()
+	{
+		foreach (BaseEntity child in children)
+		{
+			if (child is ApartmentDoor result)
+			{
+				return result;
+			}
+		}
+		return null;
+	}
+
 	public override void AdminKill()
 	{
 	}
 
-	public void StartBreakIn(BasePlayer intruder)
+	public void StartBreakIn()
 	{
 		if (!IsBreakInActive())
 		{
-			breakInIntruder = intruder.userID;
 			using (FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate))
 			{
 				flagsUpdateScope.Set(Flag_BreakIn, b: true);
@@ -594,11 +604,7 @@ public class ApartmentRoom : BaseEntity
 
 	public void CancelBreakIn()
 	{
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		if (IsBreakInActive() && IsCurrentlyRented())
-		{
-			Analytics.Azure.OnApartmentBreakInEnd(this, breakInIntruder);
-		}
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
 		using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
 		flagsUpdateScope.Set(Flag_BreakIn, b: false);
 		if ((Object)(object)safeZoneOverrideTrigger == (Object)null)
@@ -703,13 +709,10 @@ public class ApartmentRoom : BaseEntity
 
 	private void RelinkFrontDoor()
 	{
-		foreach (BaseEntity child in children)
+		ApartmentDoor apartmentDoor = FindChildDoor();
+		if ((Object)(object)apartmentDoor != (Object)null)
 		{
-			if (child is ApartmentDoor frontDoor)
-			{
-				FrontDoor = frontDoor;
-				break;
-			}
+			FrontDoor = apartmentDoor;
 		}
 	}
 
@@ -755,7 +758,7 @@ public class ApartmentRoom : BaseEntity
 		ClearRoom();
 		CancelDelayedUpdate();
 		SetEntityFurniture(state: false);
-		SetFlagLocal(Flag_IsRented, b: false);
+		SetRented(rented: false);
 		if ((Object)(object)FrontDoor != (Object)null)
 		{
 			FrontDoor.SetOpen(open: false);
@@ -805,8 +808,21 @@ public class ApartmentRoom : BaseEntity
 			SetEntityFurniture(state: true);
 			UpdateBedAssignments();
 			AddInitialScrapToUpkeepTerminal();
-			SetFlagLocal(Flag_IsRented, b: true);
+			SetRented(rented: true);
 			SendNetworkUpdate();
+		}
+	}
+
+	private void SetRented(bool rented)
+	{
+		if (IsCurrentlyRented() != rented)
+		{
+			SetFlagLocal(Flag_IsRented, rented);
+			ApartmentBuilding apartmentBuilding = Building.Get(serverside: true);
+			if ((Object)(object)apartmentBuilding != (Object)null)
+			{
+				apartmentBuilding.OnRoomRentedChanged(this);
+			}
 		}
 	}
 

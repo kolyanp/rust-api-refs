@@ -103,8 +103,8 @@ public class BaseNpc : BaseCombatEntity
 			Player
 		}
 
-		[Range(0f, 1f)]
 		[Tooltip("Ai will be less likely to fight animals that are larger than them, and more likely to flee from them.")]
+		[Range(0f, 1f)]
 		public float Size;
 
 		[Tooltip("How fast we can move")]
@@ -249,16 +249,6 @@ public class BaseNpc : BaseCombatEntity
 
 	private float blockEnemyTargetingTimeout = float.NegativeInfinity;
 
-	private float blockFoodTargetingTimeout = float.NegativeInfinity;
-
-	private float aggroTimeout = float.NegativeInfinity;
-
-	private float lastAggroChanceResult;
-
-	private float lastAggroChanceCalcTime;
-
-	private const float aggroChanceRecalcTimeout = 5f;
-
 	private float eatTimeout = float.NegativeInfinity;
 
 	private float wakeUpBlockMoveTimeout = float.NegativeInfinity;
@@ -275,20 +265,6 @@ public class BaseNpc : BaseCombatEntity
 	public bool wasSwimming;
 
 	private static readonly AnimationCurve speedFractionResponse = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
-
-	private bool _traversingNavMeshLink;
-
-	private OffMeshLinkData _currentNavMeshLink;
-
-	private string _currentNavMeshLinkName;
-
-	private float _currentNavMeshLinkTraversalTime;
-
-	private float _currentNavMeshLinkTraversalTimeDelta;
-
-	private Quaternion _currentNavMeshLinkOrientation;
-
-	private Vector3 _currentNavMeshLinkEndPos;
 
 	public float nextAttackTime;
 
@@ -311,16 +287,6 @@ public class BaseNpc : BaseCombatEntity
 	public BaseEntity[] SensesResults = new BaseEntity[64];
 
 	private float lastTickTime;
-
-	public float playerTargetDecisionStartTime;
-
-	private float animalTargetDecisionStartTime;
-
-	private bool isAlreadyCheckingPathPending;
-
-	private int numPathPendingAttempts;
-
-	private float accumPathPendingDelay;
 
 	public const float TickRate = 0.1f;
 
@@ -551,8 +517,6 @@ public class BaseNpc : BaseCombatEntity
 	public Memory.SeenInfo AttackTargetMemory { get; set; }
 
 	public BaseEntity FoodTarget { get; set; }
-
-	public BaseCombatEntity CombatTarget => AttackTarget as BaseCombatEntity;
 
 	public Vector3 SpawnPosition
 	{
@@ -865,41 +829,6 @@ public class BaseNpc : BaseCombatEntity
 		return true;
 	}
 
-	public virtual float FearLevel(BaseEntity ent)
-	{
-		float num = 0f;
-		BaseNpc baseNpc = ent as BaseNpc;
-		if ((Object)(object)baseNpc != (Object)null && baseNpc.Stats.Size > Stats.Size)
-		{
-			if (baseNpc.WantsToAttack(this) > 0.25f)
-			{
-				num += 0.2f;
-			}
-			if ((Object)(object)baseNpc.AttackTarget == (Object)(object)this)
-			{
-				num += 0.3f;
-			}
-			if (baseNpc.CurrentBehaviour == Behaviour.Attack)
-			{
-				num *= 1.5f;
-			}
-			if (baseNpc.CurrentBehaviour == Behaviour.Sleep)
-			{
-				num *= 0.1f;
-			}
-		}
-		if ((Object)(object)(ent as BasePlayer) != (Object)null)
-		{
-			num++;
-		}
-		return num;
-	}
-
-	public virtual float HateLevel(BaseEntity ent)
-	{
-		return 0f;
-	}
-
 	protected virtual void TickSleep()
 	{
 		if (CurrentBehaviour == Behaviour.Sleep)
@@ -915,52 +844,13 @@ public class BaseNpc : BaseCombatEntity
 		Sleep = Mathf.Clamp01(Sleep);
 	}
 
-	public void TickNavigationWater()
-	{
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		if (!LegacyNavigation || !AI.move || !IsNavRunning())
-		{
-			return;
-		}
-		if (IsDormant || !syncPosition)
-		{
-			StopMoving();
-			return;
-		}
-		Vector3 moveToPosition = ((Component)this).transform.position;
-		stepDirection = Vector3.zero;
-		if (Object.op_Implicit((Object)(object)ChaseTransform))
-		{
-			TickChase();
-		}
-		if (NavAgent.isOnOffMeshLink)
-		{
-			HandleNavMeshLinkTraversal(0.1f, ref moveToPosition);
-		}
-		else if (NavAgent.hasPath)
-		{
-			TickFollowPath(ref moveToPosition);
-		}
-		if (ValidateNextPosition(ref moveToPosition))
-		{
-			moveToPosition.y = 0f - Stats.WaterLevelNeck;
-			UpdatePositionAndRotation(moveToPosition);
-			TickIdle();
-			TickStuck();
-		}
-	}
-
 	public void TickNavigation()
 	{
 		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 		if (!LegacyNavigation || !AI.move || !IsNavRunning())
 		{
 			return;
@@ -976,11 +866,7 @@ public class BaseNpc : BaseCombatEntity
 		{
 			TickChase();
 		}
-		if (NavAgent.isOnOffMeshLink)
-		{
-			HandleNavMeshLinkTraversal(0.1f, ref moveToPosition);
-		}
-		else if (NavAgent.hasPath)
+		if (NavAgent.hasPath)
 		{
 			TickFollowPath(ref moveToPosition);
 		}
@@ -1021,197 +907,6 @@ public class BaseNpc : BaseCombatEntity
 		{
 			NavAgent.SetDestination(val);
 		}
-	}
-
-	private void HandleNavMeshLinkTraversal(float delta, ref Vector3 moveToPosition)
-	{
-		if (_traversingNavMeshLink || HandleNavMeshLinkTraversalStart(delta))
-		{
-			HandleNavMeshLinkTraversalTick(delta, ref moveToPosition);
-			if (!IsNavMeshLinkTraversalComplete(delta, ref moveToPosition))
-			{
-				_currentNavMeshLinkTraversalTimeDelta += delta;
-			}
-		}
-	}
-
-	private bool HandleNavMeshLinkTraversalStart(float delta)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0226: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0230: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		OffMeshLinkData currentOffMeshLinkData = NavAgent.currentOffMeshLinkData;
-		if (!currentOffMeshLinkData.valid || !currentOffMeshLinkData.activated || (Object)(object)currentOffMeshLinkData.offMeshLink == (Object)null)
-		{
-			return false;
-		}
-		Vector3 val = currentOffMeshLinkData.endPos - currentOffMeshLinkData.startPos;
-		Vector3 normalized = val.normalized;
-		normalized.y = 0f;
-		Vector3 desiredVelocityWS = NavAgent.desiredVelocityWS;
-		desiredVelocityWS.y = 0f;
-		if (Vector3.Dot(desiredVelocityWS, normalized) < 0.1f)
-		{
-			CompleteNavMeshLink();
-			return false;
-		}
-		_currentNavMeshLink = currentOffMeshLinkData;
-		_currentNavMeshLinkName = ((object)_currentNavMeshLink.linkType/*cast due to constrained. prefix*/).ToString();
-		if (currentOffMeshLinkData.offMeshLink.biDirectional)
-		{
-			val = currentOffMeshLinkData.endPos - ServerPosition;
-			if (val.sqrMagnitude < 0.05f)
-			{
-				_currentNavMeshLinkEndPos = currentOffMeshLinkData.startPos;
-				_currentNavMeshLinkOrientation = Quaternion.LookRotation(currentOffMeshLinkData.startPos + Vector3.up * (currentOffMeshLinkData.endPos.y - currentOffMeshLinkData.startPos.y) - currentOffMeshLinkData.endPos);
-			}
-			else
-			{
-				_currentNavMeshLinkEndPos = currentOffMeshLinkData.endPos;
-				_currentNavMeshLinkOrientation = Quaternion.LookRotation(currentOffMeshLinkData.endPos + Vector3.up * (currentOffMeshLinkData.startPos.y - currentOffMeshLinkData.endPos.y) - currentOffMeshLinkData.startPos);
-			}
-		}
-		else
-		{
-			_currentNavMeshLinkEndPos = currentOffMeshLinkData.endPos;
-			_currentNavMeshLinkOrientation = Quaternion.LookRotation(currentOffMeshLinkData.endPos + Vector3.up * (currentOffMeshLinkData.startPos.y - currentOffMeshLinkData.endPos.y) - currentOffMeshLinkData.startPos);
-		}
-		_traversingNavMeshLink = true;
-		NavAgent.ActivateCurrentOffMeshLink(activated: false);
-		NavAgent.obstacleAvoidanceType = (ObstacleAvoidanceType)0;
-		float num = Mathf.Max(NavAgent.speed, 2.8f);
-		Vector3 val2 = _currentNavMeshLink.startPos - _currentNavMeshLink.endPos;
-		float magnitude = val2.magnitude;
-		_currentNavMeshLinkTraversalTime = magnitude / num;
-		_currentNavMeshLinkTraversalTimeDelta = 0f;
-		if (!(_currentNavMeshLinkName == "OpenDoorLink") && !(_currentNavMeshLinkName == "JumpRockLink"))
-		{
-			_ = _currentNavMeshLinkName == "JumpFoundationLink";
-		}
-		return true;
-	}
-
-	private void HandleNavMeshLinkTraversalTick(float delta, ref Vector3 moveToPosition)
-	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		if (_currentNavMeshLinkName == "OpenDoorLink")
-		{
-			moveToPosition = Vector3.Lerp(_currentNavMeshLink.startPos, _currentNavMeshLink.endPos, _currentNavMeshLinkTraversalTimeDelta);
-		}
-		else if (_currentNavMeshLinkName == "JumpRockLink")
-		{
-			moveToPosition = Vector3.Lerp(_currentNavMeshLink.startPos, _currentNavMeshLink.endPos, _currentNavMeshLinkTraversalTimeDelta);
-		}
-		else if (_currentNavMeshLinkName == "JumpFoundationLink")
-		{
-			moveToPosition = Vector3.Lerp(_currentNavMeshLink.startPos, _currentNavMeshLink.endPos, _currentNavMeshLinkTraversalTimeDelta);
-		}
-		else
-		{
-			moveToPosition = Vector3.Lerp(_currentNavMeshLink.startPos, _currentNavMeshLink.endPos, _currentNavMeshLinkTraversalTimeDelta);
-		}
-	}
-
-	private bool IsNavMeshLinkTraversalComplete(float delta, ref Vector3 moveToPosition)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		if (_currentNavMeshLinkTraversalTimeDelta >= _currentNavMeshLinkTraversalTime)
-		{
-			moveToPosition = _currentNavMeshLink.endPos;
-			_traversingNavMeshLink = false;
-			_currentNavMeshLink = default;
-			_currentNavMeshLinkTraversalTime = 0f;
-			_currentNavMeshLinkTraversalTimeDelta = 0f;
-			_currentNavMeshLinkName = string.Empty;
-			_currentNavMeshLinkOrientation = Quaternion.identity;
-			CompleteNavMeshLink();
-			return true;
-		}
-		return false;
-	}
-
-	private void CompleteNavMeshLink()
-	{
-		NavAgent.ActivateCurrentOffMeshLink(activated: true);
-		NavAgent.CompleteOffMeshLink();
-		NavAgent.isStopped = false;
-		NavAgent.obstacleAvoidanceType = (ObstacleAvoidanceType)4;
 	}
 
 	private void TickFollowPath(ref Vector3 moveToPosition)
@@ -1301,97 +996,56 @@ public class BaseNpc : BaseCombatEntity
 
 	public void UpdateAiRotation()
 	{
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsNavRunning() || CurrentBehaviour == Behaviour.Sleep)
 		{
 			return;
 		}
-		if (_traversingNavMeshLink)
+		Vector3 val = NavAgent.destinationWS - ServerPosition;
+		if (val.sqrMagnitude > 1f)
 		{
-			Vector3 val;
-			if ((Object)(object)ChaseTransform != (Object)null)
+			Vector3 val2 = stepDirection;
+			if (val2.sqrMagnitude > 0.001f)
 			{
-				val = ChaseTransform.localPosition - ServerPosition;
-			}
-			else
-			{
-				val = ((!((Object)(object)AttackTarget != (Object)null)) ? (NavAgent.destinationWS - ServerPosition) : (AttackTarget.ServerPosition - ServerPosition));
-			}
-			if (val.sqrMagnitude > 1f)
-			{
-				val = _currentNavMeshLinkEndPos - ServerPosition;
-			}
-			if (val.sqrMagnitude > 0.001f)
-			{
-				ServerRotation = _currentNavMeshLinkOrientation;
+				ServerRotation = Quaternion.LookRotation(val2);
 				return;
-			}
-		}
-		else
-		{
-			Vector3 val2 = NavAgent.destinationWS - ServerPosition;
-			if (val2.sqrMagnitude > 1f)
-			{
-				Vector3 val3 = stepDirection;
-				if (val3.sqrMagnitude > 0.001f)
-				{
-					ServerRotation = Quaternion.LookRotation(val3);
-					return;
-				}
 			}
 		}
 		if (Object.op_Implicit((Object)(object)ChaseTransform) && CurrentBehaviour == Behaviour.Attack)
 		{
-			Vector3 val4 = ChaseTransform.localPosition - ServerPosition;
-			float sqrMagnitude = val4.sqrMagnitude;
+			Vector3 val3 = ChaseTransform.localPosition - ServerPosition;
+			float sqrMagnitude = val3.sqrMagnitude;
 			if (sqrMagnitude < 9f && sqrMagnitude > 0.001f)
 			{
-				ServerRotation = Quaternion.LookRotation(val4.normalized);
+				ServerRotation = Quaternion.LookRotation(val3.normalized);
 			}
 		}
 		else if (Object.op_Implicit((Object)(object)AttackTarget) && CurrentBehaviour == Behaviour.Attack)
 		{
-			Vector3 val5 = AttackTarget.ServerPosition - ServerPosition;
-			float sqrMagnitude2 = val5.sqrMagnitude;
+			Vector3 val4 = AttackTarget.ServerPosition - ServerPosition;
+			float sqrMagnitude2 = val4.sqrMagnitude;
 			if (sqrMagnitude2 < 9f && sqrMagnitude2 > 0.001f)
 			{
-				ServerRotation = Quaternion.LookRotation(val5.normalized);
+				ServerRotation = Quaternion.LookRotation(val4.normalized);
 			}
 		}
 	}
@@ -1399,33 +1053,6 @@ public class BaseNpc : BaseCombatEntity
 	public bool AttackReady()
 	{
 		return Time.realtimeSinceStartup >= nextAttackTime;
-	}
-
-	public virtual void StartAttack()
-	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		if (!Object.op_Implicit((Object)(object)AttackTarget) || !AttackReady() || Interface.CallHook("OnNpcAttack", this, AttackTarget) != null)
-		{
-			return;
-		}
-		Vector3 val = AttackTarget.ServerPosition - ServerPosition;
-		if (!(val.magnitude > AttackRange))
-		{
-			nextAttackTime = Time.realtimeSinceStartup + AttackRate;
-			BaseCombatEntity combatTarget = CombatTarget;
-			if (Object.op_Implicit((Object)(object)combatTarget))
-			{
-				combatTarget.Hurt(AttackDamage, AttackDamageType, this);
-				Stamina.Use(AttackCost);
-				BusyTimer.Activate(0.5f);
-				SignalBroadcast(Signal.Attack);
-				ClientRPC(RpcTarget.NetworkGroup("Attack"), AttackTarget.ServerPosition);
-			}
-		}
 	}
 
 	public void Attack(BaseCombatEntity target)
@@ -1494,55 +1121,6 @@ public class BaseNpc : BaseCombatEntity
 		return false;
 	}
 
-	private bool CheckHealthThresholdToFlee()
-	{
-		if (healthFraction > Stats.HealthThresholdForFleeing)
-		{
-			if (Stats.HealthThresholdForFleeing < 1f)
-			{
-				SetFact(Facts.IsUnderHealthThreshold, 0);
-				return false;
-			}
-			if (GetFact(Facts.HasEnemy) == 1)
-			{
-				SetFact(Facts.IsUnderHealthThreshold, 0);
-				return false;
-			}
-		}
-		bool flag = Random.value < Stats.HealthThresholdFleeChance;
-		SetFact(Facts.IsUnderHealthThreshold, (byte)(flag ? 1u : 0u));
-		return flag;
-	}
-
-	private void TickBehaviourState()
-	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		if (GetFact(Facts.WantsToFlee) == 1 && IsNavRunning() && (int)NavAgent.pathStatus == 0 && Time.realtimeSinceStartup - (maxFleeTime - Stats.MaxFleeTime) > 0.5f)
-		{
-			TickFlee();
-		}
-		if (GetFact(Facts.CanTargetEnemies) == 0)
-		{
-			TickBlockEnemyTargeting();
-		}
-		if (GetFact(Facts.CanTargetFood) == 0)
-		{
-			TickBlockFoodTargeting();
-		}
-		if (GetFact(Facts.IsAggro) == 1)
-		{
-			TickAggro();
-		}
-		if (GetFact(Facts.IsEating) == 1)
-		{
-			TickEating();
-		}
-		if (GetFact(Facts.CanNotMove) == 1)
-		{
-			TickWakeUpBlockMove();
-		}
-	}
-
 	private void WantsToFlee()
 	{
 		if (GetFact(Facts.WantsToFlee) != 1 && IsNavRunning())
@@ -1550,10 +1128,6 @@ public class BaseNpc : BaseCombatEntity
 			SetFact(Facts.WantsToFlee, 1);
 			maxFleeTime = Time.realtimeSinceStartup + Stats.MaxFleeTime;
 		}
-	}
-
-	private void TickFlee()
-	{
 	}
 
 	public bool BlockEnemyTargeting(float timeout)
@@ -1568,71 +1142,6 @@ public class BaseNpc : BaseCombatEntity
 		return true;
 	}
 
-	private void TickBlockEnemyTargeting()
-	{
-		if (GetFact(Facts.CanTargetEnemies) != 1 && Time.realtimeSinceStartup > blockEnemyTargetingTimeout)
-		{
-			SetFact(Facts.CanTargetEnemies, 1);
-		}
-	}
-
-	public bool BlockFoodTargeting(float timeout)
-	{
-		if (GetFact(Facts.CanTargetFood) == 0)
-		{
-			return false;
-		}
-		SetFact(Facts.CanTargetFood, 0);
-		blockFoodTargetingTimeout = Time.realtimeSinceStartup + timeout;
-		return true;
-	}
-
-	private void TickBlockFoodTargeting()
-	{
-		if (GetFact(Facts.CanTargetFood) != 1 && Time.realtimeSinceStartup > blockFoodTargetingTimeout)
-		{
-			SetFact(Facts.CanTargetFood, 1);
-		}
-	}
-
-	public bool TryAggro(EnemyRangeEnum range)
-	{
-		if (Mathf.Approximately(Stats.Hostility, 0f) && Mathf.Approximately(Stats.Defensiveness, 0f))
-		{
-			return false;
-		}
-		if (GetFact(Facts.IsAggro) == 0 && (range == EnemyRangeEnum.AggroRange || range == EnemyRangeEnum.AttackRange))
-		{
-			float num = ((range == EnemyRangeEnum.AttackRange) ? 1f : Stats.Defensiveness);
-			num = Mathf.Max(num, Stats.Hostility);
-			if (Time.realtimeSinceStartup > lastAggroChanceCalcTime + 5f)
-			{
-				lastAggroChanceResult = Random.value;
-				lastAggroChanceCalcTime = Time.realtimeSinceStartup;
-			}
-			if (lastAggroChanceResult < num)
-			{
-				return StartAggro(Stats.DeaggroChaseTime);
-			}
-		}
-		return false;
-	}
-
-	public bool StartAggro(float timeout)
-	{
-		if (GetFact(Facts.IsAggro) == 1)
-		{
-			return false;
-		}
-		SetFact(Facts.IsAggro, 1);
-		aggroTimeout = Time.realtimeSinceStartup + timeout;
-		return true;
-	}
-
-	private void TickAggro()
-	{
-	}
-
 	public bool StartEating(float timeout)
 	{
 		if (GetFact(Facts.IsEating) == 1)
@@ -1644,14 +1153,6 @@ public class BaseNpc : BaseCombatEntity
 		return true;
 	}
 
-	private void TickEating()
-	{
-		if (GetFact(Facts.IsEating) != 0 && Time.realtimeSinceStartup > eatTimeout)
-		{
-			SetFact(Facts.IsEating, 0);
-		}
-	}
-
 	public bool WakeUpBlockMove(float timeout)
 	{
 		if (GetFact(Facts.CanNotMove) == 1)
@@ -1661,14 +1162,6 @@ public class BaseNpc : BaseCombatEntity
 		SetFact(Facts.CanNotMove, 1);
 		wakeUpBlockMoveTimeout = Time.realtimeSinceStartup + timeout;
 		return true;
-	}
-
-	private void TickWakeUpBlockMove()
-	{
-		if (GetFact(Facts.CanNotMove) != 0 && Time.realtimeSinceStartup > wakeUpBlockMoveTimeout)
-		{
-			SetFact(Facts.CanNotMove, 0);
-		}
 	}
 
 	private void OnFactChanged(Facts fact, byte oldValue, byte newValue)
@@ -1932,26 +1425,6 @@ public class BaseNpc : BaseCombatEntity
 	{
 	}
 
-	private float DecisionMomentumPlayerTarget()
-	{
-		float num = Time.time - playerTargetDecisionStartTime;
-		if (num > 1f)
-		{
-			return 0f;
-		}
-		return num;
-	}
-
-	private float DecisionMomentumAnimalTarget()
-	{
-		float num = Time.time - animalTargetDecisionStartTime;
-		if (num > 1f)
-		{
-			return 0f;
-		}
-		return num;
-	}
-
 	private void TickFoodAwareness()
 	{
 		if (GetFact(Facts.CanTargetFood) == 0)
@@ -1966,10 +1439,6 @@ public class BaseNpc : BaseCombatEntity
 	}
 
 	private void SelectFood()
-	{
-	}
-
-	private void SelectClosestFood()
 	{
 	}
 
@@ -2031,31 +1500,6 @@ public class BaseNpc : BaseCombatEntity
 			return false;
 		}
 		return true;
-	}
-
-	public void SetTargetPathStatus(float pendingDelay = 0.05f)
-	{
-		if (!isAlreadyCheckingPathPending)
-		{
-			if (NavAgent.pathPending && numPathPendingAttempts < 10)
-			{
-				isAlreadyCheckingPathPending = true;
-				Invoke(DelayedTargetPathStatus, pendingDelay);
-			}
-			else
-			{
-				numPathPendingAttempts = 0;
-				accumPathPendingDelay = 0f;
-				SetFact(Facts.PathToTargetStatus, GetPathStatus());
-			}
-		}
-	}
-
-	private void DelayedTargetPathStatus()
-	{
-		accumPathPendingDelay += 0.1f;
-		isAlreadyCheckingPathPending = false;
-		SetTargetPathStatus(accumPathPendingDelay);
 	}
 
 	public override void ServerInit()
@@ -2146,13 +1590,10 @@ public class BaseNpc : BaseCombatEntity
 		int numTries = 0;
 		float waitForRetryTime = 1f;
 		float maxDistanceMultiplier = 2f;
-		if ((Object)(object)SingletonComponent<DynamicNavMesh>.Instance != (Object)null)
+		while (!GetNavAgent.IsNavMeshBuilt)
 		{
-			while (SingletonComponent<DynamicNavMesh>.Instance.IsBuilding)
-			{
-				yield return CoroutineEx.waitForSecondsRealtime(waitForRetryTime);
-				waitForRetryTime += 0.5f;
-			}
+			yield return CoroutineEx.waitForSecondsRealtime(waitForRetryTime);
+			waitForRetryTime += 0.5f;
 		}
 		waitForRetryTime = 1f;
 		for (; numTries < 4; numTries++)
@@ -2178,45 +1619,9 @@ public class BaseNpc : BaseCombatEntity
 		DieInstantly();
 	}
 
-	public float GetWantsToAttack(BaseEntity target)
-	{
-		object obj = Interface.CallHook("IOnNpcTarget", this, target);
-		if (obj is float)
-		{
-			return (float)obj;
-		}
-		return WantsToAttack(target);
-	}
-
-	public bool BusyTimerActive()
-	{
-		return BusyTimer.IsActive;
-	}
-
 	public void SetBusyFor(float dur)
 	{
 		BusyTimer.Activate(dur);
-	}
-
-	internal float WantsToAttack(BaseEntity target)
-	{
-		if ((Object)(object)target == (Object)null)
-		{
-			return 0f;
-		}
-		if (CurrentBehaviour == Behaviour.Sleep)
-		{
-			return 0f;
-		}
-		if (!target.HasAnyTrait(TraitFlag.Animal | TraitFlag.Human))
-		{
-			return 0f;
-		}
-		if (((object)target).GetType() == ((object)this).GetType())
-		{
-			return 1f - Stats.Tolerance;
-		}
-		return 1f;
 	}
 
 	public override void Save(SaveInfo info)
@@ -2242,8 +1647,8 @@ public class BaseNpc : BaseCombatEntity
 
 	public BaseNpc()
 	{
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

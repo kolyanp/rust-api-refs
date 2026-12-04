@@ -517,6 +517,8 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
+	public bool HasTarget => (Object)(object)Target != (Object)null;
+
 	private RustNavMeshAgent Agent => _agent ?? (_agent = ((Component)baseEntity).GetComponent<RustNavMeshAgent>());
 
 	public Vector3 EyePosition
@@ -865,30 +867,30 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("SenseComponent:GetEyeTransform"))
 		{
 			Vector3 eyePosition = EyePosition;
@@ -976,10 +978,10 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026e: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("SenseComponent:Tick"))
 		{
 			double timeAsDouble = Time.timeAsDouble;
@@ -1000,28 +1002,29 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 				try
 				{
 					GetModifiedSenses(null, out var _, out var _, out var _, out var modLongVisionRectangle);
-					BaseEntity.Query.Server.GetPlayersAndBrainsInSphere(((Component)baseEntity).transform.position, modLongVisionRectangle.z, (List<BaseEntity>)(object)val, BaseEntity.Query.DistanceCheckType.None);
-					foreach (BaseEntity item in (List<BaseEntity>)(object)val)
+					BaseEntity.Query.Server.GetPlayersAndBrainsInSphere(((Component)base.baseEntity).transform.position, modLongVisionRectangle.z, (List<BaseEntity>)(object)val, BaseEntity.Query.DistanceCheckType.None);
+					for (int i = 0; i < ((List<BaseEntity>)(object)val).Count; i++)
 					{
-						if ((Object)(object)item == (Object)(object)baseEntity)
+						BaseEntity baseEntity = ((List<BaseEntity>)(object)val)[i];
+						if ((Object)(object)baseEntity == (Object)(object)base.baseEntity)
 						{
 							continue;
 						}
-						if (item.IsNonNpcPlayer())
+						if (baseEntity.IsNonNpcPlayer())
 						{
 							HasPlayerInVicinity = true;
-							if (Observer != null && item is BasePlayer player)
+							if (Observer != null && baseEntity is BasePlayer player)
 							{
 								Observer.OnPlayerSensed(player, deltaTime);
 							}
 						}
-						if (InSameTeam(item) && !_alliesWeAreAwareOf.ContainsKey(item))
+						if (InSameTeam(baseEntity) && !_alliesWeAreAwareOf.ContainsKey(baseEntity))
 						{
-							_alliesWeAreAwareOf.Add(item, timeAsDouble);
+							_alliesWeAreAwareOf.Add(baseEntity, timeAsDouble);
 						}
-						if (CanTarget(item))
+						if (CanTarget(baseEntity))
 						{
-							UpdateEntityVisibility(item, deltaTime, position, eyeFwd);
+							UpdateEntityVisibility(baseEntity, deltaTime, position, eyeFwd);
 						}
 					}
 				}
@@ -1036,38 +1039,39 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 				try
 				{
 					((List<BaseEntity>)(object)val2).AddRange((IEnumerable<BaseEntity>)entitiesWeAreAwareOf.Keys);
-					foreach (BaseEntity item2 in (List<BaseEntity>)(object)val2)
+					for (int j = 0; j < ((List<BaseEntity>)(object)val2).Count; j++)
 					{
-						if (!entitiesWeAreAwareOf.TryGetValue(item2, out var value))
+						BaseEntity baseEntity2 = ((List<BaseEntity>)(object)val2)[j];
+						if (!entitiesWeAreAwareOf.TryGetValue(baseEntity2, out var value))
 						{
 							continue;
 						}
-						bool flag = entitiesUpdatedThisFrame.Contains(item2);
-						if (!flag && !CanTarget(item2))
+						bool flag = entitiesUpdatedThisFrame.Contains(baseEntity2);
+						if (!flag && !CanTarget(baseEntity2))
 						{
-							if (Target.IsValid() && (Object)(object)Target == (Object)(object)item2)
+							if (Target.IsValid() && (Object)(object)Target == (Object)(object)baseEntity2)
 							{
 								ClearTarget(forget: false);
 							}
-							Forget(item2);
+							Forget(baseEntity2);
 						}
-						else if (!value.IsVisible && value.timeNotVisible > timeToForgetSightings.Value && !HurtUsRecently(item2))
+						else if (!value.IsVisible && value.timeNotVisible > timeToForgetSightings.Value && !HurtUsRecently(baseEntity2))
 						{
-							if (Target.IsValid() && (Object)(object)Target == (Object)(object)item2)
+							if (Target.IsValid() && (Object)(object)Target == (Object)(object)baseEntity2)
 							{
 								ClearTarget(forget: false);
 							}
-							Forget(item2);
+							Forget(baseEntity2);
 						}
 						else if (!flag)
 						{
 							if (IsInCombat)
 							{
-								UpdateEntityVisibility(item2, deltaTime, position, eyeFwd);
+								UpdateEntityVisibility(baseEntity2, deltaTime, position, eyeFwd);
 							}
 							else if (value.IsVisible)
 							{
-								entitiesWeAreAwareOf[item2].UpdateVisibility(newVisibility: false, deltaTime, 0f);
+								entitiesWeAreAwareOf[baseEntity2].UpdateVisibility(newVisibility: false, deltaTime, 0f);
 							}
 						}
 					}
@@ -1248,7 +1252,7 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 			SingletonComponent<SmokeGrenadeManager>.Instance.GetSmokeAround(eyePos, 50f, (List<BaseEntity>)(object)val);
 			foreach (BaseEntity item in (List<BaseEntity>)(object)val)
 			{
-				if (BaseNetworkableEx.Is<SmokeGrenade>((Object)(object)item, out SmokeGrenade castedUnityObject) && NpcCoverManager.SegmentSphereIntersection(eyePos, entityTestPoint, ((Component)castedUnityObject).transform.position, AI.smokeGrenadeNpcRadius))
+				if (BaseNetworkableEx.Is<SmokeGrenade>((Object)(object)item, out SmokeGrenade castedUnityObject) && SegmentSphereIntersection(eyePos, entityTestPoint, ((Component)castedUnityObject).transform.position, AI.smokeGrenadeNpcRadius))
 				{
 					return true;
 				}
@@ -1259,6 +1263,71 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			((IDisposable)val)?.Dispose();
 		}
+	}
+
+	private static bool SegmentSphereIntersection(Vector3 start, Vector3 end, Vector3 center, float radius)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		Vector3 val = end - start;
+		if (val.sqrMagnitude == 0f)
+		{
+			return false;
+		}
+		float num = radius * radius;
+		Vector3 val2 = start - center;
+		bool flag = val2.sqrMagnitude <= num;
+		val2 = end - center;
+		bool flag2 = val2.sqrMagnitude <= num;
+		if (flag | flag2)
+		{
+			return true;
+		}
+		Vector3 val3 = start - center;
+		float num2 = Vector3.Dot(val, val);
+		float num3 = 2f * Vector3.Dot(val3, val);
+		float num4 = Vector3.Dot(val3, val3) - num;
+		float num5 = num3 * num3 - 4f * num2 * num4;
+		if (Mathf.Abs(num5) < Mathf.Epsilon)
+		{
+			num5 = 0f;
+		}
+		if (num5 < 0f)
+		{
+			return false;
+		}
+		float num6 = Mathf.Sqrt(num5);
+		float num7 = (0f - num3 - num6) / (2f * num2);
+		float num8 = (0f - num3 + num6) / (2f * num2);
+		if (!(num7 >= 0f) || !(num7 <= 1f))
+		{
+			if (num8 >= 0f)
+			{
+				return num8 <= 1f;
+			}
+			return false;
+		}
+		return true;
 	}
 
 	private static float DistToLine(Vector3 lineStart, Vector3 lineDir, Vector3 point)
@@ -1328,10 +1397,28 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
+	private static SenseComponent SensesOf(BaseEntity entity)
+	{
+		if (entity is BaseNPC2 baseNPC)
+		{
+			return baseNPC.Senses;
+		}
+		SenseComponent result = default;
+		if (!((Component)entity).TryGetComponent<SenseComponent>(ref result))
+		{
+			return null;
+		}
+		return result;
+	}
+
 	public bool InSameTeam(BaseEntity other)
 	{
-		SenseComponent senseComponent = default;
-		if (team != null && ((Component)other).TryGetComponent<SenseComponent>(ref senseComponent))
+		if (team == null)
+		{
+			return false;
+		}
+		SenseComponent senseComponent = SensesOf(other);
+		if (senseComponent != null)
 		{
 			return team == senseComponent.team;
 		}
@@ -1345,14 +1432,17 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 			return NPCStance.Ignore;
 		}
 		NPCStance nPCStance = NPCStance.Ignore;
-		SenseComponent senseComponent = default;
 		if (entity.IsNonNpcPlayer())
 		{
 			nPCStance = team.players;
 		}
-		else if (((Component)entity).TryGetComponent<SenseComponent>(ref senseComponent))
+		else
 		{
-			nPCStance = team.StanceToward(senseComponent.team);
+			SenseComponent senseComponent = SensesOf(entity);
+			if (senseComponent != null)
+			{
+				nPCStance = team.StanceToward(senseComponent.team);
+			}
 		}
 		if (nPCStance == NPCStance.Ignore && HurtUsRecently(entity))
 		{
@@ -1371,7 +1461,7 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 
 	private bool HurtUsRecently(BaseEntity entity)
 	{
-		if (recentAttackers.TryGetValue(entity, out var value))
+		if (recentAttackers.Count > 0 && recentAttackers.TryGetValue(entity, out var value))
 		{
 			return Time.timeAsDouble - value < (double)timeToForgetSightings.Value;
 		}
@@ -1789,6 +1879,10 @@ public class SenseComponent : EntityComponent<BaseEntity>, IServerComponent
 		}
 		lastTargetTime = Time.timeAsDouble;
 		Target = newTarget;
+		if ((Object)(object)Agent != (Object)null)
+		{
+			Agent.SensesTookTarget();
+		}
 		return true;
 	}
 

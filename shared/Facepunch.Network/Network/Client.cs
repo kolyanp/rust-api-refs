@@ -1,6 +1,7 @@
 using System;
 using Facepunch;
 using Network.Visibility;
+using ProtoBuf;
 using UnityEngine;
 
 namespace Network;
@@ -62,6 +63,8 @@ public class Client : BaseNetwork
 	public Connection Connection { get; protected set; }
 
 	public virtual bool IsPlaying { get; }
+
+	public virtual int MaxMessageSize => 4194304;
 
 	public string ConnectedAddress { get; set; } = "unset";
 
@@ -158,6 +161,48 @@ public class Client : BaseNetwork
 		}
 		batch.RemoveReference();
 		return true;
+	}
+
+	protected override PendingRead ParseRead(NetRead read)
+	{
+		Message.Type type = (Message.Type)(read.PeekPacketID() - 140);
+		if (type != Message.Type.Approved && type != Message.Type.Entities)
+		{
+			return new PendingRead(read);
+		}
+		if (read.connection != null && read.guid != read.connection.guid)
+		{
+			return new PendingRead(read);
+		}
+		Approval val = null;
+		Entity entity = null;
+		uint entityUpdateIndex = 0u;
+		try
+		{
+			read.Position = 1L;
+			if (type == Message.Type.Approved)
+			{
+				val = read.Proto<Approval>((Approval)null);
+				if (read.connection != null)
+				{
+					read.connection.encryptionLevel = val.encryption;
+				}
+			}
+			else
+			{
+				entityUpdateIndex = read.UInt32();
+				entity = read.Proto<Entity>((Entity)null);
+			}
+		}
+		catch (Exception ex)
+		{
+			Debug.LogException(ex);
+		}
+		finally
+		{
+			read.Position = 0L;
+		}
+		return new PendingRead(read, val, entity, entityUpdateIndex);
 	}
 
 	public bool StartRecording(string targetFilename, IDemoHeader header)

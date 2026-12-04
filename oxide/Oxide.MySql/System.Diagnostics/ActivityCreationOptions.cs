@@ -4,10 +4,10 @@ using System.Security;
 
 namespace System.Diagnostics;
 
-[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-internal struct ActivityCreationOptions<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] T>
+[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+internal struct ActivityCreationOptions<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] T>
 {
 	private readonly ActivityTagsCollection _samplerTags;
 
@@ -23,17 +23,17 @@ internal struct ActivityCreationOptions<[_003Ccb19cdbf_002D9746_002D4655_002D867
 
 	public T Parent { get; }
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0, 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0, 1, 2 })]
 	public IEnumerable<KeyValuePair<string, object>> Tags
 	{
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0, 1, 2 })]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0, 1, 2 })]
 		get;
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public IEnumerable<ActivityLink> Links
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get;
 	}
 
@@ -58,22 +58,22 @@ internal struct ActivityCreationOptions<[_003Ccb19cdbf_002D9746_002D4655_002D867
 			if (Parent is ActivityContext && IdFormat == ActivityIdFormat.W3C && _context == default(ActivityContext))
 			{
 				ActivityTraceId traceId = Activity.TraceIdGenerator?.Invoke() ?? ActivityTraceId.CreateRandom();
-				Unsafe.AsRef(ref _context) = new ActivityContext(traceId, default(ActivitySpanId), ActivityTraceFlags.None);
+				Unsafe.AsRef(ref _context) = new ActivityContext(traceId, default, ActivityTraceFlags.None);
 			}
 			return _context.TraceId;
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string TraceState
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		[SecuritySafeCritical]
 		get
 		{
 			return _traceState;
 		}
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		[SecuritySafeCritical]
 		init
 		{
@@ -122,12 +122,12 @@ internal struct ActivityCreationOptions<[_003Ccb19cdbf_002D9746_002D4655_002D867
 			}
 			else
 			{
-				_context = default(ActivityContext);
+				_context = default;
 			}
 		}
 		else
 		{
-			_context = default(ActivityContext);
+			_context = default;
 			if (IdFormat == ActivityIdFormat.Unknown)
 			{
 				IdFormat = ((Activity.Current != null) ? Activity.Current.IdFormat : Activity.DefaultIdFormat);

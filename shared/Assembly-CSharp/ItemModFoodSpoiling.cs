@@ -36,6 +36,17 @@ public class ItemModFoodSpoiling : ItemMod
 			DeductTimeFromFoodItem(foodItem, timeToApply, setDirty: false);
 		}
 
+		public void ResetElapsed(Item foodItem)
+		{
+			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			if (lastUpdated.ContainsKey(foodItem.uid))
+			{
+				lastUpdated[foodItem.uid] = TimeSince.op_Implicit(0f);
+			}
+		}
+
 		private static bool CheckItemParent(ItemContainer container, int depth, out Vector3 pos)
 		{
 			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
@@ -83,19 +94,23 @@ public class ItemModFoodSpoiling : ItemMod
 
 		public static void DeductTimeFromFoodItem(Item foodItem, float timeToApply, bool setDirty)
 		{
-			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
 			if (foodItem.instanceData != null)
 			{
+				if (IsSpoilingPaused(foodItem))
+				{
+					return;
+				}
 				float dataFloat = foodItem.instanceData.dataFloat;
 				RefreshRefrigeration(foodItem, out var spoilMultiplier);
 				if (spoilMultiplier < 1f)
@@ -149,6 +164,20 @@ public class ItemModFoodSpoiling : ItemMod
 					foodItem.GetEntityOwner().SendNetworkUpdate();
 				}
 			}
+		}
+
+		private static bool IsSpoilingPaused(Item item)
+		{
+			if (item.parent == null || (Object)(object)item.parent.entityOwner == (Object)null)
+			{
+				return false;
+			}
+			IFoodSpoilPause foodSpoilPause = default;
+			if (!((Component)item.parent.entityOwner).TryGetComponent<IFoodSpoilPause>(ref foodSpoilPause))
+			{
+				return false;
+			}
+			return foodSpoilPause.IsFoodSpoilingPaused(item);
 		}
 
 		private static float GetContainerSpoilMultiplier(Item item)

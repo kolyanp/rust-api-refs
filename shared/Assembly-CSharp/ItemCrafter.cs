@@ -12,6 +12,7 @@ using UnityEngine;
 
 public class ItemCrafter : EntityComponent<BasePlayer>
 {
+	[NonSerialized]
 	public List<ItemContainer> containers = new List<ItemContainer>();
 
 	public readonly LinkedList<ItemCraftTask> queue = new LinkedList<ItemCraftTask>();
@@ -20,6 +21,18 @@ public class ItemCrafter : EntityComponent<BasePlayer>
 
 	[NonSerialized]
 	public BasePlayer owner;
+
+	private ItemContainer OwnerBackpackContents
+	{
+		get
+		{
+			if (!((Object)(object)owner != (Object)null))
+			{
+				return null;
+			}
+			return owner.inventory.GetContainer(PlayerInventory.Type.BackpackContents);
+		}
+	}
 
 	public void AddContainer(ItemContainer container)
 	{
@@ -103,9 +116,10 @@ public class ItemCrafter : EntityComponent<BasePlayer>
 			amount -= container.Take(collect, item, amount, takeBroken, redirectAllowed: true);
 			if (amount <= 0)
 			{
-				break;
+				return;
 			}
 		}
+		OwnerBackpackContents?.Take(collect, item, amount, takeBroken, redirectAllowed: true);
 	}
 
 	private void CollectIngredients(ItemBlueprint bp, ItemCraftTask task, int amount = 1, BasePlayer player = null, bool takeBroken = true)
@@ -251,15 +265,15 @@ public class ItemCrafter : EntityComponent<BasePlayer>
 
 	public bool CancelTask(int iID)
 	{
-		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
 		if (queue.Count == 0)
 		{
 			return false;
@@ -278,6 +292,7 @@ public class ItemCrafter : EntityComponent<BasePlayer>
 		owner.Command("note.craft_done", itemCraftTask.taskUID, 0);
 		if (itemCraftTask.takenItems != null && itemCraftTask.takenItems.Count > 0)
 		{
+			ItemContainer ownerBackpackContents = OwnerBackpackContents;
 			foreach (Item takenItem in itemCraftTask.takenItems)
 			{
 				if (takenItem != null && takenItem.amount > 0)
@@ -286,7 +301,7 @@ public class ItemCrafter : EntityComponent<BasePlayer>
 					{
 						takenItem.UseItem(itemCraftTask.numCrafted);
 					}
-					if (takenItem.amount > 0 && !takenItem.MoveToContainer(owner.inventory.containerMain))
+					if (takenItem.amount > 0 && !takenItem.MoveToContainer(owner.inventory.containerMain) && !takenItem.MoveToContainer(owner.inventory.containerBelt) && (ownerBackpackContents == null || !takenItem.MoveToContainer(ownerBackpackContents)))
 					{
 						takenItem.Drop(owner.inventory.containerMain.dropPosition + Random.value * Vector3.down + Random.insideUnitSphere, owner.inventory.containerMain.dropVelocity);
 						owner.Command("note.inv", takenItem.info.itemid, -takenItem.amount);
@@ -331,6 +346,7 @@ public class ItemCrafter : EntityComponent<BasePlayer>
 		{
 			num += container.GetOkConditionAmount(item, onlyUsableAmounts: true, redirectAllowed: true);
 		}
+		num += OwnerBackpackContents?.GetOkConditionAmount(item, onlyUsableAmounts: true, redirectAllowed: true) ?? 0;
 		return num >= iAmount;
 	}
 
@@ -341,6 +357,7 @@ public class ItemCrafter : EntityComponent<BasePlayer>
 		{
 			num += container.GetAmount(item, onlyUsableAmounts: true, redirectAllowed: true);
 		}
+		num += OwnerBackpackContents?.GetAmount(item, onlyUsableAmounts: true, redirectAllowed: true) ?? 0;
 		return num >= iAmount;
 	}
 

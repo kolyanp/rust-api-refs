@@ -16,7 +16,7 @@ internal class CompositeExpression : QueryExpression
 
 	public override bool IsMatch(JToken t)
 	{
-		switch (base.Operator)
+		switch (Operator)
 		{
 		case QueryOperator.And:
 			foreach (QueryExpression expression in Expressions)

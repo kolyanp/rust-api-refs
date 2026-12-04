@@ -88,7 +88,7 @@ internal static class TypeExtensions
 				match = type2;
 				return true;
 			}
-			type2 = type2.BaseType();
+			type2 = BaseType(type2);
 		}
 		Type[] interfaces = type.GetInterfaces();
 		for (int i = 0; i < interfaces.Length; i++)
@@ -121,7 +121,7 @@ internal static class TypeExtensions
 					return true;
 				}
 			}
-			type2 = type2.BaseType();
+			type2 = BaseType(type2);
 		}
 		return false;
 	}

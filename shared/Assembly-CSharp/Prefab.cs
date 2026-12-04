@@ -231,6 +231,18 @@ public class Prefab : IComparable<Prefab>
 		Object.transform.ApplyTerrainPlacements(cachedTerrainPlacements, pos, rot, scale);
 	}
 
+	public bool HeightBlendOverlapsTopology(Vector3 pos, Quaternion rot, Vector3 scale, int topology)
+	{
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		if (cachedTerrainPlacements == null)
+		{
+			cachedTerrainPlacements = Attribute.FindAll<TerrainPlacement>(ID);
+		}
+		return Object.transform.HeightBlendOverlapsTopology(cachedTerrainPlacements, pos, rot, scale, topology);
+	}
+
 	public bool ApplyWaterChecks(Vector3 pos, Quaternion rot, Vector3 scale)
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)

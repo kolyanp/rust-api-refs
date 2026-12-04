@@ -161,6 +161,11 @@ public abstract class TerrainPlacement : PrefabAttribute
 		return false;
 	}
 
+	public virtual bool HeightBlendOverlapsTopology(Matrix4x4 localToWorld, int topology)
+	{
+		return false;
+	}
+
 	protected virtual void GetTopologyCorners(Matrix4x4 localToWorld, out Vector3 v1, out Vector3 v2, out Vector3 v3, out Vector3 v4)
 	{
 		//IL_0004: Unknown result type (might be due to invalid IL or missing references)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Facepunch;
 using UnityEngine;
@@ -8,7 +9,7 @@ public class EdgeLink : IPooled
 
 	public BlockFace Face;
 
-	public BlockEdgeDefinition EdgePrefab;
+	public BlockEdgeDefinition EdgeDefinition;
 
 	public BlockFace ClosestFace;
 
@@ -18,16 +19,16 @@ public class EdgeLink : IPooled
 
 	private List<EdgeLink> connectedEdges = new List<EdgeLink>();
 
-	public void Init(BaseEntity entity, BlockFace face, BlockEdgeDefinition edgePrefab)
+	public void Init(BaseEntity entity, BlockFace face, BlockEdgeDefinition edgeDefinition)
 	{
 		Face = face;
-		EdgePrefab = edgePrefab;
-		if (edgePrefab.Sockets == null)
+		EdgeDefinition = edgeDefinition;
+		if (edgeDefinition.Sockets == null)
 		{
 			return;
 		}
 		List<EntityLink> entityLinks = entity.GetEntityLinks(linkToNeighbours: false);
-		EdgeSocket[] sockets = edgePrefab.Sockets;
+		EdgeSocket[] sockets = edgeDefinition.Sockets;
 		foreach (EdgeSocket edgeSocket in sockets)
 		{
 			if (edgeSocket.SocketBase == null)
@@ -47,21 +48,21 @@ public class EdgeLink : IPooled
 	public void ResolveOwnFaces(List<BlockFace> entityFaces)
 	{
 		OwnBlockFaces.Clear();
-		if (EdgePrefab == null)
+		if (EdgeDefinition == null)
 		{
 			return;
 		}
 		for (int i = 0; i < entityFaces.Count; i++)
 		{
 			BlockFace blockFace = entityFaces[i];
-			if (blockFace == Face || blockFace.FacePrefab?.edges == null)
+			if (blockFace == Face || blockFace.FaceDefinition?.edges == null)
 			{
 				continue;
 			}
-			BlockEdgeDefinition[] edges = blockFace.FacePrefab.edges;
+			BlockEdgeDefinition[] edges = blockFace.FaceDefinition.edges;
 			for (int j = 0; j < edges.Length; j++)
 			{
-				if (edges[j] == EdgePrefab)
+				if (edges[j] == EdgeDefinition)
 				{
 					OwnBlockFaces.Add(blockFace);
 					break;
@@ -78,7 +79,7 @@ public class EdgeLink : IPooled
 	void IPooled.EnterPool()
 	{
 		Face = null;
-		EdgePrefab = null;
+		EdgeDefinition = null;
 		ClosestFace = null;
 		Links.Clear();
 		OwnBlockFaces.Clear();
@@ -94,8 +95,8 @@ public class EdgeLink : IPooled
 		connectedEdges.Clear();
 		for (int i = 0; i < Links.Count; i++)
 		{
-			List<EntityLink> connections = Links[i].connections;
-			for (int j = 0; j < connections.Count; j++)
+			ReadOnlySpan<EntityLink> connections = Links[i].connections;
+			for (int j = 0; j < connections.Length; j++)
 			{
 				List<EdgeLink> edges = connections[j].edges;
 				for (int k = 0; k < edges.Count; k++)
@@ -119,19 +120,26 @@ public class EdgeLink : IPooled
 		{
 			return closestFace;
 		}
-		for (int m = 0; m < OwnBlockFaces.Count; m++)
+		for (int m = 0; m < connectedEdges.Count; m++)
 		{
-			Consider(OwnBlockFaces[m], ref closestFace, ref closestAngle, ref closestAngleDistance);
+			if (GetAngle(Face, connectedEdges[m].Face).HasValue)
+			{
+				return null;
+			}
+		}
+		for (int n = 0; n < OwnBlockFaces.Count; n++)
+		{
+			Consider(OwnBlockFaces[n], ref closestFace, ref closestAngle, ref closestAngleDistance);
 		}
 		return closestFace;
 	}
 
 	private void Consider(BlockFace candidate, ref BlockFace closestFace, ref int closestAngle, ref float closestAngleDistance)
 	{
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 		float? angle = GetAngle(Face, candidate);
-		if (angle.HasValue && SharesEdge(Face, candidate))
+		if (angle.HasValue && SharesEdge(Face, candidate, EdgeDefinition))
 		{
 			int num = Mathf.RoundToInt(angle.Value);
 			float num2 = Vector3.Distance(Face.WorldCenter, candidate.WorldCenter);
@@ -144,18 +152,19 @@ public class EdgeLink : IPooled
 		}
 	}
 
-	private static bool SharesEdge(BlockFace face, BlockFace candidate)
+	private static bool SharesEdge(BlockFace face, BlockFace candidate, BlockEdgeDefinition edge)
 	{
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		if ((Object)(object)face.Entity == (Object)null || (Object)(object)candidate.Entity == (Object)null || face.FacePrefab?.DebugPoints == null || candidate.FacePrefab?.DebugPoints == null)
+		if ((Object)(object)face.Entity == (Object)null || (Object)(object)candidate.Entity == (Object)null || face.FaceDefinition?.Outline == null || candidate.FaceDefinition?.Outline == null)
 		{
 			return true;
 		}
@@ -164,9 +173,9 @@ public class EdgeLink : IPooled
 			return true;
 		}
 		Vector3 line = Vector3.Cross(face.WorldNormal, candidate.WorldNormal);
-		if (line.sqrMagnitude < 0.0001f)
+		if (line.sqrMagnitude < 0.0001f && edge != null)
 		{
-			line = SideFacing(face, candidate.WorldCenter);
+			line = SideAlong(face, ((Component)face.Entity).transform.TransformPoint(edge.LocalCenter));
 		}
 		if (line.sqrMagnitude < 0.0001f)
 		{
@@ -178,62 +187,36 @@ public class EdgeLink : IPooled
 		return Mathf.Min(max, max2) - Mathf.Max(min, min2) > 0.05f;
 	}
 
-	private static Vector3 SideFacing(BlockFace face, Vector3 target)
+	private static Vector3 SideAlong(BlockFace face, Vector3 edgePoint)
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		Transform transform = ((Component)face.Entity).transform;
-		Vector3[] debugPoints = face.FacePrefab.DebugPoints;
+		Vector3[] outline = face.FaceDefinition.Outline;
 		Vector3 result = Vector3.zero;
-		float num = float.MinValue;
-		for (int i = 0; i < debugPoints.Length; i++)
+		float num = float.MaxValue;
+		for (int i = 0; i < outline.Length; i++)
 		{
-			Vector3 val = transform.TransformPoint(debugPoints[i]);
-			Vector3 val2 = transform.TransformPoint(debugPoints[(i + 1) % debugPoints.Length]);
-			Vector3 val3 = (val + val2) * 0.5f;
-			Vector3 val4 = Vector3.Cross(val2 - val, face.WorldNormal);
-			Vector3 val5 = val4.normalized;
-			if (Vector3.Dot(val5, val3 - face.WorldCenter) < 0f)
-			{
-				val5 = -val5;
-			}
-			float num2 = Vector3.Dot(target - val3, val5);
-			if (num2 > num)
+			Vector3 val = transform.TransformPoint(outline[i]);
+			Vector3 val2 = transform.TransformPoint(outline[(i + 1) % outline.Length]);
+			float num2 = Vector3.Distance(edgePoint, (val + val2) * 0.5f);
+			if (num2 < num)
 			{
 				num = num2;
 				result = val2 - val;
@@ -248,12 +231,12 @@ public class EdgeLink : IPooled
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 		Transform transform = ((Component)face.Entity).transform;
-		Vector3[] debugPoints = face.FacePrefab.DebugPoints;
+		Vector3[] outline = face.FaceDefinition.Outline;
 		min = float.MaxValue;
 		max = float.MinValue;
-		for (int i = 0; i < debugPoints.Length; i++)
+		for (int i = 0; i < outline.Length; i++)
 		{
-			float num = Vector3.Dot(transform.TransformPoint(debugPoints[i]), line);
+			float num = Vector3.Dot(transform.TransformPoint(outline[i]), line);
 			min = Mathf.Min(min, num);
 			max = Mathf.Max(max, num);
 		}

@@ -647,7 +647,7 @@ public class WebSocket : IDisposable
 	{
 		message = null;
 		bool isMasked = frame.IsMasked;
-		if (_client && isMasked)
+		if (_client & isMasked)
 		{
 			message = "A frame from the server is masked.";
 			return false;
@@ -706,7 +706,7 @@ public class WebSocket : IDisposable
 				return;
 			}
 			send = send && _readyState == WebSocketState.Open;
-			receive = receive && send;
+			receive &= send;
 			_readyState = WebSocketState.Closing;
 		}
 		_logger.Trace("Begin closing the connection.");
@@ -717,7 +717,7 @@ public class WebSocket : IDisposable
 		_readyState = WebSocketState.Closed;
 		try
 		{
-			this.OnClose.Emit(this, e);
+			OnClose.Emit(this, e);
 		}
 		catch (Exception ex)
 		{
@@ -740,7 +740,7 @@ public class WebSocket : IDisposable
 	private void closeAsync(CloseEventArgs e, bool send, bool receive, bool received)
 	{
 		Action<CloseEventArgs, bool, bool, bool> closer = close;
-		closer.BeginInvoke(e, send, receive, received, delegate(IAsyncResult ar)
+		closer.BeginInvoke(e, send, receive, received, (IAsyncResult ar) =>
 		{
 			closer.EndInvoke(ar);
 		}, null);
@@ -749,8 +749,8 @@ public class WebSocket : IDisposable
 	private bool closeHandshake(byte[] frameAsBytes, bool receive, bool received)
 	{
 		bool flag = frameAsBytes != null && sendBytes(frameAsBytes);
-		received = received || (receive && flag && _exitReceiving != null && _exitReceiving.WaitOne(_waitTime));
-		bool flag2 = flag && received;
+		received = received || ((receive & flag) && _exitReceiving != null && _exitReceiving.WaitOne(_waitTime));
+		bool flag2 = flag & received;
 		_logger.Debug($"Was clean?: {flag2}\n  sent: {flag}\n  received: {received}");
 		return flag2;
 	}
@@ -917,7 +917,7 @@ public class WebSocket : IDisposable
 	{
 		try
 		{
-			this.OnError.Emit(this, new ErrorEventArgs(message, exception));
+			OnError.Emit(this, new ErrorEventArgs(message, exception));
 		}
 		catch (Exception ex)
 		{
@@ -968,7 +968,7 @@ public class WebSocket : IDisposable
 		{
 			try
 			{
-				this.OnMessage.Emit(this, e);
+				OnMessage.Emit(this, e);
 			}
 			catch (Exception ex)
 			{
@@ -992,7 +992,7 @@ public class WebSocket : IDisposable
 	{
 		try
 		{
-			this.OnMessage.Emit(this, e);
+			OnMessage.Emit(this, e);
 		}
 		catch (Exception ex)
 		{
@@ -1008,7 +1008,7 @@ public class WebSocket : IDisposable
 			}
 			e = _messageEventQueue.Dequeue();
 		}
-		ThreadPool.QueueUserWorkItem(delegate
+		ThreadPool.QueueUserWorkItem((object state) =>
 		{
 			messages(e);
 		});
@@ -1020,7 +1020,7 @@ public class WebSocket : IDisposable
 		startReceiving();
 		try
 		{
-			this.OnOpen.Emit(this, EventArgs.Empty);
+			OnOpen.Emit(this, EventArgs.Empty);
 		}
 		catch (Exception ex)
 		{
@@ -1037,7 +1037,7 @@ public class WebSocket : IDisposable
 			}
 			obj = _messageEventQueue.Dequeue();
 		}
-		_message.BeginInvoke(obj, delegate(IAsyncResult ar)
+		_message.BeginInvoke(obj, (IAsyncResult ar) =>
 		{
 			_message.EndInvoke(ar);
 		}, null);
@@ -1118,7 +1118,28 @@ public class WebSocket : IDisposable
 			throw new WebSocketException(CloseStatusCode.ProtocolError, text);
 		}
 		frame.Unmask();
-		return frame.IsFragment ? processFragmentFrame(frame) : (frame.IsData ? processDataFrame(frame) : (frame.IsPing ? processPingFrame(frame) : (frame.IsPong ? processPongFrame(frame) : (frame.IsClose ? processCloseFrame(frame) : processUnsupportedFrame(frame)))));
+		bool result;
+		if (frame.IsFragment)
+		{
+			result = processFragmentFrame(frame);
+		}
+		else if (frame.IsData)
+		{
+			result = processDataFrame(frame);
+		}
+		else if (frame.IsPing)
+		{
+			result = processPingFrame(frame);
+		}
+		else if (frame.IsPong)
+		{
+			result = processPongFrame(frame);
+		}
+		else
+		{
+			result = (frame.IsClose ? processCloseFrame(frame) : processUnsupportedFrame(frame));
+		}
+		return result;
 	}
 
 	private void processSecWebSocketExtensionsClientHeader(string value)
@@ -1341,7 +1362,7 @@ public class WebSocket : IDisposable
 	private void sendAsync(Opcode opcode, Stream stream, Action<bool> completed)
 	{
 		Func<Opcode, Stream, bool> sender = send;
-		sender.BeginInvoke(opcode, stream, delegate(IAsyncResult ar)
+		sender.BeginInvoke(opcode, stream, (IAsyncResult ar) =>
 		{
 			try
 			{
@@ -1528,9 +1549,9 @@ public class WebSocket : IDisposable
 		_exitReceiving = new AutoResetEvent(initialState: false);
 		_receivePong = new AutoResetEvent(initialState: false);
 		Action receive = null;
-		receive = delegate
+		receive = () =>
 		{
-			WebSocketFrame.ReadFrameAsync(_stream, unmask: false, delegate(WebSocketFrame frame)
+			WebSocketFrame.ReadFrameAsync(_stream, unmask: false, (WebSocketFrame frame) =>
 			{
 				if (!processReceivedFrame(frame) || _readyState == WebSocketState.Closed)
 				{
@@ -1544,7 +1565,7 @@ public class WebSocket : IDisposable
 						message();
 					}
 				}
-			}, delegate(Exception ex)
+			}, (Exception ex) =>
 			{
 				_logger.Fatal(ex.ToString());
 				fatal("An exception has occurred while receiving.", ex);
@@ -1593,7 +1614,7 @@ public class WebSocket : IDisposable
 					_logger.Warn("The server hasn't sent back 'client_no_context_takeover'.");
 				}
 				string method = _compression.ToExtensionString();
-				if (text.SplitHeaderValue(';').Contains(delegate(string t)
+				if (text.SplitHeaderValue(';').Contains((string t) =>
 				{
 					t = t.Trim();
 					return t != method && t != "server_no_context_takeover" && t != "client_no_context_takeover";
@@ -1659,7 +1680,7 @@ public class WebSocket : IDisposable
 			message = "'code' cannot be used by a server.";
 			return false;
 		}
-		if (code == 1011 && client)
+		if ((code == 1011) & client)
 		{
 			message = "'code' cannot be used by a client.";
 			return false;
@@ -1685,7 +1706,7 @@ public class WebSocket : IDisposable
 			message = "'code' cannot be used by a server.";
 			return false;
 		}
-		if (code == CloseStatusCode.ServerError && client)
+		if ((code == CloseStatusCode.ServerError) & client)
 		{
 			message = "'code' cannot be used by a client.";
 			return false;
@@ -1721,7 +1742,20 @@ public class WebSocket : IDisposable
 
 	internal static string CheckSendParameters(Stream stream, int length)
 	{
-		return (stream == null) ? "'stream' is null." : ((!stream.CanRead) ? "'stream' cannot be read." : ((length < 1) ? "'length' is less than 1." : null));
+		string result;
+		if (stream == null)
+		{
+			result = "'stream' is null.";
+		}
+		else if (stream.CanRead)
+		{
+			result = ((length < 1) ? "'length' is less than 1." : null);
+		}
+		else
+		{
+			result = "'stream' cannot be read.";
+		}
+		return result;
 	}
 
 	internal void Close(HttpResponse response)
@@ -1759,7 +1793,7 @@ public class WebSocket : IDisposable
 		_readyState = WebSocketState.Closed;
 		try
 		{
-			this.OnClose.Emit(this, e);
+			OnClose.Emit(this, e);
 		}
 		catch (Exception ex)
 		{
@@ -1889,7 +1923,7 @@ public class WebSocket : IDisposable
 			return;
 		}
 		Func<bool> acceptor = accept;
-		acceptor.BeginInvoke(delegate(IAsyncResult ar)
+		acceptor.BeginInvoke((IAsyncResult ar) =>
 		{
 			if (acceptor.EndInvoke(ar))
 			{
@@ -2090,7 +2124,7 @@ public class WebSocket : IDisposable
 			return;
 		}
 		Func<bool> connector = connect;
-		connector.BeginInvoke(delegate(IAsyncResult ar)
+		connector.BeginInvoke((IAsyncResult ar) =>
 		{
 			if (connector.EndInvoke(ar))
 			{
@@ -2111,8 +2145,7 @@ public class WebSocket : IDisposable
 		{
 			return Ping();
 		}
-		byte[] bytes;
-		string text = CheckPingParameter(message, out bytes);
+		string text = CheckPingParameter(message, out var bytes);
 		if (text != null)
 		{
 			_logger.Error(text);
@@ -2215,7 +2248,7 @@ public class WebSocket : IDisposable
 			error("An error has occurred in sending data.", null);
 			return;
 		}
-		stream.ReadBytesAsync(length, delegate(byte[] data)
+		stream.ReadBytesAsync(length, (byte[] data) =>
 		{
 			int num = data.Length;
 			if (num == 0)
@@ -2235,7 +2268,7 @@ public class WebSocket : IDisposable
 					completed(obj);
 				}
 			}
-		}, delegate(Exception ex)
+		}, (Exception ex) =>
 		{
 			_logger.Error(ex.ToString());
 			error("An exception has occurred while sending data.", ex);

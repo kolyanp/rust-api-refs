@@ -132,7 +132,7 @@ internal static class Utf8Parser
 				return ComponentParseResult.NoMoreData;
 			}
 			byte b = source[srcIndex];
-			if (b == 58 || (b == 46 && neverParseAsFraction))
+			if (b == 58 || ((b == 46) & neverParseAsFraction))
 			{
 				srcIndex++;
 				if (!TryParseUInt32D(source.Slice(srcIndex), out value, out var bytesConsumed))
@@ -181,9 +181,9 @@ internal static class Utf8Parser
 
 	public static bool TryParse(ReadOnlySpan<byte> source, out bool value, out int bytesConsumed, char standardFormat = '\0')
 	{
-		if (standardFormat != 0 && standardFormat != 'G' && standardFormat != 'l')
+		if (standardFormat != '\0' && standardFormat != 'G' && standardFormat != 'l')
 		{
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<bool>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<bool>(out value, out bytesConsumed);
 		}
 		if (source.Length >= 4)
 		{
@@ -213,7 +213,7 @@ internal static class Utf8Parser
 		{
 			if (!TryParseDateTimeOffsetR(source, 0u, out var dateTimeOffset, out bytesConsumed))
 			{
-				value = default(DateTime);
+				value = default;
 				return false;
 			}
 			value = dateTimeOffset.DateTime;
@@ -223,7 +223,7 @@ internal static class Utf8Parser
 		{
 			if (!TryParseDateTimeOffsetR(source, 32u, out var dateTimeOffset2, out bytesConsumed))
 			{
-				value = default(DateTime);
+				value = default;
 				return false;
 			}
 			value = dateTimeOffset2.DateTime;
@@ -233,7 +233,7 @@ internal static class Utf8Parser
 		{
 			if (!TryParseDateTimeOffsetO(source, out var value2, out bytesConsumed, out var kind))
 			{
-				value = default(DateTime);
+				value = default;
 				bytesConsumed = 0;
 				return false;
 			}
@@ -258,7 +258,7 @@ internal static class Utf8Parser
 			return TryParseDateTimeG(source, out value, out valueAsOffset, out bytesConsumed);
 		}
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<DateTime>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<DateTime>(out value, out bytesConsumed);
 		}
 	}
 
@@ -273,7 +273,7 @@ internal static class Utf8Parser
 			'O' => TryParseDateTimeOffsetO(source, out value, out bytesConsumed, out kind), 
 			'\0' => TryParseDateTimeOffsetDefault(source, out value, out bytesConsumed), 
 			'G' => TryParseDateTimeG(source, out value2, out value, out bytesConsumed), 
-			_ => _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<DateTimeOffset>(out value, out bytesConsumed), 
+			_ => _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<DateTimeOffset>(out value, out bytesConsumed), 
 		};
 	}
 
@@ -282,26 +282,26 @@ internal static class Utf8Parser
 		if (source.Length < 26)
 		{
 			bytesConsumed = 0;
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		if (!TryParseDateTimeG(source, out var value2, out var _, out var _))
 		{
 			bytesConsumed = 0;
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		if (source[19] != 32)
 		{
 			bytesConsumed = 0;
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		byte b = source[20];
 		if (b != 43 && b != 45)
 		{
 			bytesConsumed = 0;
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		uint num = (uint)(source[21] - 48);
@@ -309,14 +309,14 @@ internal static class Utf8Parser
 		if (num > 9 || num2 > 9)
 		{
 			bytesConsumed = 0;
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		int num3 = (int)(num * 10 + num2);
 		if (source[23] != 58)
 		{
 			bytesConsumed = 0;
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		uint num4 = (uint)(source[24] - 48);
@@ -324,7 +324,7 @@ internal static class Utf8Parser
 		if (num4 > 9 || num5 > 9)
 		{
 			bytesConsumed = 0;
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		int num6 = (int)(num4 * 10 + num5);
@@ -336,7 +336,7 @@ internal static class Utf8Parser
 		if (!TryCreateDateTimeOffset(value2, b == 45, num3, num6, out value))
 		{
 			bytesConsumed = 0;
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		bytesConsumed = 26;
@@ -348,8 +348,8 @@ internal static class Utf8Parser
 		if (source.Length < 19)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		uint num = (uint)(source[0] - 48);
@@ -357,16 +357,16 @@ internal static class Utf8Parser
 		if (num > 9 || num2 > 9)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		int month = (int)(num * 10 + num2);
 		if (source[2] != 47)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		uint num3 = (uint)(source[3] - 48);
@@ -374,16 +374,16 @@ internal static class Utf8Parser
 		if (num3 > 9 || num4 > 9)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		int day = (int)(num3 * 10 + num4);
 		if (source[5] != 47)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		uint num5 = (uint)(source[6] - 48);
@@ -393,16 +393,16 @@ internal static class Utf8Parser
 		if (num5 > 9 || num6 > 9 || num7 > 9 || num8 > 9)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		int year = (int)(num5 * 1000 + num6 * 100 + num7 * 10 + num8);
 		if (source[10] != 32)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		uint num9 = (uint)(source[11] - 48);
@@ -410,16 +410,16 @@ internal static class Utf8Parser
 		if (num9 > 9 || num10 > 9)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		int hour = (int)(num9 * 10 + num10);
 		if (source[13] != 58)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		uint num11 = (uint)(source[14] - 48);
@@ -427,16 +427,16 @@ internal static class Utf8Parser
 		if (num11 > 9 || num12 > 9)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		int minute = (int)(num11 * 10 + num12);
 		if (source[16] != 58)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		uint num13 = (uint)(source[17] - 48);
@@ -444,16 +444,16 @@ internal static class Utf8Parser
 		if (num13 > 9 || num14 > 9)
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		int second = (int)(num13 * 10 + num14);
 		if (!TryCreateDateTimeOffsetInterpretingDataAsLocalTime(year, month, day, hour, minute, second, 0, out valueAsOffset))
 		{
 			bytesConsumed = 0;
-			value = default(DateTime);
-			valueAsOffset = default(DateTimeOffset);
+			value = default;
+			valueAsOffset = default;
 			return false;
 		}
 		bytesConsumed = 19;
@@ -465,17 +465,17 @@ internal static class Utf8Parser
 	{
 		if ((uint)offsetHours > 14u)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		if ((uint)offsetMinutes > 59u)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		if (offsetHours == 14 && offsetMinutes != 0)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		long num = ((long)offsetHours * 3600L + (long)offsetMinutes * 60L) * 10000000;
@@ -489,7 +489,7 @@ internal static class Utf8Parser
 		}
 		catch (ArgumentOutOfRangeException)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		return true;
@@ -499,12 +499,12 @@ internal static class Utf8Parser
 	{
 		if (!TryCreateDateTime(year, month, day, hour, minute, second, fraction, DateTimeKind.Unspecified, out var value2))
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		if (!TryCreateDateTimeOffset(value2, offsetNegative, offsetHours, offsetMinutes, out value))
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		return true;
@@ -514,7 +514,7 @@ internal static class Utf8Parser
 	{
 		if (!TryCreateDateTime(year, month, day, hour, minute, second, fraction, DateTimeKind.Local, out var value2))
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		try
@@ -523,7 +523,7 @@ internal static class Utf8Parser
 		}
 		catch (ArgumentOutOfRangeException)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			return false;
 		}
 		return true;
@@ -533,33 +533,33 @@ internal static class Utf8Parser
 	{
 		if (year == 0)
 		{
-			value = default(DateTime);
+			value = default;
 			return false;
 		}
 		if ((uint)(month - 1) >= 12u)
 		{
-			value = default(DateTime);
+			value = default;
 			return false;
 		}
 		uint num = (uint)(day - 1);
 		if (num >= 28 && num >= DateTime.DaysInMonth(year, month))
 		{
-			value = default(DateTime);
+			value = default;
 			return false;
 		}
 		if ((uint)hour > 23u)
 		{
-			value = default(DateTime);
+			value = default;
 			return false;
 		}
 		if ((uint)minute > 59u)
 		{
-			value = default(DateTime);
+			value = default;
 			return false;
 		}
 		if ((uint)second > 59u)
 		{
-			value = default(DateTime);
+			value = default;
 			return false;
 		}
 		int[] array = (DateTime.IsLeapYear(year) ? s_daysToMonth366 : s_daysToMonth365);
@@ -577,7 +577,7 @@ internal static class Utf8Parser
 	{
 		if (source.Length < 27)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -588,7 +588,7 @@ internal static class Utf8Parser
 		uint num4 = (uint)(source[3] - 48);
 		if (num > 9 || num2 > 9 || num3 > 9 || num4 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -596,7 +596,7 @@ internal static class Utf8Parser
 		int year = (int)(num * 1000 + num2 * 100 + num3 * 10 + num4);
 		if (source[4] != 45)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -605,7 +605,7 @@ internal static class Utf8Parser
 		uint num6 = (uint)(source[6] - 48);
 		if (num5 > 9 || num6 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -613,7 +613,7 @@ internal static class Utf8Parser
 		int month = (int)(num5 * 10 + num6);
 		if (source[7] != 45)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -622,7 +622,7 @@ internal static class Utf8Parser
 		uint num8 = (uint)(source[9] - 48);
 		if (num7 > 9 || num8 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -630,7 +630,7 @@ internal static class Utf8Parser
 		int day = (int)(num7 * 10 + num8);
 		if (source[10] != 84)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -639,7 +639,7 @@ internal static class Utf8Parser
 		uint num10 = (uint)(source[12] - 48);
 		if (num9 > 9 || num10 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -647,7 +647,7 @@ internal static class Utf8Parser
 		int hour = (int)(num9 * 10 + num10);
 		if (source[13] != 58)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -656,7 +656,7 @@ internal static class Utf8Parser
 		uint num12 = (uint)(source[15] - 48);
 		if (num11 > 9 || num12 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -664,7 +664,7 @@ internal static class Utf8Parser
 		int minute = (int)(num11 * 10 + num12);
 		if (source[16] != 58)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -673,7 +673,7 @@ internal static class Utf8Parser
 		uint num14 = (uint)(source[18] - 48);
 		if (num13 > 9 || num14 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -681,7 +681,7 @@ internal static class Utf8Parser
 		int second = (int)(num13 * 10 + num14);
 		if (source[19] != 46)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -695,7 +695,7 @@ internal static class Utf8Parser
 		uint num21 = (uint)(source[26] - 48);
 		if (num15 > 9 || num16 > 9 || num17 > 9 || num18 > 9 || num19 > 9 || num20 > 9 || num21 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -706,7 +706,7 @@ internal static class Utf8Parser
 		{
 			if (!TryCreateDateTimeOffsetInterpretingDataAsLocalTime(year, month, day, hour, minute, second, fraction, out value))
 			{
-				value = default(DateTimeOffset);
+				value = default;
 				bytesConsumed = 0;
 				kind = DateTimeKind.Unspecified;
 				return false;
@@ -719,7 +719,7 @@ internal static class Utf8Parser
 		{
 			if (!TryCreateDateTimeOffset(year, month, day, hour, minute, second, fraction, offsetNegative: false, 0, 0, out value))
 			{
-				value = default(DateTimeOffset);
+				value = default;
 				bytesConsumed = 0;
 				kind = DateTimeKind.Unspecified;
 				return false;
@@ -730,7 +730,7 @@ internal static class Utf8Parser
 		}
 		if (source.Length < 33)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -739,7 +739,7 @@ internal static class Utf8Parser
 		uint num23 = (uint)(source[29] - 48);
 		if (num22 > 9 || num23 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -747,7 +747,7 @@ internal static class Utf8Parser
 		int offsetHours = (int)(num22 * 10 + num23);
 		if (source[30] != 58)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -756,7 +756,7 @@ internal static class Utf8Parser
 		uint num25 = (uint)(source[32] - 48);
 		if (num24 > 9 || num25 > 9)
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -764,7 +764,7 @@ internal static class Utf8Parser
 		int offsetMinutes = (int)(num24 * 10 + num25);
 		if (!TryCreateDateTimeOffset(year, month, day, hour, minute, second, fraction, b == 45, offsetHours, offsetMinutes, out value))
 		{
-			value = default(DateTimeOffset);
+			value = default;
 			bytesConsumed = 0;
 			kind = DateTimeKind.Unspecified;
 			return false;
@@ -779,7 +779,7 @@ internal static class Utf8Parser
 		if (source.Length < 29)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		uint num = source[0] ^ caseFlipXorMask;
@@ -812,13 +812,13 @@ internal static class Utf8Parser
 			break;
 		default:
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		if (source[4] != 32)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		uint num5 = (uint)(source[5] - 48);
@@ -826,14 +826,14 @@ internal static class Utf8Parser
 		if (num5 > 9 || num6 > 9)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		int day = (int)(num5 * 10 + num6);
 		if (source[7] != 32)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		uint num7 = source[8] ^ caseFlipXorMask;
@@ -881,7 +881,7 @@ internal static class Utf8Parser
 			break;
 		default:
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		uint num11 = (uint)(source[12] - 48);
@@ -891,14 +891,14 @@ internal static class Utf8Parser
 		if (num11 > 9 || num12 > 9 || num13 > 9 || num14 > 9)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		int year = (int)(num11 * 1000 + num12 * 100 + num13 * 10 + num14);
 		if (source[16] != 32)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		uint num15 = (uint)(source[17] - 48);
@@ -906,14 +906,14 @@ internal static class Utf8Parser
 		if (num15 > 9 || num16 > 9)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		int hour = (int)(num15 * 10 + num16);
 		if (source[19] != 58)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		uint num17 = (uint)(source[20] - 48);
@@ -921,14 +921,14 @@ internal static class Utf8Parser
 		if (num17 > 9 || num18 > 9)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		int minute = (int)(num17 * 10 + num18);
 		if (source[22] != 58)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		uint num19 = (uint)(source[23] - 48);
@@ -936,7 +936,7 @@ internal static class Utf8Parser
 		if (num19 > 9 || num20 > 9)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		int second = (int)(num19 * 10 + num20);
@@ -948,19 +948,19 @@ internal static class Utf8Parser
 		if (num25 != 541543764)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		if (!TryCreateDateTimeOffset(year, month, day, hour, minute, second, 0, offsetNegative: false, 0, 0, out dateTimeOffset))
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		if (dayOfWeek != dateTimeOffset.DayOfWeek)
 		{
 			bytesConsumed = 0;
-			dateTimeOffset = default(DateTimeOffset);
+			dateTimeOffset = default;
 			return false;
 		}
 		bytesConsumed = 29;
@@ -984,17 +984,17 @@ internal static class Utf8Parser
 			options = (ParseNumberOptions)0;
 			break;
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<decimal>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<decimal>(out value, out bytesConsumed);
 		}
-		NumberBuffer number = default(NumberBuffer);
+		NumberBuffer number = default;
 		if (!TryParseNumber(source, ref number, out bytesConsumed, options, out var textUsedExponentNotation))
 		{
-			value = default(decimal);
+			value = 0m;
 			return false;
 		}
 		if (!textUsedExponentNotation && (standardFormat == 'E' || standardFormat == 'e'))
 		{
-			value = default(decimal);
+			value = 0m;
 			bytesConsumed = 0;
 			return false;
 		}
@@ -1002,10 +1002,10 @@ internal static class Utf8Parser
 		{
 			number.IsNegative = false;
 		}
-		value = default(decimal);
-		if (!System.Number.NumberBufferToDecimal(ref number, ref value))
+		value = 0m;
+		if (!Number.NumberBufferToDecimal(ref number, ref value))
 		{
-			value = default(decimal);
+			value = 0m;
 			bytesConsumed = 0;
 			return false;
 		}
@@ -1054,9 +1054,9 @@ internal static class Utf8Parser
 			options = (ParseNumberOptions)0;
 			break;
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<double>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<double>(out value, out bytesConsumed);
 		}
-		NumberBuffer number = default(NumberBuffer);
+		NumberBuffer number = default;
 		if (!TryParseNumber(source, ref number, out bytesConsumed, options, out var textUsedExponentNotation))
 		{
 			value = 0.0;
@@ -1072,7 +1072,7 @@ internal static class Utf8Parser
 		{
 			number.IsNegative = false;
 		}
-		if (!System.Number.NumberBufferToDouble(ref number, out value))
+		if (!Number.NumberBufferToDouble(ref number, out value))
 		{
 			value = 0.0;
 			bytesConsumed = 0;
@@ -1101,7 +1101,7 @@ internal static class Utf8Parser
 			bytesConsumed = 3;
 			return true;
 		}
-		value = default(T);
+		value = default;
 		bytesConsumed = 0;
 		return false;
 	}
@@ -1120,7 +1120,7 @@ internal static class Utf8Parser
 		case 'N':
 			return TryParseGuidN(source, out value, out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<Guid>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<Guid>(out value, out bytesConsumed);
 		}
 	}
 
@@ -1128,37 +1128,37 @@ internal static class Utf8Parser
 	{
 		if (text.Length < 32)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseUInt32X(text.Slice(0, 8), out var value2, out var bytesConsumed2) || bytesConsumed2 != 8)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseUInt16X(text.Slice(8, 4), out var value3, out bytesConsumed2) || bytesConsumed2 != 4)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseUInt16X(text.Slice(12, 4), out var value4, out bytesConsumed2) || bytesConsumed2 != 4)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseUInt16X(text.Slice(16, 4), out var value5, out bytesConsumed2) || bytesConsumed2 != 4)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseUInt64X(text.Slice(20), out var value6, out bytesConsumed2) || bytesConsumed2 != 12)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
@@ -1172,7 +1172,7 @@ internal static class Utf8Parser
 		int num = 36 + (ends ? 2 : 0);
 		if (source.Length < num)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
@@ -1180,7 +1180,7 @@ internal static class Utf8Parser
 		{
 			if (source[0] != begin)
 			{
-				value = default(Guid);
+				value = default;
 				bytesConsumed = 0;
 				return false;
 			}
@@ -1188,95 +1188,95 @@ internal static class Utf8Parser
 		}
 		if (!TryParseUInt32X(source, out var value2, out var bytesConsumed2))
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (bytesConsumed2 != 8)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (source[bytesConsumed2] != 45)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		source = source.Slice(9);
 		if (!TryParseUInt16X(source, out var value3, out bytesConsumed2))
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (bytesConsumed2 != 4)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (source[bytesConsumed2] != 45)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		source = source.Slice(5);
 		if (!TryParseUInt16X(source, out var value4, out bytesConsumed2))
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (bytesConsumed2 != 4)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (source[bytesConsumed2] != 45)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		source = source.Slice(5);
 		if (!TryParseUInt16X(source, out var value5, out bytesConsumed2))
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (bytesConsumed2 != 4)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (source[bytesConsumed2] != 45)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		source = source.Slice(5);
 		if (!TryParseUInt64X(source, out var value6, out bytesConsumed2))
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (bytesConsumed2 != 12)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (ends && source[bytesConsumed2] != end)
 		{
-			value = default(Guid);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
@@ -1304,7 +1304,7 @@ internal static class Utf8Parser
 			value = 0;
 			return TryParseByteX(source, out Unsafe.As<sbyte, byte>(ref value), out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<sbyte>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<sbyte>(out value, out bytesConsumed);
 		}
 	}
 
@@ -1326,7 +1326,7 @@ internal static class Utf8Parser
 			value = 0;
 			return TryParseUInt16X(source, out Unsafe.As<short, ushort>(ref value), out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<short>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<short>(out value, out bytesConsumed);
 		}
 	}
 
@@ -1348,7 +1348,7 @@ internal static class Utf8Parser
 			value = 0;
 			return TryParseUInt32X(source, out Unsafe.As<int, uint>(ref value), out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<int>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<int>(out value, out bytesConsumed);
 		}
 	}
 
@@ -1370,7 +1370,7 @@ internal static class Utf8Parser
 			value = 0L;
 			return TryParseUInt64X(source, out Unsafe.As<long, ulong>(ref value), out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<long>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<long>(out value, out bytesConsumed);
 		}
 	}
 
@@ -1405,7 +1405,7 @@ internal static class Utf8Parser
 				num3 = source[num2];
 			}
 			num4 = 0;
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+			if (ParserHelpers.IsDigit(num3))
 			{
 				if (num3 != 48)
 				{
@@ -1439,18 +1439,18 @@ internal static class Utf8Parser
 		if ((uint)num2 < (uint)source.Length)
 		{
 			num3 = source[num2];
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+			if (ParserHelpers.IsDigit(num3))
 			{
 				num2++;
 				num4 = 10 * num4 + num3 - 48;
 				if ((uint)num2 < (uint)source.Length)
 				{
 					num3 = source[num2];
-					if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+					if (ParserHelpers.IsDigit(num3))
 					{
 						num2++;
 						num4 = num4 * 10 + num3 - 48;
-						if ((uint)num4 > 127L + (long)((-1 * num + 1) / 2) || ((uint)num2 < (uint)source.Length && System.Buffers.Text.ParserHelpers.IsDigit(source[num2])))
+						if ((uint)num4 > 127L + (long)((-1 * num + 1) / 2) || ((uint)num2 < (uint)source.Length && ParserHelpers.IsDigit(source[num2])))
 						{
 							goto IL_0123;
 						}
@@ -1464,7 +1464,7 @@ internal static class Utf8Parser
 		value = 0;
 		return false;
 		IL_0091:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+		if (ParserHelpers.IsDigit(num3))
 		{
 			goto IL_009c;
 		}
@@ -1502,7 +1502,7 @@ internal static class Utf8Parser
 				num3 = source[num2];
 			}
 			num4 = 0;
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+			if (ParserHelpers.IsDigit(num3))
 			{
 				if (num3 != 48)
 				{
@@ -1536,32 +1536,32 @@ internal static class Utf8Parser
 		if ((uint)num2 < (uint)source.Length)
 		{
 			num3 = source[num2];
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+			if (ParserHelpers.IsDigit(num3))
 			{
 				num2++;
 				num4 = 10 * num4 + num3 - 48;
 				if ((uint)num2 < (uint)source.Length)
 				{
 					num3 = source[num2];
-					if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+					if (ParserHelpers.IsDigit(num3))
 					{
 						num2++;
 						num4 = 10 * num4 + num3 - 48;
 						if ((uint)num2 < (uint)source.Length)
 						{
 							num3 = source[num2];
-							if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+							if (ParserHelpers.IsDigit(num3))
 							{
 								num2++;
 								num4 = 10 * num4 + num3 - 48;
 								if ((uint)num2 < (uint)source.Length)
 								{
 									num3 = source[num2];
-									if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+									if (ParserHelpers.IsDigit(num3))
 									{
 										num2++;
 										num4 = num4 * 10 + num3 - 48;
-										if ((uint)num4 > 32767L + (long)((-1 * num + 1) / 2) || ((uint)num2 < (uint)source.Length && System.Buffers.Text.ParserHelpers.IsDigit(source[num2])))
+										if ((uint)num4 > 32767L + (long)((-1 * num + 1) / 2) || ((uint)num2 < (uint)source.Length && ParserHelpers.IsDigit(source[num2])))
 										{
 											goto IL_0186;
 										}
@@ -1579,7 +1579,7 @@ internal static class Utf8Parser
 		value = 0;
 		return false;
 		IL_0091:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+		if (ParserHelpers.IsDigit(num3))
 		{
 			goto IL_009c;
 		}
@@ -1617,7 +1617,7 @@ internal static class Utf8Parser
 				num3 = source[num2];
 			}
 			num4 = 0;
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+			if (ParserHelpers.IsDigit(num3))
 			{
 				if (num3 != 48)
 				{
@@ -1651,69 +1651,69 @@ internal static class Utf8Parser
 		if ((uint)num2 < (uint)source.Length)
 		{
 			num3 = source[num2];
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+			if (ParserHelpers.IsDigit(num3))
 			{
 				num2++;
 				num4 = 10 * num4 + num3 - 48;
 				if ((uint)num2 < (uint)source.Length)
 				{
 					num3 = source[num2];
-					if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+					if (ParserHelpers.IsDigit(num3))
 					{
 						num2++;
 						num4 = 10 * num4 + num3 - 48;
 						if ((uint)num2 < (uint)source.Length)
 						{
 							num3 = source[num2];
-							if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+							if (ParserHelpers.IsDigit(num3))
 							{
 								num2++;
 								num4 = 10 * num4 + num3 - 48;
 								if ((uint)num2 < (uint)source.Length)
 								{
 									num3 = source[num2];
-									if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+									if (ParserHelpers.IsDigit(num3))
 									{
 										num2++;
 										num4 = 10 * num4 + num3 - 48;
 										if ((uint)num2 < (uint)source.Length)
 										{
 											num3 = source[num2];
-											if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+											if (ParserHelpers.IsDigit(num3))
 											{
 												num2++;
 												num4 = 10 * num4 + num3 - 48;
 												if ((uint)num2 < (uint)source.Length)
 												{
 													num3 = source[num2];
-													if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+													if (ParserHelpers.IsDigit(num3))
 													{
 														num2++;
 														num4 = 10 * num4 + num3 - 48;
 														if ((uint)num2 < (uint)source.Length)
 														{
 															num3 = source[num2];
-															if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+															if (ParserHelpers.IsDigit(num3))
 															{
 																num2++;
 																num4 = 10 * num4 + num3 - 48;
 																if ((uint)num2 < (uint)source.Length)
 																{
 																	num3 = source[num2];
-																	if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+																	if (ParserHelpers.IsDigit(num3))
 																	{
 																		num2++;
 																		num4 = 10 * num4 + num3 - 48;
 																		if ((uint)num2 < (uint)source.Length)
 																		{
 																			num3 = source[num2];
-																			if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+																			if (ParserHelpers.IsDigit(num3))
 																			{
 																				num2++;
 																				if (num4 <= 214748364)
 																				{
 																					num4 = num4 * 10 + num3 - 48;
-																					if ((uint)num4 <= 2147483647L + (long)((-1 * num + 1) / 2) && ((uint)num2 >= (uint)source.Length || !System.Buffers.Text.ParserHelpers.IsDigit(source[num2])))
+																					if ((uint)num4 <= 2147483647L + (long)((-1 * num + 1) / 2) && ((uint)num2 >= (uint)source.Length || !ParserHelpers.IsDigit(source[num2])))
 																					{
 																						goto IL_0289;
 																					}
@@ -1743,7 +1743,7 @@ internal static class Utf8Parser
 		value = 0;
 		return false;
 		IL_0091:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+		if (ParserHelpers.IsDigit(num3))
 		{
 			goto IL_009c;
 		}
@@ -1828,7 +1828,7 @@ internal static class Utf8Parser
 				}
 				bool flag = num2 > 0;
 				bool flag2 = num8 > 8 || (flag && num8 > 7);
-				if (num5 > 922337203685477580L || (num5 == 922337203685477580L && flag2))
+				if (num5 > 922337203685477580L || ((num5 == 922337203685477580L) & flag2))
 				{
 					bytesConsumed = 0;
 					value = 0L;
@@ -1874,7 +1874,7 @@ internal static class Utf8Parser
 			}
 			if (num3 != 46)
 			{
-				if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+				if (ParserHelpers.IsDigit(num3))
 				{
 					num4 = num3 - 48;
 					while (true)
@@ -1893,7 +1893,7 @@ internal static class Utf8Parser
 						{
 							goto IL_00d4;
 						}
-						if (!System.Buffers.Text.ParserHelpers.IsDigit(num3))
+						if (!ParserHelpers.IsDigit(num3))
 						{
 							break;
 						}
@@ -1923,7 +1923,7 @@ internal static class Utf8Parser
 		value = 0;
 		return false;
 		IL_00f1:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+		if (ParserHelpers.IsDigit(num3))
 		{
 			goto IL_00f9;
 		}
@@ -1982,7 +1982,7 @@ internal static class Utf8Parser
 			}
 			if (num3 != 46)
 			{
-				if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+				if (ParserHelpers.IsDigit(num3))
 				{
 					num4 = num3 - 48;
 					while (true)
@@ -2001,7 +2001,7 @@ internal static class Utf8Parser
 						{
 							goto IL_00da;
 						}
-						if (!System.Buffers.Text.ParserHelpers.IsDigit(num3))
+						if (!ParserHelpers.IsDigit(num3))
 						{
 							break;
 						}
@@ -2031,7 +2031,7 @@ internal static class Utf8Parser
 		value = 0;
 		return false;
 		IL_00f7:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+		if (ParserHelpers.IsDigit(num3))
 		{
 			goto IL_00ff;
 		}
@@ -2090,7 +2090,7 @@ internal static class Utf8Parser
 			}
 			if (num3 != 46)
 			{
-				if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+				if (ParserHelpers.IsDigit(num3))
 				{
 					num4 = num3 - 48;
 					while (true)
@@ -2109,7 +2109,7 @@ internal static class Utf8Parser
 						{
 							goto IL_00e5;
 						}
-						if (!System.Buffers.Text.ParserHelpers.IsDigit(num3))
+						if (!ParserHelpers.IsDigit(num3))
 						{
 							break;
 						}
@@ -2142,7 +2142,7 @@ internal static class Utf8Parser
 		value = 0;
 		return false;
 		IL_0102:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+		if (ParserHelpers.IsDigit(num3))
 		{
 			goto IL_010a;
 		}
@@ -2201,7 +2201,7 @@ internal static class Utf8Parser
 			}
 			if (num3 != 46)
 			{
-				if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+				if (ParserHelpers.IsDigit(num3))
 				{
 					num4 = num3 - 48;
 					while (true)
@@ -2220,7 +2220,7 @@ internal static class Utf8Parser
 						{
 							goto IL_00f0;
 						}
-						if (!System.Buffers.Text.ParserHelpers.IsDigit(num3))
+						if (!ParserHelpers.IsDigit(num3))
 						{
 							break;
 						}
@@ -2253,7 +2253,7 @@ internal static class Utf8Parser
 		value = 0L;
 		return false;
 		IL_010d:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num3))
+		if (ParserHelpers.IsDigit(num3))
 		{
 			goto IL_0115;
 		}
@@ -2297,7 +2297,7 @@ internal static class Utf8Parser
 		case 'x':
 			return TryParseByteX(source, out value, out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<byte>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<byte>(out value, out bytesConsumed);
 		}
 	}
 
@@ -2319,7 +2319,7 @@ internal static class Utf8Parser
 		case 'x':
 			return TryParseUInt16X(source, out value, out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<ushort>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<ushort>(out value, out bytesConsumed);
 		}
 	}
 
@@ -2341,7 +2341,7 @@ internal static class Utf8Parser
 		case 'x':
 			return TryParseUInt32X(source, out value, out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<uint>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<uint>(out value, out bytesConsumed);
 		}
 	}
 
@@ -2363,7 +2363,7 @@ internal static class Utf8Parser
 		case 'x':
 			return TryParseUInt64X(source, out value, out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<ulong>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<ulong>(out value, out bytesConsumed);
 		}
 	}
 
@@ -2377,7 +2377,7 @@ internal static class Utf8Parser
 			num = 0;
 			num2 = source[num];
 			num3 = 0;
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+			if (ParserHelpers.IsDigit(num2))
 			{
 				if (num2 != 48)
 				{
@@ -2402,7 +2402,7 @@ internal static class Utf8Parser
 		}
 		goto IL_00d5;
 		IL_004b:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+		if (ParserHelpers.IsDigit(num2))
 		{
 			goto IL_0056;
 		}
@@ -2413,18 +2413,18 @@ internal static class Utf8Parser
 		if ((uint)num < (uint)source.Length)
 		{
 			num2 = source[num];
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+			if (ParserHelpers.IsDigit(num2))
 			{
 				num++;
 				num3 = 10 * num3 + num2 - 48;
 				if ((uint)num < (uint)source.Length)
 				{
 					num2 = source[num];
-					if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+					if (ParserHelpers.IsDigit(num2))
 					{
 						num++;
 						num3 = num3 * 10 + num2 - 48;
-						if ((uint)num3 > 255u || ((uint)num < (uint)source.Length && System.Buffers.Text.ParserHelpers.IsDigit(source[num])))
+						if ((uint)num3 > 255u || ((uint)num < (uint)source.Length && ParserHelpers.IsDigit(source[num])))
 						{
 							goto IL_00d5;
 						}
@@ -2453,7 +2453,7 @@ internal static class Utf8Parser
 			num = 0;
 			num2 = source[num];
 			num3 = 0;
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+			if (ParserHelpers.IsDigit(num2))
 			{
 				if (num2 != 48)
 				{
@@ -2478,7 +2478,7 @@ internal static class Utf8Parser
 		}
 		goto IL_0135;
 		IL_004b:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+		if (ParserHelpers.IsDigit(num2))
 		{
 			goto IL_0056;
 		}
@@ -2489,32 +2489,32 @@ internal static class Utf8Parser
 		if ((uint)num < (uint)source.Length)
 		{
 			num2 = source[num];
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+			if (ParserHelpers.IsDigit(num2))
 			{
 				num++;
 				num3 = 10 * num3 + num2 - 48;
 				if ((uint)num < (uint)source.Length)
 				{
 					num2 = source[num];
-					if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+					if (ParserHelpers.IsDigit(num2))
 					{
 						num++;
 						num3 = 10 * num3 + num2 - 48;
 						if ((uint)num < (uint)source.Length)
 						{
 							num2 = source[num];
-							if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+							if (ParserHelpers.IsDigit(num2))
 							{
 								num++;
 								num3 = 10 * num3 + num2 - 48;
 								if ((uint)num < (uint)source.Length)
 								{
 									num2 = source[num];
-									if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+									if (ParserHelpers.IsDigit(num2))
 									{
 										num++;
 										num3 = num3 * 10 + num2 - 48;
-										if ((uint)num3 > 65535u || ((uint)num < (uint)source.Length && System.Buffers.Text.ParserHelpers.IsDigit(source[num])))
+										if ((uint)num3 > 65535u || ((uint)num < (uint)source.Length && ParserHelpers.IsDigit(source[num])))
 										{
 											goto IL_0135;
 										}
@@ -2547,7 +2547,7 @@ internal static class Utf8Parser
 			num = 0;
 			num2 = source[num];
 			num3 = 0;
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+			if (ParserHelpers.IsDigit(num2))
 			{
 				if (num2 != 48)
 				{
@@ -2572,7 +2572,7 @@ internal static class Utf8Parser
 		}
 		goto IL_0235;
 		IL_004b:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+		if (ParserHelpers.IsDigit(num2))
 		{
 			goto IL_0056;
 		}
@@ -2583,69 +2583,69 @@ internal static class Utf8Parser
 		if ((uint)num < (uint)source.Length)
 		{
 			num2 = source[num];
-			if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+			if (ParserHelpers.IsDigit(num2))
 			{
 				num++;
 				num3 = 10 * num3 + num2 - 48;
 				if ((uint)num < (uint)source.Length)
 				{
 					num2 = source[num];
-					if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+					if (ParserHelpers.IsDigit(num2))
 					{
 						num++;
 						num3 = 10 * num3 + num2 - 48;
 						if ((uint)num < (uint)source.Length)
 						{
 							num2 = source[num];
-							if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+							if (ParserHelpers.IsDigit(num2))
 							{
 								num++;
 								num3 = 10 * num3 + num2 - 48;
 								if ((uint)num < (uint)source.Length)
 								{
 									num2 = source[num];
-									if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+									if (ParserHelpers.IsDigit(num2))
 									{
 										num++;
 										num3 = 10 * num3 + num2 - 48;
 										if ((uint)num < (uint)source.Length)
 										{
 											num2 = source[num];
-											if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+											if (ParserHelpers.IsDigit(num2))
 											{
 												num++;
 												num3 = 10 * num3 + num2 - 48;
 												if ((uint)num < (uint)source.Length)
 												{
 													num2 = source[num];
-													if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+													if (ParserHelpers.IsDigit(num2))
 													{
 														num++;
 														num3 = 10 * num3 + num2 - 48;
 														if ((uint)num < (uint)source.Length)
 														{
 															num2 = source[num];
-															if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+															if (ParserHelpers.IsDigit(num2))
 															{
 																num++;
 																num3 = 10 * num3 + num2 - 48;
 																if ((uint)num < (uint)source.Length)
 																{
 																	num2 = source[num];
-																	if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+																	if (ParserHelpers.IsDigit(num2))
 																	{
 																		num++;
 																		num3 = 10 * num3 + num2 - 48;
 																		if ((uint)num < (uint)source.Length)
 																		{
 																			num2 = source[num];
-																			if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+																			if (ParserHelpers.IsDigit(num2))
 																			{
 																				num++;
 																				if ((uint)num3 <= 429496729u && (num3 != 429496729 || num2 <= 53))
 																				{
 																					num3 = num3 * 10 + num2 - 48;
-																					if ((uint)num >= (uint)source.Length || !System.Buffers.Text.ParserHelpers.IsDigit(source[num]))
+																					if ((uint)num >= (uint)source.Length || !ParserHelpers.IsDigit(source[num]))
 																					{
 																						goto IL_023d;
 																					}
@@ -2766,7 +2766,7 @@ internal static class Utf8Parser
 			}
 			if (num2 != 46)
 			{
-				if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+				if (ParserHelpers.IsDigit(num2))
 				{
 					num3 = num2 - 48;
 					while (true)
@@ -2785,7 +2785,7 @@ internal static class Utf8Parser
 						{
 							goto IL_00a9;
 						}
-						if (!System.Buffers.Text.ParserHelpers.IsDigit(num2))
+						if (!ParserHelpers.IsDigit(num2))
 						{
 							break;
 						}
@@ -2811,7 +2811,7 @@ internal static class Utf8Parser
 		}
 		goto IL_00ce;
 		IL_00c6:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+		if (ParserHelpers.IsDigit(num2))
 		{
 			goto IL_00ce;
 		}
@@ -2862,7 +2862,7 @@ internal static class Utf8Parser
 			}
 			if (num2 != 46)
 			{
-				if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+				if (ParserHelpers.IsDigit(num2))
 				{
 					num3 = num2 - 48;
 					while (true)
@@ -2881,7 +2881,7 @@ internal static class Utf8Parser
 						{
 							goto IL_00a9;
 						}
-						if (!System.Buffers.Text.ParserHelpers.IsDigit(num2))
+						if (!ParserHelpers.IsDigit(num2))
 						{
 							break;
 						}
@@ -2907,7 +2907,7 @@ internal static class Utf8Parser
 		}
 		goto IL_00ce;
 		IL_00c6:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+		if (ParserHelpers.IsDigit(num2))
 		{
 			goto IL_00ce;
 		}
@@ -2958,7 +2958,7 @@ internal static class Utf8Parser
 			}
 			if (num2 != 46)
 			{
-				if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+				if (ParserHelpers.IsDigit(num2))
 				{
 					num3 = num2 - 48;
 					while (true)
@@ -2977,7 +2977,7 @@ internal static class Utf8Parser
 						{
 							goto IL_00b9;
 						}
-						if (!System.Buffers.Text.ParserHelpers.IsDigit(num2))
+						if (!ParserHelpers.IsDigit(num2))
 						{
 							break;
 						}
@@ -3027,7 +3027,7 @@ internal static class Utf8Parser
 		value = (uint)num3;
 		return true;
 		IL_00d6:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+		if (ParserHelpers.IsDigit(num2))
 		{
 			goto IL_00de;
 		}
@@ -3054,7 +3054,7 @@ internal static class Utf8Parser
 			}
 			if (num2 != 46)
 			{
-				if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+				if (ParserHelpers.IsDigit(num2))
 				{
 					num3 = num2 - 48;
 					while (true)
@@ -3073,7 +3073,7 @@ internal static class Utf8Parser
 						{
 							goto IL_00c6;
 						}
-						if (!System.Buffers.Text.ParserHelpers.IsDigit(num2))
+						if (!ParserHelpers.IsDigit(num2))
 						{
 							break;
 						}
@@ -3123,7 +3123,7 @@ internal static class Utf8Parser
 		value = (ulong)num3;
 		return true;
 		IL_00e3:
-		if (System.Buffers.Text.ParserHelpers.IsDigit(num2))
+		if (ParserHelpers.IsDigit(num2))
 		{
 			goto IL_00eb;
 		}
@@ -3138,7 +3138,7 @@ internal static class Utf8Parser
 			value = 0;
 			return false;
 		}
-		byte[] s_hexLookup = System.Buffers.Text.ParserHelpers.s_hexLookup;
+		byte[] s_hexLookup = ParserHelpers.s_hexLookup;
 		byte b = source[0];
 		byte b2 = s_hexLookup[b];
 		if (b2 == byte.MaxValue)
@@ -3209,7 +3209,7 @@ internal static class Utf8Parser
 			value = 0;
 			return false;
 		}
-		byte[] s_hexLookup = System.Buffers.Text.ParserHelpers.s_hexLookup;
+		byte[] s_hexLookup = ParserHelpers.s_hexLookup;
 		byte b = source[0];
 		byte b2 = s_hexLookup[b];
 		if (b2 == byte.MaxValue)
@@ -3280,7 +3280,7 @@ internal static class Utf8Parser
 			value = 0u;
 			return false;
 		}
-		byte[] s_hexLookup = System.Buffers.Text.ParserHelpers.s_hexLookup;
+		byte[] s_hexLookup = ParserHelpers.s_hexLookup;
 		byte b = source[0];
 		byte b2 = s_hexLookup[b];
 		if (b2 == byte.MaxValue)
@@ -3351,7 +3351,7 @@ internal static class Utf8Parser
 			value = 0uL;
 			return false;
 		}
-		byte[] s_hexLookup = System.Buffers.Text.ParserHelpers.s_hexLookup;
+		byte[] s_hexLookup = ParserHelpers.s_hexLookup;
 		byte b = source[0];
 		byte b2 = s_hexLookup[b];
 		if (b2 == byte.MaxValue)
@@ -3601,7 +3601,7 @@ internal static class Utf8Parser
 		}
 		if (i == source.Length)
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
@@ -3612,79 +3612,79 @@ internal static class Utf8Parser
 			i++;
 			if (i == source.Length)
 			{
-				value = default(TimeSpan);
+				value = default;
 				bytesConsumed = 0;
 				return false;
 			}
 		}
 		if (!TryParseUInt32D(source.Slice(i), out var value2, out var bytesConsumed2))
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		i += bytesConsumed2;
 		if (i == source.Length || source[i++] != 58)
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseUInt32D(source.Slice(i), out var value3, out bytesConsumed2))
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		i += bytesConsumed2;
 		if (i == source.Length || source[i++] != 58)
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseUInt32D(source.Slice(i), out var value4, out bytesConsumed2))
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		i += bytesConsumed2;
 		if (i == source.Length || source[i++] != 58)
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseUInt32D(source.Slice(i), out var value5, out bytesConsumed2))
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		i += bytesConsumed2;
 		if (i == source.Length || source[i++] != 46)
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (!TryParseTimeSpanFraction(source.Slice(i), out var value6, out bytesConsumed2))
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		i += bytesConsumed2;
 		if (!TryCreateTimeSpan(isNegative, value2, value3, value4, value5, value6, out value))
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
 		if (i != source.Length && (source[i] == 46 || source[i] == 58))
 		{
-			value = default(TimeSpan);
+			value = default;
 			bytesConsumed = 0;
 			return false;
 		}
@@ -3694,10 +3694,10 @@ internal static class Utf8Parser
 
 	private static bool TryParseTimeSpanC(ReadOnlySpan<byte> source, out TimeSpan value, out int bytesConsumed)
 	{
-		TimeSpanSplitter timeSpanSplitter = default(TimeSpanSplitter);
+		TimeSpanSplitter timeSpanSplitter = default;
 		if (!timeSpanSplitter.TrySplitTimeSpan(source, periodUsedToSeparateDay: true, out bytesConsumed))
 		{
-			value = default(TimeSpan);
+			value = default;
 			return false;
 		}
 		bool isNegative = timeSpanSplitter.IsNegative;
@@ -3726,7 +3726,7 @@ internal static class Utf8Parser
 			flag = TryCreateTimeSpan(isNegative, timeSpanSplitter.V1, timeSpanSplitter.V2, timeSpanSplitter.V3, timeSpanSplitter.V4, timeSpanSplitter.V5, out value);
 			break;
 		default:
-			value = default(TimeSpan);
+			value = default;
 			flag = false;
 			break;
 		}
@@ -3752,7 +3752,7 @@ internal static class Utf8Parser
 		case 'g':
 			return TryParseTimeSpanLittleG(source, out value, out bytesConsumed);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryParseThrowFormatException<TimeSpan>(out value, out bytesConsumed);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryParseThrowFormatException<TimeSpan>(out value, out bytesConsumed);
 		}
 	}
 
@@ -3824,7 +3824,7 @@ internal static class Utf8Parser
 	{
 		if (hours > 23 || minutes > 59 || seconds > 59)
 		{
-			timeSpan = default(TimeSpan);
+			timeSpan = default;
 			return false;
 		}
 		long num = ((long)days * 3600L * 24 + (long)hours * 3600L + (long)minutes * 60L + seconds) * 1000;
@@ -3834,13 +3834,13 @@ internal static class Utf8Parser
 			num = -num;
 			if (num < -922337203685477L)
 			{
-				timeSpan = default(TimeSpan);
+				timeSpan = default;
 				return false;
 			}
 			long num2 = num * 10000;
 			if (num2 < long.MinValue + fraction)
 			{
-				timeSpan = default(TimeSpan);
+				timeSpan = default;
 				return false;
 			}
 			ticks = num2 - fraction;
@@ -3849,13 +3849,13 @@ internal static class Utf8Parser
 		{
 			if (num > 922337203685477L)
 			{
-				timeSpan = default(TimeSpan);
+				timeSpan = default;
 				return false;
 			}
 			long num3 = num * 10000;
 			if (num3 > long.MaxValue - (long)fraction)
 			{
-				timeSpan = default(TimeSpan);
+				timeSpan = default;
 				return false;
 			}
 			ticks = num3 + fraction;
@@ -3866,10 +3866,10 @@ internal static class Utf8Parser
 
 	private static bool TryParseTimeSpanLittleG(ReadOnlySpan<byte> source, out TimeSpan value, out int bytesConsumed)
 	{
-		TimeSpanSplitter timeSpanSplitter = default(TimeSpanSplitter);
+		TimeSpanSplitter timeSpanSplitter = default;
 		if (!timeSpanSplitter.TrySplitTimeSpan(source, periodUsedToSeparateDay: false, out bytesConsumed))
 		{
-			value = default(TimeSpan);
+			value = default;
 			return false;
 		}
 		bool isNegative = timeSpanSplitter.IsNegative;
@@ -3895,7 +3895,7 @@ internal static class Utf8Parser
 			flag = TryCreateTimeSpan(isNegative, timeSpanSplitter.V1, timeSpanSplitter.V2, timeSpanSplitter.V3, timeSpanSplitter.V4, timeSpanSplitter.V5, out value);
 			break;
 		default:
-			value = default(TimeSpan);
+			value = default;
 			flag = false;
 			break;
 		}

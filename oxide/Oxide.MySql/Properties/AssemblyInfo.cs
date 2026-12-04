@@ -7,9 +7,9 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security;
 
-[assembly: AssemblyInformationalVersion("2.0.3784+611f50e0b26479a989c74684c7414fad653d2449")]
+[assembly: AssemblyInformationalVersion("2.0.3788+a1cf7eddde278177a4d52aa98dfa5467b08b0ab0")]
 [assembly: AssemblyDescription("MySQL database support for the Oxide modding framework")]
-[assembly: AssemblyFileVersion("2.0.3784.0")]
+[assembly: AssemblyFileVersion("2.0.3788.0")]
 [assembly: AssemblyMetadata("RepositoryUrl", "https://github.com/OxideMod/Oxide.MySQL")]
 [assembly: AssemblyTitle("Oxide.MySql")]
 [assembly: AssemblyProduct("Oxide.MySql")]
@@ -30,8 +30,8 @@ using System.Security;
 [assembly: CLSCompliant(true)]
 [assembly: AssemblyDefaultAlias("System.Buffers")]
 [assembly: NeutralResourcesLanguage("en-US")]
-[assembly: AssemblyVersion("2.0.3784.0")]
-[module: _003C6b362d26_002Deba6_002D4b1c_002Dbbbe_002Da73bbfc36acd_003ERefSafetyRules(11)]
-[module: _003C5da6e317_002Db821_002D4def_002D876e_002D3a06973415cf_003ERefSafetyRules(11)]
+[assembly: AssemblyVersion("2.0.3788.0")]
+[module: _003C6cc730bb_002D0a67_002D4955_002D8e48_002Dedc39a98f3fc_003ERefSafetyRules(11)]
+[module: _003C15048b44_002D3733_002D4fe7_002D847e_002Db8a7e32b2efe_003ERefSafetyRules(11)]
 [module: NullablePublicOnly(true)]
-[module: _003C2ecbb004_002Deabe_002D4085_002Db890_002D2a9c62839432_003ENullablePublicOnly(false)]
+[module: _003C4cd58f5a_002D5c88_002D4566_002D8474_002D951f1211904d_003ENullablePublicOnly(false)]

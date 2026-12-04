@@ -103,7 +103,7 @@ public class CSharpPluginLoader : PluginLoader
 		}
 		if (LoadedPlugins.ContainsKey(compilablePlugin.Name))
 		{
-			timer.Once(0.5f, delegate
+			timer.Once(0.5f, () =>
 			{
 				Load(compilablePlugin);
 			});
@@ -163,7 +163,7 @@ public class CSharpPluginLoader : PluginLoader
 	public void Load(CompilablePlugin plugin)
 	{
 		PluginLoadingStarted(plugin);
-		plugin.Compile(delegate(bool compiled)
+		plugin.Compile((bool compiled) =>
 		{
 			if (!compiled)
 			{
@@ -171,14 +171,14 @@ public class CSharpPluginLoader : PluginLoader
 			}
 			else
 			{
-				foreach (string item in plugin.Requires.Where((string r) => LoadedPlugins.ContainsKey(r) && base.LoadingPlugins.Contains(r)))
+				foreach (string item in plugin.Requires.Where((string r) => LoadedPlugins.ContainsKey(r) && LoadingPlugins.Contains(r)))
 				{
 					Interface.Oxide.UnloadPlugin(item);
 				}
 				IEnumerable<string> enumerable = plugin.Requires.Where((string r) => !LoadedPlugins.ContainsKey(r));
 				if (enumerable.Any())
 				{
-					IEnumerable<string> enumerable2 = plugin.Requires.Where((string r) => base.LoadingPlugins.Contains(r));
+					IEnumerable<string> enumerable2 = plugin.Requires.Where((string r) => LoadingPlugins.Contains(r));
 					if (enumerable2.Any())
 					{
 						Interface.Oxide.RootLogger.WriteDebug(LogType.Info, LogEvent.Compile, "CSharp", plugin.Name + " plugin is waiting for requirements to be loaded: " + enumerable2.ToSentence());
@@ -186,14 +186,14 @@ public class CSharpPluginLoader : PluginLoader
 					else
 					{
 						Interface.Oxide.LogError(plugin.Name + " plugin requires missing dependencies: " + enumerable.ToSentence());
-						base.PluginErrors[plugin.Name] = "Missing dependencies: " + enumerable.ToSentence();
+						PluginErrors[plugin.Name] = "Missing dependencies: " + enumerable.ToSentence();
 						PluginLoadingCompleted(plugin);
 					}
 				}
 				else
 				{
 					Interface.Oxide.UnloadPlugin(plugin.Name);
-					plugin.LoadPlugin(delegate(CSharpPlugin pl)
+					plugin.LoadPlugin((CSharpPlugin pl) =>
 					{
 						if (pl != null)
 						{
@@ -215,7 +215,7 @@ public class CSharpPluginLoader : PluginLoader
 		}
 		if (compilationQueue.Count < 1)
 		{
-			Interface.Oxide.NextTick(delegate
+			Interface.Oxide.NextTick(() =>
 			{
 				CompileAssembly(compilationQueue.ToArray());
 				compilationQueue.Clear();
@@ -226,18 +226,18 @@ public class CSharpPluginLoader : PluginLoader
 
 	public void PluginLoadingStarted(CompilablePlugin plugin)
 	{
-		if (!base.LoadingPlugins.Contains(plugin.Name))
+		if (!LoadingPlugins.Contains(plugin.Name))
 		{
-			base.LoadingPlugins.Add(plugin.Name);
+			LoadingPlugins.Add(plugin.Name);
 		}
 		plugin.IsLoading = true;
 	}
 
 	private void PluginLoadingCompleted(CompilablePlugin plugin)
 	{
-		base.LoadingPlugins.Remove(plugin.Name);
+		LoadingPlugins.Remove(plugin.Name);
 		plugin.IsLoading = false;
-		string[] array = base.LoadingPlugins.ToArray();
+		string[] array = LoadingPlugins.ToArray();
 		foreach (string name in array)
 		{
 			CompilablePlugin compilablePlugin = GetCompilablePlugin(plugin.Directory, name);
@@ -250,14 +250,14 @@ public class CSharpPluginLoader : PluginLoader
 
 	private void CompileAssembly(CompilablePlugin[] plugins)
 	{
-		compiler.Compile(plugins, delegate(Compilation compilation)
+		compiler.Compile(plugins, (Compilation compilation) =>
 		{
 			if (compilation.compiledAssembly == null)
 			{
 				foreach (CompilablePlugin plugin in compilation.plugins)
 				{
 					plugin.OnCompilationFailed();
-					base.PluginErrors[plugin.Name] = "Failed to compile: " + plugin.CompilerErrors;
+					PluginErrors[plugin.Name] = "Failed to compile: " + plugin.CompilerErrors;
 					Interface.Oxide.LogError("Error while compiling " + plugin.ScriptName + ": " + plugin.CompilerErrors);
 				}
 				return;
@@ -280,7 +280,7 @@ public class CSharpPluginLoader : PluginLoader
 				else
 				{
 					plugin2.OnCompilationFailed();
-					base.PluginErrors[plugin2.Name] = "Failed to compile: " + plugin2.CompilerErrors;
+					PluginErrors[plugin2.Name] = "Failed to compile: " + plugin2.CompilerErrors;
 					Interface.Oxide.LogError("Error while compiling " + plugin2.ScriptName + ": " + plugin2.CompilerErrors);
 				}
 			}

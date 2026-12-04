@@ -549,8 +549,10 @@ public class PlayerBoat : BaseBoat, Anchor.IAnchorable, TriggerHurtNotChild.IHur
 	[ReplicatedVar]
 	public static float VelocityMax = 15f;
 
+	[NonSerialized]
 	public CachedBoatParts<BoatBuildingBlock> BoatBuildingBlocks = new CachedBoatParts<BoatBuildingBlock>();
 
+	[NonSerialized]
 	public CachedBoatParts<BaseEntity> Deployables = new CachedBoatParts<BaseEntity>();
 
 	private CachedBoatParts<Sail> Sails = new CachedBoatParts<Sail>();

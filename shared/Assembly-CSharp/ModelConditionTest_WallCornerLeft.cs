@@ -8,9 +8,9 @@ public class ModelConditionTest_WallCornerLeft : ModelConditionTest
 
 	public override bool DoTest(BaseEntity ent)
 	{
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		EntityLink entityLink = ent.FindLink(sockets);
 		if (entityLink == null)
 		{
@@ -22,7 +22,7 @@ public class ModelConditionTest_WallCornerLeft : ModelConditionTest
 			return false;
 		}
 		bool result = false;
-		for (int i = 0; i < entityLink.connections.Count; i++)
+		for (int i = 0; i < entityLink.connections.Length; i++)
 		{
 			EntityLink entityLink2 = entityLink.connections[i];
 			BuildingBlock buildingBlock2 = entityLink2.owner as BuildingBlock;

@@ -7,6 +7,9 @@ public class TerrainAnchorRingGenerator : MonoBehaviour, IEditorComponent
 
 	public float PlaneHeight;
 
+	[Tooltip("Slice along the first rock's up axis instead of level, so the ring follows a tilted base. PlaneHeight and AnchorLift then run along that axis.")]
+	public bool AlignToRock;
+
 	[Tooltip("Raises the generated anchors without moving the slice. The solve seats the root where the anchors meet ground, so the rock sinks by the same amount. Unlike AnchorOffset - a slope-aware vertical tolerance - this bakes into the anchor's local position and rotates with the rock.")]
 	public float AnchorLift;
 

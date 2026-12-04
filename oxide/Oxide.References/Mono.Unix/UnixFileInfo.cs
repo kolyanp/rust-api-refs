@@ -6,9 +6,9 @@ namespace Mono.Unix;
 
 public sealed class UnixFileInfo : UnixFileSystemInfo
 {
-	public override string Name => UnixPath.GetFileName(base.FullPath);
+	public override string Name => UnixPath.GetFileName(FullPath);
 
-	public string DirectoryName => UnixPath.GetDirectoryName(base.FullPath);
+	public string DirectoryName => UnixPath.GetDirectoryName(FullPath);
 
 	public UnixDirectoryInfo Directory => new UnixDirectoryInfo(DirectoryName);
 
@@ -24,7 +24,7 @@ public sealed class UnixFileInfo : UnixFileSystemInfo
 
 	public override void Delete()
 	{
-		int retval = Syscall.unlink(base.FullPath);
+		int retval = Syscall.unlink(FullPath);
 		UnixMarshal.ThrowExceptionForLastErrorIf(retval);
 		Refresh();
 	}
@@ -38,7 +38,7 @@ public sealed class UnixFileInfo : UnixFileSystemInfo
 	[CLSCompliant(false)]
 	public UnixStream Create(FilePermissions mode)
 	{
-		int num = Syscall.creat(base.FullPath, mode);
+		int num = Syscall.creat(FullPath, mode);
 		if (num < 0)
 		{
 			UnixMarshal.ThrowExceptionForLastError();
@@ -55,11 +55,11 @@ public sealed class UnixFileInfo : UnixFileSystemInfo
 	[CLSCompliant(false)]
 	public UnixStream Open(OpenFlags flags)
 	{
-		if ((flags & OpenFlags.O_CREAT) != OpenFlags.O_RDONLY)
+		if ((flags & OpenFlags.O_CREAT) != 0)
 		{
 			throw new ArgumentException("Cannot specify OpenFlags.O_CREAT without providing FilePermissions.  Use the Open(OpenFlags, FilePermissions) method instead");
 		}
-		int num = Syscall.open(base.FullPath, flags);
+		int num = Syscall.open(FullPath, flags);
 		if (num < 0)
 		{
 			UnixMarshal.ThrowExceptionForLastError();
@@ -70,7 +70,7 @@ public sealed class UnixFileInfo : UnixFileSystemInfo
 	[CLSCompliant(false)]
 	public UnixStream Open(OpenFlags flags, FilePermissions mode)
 	{
-		int num = Syscall.open(base.FullPath, flags, mode);
+		int num = Syscall.open(FullPath, flags, mode);
 		if (num < 0)
 		{
 			UnixMarshal.ThrowExceptionForLastError();
@@ -94,7 +94,7 @@ public sealed class UnixFileInfo : UnixFileSystemInfo
 	public UnixStream Open(FileMode mode, FileAccess access, FilePermissions perms)
 	{
 		OpenFlags flags = NativeConvert.ToOpenFlags(mode, access);
-		int num = Syscall.open(base.FullPath, flags, perms);
+		int num = Syscall.open(FullPath, flags, perms);
 		if (num < 0)
 		{
 			UnixMarshal.ThrowExceptionForLastError();

@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace System.Buffers;
 
-[_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+[_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 internal struct StandardFormat : IEquatable<StandardFormat>
 {
 	public const byte NoPrecision = byte.MaxValue;
@@ -35,11 +35,11 @@ internal struct StandardFormat : IEquatable<StandardFormat>
 	{
 		if (precision != byte.MaxValue && precision > 99)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PrecisionTooLarge();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PrecisionTooLarge();
 		}
 		if (symbol != (byte)symbol)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_SymbolDoesNotFit();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_SymbolDoesNotFit();
 		}
 		_format = (byte)symbol;
 		_precision = precision;
@@ -54,7 +54,7 @@ internal struct StandardFormat : IEquatable<StandardFormat>
 	{
 		if (format.Length == 0)
 		{
-			return default(StandardFormat);
+			return default;
 		}
 		char symbol = format[0];
 		byte precision;
@@ -70,12 +70,12 @@ internal struct StandardFormat : IEquatable<StandardFormat>
 				uint num2 = (uint)(format[i] - 48);
 				if (num2 > 9)
 				{
-					throw new FormatException(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.Format(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.Argument_CannotParsePrecision, (byte)99));
+					throw new FormatException(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.Format(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.Argument_CannotParsePrecision, (byte)99));
 				}
 				num = num * 10 + num2;
 				if (num > 99)
 				{
-					throw new FormatException(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.Format(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.Argument_PrecisionTooLarge, (byte)99));
+					throw new FormatException(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.Format(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.Argument_PrecisionTooLarge, (byte)99));
 				}
 			}
 			precision = (byte)num;
@@ -87,9 +87,9 @@ internal struct StandardFormat : IEquatable<StandardFormat>
 	{
 		if (format != null)
 		{
-			return Parse(MemoryExtensions.AsSpan(format));
+			return Parse((ReadOnlySpan<char>)format);
 		}
-		return default(StandardFormat);
+		return default;
 	}
 
 	public override bool Equals(object obj)
@@ -123,7 +123,7 @@ internal struct StandardFormat : IEquatable<StandardFormat>
 		char* ptr = stackalloc char[4];
 		int length = 0;
 		char symbol = Symbol;
-		if (symbol != 0)
+		if (symbol != '\0')
 		{
 			ptr[length++] = symbol;
 			byte b = Precision;

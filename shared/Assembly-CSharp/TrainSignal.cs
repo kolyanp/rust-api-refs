@@ -63,6 +63,17 @@ public class TrainSignal : BaseEntity
 
 	public bool HasNextSignal => (Object)(object)nextSignal != (Object)null;
 
+	public override void PreProcess(IPrefabProcessor process, GameObject rootObj, string name, bool serverside, bool clientside, bool bundling)
+	{
+		base.PreProcess(process, rootObj, name, serverside, clientside, bundling);
+		if (!clientside)
+		{
+			redLight = null;
+			yellowLight = null;
+			greenLight = null;
+		}
+	}
+
 	public override void OnFlagsChanged(Flags old, Flags next)
 	{
 		base.OnFlagsChanged(old, next);

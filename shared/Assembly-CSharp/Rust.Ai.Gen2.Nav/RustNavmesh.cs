@@ -24,8 +24,6 @@ public class RustNavmesh : IDisposable
 
 	private static Vector3[] PathBuffer = new Vector3[256];
 
-	private static Vector3[] CornerBuffer = new Vector3[256];
-
 	private static Vector3[] DonutPointsBuffer = new Vector3[64];
 
 	private static Vector3[] FloorBorderBuffer;
@@ -40,7 +38,7 @@ public class RustNavmesh : IDisposable
 
 	public Tile[] tiles;
 
-	public IntPtr NavMeshHandle = IntPtr.Zero;
+	private IntPtr navMeshHandle = IntPtr.Zero;
 
 	public string debugName = "unnamed";
 
@@ -84,6 +82,8 @@ public class RustNavmesh : IDisposable
 
 	public bool ForceHiRes;
 
+	private bool bakeTerrain = true;
+
 	private Dictionary<Door, Matrix4x4> movingGateDoors;
 
 	private static bool loggedSaveProcessorCounts;
@@ -102,6 +102,29 @@ public class RustNavmesh : IDisposable
 			//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 			return new Bounds(TerrainMeta.Center, TerrainMeta.Size);
+		}
+	}
+
+	public static int ChangeEpoch { get; private set; }
+
+	public static int TileDataEpoch { get; private set; }
+
+	public static int HandleEpoch { get; private set; }
+
+	public IntPtr NavMeshHandle
+	{
+		get
+		{
+			return navMeshHandle;
+		}
+		set
+		{
+			if (!(navMeshHandle == value))
+			{
+				navMeshHandle = value;
+				ChangeEpoch++;
+				HandleEpoch++;
+			}
 		}
 	}
 
@@ -125,7 +148,17 @@ public class RustNavmesh : IDisposable
 
 	public IndependantNavmesh MovingOwner { get; private set; }
 
-	public bool BakesTerrain => (Object)(object)MovingOwner == (Object)null;
+	public bool BakesTerrain
+	{
+		get
+		{
+			if (bakeTerrain)
+			{
+				return (Object)(object)MovingOwner == (Object)null;
+			}
+			return false;
+		}
+	}
 
 	public bool CullTilesFarFromShore { get; private set; }
 
@@ -196,22 +229,18 @@ public class RustNavmesh : IDisposable
 		}
 	}
 
-	public RustNavmesh(BackgroundTileBuilder tileBuilder, NavMeshBuildParams? buildParamsOverride = null, NavMeshBuildParams? buildParamsHiResOverride = null, Nullable boundsOverride = null, bool shouldBuild = true, bool synchronous = false, bool forceHiRes = false, bool cullTilesFarFromShore = false, IndependantNavmesh movingOwner = null)
+	public RustNavmesh(BackgroundTileBuilder tileBuilder, NavMeshBuildParams? buildParamsOverride = null, NavMeshBuildParams? buildParamsHiResOverride = null, Nullable boundsOverride = null, bool shouldBuild = true, bool synchronous = false, bool forceHiRes = false, bool cullTilesFarFromShore = false, IndependantNavmesh movingOwner = null, bool bakeTerrain = true)
 	{
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			return;
-		}
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
 		if (tileBuilder == null)
 		{
 			RustNavigation.LogError("BackgroundTileBuilder is required to create a RustNavmesh");
@@ -220,6 +249,7 @@ public class RustNavmesh : IDisposable
 		this.tileBuilder = tileBuilder;
 		ForceHiRes = forceHiRes;
 		MovingOwner = movingOwner;
+		this.bakeTerrain = bakeTerrain;
 		CullTilesFarFromShore = cullTilesFarFromShore;
 		if (boundsOverride.HasValue)
 		{
@@ -294,20 +324,16 @@ public class RustNavmesh : IDisposable
 
 	private RustNavmesh(BackgroundTileBuilder tileBuilder, IntPtr loadedHandle, in ManagedNavPayload payload, bool cullTilesFarFromShore)
 	{
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			return;
-		}
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 		this.tileBuilder = tileBuilder;
 		CullTilesFarFromShore = cullTilesFarFromShore;
 		CurrentNavmeshBounds = payload.currentNavmeshBounds;
@@ -349,7 +375,13 @@ public class RustNavmesh : IDisposable
 
 	public void NotifyPolyFlagsChanged()
 	{
+		CountTileChange();
+	}
+
+	private void CountTileChange()
+	{
 		TileChangeVersion++;
+		ChangeEpoch++;
 	}
 
 	private void MarkTileAsBuilt(Tile tile, bool dataChanged = true)
@@ -358,10 +390,11 @@ public class RustNavmesh : IDisposable
 		{
 			return;
 		}
-		TileChangeVersion++;
+		CountTileChange();
 		if (dataChanged)
 		{
 			TileDataVersion++;
+			TileDataEpoch++;
 			if (deltaBasePath != null && !tile.dirtySinceSave)
 			{
 				tile.dirtySinceSave = true;
@@ -524,14 +557,14 @@ public class RustNavmesh : IDisposable
 
 	public bool SetDoorPolyFlags(NavVector3 center, Vector3 halfExtents, Vector2 axisXZ, DoorPolyState state, int area, NavVector3 ownerPos, Vector3[] groupOwnerPositions, int groupOwnerCount, ulong[] outRefs, int maxOutRefs, out int outRefCount)
 	{
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavmesh.SetDoorPolyFlags"))
 		{
 			outRefCount = -1;
-			if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
+			if (!IsValid())
 			{
 				return false;
 			}
@@ -738,7 +771,7 @@ public class RustNavmesh : IDisposable
 
 	public void ResetDoorPolyFlagsToOpen()
 	{
-		if (RustNavigation.EnsureNewNavmesh() && IsValid())
+		if (IsValid())
 		{
 			EnsureNoSaveInFlight("ResetDoorPolyFlagsToOpen");
 			DoorPolyFlagMasks(DoorPolyState.Open, out var setFlags, out var clearFlags);
@@ -847,14 +880,10 @@ public class RustNavmesh : IDisposable
 
 	public bool Move(ref ulong polyRef, NavVector3 startPos, NavVector3 endPos, out NavVector3 movedPos, bool allowNpcDoors = false)
 	{
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavmesh.Move"))
 		{
 			movedPos = startPos;
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return false;
-			}
 			if (!IsValid())
 			{
 				if (AI.logIssues)
@@ -880,9 +909,9 @@ public class RustNavmesh : IDisposable
 
 	public bool CalculatePath(ref ulong startRef, NavVector3 start, NavVector3 end, RustNavMeshPath path, bool allowNpcDoors = false)
 	{
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		path.Reset();
-		if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
+		if (!IsValid())
 		{
 			return false;
 		}
@@ -905,7 +934,7 @@ public class RustNavmesh : IDisposable
 
 	public bool IsValidPolyRef(ulong polyRef)
 	{
-		if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
+		if (!IsValid())
 		{
 			return false;
 		}
@@ -914,12 +943,12 @@ public class RustNavmesh : IDisposable
 
 	public bool CorridorMove(IntPtr corridor, NavVector3 desiredPos, out NavVector3 resultPos, out ulong firstPolyRef, bool allowNpcDoors = false)
 	{
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavmesh.CorridorMove"))
 		{
 			resultPos = desiredPos;
 			firstPolyRef = 0uL;
-			if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
+			if (!IsValid())
 			{
 				return false;
 			}
@@ -934,11 +963,11 @@ public class RustNavmesh : IDisposable
 
 	public bool CorridorMoveTargetPosition(IntPtr corridor, NavVector3 desiredTargetNS, out NavVector3 resultTargetNS, bool allowNpcDoors = false)
 	{
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavmesh.CorridorMoveTargetPosition"))
 		{
 			resultTargetNS = desiredTargetNS;
-			if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
+			if (!IsValid())
 			{
 				return false;
 			}
@@ -948,26 +977,6 @@ public class RustNavmesh : IDisposable
 			}
 			resultTargetNS = new NavVector3(resultTarget);
 			return true;
-		}
-	}
-
-	public int CorridorFindCorners(IntPtr corridor, List<NavVector3> corners, int maxCorners, out bool endReached)
-	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		using (TimeWarning.New("RustNavmesh.CorridorFindCorners"))
-		{
-			endReached = false;
-			corners.Clear();
-			if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
-			{
-				return 0;
-			}
-			int num = RecastWrapper.CorridorFindCorners(NavMeshHandle, corridor, CornerBuffer, maxCorners, out endReached);
-			for (int i = 0; i < num; i++)
-			{
-				corners.Add(new NavVector3(CornerBuffer[i]));
-			}
-			return num;
 		}
 	}
 
@@ -982,7 +991,7 @@ public class RustNavmesh : IDisposable
 		using (TimeWarning.New("RustNavmesh.CorridorIsValid"))
 		{
 			currentStamp = lastCheckedStamp;
-			if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
+			if (!IsValid())
 			{
 				return false;
 			}
@@ -994,24 +1003,32 @@ public class RustNavmesh : IDisposable
 	{
 		using (TimeWarning.New("RustNavmesh.CorridorOptimizeVisibility"))
 		{
-			if (RustNavigation.EnsureNewNavmesh() && IsValid())
+			if (IsValid())
 			{
 				RecastWrapper.CorridorOptimizeVisibility(NavMeshHandle, corridor, in next.Value, optimizationRange, allowNpcDoors ? 1 : 0);
 			}
 		}
 	}
 
-	public bool FindDistanceToWall(ref ulong startRef, NavVector3 centerPos, float maxRadius, out NavHit hit, bool allowNpcDoors = false)
+	public bool CorridorOptimizeTopology(IntPtr corridor, bool allowNpcDoors = false)
 	{
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		using (TimeWarning.New("RustNavmesh.FindDistanceToWall"))
+		using (TimeWarning.New("RustNavmesh.CorridorOptimizeTopology"))
 		{
-			hit = default;
-			if (!RustNavigation.EnsureNewNavmesh())
+			if (!IsValid())
 			{
 				return false;
 			}
+			return RecastWrapper.CorridorOptimizeTopology(NavMeshHandle, corridor, allowNpcDoors ? 1 : 0);
+		}
+	}
+
+	public bool FindDistanceToWall(ref ulong startRef, NavVector3 centerPos, float maxRadius, out NavHit hit, bool allowNpcDoors = false)
+	{
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		using (TimeWarning.New("RustNavmesh.FindDistanceToWall"))
+		{
+			hit = default;
 			if (!IsValid())
 			{
 				if (AI.logIssues)
@@ -1037,13 +1054,9 @@ public class RustNavmesh : IDisposable
 
 	public bool FindDonutPointsInCircle(ref ulong startRef, NavVector3 centerNS, float maxRadius, float minRadius, float angleOffset, int count, List<NavVector3> resultsNS, bool allowNpcDoors = false)
 	{
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavmesh.FindDonutPointsInCircle"))
 		{
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return false;
-			}
 			if (!IsValid())
 			{
 				if (AI.logIssues)
@@ -1067,8 +1080,8 @@ public class RustNavmesh : IDisposable
 
 	public bool FindFloor(ref ulong startRef, NavVector3 centerNS, float maxArea, ulong[] refs, out int count, uint[] tiles, out int tileCount, out float area, out NavVector3 boundsMinNS, out NavVector3 boundsMaxNS, out bool open, out uint stamp, bool allowNpcDoors = false)
 	{
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavmesh.FindFloor"))
 		{
 			count = 0;
@@ -1078,7 +1091,7 @@ public class RustNavmesh : IDisposable
 			boundsMaxNS = default;
 			open = false;
 			stamp = 0u;
-			if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
+			if (!IsValid())
 			{
 				return false;
 			}
@@ -1094,7 +1107,7 @@ public class RustNavmesh : IDisposable
 
 	public bool TileStampsUnchangedSince(uint[] tiles, int count, uint lastStamp)
 	{
-		if (count <= 0 || !RustNavigation.EnsureNewNavmesh() || !IsValid())
+		if (count <= 0 || !IsValid())
 		{
 			return false;
 		}
@@ -1105,26 +1118,17 @@ public class RustNavmesh : IDisposable
 	{
 		tileCount = 0;
 		stamp = 0u;
-		if (!RustNavigation.EnsureNewNavmesh() || !IsValid())
+		if (!IsValid())
 		{
 			return 0;
 		}
 		return RecastWrapper.GetWallsAround(NavMeshHandle, startRef, in centerNS.Value, radius, segments, maxSegments, tiles, maxTiles, out tileCount, out stamp, allowNpcDoors ? 1 : 0);
 	}
 
-	public unsafe bool TileStampsUnchangedSince(uint* tiles, int count, uint lastStamp)
-	{
-		if (count <= 0 || !RustNavigation.EnsureNewNavmesh() || !IsValid())
-		{
-			return false;
-		}
-		return RecastWrapper.TileStampsUnchangedSince(NavMeshHandle, tiles, count, lastStamp);
-	}
-
 	public void FloorBorder(ulong[] refs, int count, List<NavVector3> segmentsNS, bool allowNpcDoors = false)
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		if (count > 0 && RustNavigation.EnsureNewNavmesh() && IsValid())
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		if (count > 0 && IsValid())
 		{
 			if (FloorBorderBuffer == null)
 			{
@@ -1151,14 +1155,10 @@ public class RustNavmesh : IDisposable
 
 	public bool BeginSave(string path)
 	{
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavmesh.BeginSave"))
 		{
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return false;
-			}
 			if (IsSaveInFlight)
 			{
 				if (followUpPath != null && followUpPath != path)
@@ -1626,10 +1626,6 @@ public class RustNavmesh : IDisposable
 	{
 		using (TimeWarning.New("RustNavmesh.Load"))
 		{
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return null;
-			}
 			long timestamp = Stopwatch.GetTimestamp();
 			IntPtr intPtr = RecastWrapper.LoadNavMesh(path, out var managedBlob, out var managedBlobSize, ResolveSaveThreadCount());
 			if (intPtr == IntPtr.Zero)
@@ -1777,43 +1773,39 @@ public class RustNavmesh : IDisposable
 
 	public bool FillDebugDrawProto(NavMeshData navMeshData, Bounds bounds, Nullable transform = null, Nullable sectionPivot = null, Vector3 sectionSign = default(Vector3))
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			return false;
-		}
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsValid())
 		{
 			return false;
@@ -1908,22 +1900,18 @@ public class RustNavmesh : IDisposable
 
 	public bool FillDebugDrawProtoForTile(NavMeshData navMeshData, int tx, int ty, Nullable transform = null, NavMeshData doorOpenData = null, NavMeshData doorClosedData = null, NavMeshData doorNpcData = null)
 	{
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavmesh.FillDebugDrawProtoForTile"))
 		{
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return false;
-			}
 			if (!IsValid())
 			{
 				return false;

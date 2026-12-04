@@ -256,7 +256,7 @@ public abstract class JsonReader : IDisposable
 		else
 		{
 			currentPosition = _currentPosition;
-			_currentPosition = default(JsonPosition);
+			_currentPosition = default;
 		}
 		if (_maxDepth.HasValue && Depth <= _maxDepth)
 		{
@@ -328,7 +328,15 @@ public abstract class JsonReader : IDisposable
 		default:
 			if (JsonTokenUtils.IsPrimitiveToken(contentToken) && Value != null)
 			{
-				string text = ((Value is IFormattable) ? ((IFormattable)Value).ToString(null, Culture) : ((!(Value is Uri)) ? Value.ToString() : ((Uri)Value).OriginalString));
+				string text;
+				if (Value is IFormattable)
+				{
+					text = ((IFormattable)Value).ToString(null, Culture);
+				}
+				else
+				{
+					text = ((!(Value is Uri)) ? Value.ToString() : ((Uri)Value).OriginalString);
+				}
 				SetToken(JsonToken.String, text, updateIndex: false);
 				return text;
 			}
@@ -360,8 +368,15 @@ public abstract class JsonReader : IDisposable
 		case JsonToken.String:
 		{
 			string text = (string)Value;
-			Guid g;
-			byte[] array3 = ((text.Length == 0) ? new byte[0] : ((!ConvertUtils.TryConvertGuid(text, out g)) ? Convert.FromBase64String(text) : g.ToByteArray()));
+			byte[] array3;
+			if (text.Length != 0)
+			{
+				array3 = ((!ConvertUtils.TryConvertGuid(text, out var g)) ? Convert.FromBase64String(text) : g.ToByteArray());
+			}
+			else
+			{
+				array3 = new byte[0];
+			}
 			SetToken(JsonToken.Bytes, array3, updateIndex: false);
 			return array3;
 		}
@@ -817,7 +832,7 @@ public abstract class JsonReader : IDisposable
 
 	protected virtual void Dispose(bool disposing)
 	{
-		if (_currentState != State.Closed && disposing)
+		if ((_currentState != State.Closed) & disposing)
 		{
 			Close();
 		}

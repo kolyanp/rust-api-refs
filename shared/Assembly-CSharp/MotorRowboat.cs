@@ -68,6 +68,7 @@ public class MotorRowboat : BaseBoat, INotifyLOD
 	[Header("Storage")]
 	public GameObjectRef storageUnitPrefab;
 
+	[NonSerialized]
 	public EntityRef<StorageContainer> storageUnitInstance;
 
 	[Header("Effects")]

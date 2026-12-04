@@ -404,11 +404,9 @@ public sealed class RuntimeTypeModel : TypeModel
 		bool flag = false;
 		if ((object)type == null)
 		{
-			BasicList.NodeEnumerator enumerator = types.GetEnumerator();
-			while (enumerator.MoveNext())
+			foreach (MetaType type2 in types)
 			{
-				MetaType metaType2 = (MetaType)enumerator.Current;
-				MetaType surrogateOrBaseOrSelf = metaType2.GetSurrogateOrBaseOrSelf(deep: false);
+				MetaType surrogateOrBaseOrSelf = type2.GetSurrogateOrBaseOrSelf(deep: false);
 				if (!basicList.Contains(surrogateOrBaseOrSelf))
 				{
 					basicList.Add(surrogateOrBaseOrSelf);
@@ -504,8 +502,7 @@ public sealed class RuntimeTypeModel : TypeModel
 		if (metaType.IsList)
 		{
 			Type listItemType = TypeModel.GetListItemType(this, metaType.Type);
-			WireType defaultWireType;
-			IProtoSerializer protoSerializer = ValueMember.TryGetCoreSerializer(this, DataFormat.Default, listItemType, out defaultWireType, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false);
+			IProtoSerializer protoSerializer = ValueMember.TryGetCoreSerializer(this, DataFormat.Default, listItemType, out var _, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false);
 			if (protoSerializer != null)
 			{
 				return;
@@ -537,8 +534,7 @@ public sealed class RuntimeTypeModel : TypeModel
 					{
 						type = ((FieldInfo)mappedMembers[i]).FieldType;
 					}
-					WireType defaultWireType2;
-					IProtoSerializer protoSerializer2 = ValueMember.TryGetCoreSerializer(this, DataFormat.Default, type, out defaultWireType2, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false);
+					IProtoSerializer protoSerializer2 = ValueMember.TryGetCoreSerializer(this, DataFormat.Default, type, out var _, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false);
 					if (protoSerializer2 != null)
 					{
 						continue;
@@ -565,8 +561,7 @@ public sealed class RuntimeTypeModel : TypeModel
 				{
 					type2 = field.MemberType;
 				}
-				WireType defaultWireType3;
-				IProtoSerializer protoSerializer3 = ValueMember.TryGetCoreSerializer(this, DataFormat.Default, type2, out defaultWireType3, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false);
+				IProtoSerializer protoSerializer3 = ValueMember.TryGetCoreSerializer(this, DataFormat.Default, type2, out var _, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false);
 				if (protoSerializer3 != null)
 				{
 					continue;
@@ -618,17 +613,15 @@ public sealed class RuntimeTypeModel : TypeModel
 
 	internal MetaType FindWithoutAdd(Type type)
 	{
-		BasicList.NodeEnumerator enumerator = types.GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (MetaType type3 in types)
 		{
-			MetaType metaType = (MetaType)enumerator.Current;
-			if ((object)metaType.Type == type)
+			if ((object)type3.Type == type)
 			{
-				if (metaType.Pending)
+				if (type3.Pending)
 				{
-					WaitOnLock(metaType);
+					WaitOnLock(type3);
 				}
-				return metaType;
+				return type3;
 			}
 		}
 		Type type2 = TypeModel.ResolveProxies(type);
@@ -676,8 +669,7 @@ public sealed class RuntimeTypeModel : TypeModel
 			{
 				return ((BasicType)basicTypes[num]).Serializer;
 			}
-			WireType defaultWireType;
-			IProtoSerializer protoSerializer = ((MetaType.GetContractFamily(this, type, null) == MetaType.AttributeFamily.None) ? ValueMember.TryGetCoreSerializer(this, DataFormat.Default, type, out defaultWireType, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false) : null);
+			IProtoSerializer protoSerializer = ((MetaType.GetContractFamily(this, type, null) == MetaType.AttributeFamily.None) ? ValueMember.TryGetCoreSerializer(this, DataFormat.Default, type, out var _, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false) : null);
 			if (protoSerializer != null)
 			{
 				basicTypes.Add(new BasicType(type, protoSerializer));
@@ -913,11 +905,9 @@ public sealed class RuntimeTypeModel : TypeModel
 
 	public void CompileInPlace()
 	{
-		BasicList.NodeEnumerator enumerator = types.GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (MetaType type in types)
 		{
-			MetaType metaType = (MetaType)enumerator.Current;
-			metaType.CompileInPlace();
+			type.CompileInPlace();
 		}
 	}
 
@@ -1293,21 +1283,19 @@ public sealed class RuntimeTypeModel : TypeModel
 		index = 0;
 		hasInheritance = false;
 		methodPairs = new SerializerPair[types.Count];
-		BasicList.NodeEnumerator enumerator = types.GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (MetaType type2 in types)
 		{
-			MetaType metaType = (MetaType)enumerator.Current;
 			MethodBuilder methodBuilder = type.DefineMethod("Write", MethodAttributes.Private | MethodAttributes.Static, CallingConventions.Standard, MapType(typeof(void)), new Type[2]
 			{
-				metaType.Type,
+				type2.Type,
 				MapType(typeof(ProtoWriter))
 			});
-			MethodBuilder methodBuilder2 = type.DefineMethod("Read", MethodAttributes.Private | MethodAttributes.Static, CallingConventions.Standard, metaType.Type, new Type[2]
+			MethodBuilder methodBuilder2 = type.DefineMethod("Read", MethodAttributes.Private | MethodAttributes.Static, CallingConventions.Standard, type2.Type, new Type[2]
 			{
-				metaType.Type,
+				type2.Type,
 				MapType(typeof(ProtoReader))
 			});
-			SerializerPair serializerPair = new SerializerPair(GetKey(metaType.Type, demand: true, getBaseKey: false), GetKey(metaType.Type, demand: true, getBaseKey: true), metaType, methodBuilder, methodBuilder2, methodBuilder.GetILGenerator(), methodBuilder2.GetILGenerator());
+			SerializerPair serializerPair = new SerializerPair(GetKey(type2.Type, demand: true, getBaseKey: false), GetKey(type2.Type, demand: true, getBaseKey: true), type2, methodBuilder, methodBuilder2, methodBuilder.GetILGenerator(), methodBuilder2.GetILGenerator());
 			methodPairs[index++] = serializerPair;
 			if (serializerPair.MetaKey != serializerPair.BaseKey)
 			{
@@ -1395,11 +1383,9 @@ public sealed class RuntimeTypeModel : TypeModel
 		}
 		BasicList basicList = new BasicList();
 		BasicList basicList2 = new BasicList();
-		BasicList.NodeEnumerator enumerator = types.GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (MetaType type3 in types)
 		{
-			MetaType metaType = (MetaType)enumerator.Current;
-			Assembly assembly = metaType.Type.Assembly;
+			Assembly assembly = type3.Type.Assembly;
 			if (basicList2.IndexOfReference(assembly) >= 0)
 			{
 				continue;
@@ -1507,7 +1493,7 @@ public sealed class RuntimeTypeModel : TypeModel
 		{
 			return;
 		}
-		LockContentedEventHandler lockContended = this.LockContended;
+		LockContentedEventHandler lockContended = LockContended;
 		if (lockContended != null)
 		{
 			string stackTrace;
@@ -1596,8 +1582,7 @@ public sealed class RuntimeTypeModel : TypeModel
 		{
 			return "bytes";
 		}
-		WireType defaultWireType;
-		IProtoSerializer protoSerializer = ValueMember.TryGetCoreSerializer(this, dataFormat, effectiveType, out defaultWireType, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false);
+		IProtoSerializer protoSerializer = ValueMember.TryGetCoreSerializer(this, dataFormat, effectiveType, out var _, asReference: false, dynamicType: false, overwriteList: false, allowComplexTypes: false);
 		if (protoSerializer == null)
 		{
 			if (asReference || dynamicType)

@@ -19,18 +19,18 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 {
 	private readonly ResultSet m_resultSet;
 
 	private CommandBehavior m_behavior;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private ICommandPayloadCreator m_payloadCreator;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 2 })]
 	private IDictionary<string, CachedProcedure> m_cachedProcedures;
 
 	private CommandListPosition m_commandListPosition;
@@ -41,7 +41,7 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 
 	private bool m_hasMoreResults;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private DataTable m_schemaTable;
 
 	public override int FieldCount
@@ -102,30 +102,30 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 
 	public override int VisibleFieldCount => FieldCount;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal Activity Activity
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		private set;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal IMySqlCommand Command
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		private set;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal MySqlConnection Connection
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get
 		{
 			return Command?.Connection;
@@ -134,20 +134,20 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 
 	internal ulong? RealRecordsAffected { get; set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal ServerSession Session
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get
 		{
 			return Command?.Connection.Session;
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal PreparedStatement LastUsedPreparedStatement
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get
 		{
 			return m_commandListPosition.LastUsedPreparedStatement;
@@ -359,13 +359,13 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 		return GetSByte(GetOrdinal(name));
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public override long GetBytes(int ordinal, long dataOffset, byte[] buffer, int bufferOffset, int length)
 	{
 		return GetResultSet().GetCurrentRow().GetBytes(ordinal, dataOffset, buffer, bufferOffset, length);
 	}
 
-	public long GetBytes(string name, long dataOffset, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] byte[] buffer, int bufferOffset, int length)
+	public long GetBytes(string name, long dataOffset, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] byte[] buffer, int bufferOffset, int length)
 	{
 		return GetResultSet().GetCurrentRow().GetBytes(GetOrdinal(name), dataOffset, buffer, bufferOffset, length);
 	}
@@ -380,7 +380,7 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 		return GetChar(GetOrdinal(name));
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public override long GetChars(int ordinal, long dataOffset, char[] buffer, int bufferOffset, int length)
 	{
 		return GetResultSet().GetCurrentRow().GetChars(ordinal, dataOffset, buffer, bufferOffset, length);
@@ -606,13 +606,13 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 		return GetUInt64(GetOrdinal(name));
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public override DataTable GetSchemaTable()
 	{
 		return m_schemaTable ?? (m_schemaTable = BuildSchemaTable());
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2 })]
 	public Task<DataTable> GetSchemaTableAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		cancellationToken.ThrowIfCancellationRequested();
@@ -646,8 +646,8 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 		return Task.FromResult(GetColumnSchema());
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	public override T GetFieldValue<T>(int ordinal)
 	{
 		if (typeof(T) == typeof(bool))
@@ -761,7 +761,7 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 		return DisposeAsync(Connection?.AsyncIOBehavior ?? IOBehavior.Asynchronous, CancellationToken.None);
 	}
 
-	internal async Task InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 2 })] IDictionary<string, CachedProcedure> cachedProcedures, IMySqlCommand command, CommandBehavior behavior, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
+	internal async Task InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 2 })] IDictionary<string, CachedProcedure> cachedProcedures, IMySqlCommand command, CommandBehavior behavior, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		if (m_hasMoreResults)
 		{
@@ -807,7 +807,7 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	internal DataTable BuildSchemaTable()
 	{
 		if (!m_resultSet.HasResultSet || m_resultSet.ContainsCommandParameters)
@@ -930,12 +930,12 @@ public sealed class MySqlDataReader : DbDataReader, IDbColumnSchemaGenerator
 		connection.FinishQuerying(m_hasWarnings);
 		Activity?.Stop();
 		Activity = null;
-		if ((m_behavior & CommandBehavior.CloseConnection) != CommandBehavior.Default)
+		if ((m_behavior & CommandBehavior.CloseConnection) != 0)
 		{
 			await connection.CloseAsync(ioBehavior).ConfigureAwait(continueOnCapturedContext: false);
 		}
 		Command = null;
-		m_commandListPosition = default(CommandListPosition);
+		m_commandListPosition = default;
 		m_payloadCreator = null;
 		m_cachedProcedures = null;
 	}

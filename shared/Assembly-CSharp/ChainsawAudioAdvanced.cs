@@ -14,8 +14,10 @@ public class ChainsawAudioAdvanced : FacepunchBehaviour, IClientComponent
 
 		public Sound loop;
 
+		[NonSerialized]
 		public SoundModulation.Modulator gainMod;
 
+		[NonSerialized]
 		public SoundModulation.Modulator pitchMod;
 	}
 

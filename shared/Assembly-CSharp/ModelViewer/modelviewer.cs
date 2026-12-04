@@ -1,6 +1,5 @@
 using Rust.UI;
 using UnityEngine;
-using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.UI;
 
 namespace ModelViewer;
@@ -16,9 +15,9 @@ public class modelviewer : MonoBehaviour, IEditorComponent
 
 	public ModelViewer_SkyParameters Sky;
 
-	[Header("                ")]
-	[Header("                ")]
 	[Header("Junk to clean up:")]
+	[Header("                ")]
+	[Header("                ")]
 	public GameObject ruleOfThirds;
 
 	public GameObject goldenRatio;
@@ -57,37 +56,9 @@ public class modelviewer : MonoBehaviour, IEditorComponent
 
 	private Vector3 orbt_xform_original;
 
-	private SEScreenSpaceShadows screenSpaceShadows;
-
-	private AmplifyOcclusionBase ambientOcclusion;
-
 	public ReflectionProbe[] reflectionProbes;
 
 	private TOD_Sky todSky;
-
-	private PostProcessVolume[] colorGradingVolumes;
-
-	public PostProcessVolume basePostProcess;
-
-	public PostProcessVolume sharpenvignettePostProcess;
-
-	public PostProcessVolume colorGradingPostProcess;
-
-	private LensDistortion lensDistortion;
-
-	private ChromaticAberration chromaticAbberation;
-
-	private SharpenAndVignette sharpenAndVignette;
-
-	private Bloom bloom;
-
-	private Grain grain;
-
-	private ColorGrading colorGrading;
-
-	private GodRays godRays;
-
-	private MotionBlur motionBlur;
 
 	public Vector3 skyRotation;
 

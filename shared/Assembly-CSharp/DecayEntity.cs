@@ -202,8 +202,8 @@ public class DecayEntity : BaseCombatEntity
 		return player.IsBuildingAuthed(((Component)this).transform.position, ((Component)this).transform.rotation, bounds);
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	public void DoDemolish(RPCMessage msg)
 	{
 		if (msg.player.CanInteract() && CanDemolish(msg.player) && Interface.CallHook("OnStructureDemolish", this, msg.player, false) == null)
@@ -568,27 +568,32 @@ public class DecayEntity : BaseCombatEntity
 		}
 	}
 
+	public override void DestroyShared()
+	{
+		if (isServer)
+		{
+			BuildingManager.server.CheckSplit(this);
+		}
+		base.DestroyShared();
+	}
+
 	public override void DoServerDestroy()
 	{
 		base.DoServerDestroy();
 		BuildingManager.server.Remove(this);
 		BuildingManager.server.StopDecayTick(this);
 		EnsureUpkeepCostRemoved();
-		BuildingManager.server.CheckSplit(this);
 		QueueNavmeshRebuild();
 	}
 
 	protected void QueueNavmeshRebuild()
 	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		if (!AI.useUnityNavmesh)
-		{
-			RustNavigation instance = RustNavigation.Instance;
-			OBB val = WorldSpaceBounds();
-			instance.RebuildTilesInBounds(val.ToBounds());
-		}
+		RustNavigation instance = RustNavigation.Instance;
+		OBB val = WorldSpaceBounds();
+		instance.RebuildTilesInBounds(val.ToBounds());
 	}
 
 	public override bool ShouldUseCastNoClipChecks()
@@ -611,22 +616,46 @@ public class DecayEntity : BaseCombatEntity
 		}
 	}
 
+	private bool IsHighWall()
+	{
+		Upkeep upkeep = PrefabAttribute.server.Find<Upkeep>(prefabID);
+		if (upkeep != null)
+		{
+			return upkeep.highWall;
+		}
+		return false;
+	}
+
+	public float GetNearbyBuildingBlockRadius()
+	{
+		if (!IsHighWall())
+		{
+			return 1.5f;
+		}
+		return 16f;
+	}
+
 	public BuildingBlock GetNearbyBuildingBlock()
 	{
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 		float num = float.MaxValue;
 		BuildingBlock buildingBlock = null;
 		Vector3 position = PivotPoint();
 		List<BuildingBlock> list = Pool.Get<List<BuildingBlock>>();
-		Upkeep upkeep = PrefabAttribute.server.Find<Upkeep>(prefabID);
-		bool flag = upkeep != null && upkeep.highWall;
-		Vis.Entities(position, flag ? 16f : 1.5f, list, 136314880, (QueryTriggerInteraction)2);
+		bool flag = IsHighWall();
+		Vis.Entities(position, GetNearbyBuildingBlockRadius(), list, 136314880, (QueryTriggerInteraction)2);
+		HasParentBoat(out var parentBoat);
 		for (int i = 0; i < list.Count; i++)
 		{
 			BuildingBlock buildingBlock2 = list[i];
+			buildingBlock2.HasParentBoat(out var parentBoat2);
+			if ((Object)(object)parentBoat2 != (Object)(object)parentBoat)
+			{
+				continue;
+			}
 			if (flag)
 			{
 				if ((Object)(object)buildingBlock == (Object)null)

@@ -202,6 +202,17 @@ public class ElectricWaterWheel : IOEntity
 		}
 	}
 
+	public override void ResetState()
+	{
+		base.ResetState();
+		waterWheelMountableRef = default;
+		wwm = null;
+		fetchedWaterInfo = false;
+		isInWater = false;
+		topology = 0;
+		_waterAlignmentCached = false;
+	}
+
 	public void GetWaterInfo()
 	{
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)

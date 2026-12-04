@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 
 namespace System;
 
-[_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+[_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 internal struct SequencePosition(object @object, int integer) : IEquatable<SequencePosition>
 {
 	private readonly object _object = @object;
@@ -45,6 +45,6 @@ internal struct SequencePosition(object @object, int integer) : IEquatable<Seque
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	public override int GetHashCode()
 	{
-		return _003Cc139fa64_002Dff40_002D4487_002D9647_002D1f385a5dbff6_003EHashHelpers.Combine(_object?.GetHashCode() ?? 0, _integer);
+		return _003Ce829b266_002D12af_002D4625_002D842b_002Ddab9db3c1cdc_003EHashHelpers.Combine(_object?.GetHashCode() ?? 0, _integer);
 	}
 }

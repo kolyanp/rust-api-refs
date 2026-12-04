@@ -8,6 +8,7 @@ using UnityEngine.Assertions;
 
 public class SleepingBagCamper : SleepingBag
 {
+	[NonSerialized]
 	public EntityRef<BaseVehicleSeat> AssociatedSeat;
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)

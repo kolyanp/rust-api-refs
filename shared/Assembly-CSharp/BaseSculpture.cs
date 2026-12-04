@@ -14,7 +14,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileReceiver, IMarchingCubesTarget, IDisposable
+public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileReceiver, IMarchingCubesTarget, ISculptable, IDisposable
 {
 	private static readonly ListHashSet<BaseSculpture> ServerUpdateProcessQueue = new ListHashSet<BaseSculpture>();
 
@@ -22,8 +22,8 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 
 	private Action resetBlockExcludeLayersAction;
 
-	[SerializeField]
 	[Header("BaseSculpture")]
+	[SerializeField]
 	private MeshFilter targetMesh;
 
 	[SerializeField]
@@ -50,14 +50,18 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 	[SerializeField]
 	public SDFSet SDFSet;
 
+	[Tooltip("For a material that shades by the surface's curvature: the marched meshes carry it in UV3")]
+	[SerializeField]
+	private bool writeCurvature;
+
 	[SerializeField]
 	private TriggerPlayerForce playerPushTrigger;
 
 	[SerializeField]
 	private CapsuleCollider playerPushCollider;
 
-	[SerializeField]
 	[Header("Mesh Painting")]
+	[SerializeField]
 	private GameObjectRef meshPaintDialogueRef;
 
 	[SerializeField]
@@ -117,6 +121,12 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 
 	public Renderer ClientBlockRenderer => clientBlockRenderer;
 
+	SDFSet ISculptable.SDFSet => SDFSet;
+
+	GameObjectRef ISculptable.BasePlate => BasePlate;
+
+	BaseNetworkable ISculptable.SculptEntity => this;
+
 	public Bounds GridBounds
 	{
 		get
@@ -169,6 +179,8 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 	float IMarchingCubesTarget.VertexScale => gridScale;
 
 	bool IMarchingCubesTarget.WantsConvexCollider => UseConvexColliders;
+
+	bool IMarchingCubesTarget.WantsCurvature => writeCurvature;
 
 	int IMarchingCubesTarget.LodMeshCount => generationLodMeshes?.Length ?? 0;
 
@@ -319,8 +331,8 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 		}
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	public void SV_LockSculpture(RPCMessage msg)
 	{
 		if (!msg.player.CanInteract() || !CanUpdateSculpture(msg.player))
@@ -378,7 +390,8 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 	[RPC_Server.MaxDistance(3f)]
 	private void SV_SendSculptureUpdate(RPCMessage msg)
 	{
-		if (msg.read.Length > 2000000 || !CanUpdateSculpture(msg.player) || !msg.read.TemporaryBytesWithSize(out var buffer, out var size))
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		if (!CanUpdateSculpture(msg.player) || !msg.read.TemporaryBytesWithSize(out var buffer, out var size, SculptFormat.MaxEncodedBytes(GridResolution)))
 		{
 			return;
 		}
@@ -534,12 +547,24 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 		Pool.Free<TextTable>(ref val);
 	}
 
+	private static bool TryGetSculptureFilePath(ConsoleSystem.Arg arg, out string path)
+	{
+		string text = arg.GetString(0);
+		if (string.IsNullOrEmpty(text) || text.Contains("..") || text.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+		{
+			arg.ReplyWith("[SCULPTING] Give a file name without any folders");
+			path = null;
+			return false;
+		}
+		path = Path.Combine(SculpturePath, Path.ChangeExtension(text, ".sculpt"));
+		return true;
+	}
+
 	[ServerVar(ServerAdmin = true)]
 	public static void SaveSculpture(ConsoleSystem.Arg arg)
 	{
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		string text = Path.ChangeExtension(Path.Combine(SculpturePath, arg.GetString(0)), ".sculpt");
-		if (!string.IsNullOrEmpty(text))
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		if (TryGetSculptureFilePath(arg, out var path))
 		{
 			if (!Directory.Exists(SculpturePath))
 			{
@@ -548,8 +573,8 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 			BaseSculpture baseSculpture = GamePhysics.TraceRealmEntity(GamePhysics.Realm.Server, ArgEx.Player(arg).eyes.HeadRay(), 0f, float.PositiveInfinity, -5, (QueryTriggerInteraction)0) as BaseSculpture;
 			if (!((Object)(object)baseSculpture == (Object)null))
 			{
-				baseSculpture.SaveToFile(text);
-				arg.ReplyWith("[SCULPTING] Saved to " + text.Replace('\\', '/'));
+				baseSculpture.SaveToFile(path);
+				arg.ReplyWith("[SCULPTING] Saved to " + path.Replace('\\', '/'));
 			}
 		}
 	}
@@ -573,13 +598,12 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 	[ServerVar(ClientAdmin = true)]
 	public static void LoadSculpture(ConsoleSystem.Arg arg)
 	{
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		string path = Path.ChangeExtension(Path.Combine(SculpturePath, arg.GetString(0)), ".sculpt");
-		if (!File.Exists(path))
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		if (!TryGetSculptureFilePath(arg, out var path) || !File.Exists(path))
 		{
 			return;
 		}
@@ -841,6 +865,11 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 		}
 	}
 
+	void ISculptable.ResetToDefault(SDFSet set)
+	{
+		ResetSet(set);
+	}
+
 	Mesh IMarchingCubesTarget.GetLodMesh(int level)
 	{
 		int num = level - 1;
@@ -924,11 +953,6 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 		}
 	}
 
-	public override void Save(SaveInfo info)
-	{
-		base.Save(info);
-	}
-
 	public override void Load(LoadInfo info)
 	{
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
@@ -989,15 +1013,19 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 
 	public static void ResetSet(SDFSet set)
 	{
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		Debug.Assert(set.Chunks.Count == 1);
 		set.ClearChunks();
 		set.ClearAllMods();
-		set.AddAABBMod(float3.op_Implicit(set.Chunks[0].ChunkBoundsSetSpace.center), float3.op_Implicit(set.Chunks[0].ChunkBoundsSetSpace.extents * 2f), isAdditive: true);
+		Bounds chunkBoundsSetSpace = set.Chunks[0].ChunkBoundsSetSpace;
+		set.AddAABBMod(float3.op_Implicit(chunkBoundsSetSpace.center) - 0.5f, float3.op_Implicit(chunkBoundsSetSpace.extents) - 1f, isAdditive: true);
 		set.ScheduleRegenerateAllChunks();
 	}
 

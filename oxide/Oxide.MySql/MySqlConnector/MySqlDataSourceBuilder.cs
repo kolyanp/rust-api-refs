@@ -9,23 +9,23 @@ using MySqlConnector.Logging;
 
 namespace MySqlConnector;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 public sealed class MySqlDataSourceBuilder
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private ILoggerFactory m_loggerFactory;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private string m_name;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 	private Func<X509CertificateCollection, ValueTask> m_clientCertificatesCallback;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private RemoteCertificateValidationCallback m_remoteCertificateValidationCallback;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 0, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 0, 1 })]
 	private Func<MySqlProvidePasswordContext, CancellationToken, ValueTask<string>> m_periodicPasswordProvider;
 
 	private TimeSpan m_periodicPasswordProviderSuccessRefreshInterval;
@@ -34,31 +34,31 @@ public sealed class MySqlDataSourceBuilder
 
 	public MySqlConnectionStringBuilder ConnectionStringBuilder { get; }
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public MySqlDataSourceBuilder(string connectionString = null)
 	{
 		ConnectionStringBuilder = new MySqlConnectionStringBuilder(connectionString ?? "");
 	}
 
-	public MySqlDataSourceBuilder UseLoggerFactory([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ILoggerFactory loggerFactory)
+	public MySqlDataSourceBuilder UseLoggerFactory([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ILoggerFactory loggerFactory)
 	{
 		m_loggerFactory = loggerFactory;
 		return this;
 	}
 
-	public MySqlDataSourceBuilder UseName([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string name)
+	public MySqlDataSourceBuilder UseName([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string name)
 	{
 		m_name = name;
 		return this;
 	}
 
-	public MySqlDataSourceBuilder UseClientCertificatesCallback([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })] Func<X509CertificateCollection, ValueTask> callback)
+	public MySqlDataSourceBuilder UseClientCertificatesCallback([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })] Func<X509CertificateCollection, ValueTask> callback)
 	{
 		m_clientCertificatesCallback = callback;
 		return this;
 	}
 
-	public MySqlDataSourceBuilder UsePeriodicPasswordProvider([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 0, 1 })] Func<MySqlProvidePasswordContext, CancellationToken, ValueTask<string>> passwordProvider, TimeSpan successRefreshInterval, TimeSpan failureRefreshInterval)
+	public MySqlDataSourceBuilder UsePeriodicPasswordProvider([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 0, 1 })] Func<MySqlProvidePasswordContext, CancellationToken, ValueTask<string>> passwordProvider, TimeSpan successRefreshInterval, TimeSpan failureRefreshInterval)
 	{
 		m_periodicPasswordProvider = passwordProvider;
 		m_periodicPasswordProviderSuccessRefreshInterval = successRefreshInterval;

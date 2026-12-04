@@ -68,7 +68,7 @@ public class ConnectionAuth : MonoBehaviour
 			Reject(connection, "Invalid SteamID");
 			return;
 		}
-		if (connection.protocol != 2636)
+		if (connection.protocol != 2637)
 		{
 			if (!DeveloperList.Contains(connection.userid))
 			{
@@ -113,7 +113,7 @@ public class ConnectionAuth : MonoBehaviour
 		yield return ((MonoBehaviour)this).StartCoroutine(Auth_EAC.Run(connection));
 		yield return ((MonoBehaviour)this).StartCoroutine(Auth_CentralizedBans.Run(connection));
 		yield return ((MonoBehaviour)this).StartCoroutine(Auth_Nexus.Run(connection));
-		yield return ((MonoBehaviour)this).StartCoroutine(Auth_PremiumServer.Run(connection));
+		yield return ((MonoBehaviour)this).StartCoroutine(Auth_VerifiedServer.Run(connection));
 		if (connection.rejected || !connection.active)
 		{
 			yield break;

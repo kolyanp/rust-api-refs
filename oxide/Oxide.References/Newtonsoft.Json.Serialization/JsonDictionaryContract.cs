@@ -95,27 +95,27 @@ public class JsonDictionaryContract : JsonContainerContract
 		{
 			keyType = _genericCollectionDefinitionType.GetGenericArguments()[0];
 			valueType = _genericCollectionDefinitionType.GetGenericArguments()[1];
-			if (ReflectionUtils.IsGenericDefinition(base.UnderlyingType, typeof(IDictionary<, >)))
+			if (ReflectionUtils.IsGenericDefinition(UnderlyingType, typeof(IDictionary<, >)))
 			{
-				base.CreatedType = typeof(Dictionary<, >).MakeGenericType(keyType, valueType);
+				CreatedType = typeof(Dictionary<, >).MakeGenericType(keyType, valueType);
 			}
 		}
 		else
 		{
-			ReflectionUtils.GetDictionaryKeyValueTypes(base.UnderlyingType, out keyType, out valueType);
-			if ((object)base.UnderlyingType == typeof(IDictionary))
+			ReflectionUtils.GetDictionaryKeyValueTypes(UnderlyingType, out keyType, out valueType);
+			if ((object)UnderlyingType == typeof(IDictionary))
 			{
-				base.CreatedType = typeof(Dictionary<object, object>);
+				CreatedType = typeof(Dictionary<object, object>);
 			}
 		}
 		if ((object)keyType != null && (object)valueType != null)
 		{
-			_parameterizedConstructor = CollectionUtils.ResolveEnumerableCollectionConstructor(base.CreatedType, typeof(KeyValuePair<, >).MakeGenericType(keyType, valueType), typeof(IDictionary<, >).MakeGenericType(keyType, valueType));
+			_parameterizedConstructor = CollectionUtils.ResolveEnumerableCollectionConstructor(CreatedType, typeof(KeyValuePair<, >).MakeGenericType(keyType, valueType), typeof(IDictionary<, >).MakeGenericType(keyType, valueType));
 		}
-		ShouldCreateWrapper = !typeof(IDictionary).IsAssignableFrom(base.CreatedType);
+		ShouldCreateWrapper = !typeof(IDictionary).IsAssignableFrom(CreatedType);
 		DictionaryKeyType = keyType;
 		DictionaryValueType = valueType;
-		if ((object)DictionaryValueType != null && ReflectionUtils.IsNullableType(DictionaryValueType) && ReflectionUtils.InheritsGenericDefinition(base.CreatedType, typeof(Dictionary<, >), out var _))
+		if ((object)DictionaryValueType != null && ReflectionUtils.IsNullableType(DictionaryValueType) && ReflectionUtils.InheritsGenericDefinition(CreatedType, typeof(Dictionary<, >), out var _))
 		{
 			ShouldCreateWrapper = true;
 		}

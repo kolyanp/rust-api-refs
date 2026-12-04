@@ -14,7 +14,7 @@ internal sealed class GuidHeap : Heap
 	{
 		if (index == 0)
 		{
-			return default(Guid);
+			return default;
 		}
 		byte[] array = new byte[16];
 		index--;

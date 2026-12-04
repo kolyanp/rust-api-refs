@@ -16,6 +16,7 @@ public class NPCShopKeeper : NPCPlayer
 		Wave
 	}
 
+	[NonSerialized]
 	public EntityRef invisibleVendingMachineRef;
 
 	public InvisibleVendingMachine machine;

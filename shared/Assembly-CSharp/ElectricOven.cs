@@ -4,7 +4,7 @@ using ProtoBuf;
 using Rust;
 using UnityEngine;
 
-public class ElectricOven : BaseOven
+public class ElectricOven : BaseOven, IChildIOEntityProvider
 {
 	public struct ElectricOvenPreserveInfo
 	{
@@ -18,6 +18,10 @@ public class ElectricOven : BaseOven
 	public Transform IoEntityAnchor;
 
 	public EntityRef<IOEntity> spawnedIo;
+
+	GameObjectRef IChildIOEntityProvider.ChildIOEntityPrefab => IoEntity;
+
+	Transform IChildIOEntityProvider.ChildIOEntityAnchor => IoEntityAnchor;
 
 	public override string TitleItemShortname => "electric.furnace";
 

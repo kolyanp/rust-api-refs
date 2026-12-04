@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.PostProcessing;
 
 public class WaterOverlay : MonoBehaviour, IClientComponent
 {
@@ -24,8 +23,6 @@ public class WaterOverlay : MonoBehaviour, IClientComponent
 
 		public bool chromaticAberration;
 
-		public bool godRays;
-
 		public static EffectParams Default = new EffectParams
 		{
 			scatterCoefficient = 1f,
@@ -35,8 +32,7 @@ public class WaterOverlay : MonoBehaviour, IClientComponent
 			blurSize = 4f,
 			wiggle = true,
 			wiggleSpeed = 0.7f,
-			chromaticAberration = false,
-			godRays = false
+			chromaticAberration = false
 		};
 
 		public static EffectParams DefaultAdmin = new EffectParams
@@ -48,8 +44,7 @@ public class WaterOverlay : MonoBehaviour, IClientComponent
 			blurSize = 2f,
 			wiggle = false,
 			wiggleSpeed = 0f,
-			chromaticAberration = true,
-			godRays = false
+			chromaticAberration = true
 		};
 
 		public static EffectParams DefaultGoggles = new EffectParams
@@ -61,8 +56,7 @@ public class WaterOverlay : MonoBehaviour, IClientComponent
 			blurSize = 2f,
 			wiggle = true,
 			wiggleSpeed = 2f,
-			chromaticAberration = true,
-			godRays = true
+			chromaticAberration = true
 		};
 
 		public static EffectParams DefaultSubmarine = new EffectParams
@@ -74,8 +68,7 @@ public class WaterOverlay : MonoBehaviour, IClientComponent
 			blurSize = 2f,
 			wiggle = false,
 			wiggleSpeed = 0f,
-			chromaticAberration = false,
-			godRays = false
+			chromaticAberration = false
 		};
 
 		public static EffectParams DefaultUnderwaterLab = new EffectParams
@@ -87,8 +80,7 @@ public class WaterOverlay : MonoBehaviour, IClientComponent
 			blurSize = 2f,
 			wiggle = false,
 			wiggleSpeed = 0f,
-			chromaticAberration = true,
-			godRays = false
+			chromaticAberration = true
 		};
 
 		public static EffectParams DefaultCinematic = new EffectParams
@@ -100,8 +92,7 @@ public class WaterOverlay : MonoBehaviour, IClientComponent
 			blurSize = 2f,
 			wiggle = false,
 			wiggleSpeed = 0f,
-			chromaticAberration = true,
-			godRays = false
+			chromaticAberration = true
 		};
 
 		public static EffectParams DefaultTropicalShore = new EffectParams
@@ -113,18 +104,13 @@ public class WaterOverlay : MonoBehaviour, IClientComponent
 			blurSize = 1f,
 			wiggle = true,
 			wiggleSpeed = 0.7f,
-			chromaticAberration = false,
-			godRays = false
+			chromaticAberration = false
 		};
 	}
-
-	public PostProcessVolume postProcessVolume;
 
 	public Volume postProcessVolume_RRP;
 
 	public Volume postProcessVolume2_RRP;
-
-	public PostProcessVolume blurPostProcessVolume;
 
 	public EffectParams defaultParams = EffectParams.Default;
 

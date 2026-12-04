@@ -5,8 +5,8 @@ using System.Security;
 namespace System.Diagnostics.Metrics;
 
 [SecuritySafeCritical]
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
 internal class Meter : IDisposable
 {
 	private static readonly List<Meter> s_allMeters = new List<Meter>();
@@ -15,23 +15,23 @@ internal class Meter : IDisposable
 
 	internal bool Disposed { get; private set; }
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)]
 	public string Name
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 		get;
 	}
 
 	public string Version { get; }
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 	public Meter(string name)
 		: this(name, null)
 	{
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	public Meter(string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string version)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	public Meter(string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string version)
 	{
 		Name = name ?? throw new ArgumentNullException("name");
 		Version = version;
@@ -42,74 +42,74 @@ internal class Meter : IDisposable
 		GC.KeepAlive(MetricsEventSource.Log);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public Counter<T> CreateCounter<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public Counter<T> CreateCounter<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, string unit = null, string description = null) where T : struct
 	{
 		return new Counter<T>(this, name, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public Histogram<T> CreateHistogram<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public Histogram<T> CreateHistogram<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, string unit = null, string description = null) where T : struct
 	{
 		return new Histogram<T>(this, name, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public UpDownCounter<T> CreateUpDownCounter<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public UpDownCounter<T> CreateUpDownCounter<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, string unit = null, string description = null) where T : struct
 	{
 		return new UpDownCounter<T>(this, name, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableUpDownCounter<T> CreateObservableUpDownCounter<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })] Func<T> observeValue, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableUpDownCounter<T> CreateObservableUpDownCounter<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })] Func<T> observeValue, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableUpDownCounter<T>(this, name, observeValue, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableUpDownCounter<T> CreateObservableUpDownCounter<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 0 })] Func<Measurement<T>> observeValue, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableUpDownCounter<T> CreateObservableUpDownCounter<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 0 })] Func<Measurement<T>> observeValue, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableUpDownCounter<T>(this, name, observeValue, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableUpDownCounter<T> CreateObservableUpDownCounter<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 1, 0, 0 })] Func<IEnumerable<Measurement<T>>> observeValues, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableUpDownCounter<T> CreateObservableUpDownCounter<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 1, 0, 0 })] Func<IEnumerable<Measurement<T>>> observeValues, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableUpDownCounter<T>(this, name, observeValues, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableCounter<T> CreateObservableCounter<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })] Func<T> observeValue, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableCounter<T> CreateObservableCounter<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })] Func<T> observeValue, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableCounter<T>(this, name, observeValue, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableCounter<T> CreateObservableCounter<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 0 })] Func<Measurement<T>> observeValue, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableCounter<T> CreateObservableCounter<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 0 })] Func<Measurement<T>> observeValue, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableCounter<T>(this, name, observeValue, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableCounter<T> CreateObservableCounter<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 1, 0, 0 })] Func<IEnumerable<Measurement<T>>> observeValues, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableCounter<T> CreateObservableCounter<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 1, 0, 0 })] Func<IEnumerable<Measurement<T>>> observeValues, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableCounter<T>(this, name, observeValues, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableGauge<T> CreateObservableGauge<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })] Func<T> observeValue, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableGauge<T> CreateObservableGauge<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })] Func<T> observeValue, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableGauge<T>(this, name, observeValue, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableGauge<T> CreateObservableGauge<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 0 })] Func<Measurement<T>> observeValue, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableGauge<T> CreateObservableGauge<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 0 })] Func<Measurement<T>> observeValue, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableGauge<T>(this, name, observeValue, unit, description);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0 })]
-	public ObservableGauge<T> CreateObservableGauge<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)] T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 1, 0, 0 })] Func<IEnumerable<Measurement<T>>> observeValues, string unit = null, string description = null) where T : struct
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0 })]
+	public ObservableGauge<T> CreateObservableGauge<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)] T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 1, 0, 0 })] Func<IEnumerable<Measurement<T>>> observeValues, string unit = null, string description = null) where T : struct
 	{
 		return new ObservableGauge<T>(this, name, observeValues, unit, description);
 	}

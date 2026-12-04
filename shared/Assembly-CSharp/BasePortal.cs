@@ -20,6 +20,7 @@ public class BasePortal : BaseCombatEntity
 
 	public BasePortal targetPortal;
 
+	[NonSerialized]
 	public NetworkableId targetID;
 
 	public Transform localEntryExitPos;
@@ -246,9 +247,9 @@ public class BasePortal : BaseCombatEntity
 		}
 	}
 
-	[RPC_Server.CallsPerSecond(1uL)]
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(1uL)]
 	public void RPC_UsePortal(RPCMessage msg)
 	{
 		if (IsActive())

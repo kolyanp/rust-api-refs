@@ -168,8 +168,8 @@ public static class RaidWindow
 		List<EntityLink> entityLinks = victim.GetEntityLinks();
 		for (int i = 0; i < entityLinks.Count; i++)
 		{
-			List<EntityLink> connections = entityLinks[i].connections;
-			for (int j = 0; j < connections.Count; j++)
+			ReadOnlySpan<EntityLink> connections = entityLinks[i].connections;
+			for (int j = 0; j < connections.Length; j++)
 			{
 				if (connections[j].owner is BuildingBlock)
 				{

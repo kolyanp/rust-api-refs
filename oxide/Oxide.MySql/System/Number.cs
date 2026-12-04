@@ -116,7 +116,7 @@ internal static class Number
 
 	public unsafe static bool NumberBufferToDecimal(ref NumberBuffer number, ref decimal value)
 	{
-		MutableDecimal source = default(MutableDecimal);
+		MutableDecimal source = default;
 		byte* ptr = number.UnsafeDigits;
 		int num = number.Scale;
 		if (*ptr == 0)
@@ -222,9 +222,7 @@ internal static class Number
 
 	private static uint DigitsToInt(ReadOnlySpan<byte> digits, int count)
 	{
-		uint value;
-		int bytesConsumed;
-		bool flag = Utf8Parser.TryParse(digits.Slice(0, count), out value, out bytesConsumed, 'D');
+		bool flag = Utf8Parser.TryParse(digits.Slice(0, count), out uint value, out int _, 'D');
 		return value;
 	}
 
@@ -346,7 +344,21 @@ internal static class Number
 			num3 = num10;
 		}
 		pexp += 1022;
-		num3 = ((pexp <= 0) ? ((pexp == -52 && num3 >= 9223372036854775896uL) ? 1 : ((pexp > -52) ? (num3 >> -pexp + 11 + 1) : 0)) : ((pexp < 2047) ? ((ulong)((long)pexp << 52) + ((num3 >> 11) & 0xFFFFFFFFFFFFFL)) : 9218868437227405312uL));
+		if (pexp <= 0)
+		{
+			if (pexp == -52 && num3 >= 9223372036854775896uL)
+			{
+				num3 = 1uL;
+			}
+			else
+			{
+				num3 = ((pexp > -52) ? (num3 >> -pexp + 11 + 1) : 0);
+			}
+		}
+		else
+		{
+			num3 = ((pexp < 2047) ? ((ulong)((long)pexp << 52) + ((num3 >> 11) & 0xFFFFFFFFFFFFFL)) : 9218868437227405312uL);
+		}
 		if (number.IsNegative)
 		{
 			num3 |= 0x8000000000000000uL;

@@ -186,25 +186,23 @@ internal sealed class EnumSerializer : IProtoSerializer
 		ctx.EmitBasicRead("ReadInt32", ctx.MapType(typeof(int)));
 		ctx.StoreValue(local2);
 		CodeLabel codeLabel = ctx.DefineLabel();
-		BasicList.NodeEnumerator enumerator = BasicList.GetContiguousGroups(array, array2).GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (BasicList.Group contiguousGroup in BasicList.GetContiguousGroups(array, array2))
 		{
-			BasicList.Group obj = (BasicList.Group)enumerator.Current;
 			CodeLabel label = ctx.DefineLabel();
-			int count = obj.Items.Count;
+			int count = contiguousGroup.Items.Count;
 			if (count == 1)
 			{
 				ctx.LoadValue(local2);
-				ctx.LoadValue(obj.First);
+				ctx.LoadValue(contiguousGroup.First);
 				CodeLabel codeLabel2 = ctx.DefineLabel();
 				ctx.BranchIfEqual(codeLabel2, @short: true);
 				ctx.Branch(label, @short: false);
-				WriteEnumValue(ctx, typeCode, codeLabel2, codeLabel, obj.Items[0], local);
+				WriteEnumValue(ctx, typeCode, codeLabel2, codeLabel, contiguousGroup.Items[0], local);
 			}
 			else
 			{
 				ctx.LoadValue(local2);
-				ctx.LoadValue(obj.First);
+				ctx.LoadValue(contiguousGroup.First);
 				ctx.Subtract();
 				CodeLabel[] array3 = new CodeLabel[count];
 				for (int j = 0; j < count; j++)
@@ -216,7 +214,7 @@ internal sealed class EnumSerializer : IProtoSerializer
 				ctx.Branch(label, @short: false);
 				for (int k = 0; k < count; k++)
 				{
-					WriteEnumValue(ctx, typeCode, array3[k], codeLabel, obj.Items[k], local);
+					WriteEnumValue(ctx, typeCode, array3[k], codeLabel, contiguousGroup.Items[k], local);
 				}
 			}
 			ctx.MarkLabel(label);

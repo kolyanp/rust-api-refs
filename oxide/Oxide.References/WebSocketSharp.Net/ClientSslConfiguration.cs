@@ -26,11 +26,11 @@ public class ClientSslConfiguration : SslConfiguration
 	{
 		get
 		{
-			return base.CertificateSelectionCallback;
+			return CertificateSelectionCallback;
 		}
 		set
 		{
-			base.CertificateSelectionCallback = value;
+			CertificateSelectionCallback = value;
 		}
 	}
 
@@ -38,11 +38,11 @@ public class ClientSslConfiguration : SslConfiguration
 	{
 		get
 		{
-			return base.CertificateValidationCallback;
+			return CertificateValidationCallback;
 		}
 		set
 		{
-			base.CertificateValidationCallback = value;
+			CertificateValidationCallback = value;
 		}
 	}
 

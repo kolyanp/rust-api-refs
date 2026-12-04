@@ -4,6 +4,7 @@ using ConVar;
 using Facepunch.Extend;
 using Facepunch.Math;
 using Network;
+using Newtonsoft.Json.Linq;
 using Oxide.Core;
 using ProtoBuf;
 using UnityEngine;
@@ -30,13 +31,8 @@ public static class Auth_CentralizedBans
 		int num = default;
 		UnityWebRequest ownerRequest = default;
 		UnityWebRequest userRequest = default;
-		while (true)
+		while (Interface.CallHook("OnCentralizedBanCheck", connection) == null)
 		{
-			object obj = Interface.CallHook("OnCentralizedBanCheck", connection);
-			if (obj != null)
-			{
-				break;
-			}
 			string text2;
 			switch (num)
 			{
@@ -67,23 +63,27 @@ public static class Auth_CentralizedBans
 				}
 				goto IL_0186;
 			case 1:
-				if (CheckIfPlayerBanned(connection.ownerid, connection, ownerRequest))
+			{
+				if (CheckIfPlayerBanned(connection.ownerid, connection, ownerRequest, out var _))
 				{
 					connection.authStatusCentralizedBans = "banned_account_owner";
 					yield break;
 				}
 				ownerRequest = null;
 				goto IL_0186;
+			}
 			case 2:
 				{
-					if (CheckIfPlayerBanned(connection.userid, connection, userRequest))
+					if (CheckIfPlayerBanned(connection.userid, connection, userRequest, out var isPremium))
 					{
 						connection.authStatusCentralizedBans = "banned_account_player";
+						yield break;
 					}
-					else
+					if (isPremium)
 					{
-						connection.authStatusCentralizedBans = "ok";
+						connection.skipQueue = true;
 					}
+					connection.authStatusCentralizedBans = "ok";
 					yield break;
 				}
 				IL_0186:
@@ -96,8 +96,9 @@ public static class Auth_CentralizedBans
 		}
 	}
 
-	private static bool CheckIfPlayerBanned(ulong steamId, Connection connection, UnityWebRequest request)
+	private static bool CheckIfPlayerBanned(ulong steamId, Connection connection, UnityWebRequest request, out bool isPremium)
 	{
+		isPremium = false;
 		if (request.isNetworkError)
 		{
 			Debug.LogError((object)("Failed to check centralized bans due to a network error (" + request.error + ")"));
@@ -110,12 +111,7 @@ public static class Auth_CentralizedBans
 		}
 		if (request.responseCode == 404)
 		{
-			PlayerState val = SingletonComponent<ServerMgr>.Instance.playerStateManager.Get(steamId);
-			if (val.chatMuted || val.chatMuteExpiryTimestamp != 0.0)
-			{
-				val.chatMuted = false;
-				val.chatMuteExpiryTimestamp = 0.0;
-			}
+			ClearMute(steamId);
 			return false;
 		}
 		if (request.isHttpError)
@@ -134,7 +130,20 @@ public static class Auth_CentralizedBans
 			payloadData.reason = null;
 			payloadData.expiryDate = 0L;
 			payloadData.isMute = false;
-			JsonUtility.FromJsonOverwrite(request.downloadHandler.text, (object)payloadData);
+			JObject val = JObject.Parse(request.downloadHandler.text);
+			JObject val2 = val;
+			if (val.ContainsKey("isPremium"))
+			{
+				isPremium = ((JToken)val).Value<bool>((object)"isPremium");
+				JToken val3 = val["ban"];
+				val2 = (JObject)(object)((val3 is JObject) ? val3 : null);
+				if (val2 == null)
+				{
+					ClearMute(steamId);
+					return false;
+				}
+			}
+			JsonUtility.FromJsonOverwrite(((object)val2).ToString(), (object)payloadData);
 			if (payloadData.expiryDate > 0 && Epoch.Current >= payloadData.expiryDate)
 			{
 				return false;
@@ -153,15 +162,15 @@ public static class Auth_CentralizedBans
 			string text2 = ((payloadData.expiryDate > 0) ? (" for " + NumberExtensions.FormatSecondsLong(payloadData.expiryDate - Epoch.Current)) : "");
 			if (payloadData.isMute)
 			{
-				PlayerState val2 = SingletonComponent<ServerMgr>.Instance.playerStateManager.Get(steamId);
-				val2.chatMuted = true;
+				PlayerState val4 = SingletonComponent<ServerMgr>.Instance.playerStateManager.Get(steamId);
+				val4.chatMuted = true;
 				if (payloadData.expiryDate > 0)
 				{
-					val2.chatMuteExpiryTimestamp = payloadData.expiryDate;
+					val4.chatMuteExpiryTimestamp = payloadData.expiryDate;
 				}
 				else
 				{
-					val2.chatMuteExpiryTimestamp = 0.0;
+					val4.chatMuteExpiryTimestamp = 0.0;
 				}
 				return false;
 			}
@@ -183,6 +192,16 @@ public static class Auth_CentralizedBans
 		{
 			ConnectionAuth.Reject(connection, reason);
 			PlatformService.Instance.EndPlayerSession(connection.userid);
+		}
+	}
+
+	private static void ClearMute(ulong steamId)
+	{
+		PlayerState val = SingletonComponent<ServerMgr>.Instance.playerStateManager.Get(steamId);
+		if (val.chatMuted || val.chatMuteExpiryTimestamp != 0.0)
+		{
+			val.chatMuted = false;
+			val.chatMuteExpiryTimestamp = 0.0;
 		}
 	}
 }

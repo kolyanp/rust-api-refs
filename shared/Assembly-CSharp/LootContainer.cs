@@ -7,9 +7,8 @@ using ProtoBuf;
 using Rust;
 using Rust.Safety;
 using UnityEngine;
-using UnityEngine.AI;
 
-public class LootContainer : StorageContainer, ILootContainer
+public class LootContainer : StorageContainer, ILootContainer, IFoodSpoilPause
 {
 	public enum spawnType
 	{
@@ -59,6 +58,9 @@ public class LootContainer : StorageContainer, ILootContainer
 	[Tooltip("Dropped items spawn exactly at the drop position with no upward offset, scatter or velocity")]
 	public bool dropAtExactPosition;
 
+	[Tooltip("Food inside doesn't spoil until the container is first opened, or until it's dropped if it can't be opened")]
+	public bool pauseFoodSpoilingUntilOpened;
+
 	public int scrapAmount;
 
 	public string deathStat = "";
@@ -83,6 +85,8 @@ public class LootContainer : StorageContainer, ILootContainer
 
 	private bool isRestoringFromSave;
 
+	private bool foodSpoilingStarted;
+
 	private Action _actionSpawnLoot;
 
 	public bool shouldRefreshContents
@@ -101,6 +105,18 @@ public class LootContainer : StorageContainer, ILootContainer
 
 	public override bool ScatterDroppedItems => !dropAtExactPosition;
 
+	private bool foodSpoilingPaused
+	{
+		get
+		{
+			if (pauseFoodSpoilingUntilOpened)
+			{
+				return !foodSpoilingStarted;
+			}
+			return false;
+		}
+	}
+
 	public override void ResetState()
 	{
 		FirstLooterId = 0uL;
@@ -108,6 +124,7 @@ public class LootContainer : StorageContainer, ILootContainer
 		currentLootCountdownLength = 0f;
 		isLootCountdownRunning = false;
 		isRestoringFromSave = false;
+		foodSpoilingStarted = false;
 		base.ResetState();
 	}
 
@@ -162,15 +179,8 @@ public class LootContainer : StorageContainer, ILootContainer
 		{
 			inventory.SetFlag(ItemContainer.Flag.NoItemInput, b: true);
 		}
-		using (FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate))
-		{
-			flagsUpdateScope.Set(Flags.Reserved6, PlayerInventory.IsBirthday());
-		}
-		NavMeshObstacle val = default;
-		if (Debugging.disableLootNavObstaclesInDeepSea && DeepSeaManager.IsInsideDeepSea((BaseNetworkable)this) && ((Component)this).TryGetComponent<NavMeshObstacle>(ref val))
-		{
-			val.carving = false;
-		}
+		using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
+		flagsUpdateScope.Set(Flags.Reserved6, PlayerInventory.IsBirthday());
 	}
 
 	public override void OnItemAddedOrRemoved(Item item, bool added, BasePlayer sourcePlayer)
@@ -185,12 +195,16 @@ public class LootContainer : StorageContainer, ILootContainer
 	public override void Save(SaveInfo info)
 	{
 		base.Save(info);
-		if (info.forDisk && isLootCountdownRunning)
+		if (info.forDisk && (isLootCountdownRunning || foodSpoilingStarted))
 		{
-			float num = info.cachedTime.Time - timeAtLootCountdownStarted;
-			float countdownTimeRemaining = currentLootCountdownLength - num;
 			info.msg.lootContainer = Pool.Get<LootContainer>();
-			info.msg.lootContainer.countdownTimeRemaining = countdownTimeRemaining;
+			info.msg.lootContainer.openedSinceFullSpawn = foodSpoilingStarted;
+			if (isLootCountdownRunning)
+			{
+				float num = info.cachedTime.Time - timeAtLootCountdownStarted;
+				float countdownTimeRemaining = currentLootCountdownLength - num;
+				info.msg.lootContainer.countdownTimeRemaining = countdownTimeRemaining;
+			}
 		}
 	}
 
@@ -301,6 +315,7 @@ public class LootContainer : StorageContainer, ILootContainer
 		GenerateScrap();
 		HasBeenLooted = false;
 		FirstLooterId = 0uL;
+		foodSpoilingStarted = false;
 	}
 
 	public void GenerateScrap()
@@ -368,6 +383,32 @@ public class LootContainer : StorageContainer, ILootContainer
 		}
 	}
 
+	public bool IsFoodSpoilingPaused(Item item)
+	{
+		return foodSpoilingPaused;
+	}
+
+	private void StartFoodSpoiling()
+	{
+		if (!foodSpoilingPaused)
+		{
+			return;
+		}
+		foodSpoilingStarted = true;
+		if (inventory == null)
+		{
+			return;
+		}
+		foreach (Item item in inventory.itemList)
+		{
+			if (!((Object)(object)((Component)item.info).GetComponent<ItemModFoodSpoiling>() == (Object)null))
+			{
+				ItemModFoodSpoiling.foodSpoilItems.ResetElapsed(item);
+				ItemModFoodSpoiling.FoodSpoilingWorkQueue.RefreshRefrigeration(item, out var _);
+			}
+		}
+	}
+
 	public override bool OnStartBeingLooted(BasePlayer player)
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
@@ -394,7 +435,12 @@ public class LootContainer : StorageContainer, ILootContainer
 				player?.stats.Add(name, 1);
 			}
 		}
-		return base.OnStartBeingLooted(player);
+		if (!base.OnStartBeingLooted(player))
+		{
+			return false;
+		}
+		StartFoodSpoiling();
+		return true;
 	}
 
 	public override void PlayerStoppedLooting(BasePlayer player)
@@ -444,7 +490,12 @@ public class LootContainer : StorageContainer, ILootContainer
 	public override void Load(LoadInfo info)
 	{
 		base.Load(info);
-		if (info.fromDisk && shouldRefreshContents)
+		if (!info.fromDisk)
+		{
+			return;
+		}
+		foodSpoilingStarted = info.msg.lootContainer != null && info.msg.lootContainer.openedSinceFullSpawn;
+		if (shouldRefreshContents)
 		{
 			if (info.msg.lootContainer != null)
 			{

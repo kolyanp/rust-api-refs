@@ -10,10 +10,10 @@ namespace MySqlConnector.Protocol.Serialization;
 
 internal sealed class ByteBufferWriter : IBufferWriter<byte>
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private Encoder m_encoder;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	private byte[] m_buffer;
 
 	private Memory<byte> m_output;
@@ -134,19 +134,19 @@ internal sealed class ByteBufferWriter : IBufferWriter<byte>
 		m_output = output.Slice(length, output.Length - length);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public void Write(string value)
 	{
-		Write(MemoryExtensions.AsSpan(value));
+		Write((ReadOnlySpan<char>)value);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public void WriteAscii(string value)
 	{
-		WriteAscii(MemoryExtensions.AsSpan(value));
+		WriteAscii((ReadOnlySpan<char>)value);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public void Write(string value, int offset, int length)
 	{
 		Write(MemoryExtensions.AsSpan(value, offset, length));
@@ -197,7 +197,7 @@ internal sealed class ByteBufferWriter : IBufferWriter<byte>
 			{
 				Reallocate();
 			}
-			m_encoder.Convert(MemoryExtensions.AsSpan(""), m_output.Span, flush: true, out num, out var bytesUsed2, out var _);
+			m_encoder.Convert("", m_output.Span, flush: true, out num, out var bytesUsed2, out var _);
 			ref Memory<byte> output = ref m_output;
 			num = bytesUsed2;
 			m_output = output.Slice(num, output.Length - num);
@@ -215,7 +215,7 @@ internal sealed class ByteBufferWriter : IBufferWriter<byte>
 		m_output = output.Slice(bytes, output.Length - bytes);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public void WriteLengthEncodedString(StringBuilder stringBuilder)
 	{
 		this.WriteLengthEncodedString(stringBuilder.ToString());

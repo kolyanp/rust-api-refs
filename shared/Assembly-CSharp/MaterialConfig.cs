@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(menuName = "Rust/Material Config")]
 public class MaterialConfig : ScriptableObject
@@ -13,6 +12,7 @@ public class MaterialConfig : ScriptableObject
 		public Enum Biome;
 	}
 
+	[Serializable]
 	public class ShaderParameters<T>
 	{
 		public string Name;
@@ -25,10 +25,8 @@ public class MaterialConfig : ScriptableObject
 
 		public T Arctic;
 
-		[FormerlySerializedAs("Temperate")]
 		public T Jungle;
 
-		[FormerlySerializedAs("Temperate")]
 		public T DeepSea;
 
 		private T[] climates;

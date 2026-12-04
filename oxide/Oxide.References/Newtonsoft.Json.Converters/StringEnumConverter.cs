@@ -77,6 +77,6 @@ public class StringEnumConverter : JsonConverter
 
 	public override bool CanConvert(Type objectType)
 	{
-		return (ReflectionUtils.IsNullableType(objectType) ? Nullable.GetUnderlyingType(objectType) : objectType).IsEnum();
+		return TypeExtensions.IsEnum(ReflectionUtils.IsNullableType(objectType) ? Nullable.GetUnderlyingType(objectType) : objectType);
 	}
 }

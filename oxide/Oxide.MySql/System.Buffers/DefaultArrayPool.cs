@@ -53,10 +53,10 @@ internal sealed class DefaultArrayPool<T> : ArrayPool<T>
 			if (flag)
 			{
 				array = new T[_bufferLength];
-				System.Buffers.ArrayPoolEventSource log = System.Buffers.ArrayPoolEventSource.Log;
+				ArrayPoolEventSource log = ArrayPoolEventSource.Log;
 				if (log.IsEnabled())
 				{
-					log.BufferAllocated(array.GetHashCode(), _bufferLength, _poolId, Id, System.Buffers.ArrayPoolEventSource.BufferAllocatedReason.Pooled);
+					log.BufferAllocated(array.GetHashCode(), _bufferLength, _poolId, Id, ArrayPoolEventSource.BufferAllocatedReason.Pooled);
 				}
 			}
 			return array;
@@ -66,7 +66,7 @@ internal sealed class DefaultArrayPool<T> : ArrayPool<T>
 		{
 			if (array.Length != _bufferLength)
 			{
-				throw new ArgumentException(_003C32c71712_002Dba18_002D4036_002Dac49_002Dfe5f579bce0d_003ESR.ArgumentException_BufferNotFromPool, "array");
+				throw new ArgumentException(_003C62ae3104_002D8076_002D49d8_002Da2f6_002Db31269481c5e_003ESR.ArgumentException_BufferNotFromPool, "array");
 			}
 			bool lockTaken = false;
 			try
@@ -121,11 +121,11 @@ internal sealed class DefaultArrayPool<T> : ArrayPool<T>
 			maxArrayLength = 16;
 		}
 		int id = Id;
-		int num = System.Buffers.Utilities.SelectBucketIndex(maxArrayLength);
+		int num = Utilities.SelectBucketIndex(maxArrayLength);
 		Bucket[] array = new Bucket[num + 1];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new Bucket(System.Buffers.Utilities.GetMaxSizeForBucket(i), maxArraysPerBucket, id);
+			array[i] = new Bucket(Utilities.GetMaxSizeForBucket(i), maxArraysPerBucket, id);
 		}
 		_buckets = array;
 	}
@@ -140,9 +140,9 @@ internal sealed class DefaultArrayPool<T> : ArrayPool<T>
 		{
 			return s_emptyArray ?? (s_emptyArray = new T[0]);
 		}
-		System.Buffers.ArrayPoolEventSource log = System.Buffers.ArrayPoolEventSource.Log;
+		ArrayPoolEventSource log = ArrayPoolEventSource.Log;
 		T[] array = null;
-		int num = System.Buffers.Utilities.SelectBucketIndex(minimumLength);
+		int num = Utilities.SelectBucketIndex(minimumLength);
 		if (num < _buckets.Length)
 		{
 			int num2 = num;
@@ -170,7 +170,7 @@ internal sealed class DefaultArrayPool<T> : ArrayPool<T>
 			int hashCode = array.GetHashCode();
 			int bucketId = -1;
 			log.BufferRented(hashCode, array.Length, Id, bucketId);
-			log.BufferAllocated(hashCode, array.Length, Id, bucketId, (num >= _buckets.Length) ? System.Buffers.ArrayPoolEventSource.BufferAllocatedReason.OverMaximumSize : System.Buffers.ArrayPoolEventSource.BufferAllocatedReason.PoolExhausted);
+			log.BufferAllocated(hashCode, array.Length, Id, bucketId, (num >= _buckets.Length) ? ArrayPoolEventSource.BufferAllocatedReason.OverMaximumSize : ArrayPoolEventSource.BufferAllocatedReason.PoolExhausted);
 		}
 		return array;
 	}
@@ -185,7 +185,7 @@ internal sealed class DefaultArrayPool<T> : ArrayPool<T>
 		{
 			return;
 		}
-		int num = System.Buffers.Utilities.SelectBucketIndex(array.Length);
+		int num = Utilities.SelectBucketIndex(array.Length);
 		if (num < _buckets.Length)
 		{
 			if (clearArray)
@@ -194,7 +194,7 @@ internal sealed class DefaultArrayPool<T> : ArrayPool<T>
 			}
 			_buckets[num].Return(array);
 		}
-		System.Buffers.ArrayPoolEventSource log = System.Buffers.ArrayPoolEventSource.Log;
+		ArrayPoolEventSource log = ArrayPoolEventSource.Log;
 		if (log.IsEnabled())
 		{
 			log.BufferReturned(array.GetHashCode(), array.Length, Id);

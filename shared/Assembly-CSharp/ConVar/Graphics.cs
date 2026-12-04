@@ -24,6 +24,54 @@ public class Graphics : ConsoleSystem
 	[ClientVar(Saved = true, Help = "(Generated) When enabled, renders screen-space contact shadows to add fine-detail shadows at object contact points not covered by shadow maps")]
 	public static bool contactshadows = false;
 
+	[ClientVar(Saved = true, Help = "When enabled, rain wets surfaces, falling drops pick up nearby lights and sheltered spots are traced around the camera. Costs CPU and GPU")]
+	public static bool advancedweather = true;
+
+	[ClientVar(Help = "Scales how strongly rain wetness shows: 0 hides it, higher values exaggerate it")]
+	public static float rainwetness_strength = 3f;
+
+	[ClientVar(Help = "Size of rain streaks running down walls: 1 is the authored size, lower is finer")]
+	public static float rainwetness_wall_scale = 0.25f;
+
+	[ClientVar(Help = "Size of rain ripples on floors and other flat surfaces: 1 is the authored size, lower is finer")]
+	public static float rainwetness_floor_scale = 0.4f;
+
+	[ClientVar(Help = "Size of terrain rain wetness patches in metres", DeveloperOnly = true)]
+	public static float rainwetness_terrain_noise_scale = 5f;
+
+	[ClientVar(Help = "Contrast of terrain rain wetness patches from 0 to 1, with 0 disabling the noise", DeveloperOnly = true)]
+	public static float rainwetness_terrain_noise_strength = 0.4f;
+
+	[ClientVar(Help = "Size of rain drops on held items and hands: 1 is the authored size, lower is finer")]
+	public static float rainwetness_viewmodel_scale = 0.8f;
+
+	[ClientVar(Help = "Size of rain drops on player models: 1 is the authored size, lower is finer")]
+	public static float rainwetness_playermodel_scale = 1f;
+
+	[ClientVar(Help = "How strongly rain drops on player models focus and shadow the light reaching the skin under them: 0 turns it off")]
+	public static float rainwetness_caustics = 1.3f;
+
+	[ClientVar(Help = "Brightness of light scattered by falling rain drops: 0 leaves only ambient light on them")]
+	public static float rainlight_strength = 2f;
+
+	[ClientVar(Help = "How strongly rain drops scatter light towards the camera: 0 scatters evenly, close to 1 only glows when backlit")]
+	public static float rainlight_scatter = 0.6f;
+
+	[ClientVar(Help = "Extra brightness from point and spot lights on rain drops, on top of rainlight_strength, so lamps stand out over moonlight")]
+	public static float rainlight_local = 4f;
+
+	[ClientVar(Help = "Brightness of distance flares glinting through falling rain: 0 turns it off")]
+	public static float rainlight_flare = 0.0003f;
+
+	[ClientVar(Help = "How tight the glint around distance flares in the rain is: towards 1 only drops right in front of a flare light up")]
+	public static float rainlight_flare_scatter = 0.7f;
+
+	[ClientVar(Help = "Rays per frame spent mapping which surfaces around the camera are sheltered from rain")]
+	public static int rainshadow_rays = 1024;
+
+	[ClientVar(Help = "Draws the rain shadow heights around the camera, red where they cover the camera")]
+	public static bool rainshadow_debug = false;
+
 	[ClientVar(Saved = true, Help = "(Generated) Maximum camera draw distance in metres; objects beyond this distance are culled; lower values improve GPU performance at the cost of view distance")]
 	public static float drawdistance = 2500f;
 
@@ -63,6 +111,9 @@ public class Graphics : ConsoleSystem
 
 	[ClientVar(Saved = true, ClientAdmin = true, Help = "(Generated) Admin/cinematic: barrel distortion amount applied to the depth-of-field effect")]
 	public static float dof_barrel = 0f;
+
+	[ClientVar(Saved = true, ClientAdmin = true, Help = "Admin/cinematic: swirly bokeh amount from 0 to 2; out of focus highlights stretch into rings around a sharp screen centre")]
+	public static float dof_swirl = 0f;
 
 	[ClientVar(Saved = true, ClientAdmin = true, Help = "(Generated) Admin/cinematic: when enabled, draws a debug overlay showing the depth buffer and circle of confusion for DoF tuning")]
 	public static bool dof_debug = false;

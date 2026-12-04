@@ -89,7 +89,7 @@ public class VehicleEngineController<TOwner> where TOwner : BaseMountable, IEngi
 		{
 			owner.OnEngineStartFailed();
 		}
-		else if (Interface.CallHook("OnEngineStart", ((VehicleEngineController<>)(object)this).owner, player) == null)
+		else if (Interface.CallHook("OnEngineStart", owner, player) == null)
 		{
 			using (BaseEntity.FlagsUpdateScope flagsUpdateScope = owner.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate))
 			{
@@ -97,7 +97,7 @@ public class VehicleEngineController<TOwner> where TOwner : BaseMountable, IEngi
 				flagsUpdateScope.Set(BaseEntity.Flags.On, b: false);
 			}
 			owner.Invoke(FinishStartingEngine, engineStartupTime);
-			Interface.CallHook("OnEngineStarted", ((VehicleEngineController<>)(object)this).owner, player);
+			Interface.CallHook("OnEngineStarted", owner, player);
 		}
 	}
 
@@ -110,13 +110,13 @@ public class VehicleEngineController<TOwner> where TOwner : BaseMountable, IEngi
 				flagsUpdateScope.Set(BaseEntity.Flags.On, b: true);
 				flagsUpdateScope.Set(engineStartingFlag, b: false);
 			}
-			Interface.CallHook("OnEngineStartFinished", ((VehicleEngineController<>)(object)this).owner);
+			Interface.CallHook("OnEngineStartFinished", owner);
 		}
 	}
 
 	public void StopEngine()
 	{
-		if (isServer && !IsOff && Interface.CallHook("OnEngineStop", ((VehicleEngineController<>)(object)this).owner) == null)
+		if (isServer && !IsOff && Interface.CallHook("OnEngineStop", owner) == null)
 		{
 			CancelEngineStart();
 			using (BaseEntity.FlagsUpdateScope flagsUpdateScope = owner.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate))
@@ -124,7 +124,7 @@ public class VehicleEngineController<TOwner> where TOwner : BaseMountable, IEngi
 				flagsUpdateScope.Set(BaseEntity.Flags.On, b: false);
 				flagsUpdateScope.Set(engineStartingFlag, b: false);
 			}
-			Interface.CallHook("OnEngineStopped", ((VehicleEngineController<>)(object)this).owner);
+			Interface.CallHook("OnEngineStopped", owner);
 		}
 	}
 

@@ -435,6 +435,12 @@ public class WorldSetup : SingletonComponent<WorldSetup>
 			Debug.Log((object)"Skipping ocean patrol paths, baseboat.generate_paths == false");
 		}
 		oceanTimer.End();
+		if (Object.op_Implicit((Object)(object)SingletonComponent<SpawnHandler>.Instance))
+		{
+			Timing timing2 = Timing.Start("Spawn Gap Exemptions");
+			SingletonComponent<SpawnHandler>.Instance.CacheGapExemptTopology();
+			timing2.End();
+		}
 		Timing finalizeTimer = Timing.Start("Finalizing World");
 		UI_LoadingScreen.Update("FINALIZING WORLD");
 		yield return CoroutineEx.waitForEndOfFrame;
@@ -507,8 +513,8 @@ public class WorldSetup : SingletonComponent<WorldSetup>
 		yield return CoroutineEx.waitForEndOfFrame;
 		yield return CoroutineEx.waitForEndOfFrame;
 		string mapFilename = World.MapFolderName + "/" + World.MapFileName;
-		string fullMapPath = Path.Combine(Application.installPath, mapFilename);
 		string path = World.MapFolderName + "/" + Guid.NewGuid().ToString("N") + ".part";
+		string fullMapPath = Path.Combine(Application.installPath, mapFilename);
 		string fullTempPath = Path.Combine(Application.installPath, path);
 		UnityWebRequest request = UnityWebRequest.Get(World.Url);
 		request.downloadHandler = (DownloadHandler)new DownloadHandlerFile(fullTempPath);

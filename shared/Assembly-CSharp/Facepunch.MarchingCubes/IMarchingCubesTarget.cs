@@ -18,6 +18,8 @@ public interface IMarchingCubesTarget
 
 	bool WantsConvexCollider { get; }
 
+	bool WantsCurvature { get; }
+
 	bool isClient { get; }
 
 	int LodMeshCount { get; }

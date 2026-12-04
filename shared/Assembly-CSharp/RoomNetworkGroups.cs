@@ -1,5 +1,5 @@
+using System;
 using System.Collections.Generic;
-using System.Text;
 using ConVar;
 using Development.Attributes;
 using Facepunch;
@@ -15,8 +15,46 @@ public class RoomNetworkGroups
 		public int Index;
 
 		public int LastSeenPartition;
+	}
 
-		public ulong[] Anchors;
+	private readonly struct RoomIdSet(List<ulong> roomIds) : IEquatable<RoomIdSet>
+	{
+		public readonly List<ulong> RoomIds = roomIds;
+
+		public bool Equals(RoomIdSet other)
+		{
+			if (RoomIds.Count != other.RoomIds.Count)
+			{
+				return false;
+			}
+			for (int i = 0; i < RoomIds.Count; i++)
+			{
+				if (RoomIds[i] != other.RoomIds[i])
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+
+		public override bool Equals(object obj)
+		{
+			if (obj is RoomIdSet other)
+			{
+				return Equals(other);
+			}
+			return false;
+		}
+
+		public override int GetHashCode()
+		{
+			int num = RoomIds.Count;
+			for (int i = 0; i < RoomIds.Count; i++)
+			{
+				num = num * 31 + RoomIds[i].GetHashCode();
+			}
+			return num;
+		}
 	}
 
 	private struct BoundaryLink
@@ -25,10 +63,10 @@ public class RoomNetworkGroups
 
 		public ulong Other;
 
-		public string Set;
+		public RoomIdSet Set;
 	}
 
-	private struct RoomSpan
+	private struct TouchedRooms
 	{
 		private ulong a;
 
@@ -36,37 +74,37 @@ public class RoomNetworkGroups
 
 		private List<ulong> extra;
 
-		private bool failedOpen;
+		private bool staysOnGrid;
 
 		public bool Add(Room room)
 		{
-			if (failedOpen)
+			if (staysOnGrid)
 			{
 				return false;
 			}
-			if (room == null || room.EffectivelyOutside || room.Anchor == 0L)
+			if (room == null || room.OpenToExterior || room.Id == 0L)
 			{
-				failedOpen = true;
+				staysOnGrid = true;
 				return false;
 			}
-			if (a == 0L || room.Anchor == a)
+			if (a == 0L || room.Id == a)
 			{
-				a = room.Anchor;
+				a = room.Id;
 				return true;
 			}
-			if (b == 0L || room.Anchor == b)
+			if (b == 0L || room.Id == b)
 			{
-				b = room.Anchor;
+				b = room.Id;
 				return true;
 			}
 			if (extra == null)
 			{
 				extra = Pool.Get<List<ulong>>();
 			}
-			if (!extra.Contains(room.Anchor))
+			if (!extra.Contains(room.Id))
 			{
 				MultiRoomBlocks++;
-				extra.Add(room.Anchor);
+				extra.Add(room.Id);
 			}
 			return true;
 		}
@@ -75,7 +113,7 @@ public class RoomNetworkGroups
 		{
 			try
 			{
-				if (failedOpen)
+				if (staysOnGrid)
 				{
 					return 0;
 				}
@@ -101,21 +139,21 @@ public class RoomNetworkGroups
 
 	public const int Grid = 0;
 
-	private const int AnchorRetentionPartitions = 64;
+	private const int RoomIdRetentionPartitions = 64;
 
 	private static Dictionary<ulong, Allocation> contentsGroups = new Dictionary<ulong, Allocation>();
 
 	private static Dictionary<(ulong, ulong), Allocation> boundaryGroups = new Dictionary<(ulong, ulong), Allocation>();
 
-	private static Dictionary<string, Allocation> boundarySets = new Dictionary<string, Allocation>();
+	private static Dictionary<RoomIdSet, Allocation> boundarySets = new Dictionary<RoomIdSet, Allocation>();
 
-	private static Dictionary<ulong, List<BoundaryLink>> boundariesByAnchor = new Dictionary<ulong, List<BoundaryLink>>();
+	private static Dictionary<ulong, List<BoundaryLink>> boundariesByRoomId = new Dictionary<ulong, List<BoundaryLink>>();
 
 	private static int nextIndex = 1;
 
 	private static bool exhaustionLogged;
 
-	private static HashSet<ulong> liveAnchors = new HashSet<ulong>();
+	private static HashSet<ulong> liveRoomIds = new HashSet<ulong>();
 
 	private static ListHashSet<ulong> unclaimed = new ListHashSet<ulong>();
 
@@ -123,15 +161,15 @@ public class RoomNetworkGroups
 
 	public static int SpanningDeployables;
 
-	private static List<Bounds> regrouped = new List<Bounds>();
+	private static List<Bounds> changedRegions = new List<Bounds>();
 
-	private static int regroupedBase;
+	private static int regionsBase;
 
-	private const int MaxRegrouped = 1024;
+	private const int MaxChangedRegions = 1024;
 
 	public static int Version { get; private set; }
 
-	public static int Regrouped => regroupedBase + regrouped.Count;
+	public static int RegionCount => regionsBase + changedRegions.Count;
 
 	public static int ContentsGroupCount => contentsGroups.Count;
 
@@ -156,18 +194,18 @@ public class RoomNetworkGroups
 		Version++;
 	}
 
-	public static bool RegroupedNear(Vector3 position, float reach, int since)
+	public static bool ChangedNear(Vector3 position, float reach, int since)
 	{
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		if (since < regroupedBase)
+		if (since < regionsBase)
 		{
 			return true;
 		}
-		for (int i = since - regroupedBase; i < regrouped.Count; i++)
+		for (int i = since - regionsBase; i < changedRegions.Count; i++)
 		{
-			Bounds val = regrouped[i];
+			Bounds val = changedRegions[i];
 			if (val.SqrDistance(position) <= reach * reach)
 			{
 				return true;
@@ -176,7 +214,7 @@ public class RoomNetworkGroups
 		return false;
 	}
 
-	private static void LogRegrouped(Room room)
+	private static void LogChangedRegion(Room room)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		OnRegionChanged(room.Bounds);
@@ -185,26 +223,26 @@ public class RoomNetworkGroups
 	public static void OnRegionChanged(Bounds bounds)
 	{
 		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (regrouped.Count >= 1024)
+		if (changedRegions.Count >= 1024)
 		{
-			int num = regrouped.Count / 2;
-			regrouped.RemoveRange(0, num);
-			regroupedBase += num;
+			int num = changedRegions.Count / 2;
+			changedRegions.RemoveRange(0, num);
+			regionsBase += num;
 		}
-		regrouped.Add(bounds);
+		changedRegions.Add(bounds);
 	}
 
-	public static void Stamp(List<Room> rooms)
+	public static void AssignGroups(List<Room> rooms)
 	{
-		HashSet<ulong> hashSet = liveAnchors;
-		liveAnchors = Pool.Get<HashSet<ulong>>();
+		HashSet<ulong> hashSet = liveRoomIds;
+		liveRoomIds = Pool.Get<HashSet<ulong>>();
 		foreach (Room room in rooms)
 		{
 			Claim(room);
 		}
 		foreach (ulong item in hashSet)
 		{
-			if (!liveAnchors.Contains(item))
+			if (!liveRoomIds.Contains(item))
 			{
 				Release(item);
 			}
@@ -213,15 +251,15 @@ public class RoomNetworkGroups
 		Prune();
 	}
 
-	public static void Restamp(List<Room> rooms)
+	public static void ReassignGroups(List<Room> rooms)
 	{
 		foreach (Room room in rooms)
 		{
-			if (room.ClaimedAnchor != 0L && room.ClaimedAnchor != Claimable(room))
+			if (room.ClaimedId != 0L && room.ClaimedId != Claimable(room))
 			{
-				liveAnchors.Remove(room.ClaimedAnchor);
-				Release(room.ClaimedAnchor);
-				room.ClaimedAnchor = 0uL;
+				liveRoomIds.Remove(room.ClaimedId);
+				Release(room.ClaimedId);
+				room.ClaimedId = 0uL;
 			}
 		}
 		foreach (Room room2 in rooms)
@@ -233,36 +271,36 @@ public class RoomNetworkGroups
 
 	private static void Claim(Room room)
 	{
-		room.ClaimedAnchor = (Assign(room) ? room.Anchor : 0);
-		if (room.ClaimedAnchor != 0L)
+		room.ClaimedId = (Assign(room) ? room.Id : 0);
+		if (room.ClaimedId != 0L)
 		{
-			liveAnchors.Add(room.ClaimedAnchor);
+			liveRoomIds.Add(room.ClaimedId);
 		}
 	}
 
-	private static void Release(ulong anchor)
+	private static void Release(ulong roomId)
 	{
-		unclaimed.TryAdd(anchor);
-		if (contentsGroups.TryGetValue(anchor, out var value))
+		unclaimed.TryAdd(roomId);
+		if (contentsGroups.TryGetValue(roomId, out var value))
 		{
 			value.LastSeenPartition = RoomOcclusionManager.PartitionVersion;
-			contentsGroups[anchor] = value;
+			contentsGroups[roomId] = value;
 		}
 	}
 
-	private static void Track(ulong anchor)
+	private static void Track(ulong roomId)
 	{
-		if (!liveAnchors.Contains(anchor))
+		if (!liveRoomIds.Contains(roomId))
 		{
-			unclaimed.TryAdd(anchor);
+			unclaimed.TryAdd(roomId);
 		}
 	}
 
 	private static ulong Claimable(Room room)
 	{
-		if (!room.IsOutside && room.Faces.Count != 0)
+		if (!room.IsExterior && room.Faces.Count != 0)
 		{
-			return room.Anchor;
+			return room.Id;
 		}
 		return 0uL;
 	}
@@ -275,19 +313,19 @@ public class RoomNetworkGroups
 		if (num != 0L)
 		{
 			int networkGroupIndex2 = Contents(num);
-			if (!room.EffectivelyOutside)
+			if (!room.OpenToExterior)
 			{
 				room.NetworkGroupIndex = networkGroupIndex2;
 			}
 		}
 		if (room.NetworkGroupIndex != networkGroupIndex)
 		{
-			LogRegrouped(room);
+			LogChangedRegion(room);
 		}
 		return num != 0;
 	}
 
-	private static int GetOrMint<TKey>(Dictionary<TKey, Allocation> table, TKey key, List<ulong> anchors, out bool minted)
+	private static int GetOrMint<TKey>(Dictionary<TKey, Allocation> table, TKey key, out bool minted)
 	{
 		if (table.TryGetValue(key, out var value))
 		{
@@ -305,23 +343,22 @@ public class RoomNetworkGroups
 		table[key] = new Allocation
 		{
 			Index = num,
-			LastSeenPartition = RoomOcclusionManager.PartitionVersion,
-			Anchors = anchors?.ToArray()
+			LastSeenPartition = RoomOcclusionManager.PartitionVersion
 		};
 		minted = true;
 		return num;
 	}
 
-	private static int Contents(ulong anchor)
+	private static int Contents(ulong roomId)
 	{
-		if (anchor == 0L)
+		if (roomId == 0L)
 		{
 			return 0;
 		}
-		int orMint = GetOrMint(contentsGroups, anchor, null, out var minted);
+		int orMint = GetOrMint(contentsGroups, roomId, out var minted);
 		if (minted)
 		{
-			Track(anchor);
+			Track(roomId);
 		}
 		return orMint;
 	}
@@ -337,7 +374,7 @@ public class RoomNetworkGroups
 			return Contents(a);
 		}
 		(ulong, ulong) tuple = ((a < b) ? (a, b) : (b, a));
-		int orMint = GetOrMint(boundaryGroups, tuple, null, out var minted);
+		int orMint = GetOrMint(boundaryGroups, tuple, out var minted);
 		if (minted)
 		{
 			Link(tuple.Item1, new BoundaryLink
@@ -359,59 +396,49 @@ public class RoomNetworkGroups
 	private static int BoundarySet(ulong a, ulong b, List<ulong> extra)
 	{
 		List<ulong> list = Pool.Get<List<ulong>>();
-		try
+		if (a != 0L)
 		{
-			if (a != 0L)
-			{
-				list.Add(a);
-			}
-			if (b != 0L)
-			{
-				list.Add(b);
-			}
-			list.AddRange(extra);
-			list.Sort();
-			StringBuilder stringBuilder = new StringBuilder(list.Count * 17);
-			foreach (ulong item in list)
-			{
-				stringBuilder.Append(item).Append('|');
-			}
-			string text = stringBuilder.ToString();
-			int orMint = GetOrMint(boundarySets, text, list, out var minted);
-			if (minted)
-			{
-				foreach (ulong item2 in list)
-				{
-					Link(item2, new BoundaryLink
-					{
-						Index = orMint,
-						Set = text
-					});
-				}
-			}
-			return orMint;
+			list.Add(a);
 		}
-		finally
+		if (b != 0L)
+		{
+			list.Add(b);
+		}
+		list.AddRange(extra);
+		list.Sort();
+		RoomIdSet roomIdSet = new RoomIdSet(list);
+		int orMint = GetOrMint(boundarySets, roomIdSet, out var minted);
+		if (!minted)
 		{
 			Pool.FreeUnmanaged<ulong>(ref list);
+			return orMint;
 		}
+		foreach (ulong item in list)
+		{
+			Link(item, new BoundaryLink
+			{
+				Index = orMint,
+				Set = roomIdSet
+			});
+		}
+		return orMint;
 	}
 
-	private static void Link(ulong anchor, BoundaryLink link)
+	private static void Link(ulong roomId, BoundaryLink link)
 	{
-		if (!boundariesByAnchor.TryGetValue(anchor, out var value))
+		if (!boundariesByRoomId.TryGetValue(roomId, out var value))
 		{
 			value = new List<BoundaryLink>();
-			boundariesByAnchor[anchor] = value;
+			boundariesByRoomId[roomId] = value;
 		}
 		value.Add(link);
-		Track(anchor);
+		Track(roomId);
 		Version++;
 	}
 
-	private static void Unlink(ulong anchor, int index)
+	private static void Unlink(ulong roomId, int index)
 	{
-		if (!boundariesByAnchor.TryGetValue(anchor, out var value))
+		if (!boundariesByRoomId.TryGetValue(roomId, out var value))
 		{
 			return;
 		}
@@ -425,7 +452,7 @@ public class RoomNetworkGroups
 		}
 		if (value.Count == 0)
 		{
-			boundariesByAnchor.Remove(anchor);
+			boundariesByRoomId.Remove(roomId);
 		}
 		Version++;
 	}
@@ -449,40 +476,40 @@ public class RoomNetworkGroups
 		for (int num = unclaimed.Count - 1; num >= 0; num--)
 		{
 			ulong num2 = unclaimed[num];
-			if (liveAnchors.Contains(num2) || PruneAnchor(num2))
+			if (liveRoomIds.Contains(num2) || PruneRoomId(num2))
 			{
 				unclaimed.RemoveAt(num);
 			}
 		}
 	}
 
-	private static bool PruneAnchor(ulong anchor)
+	private static bool PruneRoomId(ulong roomId)
 	{
-		if (contentsGroups.TryGetValue(anchor, out var value) && IsStale(value))
+		if (contentsGroups.TryGetValue(roomId, out var value) && IsStale(value))
 		{
-			contentsGroups.Remove(anchor);
+			contentsGroups.Remove(roomId);
 		}
-		if (boundariesByAnchor.TryGetValue(anchor, out var value2))
+		if (boundariesByRoomId.TryGetValue(roomId, out var value2))
 		{
 			for (int num = value2.Count - 1; num >= 0; num--)
 			{
 				BoundaryLink boundaryLink = value2[num];
-				if (boundaryLink.Set != null)
+				if (boundaryLink.Set.RoomIds != null)
 				{
-					Allocation allocation = boundarySets[boundaryLink.Set];
-					if (IsStale(allocation))
+					if (IsStale(boundarySets[boundaryLink.Set]))
 					{
 						boundarySets.Remove(boundaryLink.Set);
-						ulong[] anchors = allocation.Anchors;
-						for (int i = 0; i < anchors.Length; i++)
+						foreach (ulong roomId2 in boundaryLink.Set.RoomIds)
 						{
-							Unlink(anchors[i], boundaryLink.Index);
+							Unlink(roomId2, boundaryLink.Index);
 						}
+						List<ulong> roomIds = boundaryLink.Set.RoomIds;
+						Pool.FreeUnmanaged<ulong>(ref roomIds);
 					}
 				}
 				else
 				{
-					(ulong, ulong) key = ((anchor < boundaryLink.Other) ? (anchor, boundaryLink.Other) : (boundaryLink.Other, anchor));
+					(ulong, ulong) key = ((roomId < boundaryLink.Other) ? (roomId, boundaryLink.Other) : (boundaryLink.Other, roomId));
 					if (IsStale(boundaryGroups[key]))
 					{
 						boundaryGroups.Remove(key);
@@ -492,9 +519,9 @@ public class RoomNetworkGroups
 				}
 			}
 		}
-		if (!contentsGroups.ContainsKey(anchor))
+		if (!contentsGroups.ContainsKey(roomId))
 		{
-			return !boundariesByAnchor.ContainsKey(anchor);
+			return !boundariesByRoomId.ContainsKey(roomId);
 		}
 		return false;
 	}
@@ -526,7 +553,7 @@ public class RoomNetworkGroups
 		{
 			return 0;
 		}
-		BaseEntity baseEntity = RoomEntityBridge.FindPortalHost(entity);
+		BaseEntity baseEntity = RoomLookup.FindDoorwayHost(entity);
 		if ((Object)(object)baseEntity != (Object)null)
 		{
 			return GroupForBlock(baseEntity.faces);
@@ -534,7 +561,7 @@ public class RoomNetworkGroups
 		List<Room> list = Pool.Get<List<Room>>();
 		try
 		{
-			RoomEntityBridge.GetRoomsForDeployable(entity, list);
+			RoomLookup.GetRoomsForDeployable(entity, list);
 			return GroupForDeployable(list);
 		}
 		finally
@@ -563,15 +590,15 @@ public class RoomNetworkGroups
 		{
 			return 0;
 		}
-		RoomSpan roomSpan = default;
+		TouchedRooms touchedRooms = default;
 		foreach (BlockFace face in faces)
 		{
-			if (!roomSpan.Add(face.Room))
+			if (!touchedRooms.Add(face.Room))
 			{
 				break;
 			}
 		}
-		return roomSpan.Resolve();
+		return touchedRooms.Resolve();
 	}
 
 	public static int GroupForDeployable(List<Room> rooms)
@@ -580,24 +607,24 @@ public class RoomNetworkGroups
 		{
 			return 0;
 		}
-		RoomSpan roomSpan = default;
+		TouchedRooms touchedRooms = default;
 		foreach (Room room in rooms)
 		{
-			if (!roomSpan.Add(room))
+			if (!touchedRooms.Add(room))
 			{
 				break;
 			}
 		}
-		return roomSpan.Resolve();
+		return touchedRooms.Resolve();
 	}
 
 	public static int GroupForDeployable(Room room)
 	{
-		if (room == null || room.EffectivelyOutside || room.Anchor == 0L)
+		if (room == null || room.OpenToExterior || room.Id == 0L)
 		{
 			return 0;
 		}
-		return Contents(room.Anchor);
+		return Contents(room.Id);
 	}
 
 	public static void ReleaseAll(List<Room> rooms)
@@ -651,17 +678,17 @@ public class RoomNetworkGroups
 
 	public static void GatherVisibleIndices(Room bodyRoom, Room remoteRoom, ListHashSet<int> into)
 	{
-		AddComponent(bodyRoom, into);
-		AddComponent(remoteRoom, into);
+		AddCluster(bodyRoom, into);
+		AddCluster(remoteRoom, into);
 	}
 
-	private static void AddComponent(Room viewer, ListHashSet<int> into)
+	private static void AddCluster(Room viewer, ListHashSet<int> into)
 	{
 		if (viewer == null)
 		{
 			return;
 		}
-		List<Room> list = RoomVisibility.ComponentOf(viewer);
+		List<Room> list = RoomClusters.ClusterOf(viewer);
 		if (list == null)
 		{
 			AddRoom(viewer, into);
@@ -729,7 +756,7 @@ public class RoomNetworkGroups
 		{
 			Room room = rooms[i];
 			float num2 = room.Bounds.SqrDistance(position);
-			if (room.NetworkGroupIndex != 0 || (room.Anchor != 0L && boundariesByAnchor.ContainsKey(room.Anchor)))
+			if (room.NetworkGroupIndex != 0 || (room.Id != 0L && boundariesByRoomId.ContainsKey(room.Id)))
 			{
 				margin = Mathf.Min(margin, Mathf.Abs(Mathf.Sqrt(num2) - range));
 			}
@@ -743,12 +770,12 @@ public class RoomNetworkGroups
 	private static void AddRoom(Room room, ListHashSet<int> into)
 	{
 		Add(room.NetworkGroupIndex, into);
-		AddBoundaries(room.Anchor, into);
+		AddBoundaries(room.Id, into);
 	}
 
-	private static void AddBoundaries(ulong anchor, ListHashSet<int> into)
+	private static void AddBoundaries(ulong roomId, ListHashSet<int> into)
 	{
-		if (anchor == 0L || !boundariesByAnchor.TryGetValue(anchor, out var value))
+		if (roomId == 0L || !boundariesByRoomId.TryGetValue(roomId, out var value))
 		{
 			return;
 		}
@@ -782,12 +809,17 @@ public class RoomNetworkGroups
 	{
 		contentsGroups.Clear();
 		boundaryGroups.Clear();
+		foreach (KeyValuePair<RoomIdSet, Allocation> boundarySet in boundarySets)
+		{
+			List<ulong> roomIds = boundarySet.Key.RoomIds;
+			Pool.FreeUnmanaged<ulong>(ref roomIds);
+		}
 		boundarySets.Clear();
-		boundariesByAnchor.Clear();
-		liveAnchors.Clear();
+		boundariesByRoomId.Clear();
+		liveRoomIds.Clear();
 		unclaimed.Clear();
-		regrouped.Clear();
-		regroupedBase = 0;
+		changedRegions.Clear();
+		regionsBase = 0;
 		nextIndex = 1;
 		exhaustionLogged = false;
 		Version++;

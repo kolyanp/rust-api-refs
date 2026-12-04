@@ -25,7 +25,7 @@ public class Chainsaw : BaseMelee
 
 	public ChainsawAudioAdvanced chainsawAudioAdvanced;
 
-	public static readonly Phrase UnloadAmmoTitle = new Phrase("unload_ammo", "Unload Ammo");
+	public static readonly Phrase UnloadAmmoTitle = new Phrase("unload_ammo", "Unload");
 
 	public static readonly Phrase UnloadAmmoDesc = new Phrase("unload_ammo_desc", "Unload the ammunition in this weapon and place it in your inventory.");
 
@@ -563,7 +563,7 @@ public class Chainsaw : BaseMelee
 		{
 			return (Item)obj;
 		}
-		return ownerPlayer.inventory.FindItemByItemName(fuelType.shortname);
+		return ownerPlayer.inventory.FindItemByItemName(fuelType.shortname, includeBackpack: false);
 	}
 
 	static Chainsaw()

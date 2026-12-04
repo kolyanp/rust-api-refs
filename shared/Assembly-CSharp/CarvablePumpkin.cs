@@ -10,7 +10,7 @@ using ProtoBuf;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-public class CarvablePumpkin : BaseOven, ILOD, ISignage, IUGCBrowserEntity, IServerFileReceiver
+public class CarvablePumpkin : BaseOven, ILOD, ISignage, IUGCBrowserEntity, IServerFileReceiver, ICensorableContent
 {
 	private const float TextureRequestTimeout = 15f;
 
@@ -355,8 +355,8 @@ public class CarvablePumpkin : BaseOven, ILOD, ISignage, IUGCBrowserEntity, ISer
 		}
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	public void LockSign(RPCMessage msg)
 	{
 		if (msg.player.CanInteract() && CanUpdateSign(msg.player))

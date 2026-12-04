@@ -11,6 +11,8 @@ public class SteamInventoryBundle : SteamInventoryAsset
 
 		[Min(1f)]
 		public int quantity;
+
+		public bool featured;
 	}
 
 	[Tooltip("Items granted on purchase")]

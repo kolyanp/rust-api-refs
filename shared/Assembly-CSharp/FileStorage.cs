@@ -85,6 +85,17 @@ public class FileStorage : IDisposable
 			return ExecuteAndReadQueryResults(stmHandle, (IntPtr stmHandle2) => (Database.GetColumnValue<ulong>(stmHandle2, 0), Database.GetColumnValue<uint>(stmHandle2, 1)));
 		}
 
+		public IEnumerable<NetworkableId> QueryEntities(uint crc)
+		{
+			IntPtr stmHandle = Prepare("SELECT DISTINCT entid FROM files WHERE crc = ?");
+			Database.Bind(stmHandle, 1, crc);
+			return ExecuteAndReadQueryResults(stmHandle, (Func<IntPtr, NetworkableId>)((IntPtr stmHandle2) =>
+			{
+				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+				return new NetworkableId(Database.GetColumnValue<ulong>(stmHandle2, 0));
+			}));
+		}
+
 		public IEnumerable<AssociatedFile> QueryAll(NetworkableId entityId)
 		{
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
@@ -109,7 +120,7 @@ public class FileStorage : IDisposable
 
 	private readonly MruDictionary<Slot, CacheData> _cache = new MruDictionary<Slot, CacheData>(1000, (Action<Slot, CacheData>)null);
 
-	public static FileStorage server = new FileStorage("sv.files." + 290, server: true);
+	public static FileStorage server = new FileStorage("sv.files." + 291, server: true);
 
 	protected FileStorage(string name, bool server)
 	{
@@ -168,10 +179,21 @@ public class FileStorage : IDisposable
 	private void Store(Slot slot, uint crc, Type type, byte[] data)
 	{
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("FileStorage.Store"))
 		{
 			db.Execute("INSERT OR REPLACE INTO files ( crc, data, entid, filetype, part ) VALUES ( ?, ?, ?, ?, ? )", crc, data, slot.EntityId.Value, (int)type, slot.Part);
 			AddToCache(slot, crc, data);
+		}
+		OnFilesChanged(slot.EntityId);
+	}
+
+	private void OnFilesChanged(NetworkableId entityId)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		if (db != null)
+		{
+			UGCModeration.OnFilesChanged(entityId);
 		}
 	}
 
@@ -233,17 +255,20 @@ public class FileStorage : IDisposable
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("FileStorage.Remove"))
 		{
 			db?.Execute("DELETE FROM files WHERE entid = ? AND part = ?", entityId.Value, part);
 			_cache.Remove(new Slot(entityId, part));
 		}
+		OnFilesChanged(entityId);
 	}
 
 	public void RemoveParts(NetworkableId entityId, ulong firstPart, ulong partCount)
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("FileStorage.RemoveParts"))
 		{
 			db?.Execute("DELETE FROM files WHERE entid = ? AND part >= ? AND part < ?", entityId.Value, firstPart, firstPart + partCount);
@@ -252,17 +277,20 @@ public class FileStorage : IDisposable
 				_cache.Remove(new Slot(entityId, num));
 			}
 		}
+		OnFilesChanged(entityId);
 	}
 
 	public void RemoveAll(NetworkableId entityId)
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("FileStorage.RemoveAll"))
 		{
 			db?.Execute("DELETE FROM files WHERE entid = ?", entityId.Value);
 			RemoveFromCache(entityId);
 		}
+		OnFilesChanged(entityId);
 	}
 
 	private void RemoveFromCache(NetworkableId entityId)
@@ -317,12 +345,16 @@ public class FileStorage : IDisposable
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("FileStorage.Reassign"))
 		{
 			db.Execute("UPDATE OR REPLACE files SET entid = ? WHERE entid = ?", toEntityId.Value, fromEntityId.Value);
 			RemoveFromCache(fromEntityId);
 			RemoveFromCache(toEntityId);
 		}
+		OnFilesChanged(fromEntityId);
+		OnFilesChanged(toEntityId);
 	}
 
 	public byte[] GetByCrc(uint crc, Type type)
@@ -330,6 +362,14 @@ public class FileStorage : IDisposable
 		using (TimeWarning.New("FileStorage.GetByCrc"))
 		{
 			return db.Query<byte[], uint, int>("SELECT data FROM files WHERE crc = ? AND filetype = ? LIMIT 1", crc, (int)type);
+		}
+	}
+
+	public void GetEntitiesByCrc(uint crc, List<NetworkableId> entityIds)
+	{
+		using (TimeWarning.New("FileStorage.GetEntitiesByCrc"))
+		{
+			entityIds.AddRange(db.QueryEntities(crc));
 		}
 	}
 

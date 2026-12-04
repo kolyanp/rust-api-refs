@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class SeekingServerProjectile : ServerProjectile
@@ -32,6 +33,7 @@ public class SeekingServerProjectile : ServerProjectile
 
 	public float orphanedVectorChangeRate = 30f;
 
+	[NonSerialized]
 	public SeekerTarget lockedTarget;
 
 	private float nextTargetUpdateTime = float.NegativeInfinity;

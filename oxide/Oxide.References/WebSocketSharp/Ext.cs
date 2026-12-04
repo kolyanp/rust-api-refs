@@ -116,12 +116,34 @@ public static class Ext
 
 	internal static string CheckIfValidProtocols(this string[] protocols)
 	{
-		return protocols.Contains((string protocol) => protocol == null || protocol.Length == 0 || !protocol.IsToken()) ? "Contains an invalid value." : (protocols.ContainsTwice() ? "Contains a value twice." : null);
+		string result;
+		if (protocols.Contains((string protocol) => protocol == null || protocol.Length == 0 || !protocol.IsToken()))
+		{
+			result = "Contains an invalid value.";
+		}
+		else
+		{
+			result = (protocols.ContainsTwice() ? "Contains a value twice." : null);
+		}
+		return result;
 	}
 
 	internal static string CheckIfValidServicePath(this string path)
 	{
-		return (path == null || path.Length == 0) ? "'path' is null or empty." : ((path[0] != '/') ? "'path' isn't an absolute path." : ((path.IndexOfAny(new char[2] { '?', '#' }) > -1) ? "'path' includes either or both query and fragment components." : null));
+		string result;
+		if (path == null || path.Length == 0)
+		{
+			result = "'path' is null or empty.";
+		}
+		else if (path[0] != '/')
+		{
+			result = "'path' isn't an absolute path.";
+		}
+		else
+		{
+			result = ((path.IndexOfAny(new char[2] { '?', '#' }) > -1) ? "'path' includes either or both query and fragment components." : null);
+		}
+		return result;
 	}
 
 	internal static string CheckIfValidSessionID(this string id)
@@ -188,7 +210,7 @@ public static class Ext
 	{
 		int len = values.Length;
 		Func<int, bool> contains = null;
-		contains = delegate(int idx)
+		contains = (int idx) =>
 		{
 			if (idx < len - 1)
 			{
@@ -227,7 +249,7 @@ public static class Ext
 	{
 		byte[] buff = new byte[bufferLength];
 		AsyncCallback callback = null;
-		callback = delegate(IAsyncResult ar)
+		callback = (IAsyncResult ar) =>
 		{
 			try
 			{
@@ -517,7 +539,7 @@ public static class Ext
 		int offset = 0;
 		int retry = 0;
 		AsyncCallback callback = null;
-		callback = delegate(IAsyncResult ar)
+		callback = (IAsyncResult ar) =>
 		{
 			try
 			{
@@ -569,13 +591,13 @@ public static class Ext
 		byte[] buff = new byte[bufferLength];
 		int retry = 0;
 		Action<long> read = null;
-		read = delegate(long len)
+		read = (long len) =>
 		{
 			if (len < bufferLength)
 			{
 				bufferLength = (int)len;
 			}
-			stream.BeginRead(buff, 0, bufferLength, delegate(IAsyncResult ar)
+			stream.BeginRead(buff, 0, bufferLength, (IAsyncResult ar) =>
 			{
 				try
 				{
@@ -823,7 +845,16 @@ public static class Ext
 		}
 		int num2 = value.LastIndexOf('"');
 		int num3 = num2 - num - 1;
-		return (num3 < 0) ? value : ((num3 == 0) ? string.Empty : value.Substring(num + 1, num3).Replace("\\\"", "\""));
+		string result;
+		if (num3 < 0)
+		{
+			result = value;
+		}
+		else
+		{
+			result = ((num3 == 0) ? string.Empty : value.Substring(num + 1, num3).Replace("\\\"", "\""));
+		}
+		return result;
 	}
 
 	internal static string UTF8Decode(this byte[] bytes)
@@ -852,14 +883,14 @@ public static class Ext
 	internal static void WriteBytesAsync(this Stream stream, byte[] bytes, int bufferLength, Action completed, Action<Exception> error)
 	{
 		MemoryStream input = new MemoryStream(bytes);
-		input.CopyToAsync(stream, bufferLength, delegate
+		input.CopyToAsync(stream, bufferLength, () =>
 		{
 			if (completed != null)
 			{
 				completed();
 			}
 			input.Dispose();
-		}, delegate(Exception ex)
+		}, (Exception ex) =>
 		{
 			input.Dispose();
 			if (error != null)
@@ -1220,17 +1251,105 @@ public static class Ext
 		}
 		if (source.Length == 0)
 		{
-			return default(T);
+			return default;
 		}
 		Type typeFromHandle = typeof(T);
 		byte[] value = source.ToHostOrder(sourceOrder);
-		return ((object)typeFromHandle == typeof(bool)) ? ((T)(object)BitConverter.ToBoolean(value, 0)) : (((object)typeFromHandle == typeof(char)) ? ((T)(object)BitConverter.ToChar(value, 0)) : (((object)typeFromHandle == typeof(double)) ? ((T)(object)BitConverter.ToDouble(value, 0)) : (((object)typeFromHandle == typeof(short)) ? ((T)(object)BitConverter.ToInt16(value, 0)) : (((object)typeFromHandle == typeof(int)) ? ((T)(object)BitConverter.ToInt32(value, 0)) : (((object)typeFromHandle == typeof(long)) ? ((T)(object)BitConverter.ToInt64(value, 0)) : (((object)typeFromHandle == typeof(float)) ? ((T)(object)BitConverter.ToSingle(value, 0)) : (((object)typeFromHandle == typeof(ushort)) ? ((T)(object)BitConverter.ToUInt16(value, 0)) : (((object)typeFromHandle == typeof(uint)) ? ((T)(object)BitConverter.ToUInt32(value, 0)) : (((object)typeFromHandle == typeof(ulong)) ? ((T)(object)BitConverter.ToUInt64(value, 0)) : default(T))))))))));
+		T result;
+		if ((object)typeFromHandle == typeof(bool))
+		{
+			result = (T)(object)BitConverter.ToBoolean(value, 0);
+		}
+		else if ((object)typeFromHandle == typeof(char))
+		{
+			result = (T)(object)BitConverter.ToChar(value, 0);
+		}
+		else if ((object)typeFromHandle == typeof(double))
+		{
+			result = (T)(object)BitConverter.ToDouble(value, 0);
+		}
+		else if ((object)typeFromHandle == typeof(short))
+		{
+			result = (T)(object)BitConverter.ToInt16(value, 0);
+		}
+		else if ((object)typeFromHandle == typeof(int))
+		{
+			result = (T)(object)BitConverter.ToInt32(value, 0);
+		}
+		else if ((object)typeFromHandle == typeof(long))
+		{
+			result = (T)(object)BitConverter.ToInt64(value, 0);
+		}
+		else if ((object)typeFromHandle == typeof(float))
+		{
+			result = (T)(object)BitConverter.ToSingle(value, 0);
+		}
+		else if ((object)typeFromHandle == typeof(ushort))
+		{
+			result = (T)(object)BitConverter.ToUInt16(value, 0);
+		}
+		else if ((object)typeFromHandle == typeof(uint))
+		{
+			result = (T)(object)BitConverter.ToUInt32(value, 0);
+		}
+		else
+		{
+			result = (((object)typeFromHandle == typeof(ulong)) ? ((T)(object)BitConverter.ToUInt64(value, 0)) : default(T));
+		}
+		return result;
 	}
 
 	public static byte[] ToByteArray<T>(this T value, ByteOrder order) where T : struct
 	{
 		Type typeFromHandle = typeof(T);
-		byte[] array = (((object)typeFromHandle == typeof(bool)) ? BitConverter.GetBytes((bool)(object)value) : (((object)typeFromHandle != typeof(byte)) ? (((object)typeFromHandle == typeof(char)) ? BitConverter.GetBytes((char)(object)value) : (((object)typeFromHandle == typeof(double)) ? BitConverter.GetBytes((double)(object)value) : (((object)typeFromHandle == typeof(short)) ? BitConverter.GetBytes((short)(object)value) : (((object)typeFromHandle == typeof(int)) ? BitConverter.GetBytes((int)(object)value) : (((object)typeFromHandle == typeof(long)) ? BitConverter.GetBytes((long)(object)value) : (((object)typeFromHandle == typeof(float)) ? BitConverter.GetBytes((float)(object)value) : (((object)typeFromHandle == typeof(ushort)) ? BitConverter.GetBytes((ushort)(object)value) : (((object)typeFromHandle == typeof(uint)) ? BitConverter.GetBytes((uint)(object)value) : (((object)typeFromHandle == typeof(ulong)) ? BitConverter.GetBytes((ulong)(object)value) : WebSocket.EmptyBytes))))))))) : new byte[1] { (byte)(object)value }));
+		byte[] array;
+		if ((object)typeFromHandle == typeof(bool))
+		{
+			array = BitConverter.GetBytes((bool)(object)value);
+		}
+		else if ((object)typeFromHandle != typeof(byte))
+		{
+			if ((object)typeFromHandle == typeof(char))
+			{
+				array = BitConverter.GetBytes((char)(object)value);
+			}
+			else if ((object)typeFromHandle == typeof(double))
+			{
+				array = BitConverter.GetBytes((double)(object)value);
+			}
+			else if ((object)typeFromHandle == typeof(short))
+			{
+				array = BitConverter.GetBytes((short)(object)value);
+			}
+			else if ((object)typeFromHandle == typeof(int))
+			{
+				array = BitConverter.GetBytes((int)(object)value);
+			}
+			else if ((object)typeFromHandle == typeof(long))
+			{
+				array = BitConverter.GetBytes((long)(object)value);
+			}
+			else if ((object)typeFromHandle == typeof(float))
+			{
+				array = BitConverter.GetBytes((float)(object)value);
+			}
+			else if ((object)typeFromHandle == typeof(ushort))
+			{
+				array = BitConverter.GetBytes((ushort)(object)value);
+			}
+			else if ((object)typeFromHandle == typeof(uint))
+			{
+				array = BitConverter.GetBytes((uint)(object)value);
+			}
+			else
+			{
+				array = (((object)typeFromHandle == typeof(ulong)) ? BitConverter.GetBytes((ulong)(object)value) : WebSocket.EmptyBytes);
+			}
+		}
+		else
+		{
+			array = new byte[1] { (byte)(object)value };
+		}
 		if (array.Length > 1 && !order.IsHostOrder())
 		{
 			Array.Reverse((Array)array);
@@ -1263,7 +1382,7 @@ public static class Ext
 			separator = string.Empty;
 		}
 		StringBuilder buff = new StringBuilder(64);
-		(num - 1).Times(delegate(int i)
+		(num - 1).Times((int i) =>
 		{
 			buff.AppendFormat("{0}{1}", array[i].ToString(), separator);
 		});

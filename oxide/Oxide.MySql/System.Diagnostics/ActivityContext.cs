@@ -3,9 +3,9 @@ using System.Runtime.CompilerServices;
 
 namespace System.Diagnostics;
 
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
-[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
+[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 internal struct ActivityContext(ActivityTraceId traceId, ActivitySpanId spanId, ActivityTraceFlags traceFlags, string traceState = null, bool isRemote = false) : IEquatable<ActivityContext>
 {
 	public ActivityTraceId TraceId { get; } = traceId;
@@ -22,7 +22,7 @@ internal struct ActivityContext(ActivityTraceId traceId, ActivitySpanId spanId, 
 	{
 		if (traceParent == null)
 		{
-			context = default(ActivityContext);
+			context = default;
 			return false;
 		}
 		return Activity.TryConvertIdToContext(traceParent, traceState, isRemote, out context);
@@ -33,8 +33,8 @@ internal struct ActivityContext(ActivityTraceId traceId, ActivitySpanId spanId, 
 		return TryParse(traceParent, traceState, isRemote: false, out context);
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	public static ActivityContext Parse(string traceParent, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string traceState)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	public static ActivityContext Parse(string traceParent, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string traceState)
 	{
 		if (traceParent == null)
 		{
@@ -42,7 +42,7 @@ internal struct ActivityContext(ActivityTraceId traceId, ActivitySpanId spanId, 
 		}
 		if (!Activity.TryConvertIdToContext(traceParent, traceState, isRemote: false, out var context))
 		{
-			throw new ArgumentException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.InvalidTraceParent);
+			throw new ArgumentException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.InvalidTraceParent);
 		}
 		return context;
 	}
@@ -56,7 +56,7 @@ internal struct ActivityContext(ActivityTraceId traceId, ActivitySpanId spanId, 
 		return false;
 	}
 
-	public override bool Equals([_003C8138f099_002Ddb66_002D4e8d_002Da0f5_002D5476a41f5864_003ENotNullWhen(true)] object obj)
+	public override bool Equals([_003Ccb97a7da_002D6682_002D4442_002D91b9_002Dcbc5e4154fce_003ENotNullWhen(true)] object obj)
 	{
 		if (!(obj is ActivityContext value))
 		{

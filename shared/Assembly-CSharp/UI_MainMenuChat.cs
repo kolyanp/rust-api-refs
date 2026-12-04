@@ -1,7 +1,7 @@
 using Rust.UI;
 using UnityEngine;
 
-public class UI_MainMenuChat : UIChat
+public class UI_MainMenuChat : UIChatUGui
 {
 	public static UI_MainMenuChat MenuChatInstance;
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ public class BaseArcadeGame : BaseMonoBehaviour
 
 	public int frameRate = 30;
 
+	[NonSerialized]
 	public Dictionary<uint, ArcadeEntity> activeArcadeEntities = new Dictionary<uint, ArcadeEntity>();
 
 	public Sprite[] spriteManifest;

@@ -49,14 +49,14 @@ public class CSharpExtension : Extension
 	public override void Load()
 	{
 		loader = new CSharpPluginLoader(this);
-		base.Manager.RegisterPluginLoader(loader);
+		Manager.RegisterPluginLoader(loader);
 		Interface.Oxide.OnFrame(OnFrame);
 	}
 
 	public override void LoadPluginWatchers(string pluginDirectory)
 	{
 		Watcher = new FSWatcher(pluginDirectory, "*.cs");
-		base.Manager.RegisterPluginChangeWatcher(Watcher);
+		Manager.RegisterPluginChangeWatcher(Watcher);
 	}
 
 	public override void OnModLoad()

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Occludee : MonoBehaviour
@@ -10,6 +11,7 @@ public class Occludee : MonoBehaviour
 
 	public bool stickyGizmos;
 
+	[NonSerialized]
 	public OccludeeState state;
 
 	protected int occludeeId = -1;

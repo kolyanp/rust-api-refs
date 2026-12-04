@@ -152,6 +152,7 @@ public class PatrolHelicopterAI : BaseMonoBehaviour
 		DEATH
 	}
 
+	[NonSerialized]
 	public List<targetinfo> _targetList = new List<targetinfo>();
 
 	private HashSet<BasePlayer> _targetSet = new HashSet<BasePlayer>();
@@ -2451,8 +2452,8 @@ public class PatrolHelicopterAI : BaseMonoBehaviour
 		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
 		numRocketsLeft--;
 		lastRocketTime = Time.realtimeSinceStartup;
 		float num = Random.Range(3.9f, 4.1f);
@@ -2470,6 +2471,7 @@ public class PatrolHelicopterAI : BaseMonoBehaviour
 		BaseEntity baseEntity = GameManager.server.CreateEntity(useNapalm ? rocketProjectile_Napalm.resourcePath : rocketProjectile.resourcePath, val2);
 		if (!((Object)(object)baseEntity == (Object)null))
 		{
+			baseEntity.creatorEntity = helicopterBase;
 			ServerProjectile component = ((Component)baseEntity).GetComponent<ServerProjectile>();
 			if (Object.op_Implicit((Object)(object)component))
 			{

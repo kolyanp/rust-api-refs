@@ -17,7 +17,7 @@ public class PrefabReference
 
 	private Collider tempReplaceCollider;
 
-	private int id;
+	private EntityId id;
 
 	public int subID;
 
@@ -31,12 +31,12 @@ public class PrefabReference
 
 	public static bool StopReloadLayoutOptions;
 
-	[SerializeField]
 	[HideInInspector]
+	[SerializeField]
 	protected Mesh _refMesh;
 
-	[SerializeField]
 	[HideInInspector]
+	[SerializeField]
 	protected Collider _refCol;
 
 	public GameObject CoreGameObject => Prefab;
@@ -71,14 +71,18 @@ public class PrefabReference
 	{
 		get
 		{
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 			if ((Object)(object)Prefab == (Object)null)
 			{
 				tex = null;
 				return null;
 			}
-			if ((Object)(object)tex == (Object)null || id != ((Object)Prefab).GetInstanceID())
+			if ((Object)(object)tex == (Object)null || id != ((Object)Prefab).GetEntityId())
 			{
-				id = ((Object)Prefab).GetInstanceID();
+				id = ((Object)Prefab).GetEntityId();
 			}
 			return tex;
 		}

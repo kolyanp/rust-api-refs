@@ -30,7 +30,7 @@ internal sealed class LabelInstructionInterpreter<TObjectSequence, TAggregator> 
 		{
 			return false;
 		}
-		TObjectSequence val = default(TObjectSequence);
+		TObjectSequence val = default;
 		if (val is ObjectSequenceMany)
 		{
 			val = (TObjectSequence)(object)new ObjectSequenceMany(new object[_expectedLabelCount]);

@@ -30,7 +30,7 @@ public class MySqlExtension : Extension
 
 	public override void Load()
 	{
-		base.Manager.RegisterLibrary("MySql", new Oxide.Core.MySql.Libraries.MySql());
+		Manager.RegisterLibrary("MySql", new Oxide.Core.MySql.Libraries.MySql());
 	}
 
 	public override void LoadPluginWatchers(string pluginDirectory)

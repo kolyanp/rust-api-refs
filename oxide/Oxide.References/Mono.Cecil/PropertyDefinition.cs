@@ -258,7 +258,7 @@ public sealed class PropertyDefinition : PropertyReference, IMemberDefinition, I
 		get
 		{
 			StringBuilder stringBuilder = new StringBuilder();
-			stringBuilder.Append(base.PropertyType.ToString());
+			stringBuilder.Append(PropertyType.ToString());
 			stringBuilder.Append(' ');
 			stringBuilder.Append(MemberFullName());
 			stringBuilder.Append('(');
@@ -311,7 +311,7 @@ public sealed class PropertyDefinition : PropertyReference, IMemberDefinition, I
 		}
 		lock (module.SyncRoot)
 		{
-			if (get_method == null && set_method == null && module.HasImage())
+			if (get_method == null && set_method == null && Mixin.HasImage(module))
 			{
 				module.Read(this, (PropertyDefinition property, MetadataReader reader) => reader.ReadMethods(property));
 			}

@@ -7,7 +7,7 @@ internal class XContainerWrapper : XObjectWrapper
 {
 	private List<IXmlNode> _childNodes;
 
-	private XContainer Container => (XContainer)base.WrappedNode;
+	private XContainer Container => (XContainer)WrappedNode;
 
 	public override List<IXmlNode> ChildNodes
 	{
@@ -18,7 +18,7 @@ internal class XContainerWrapper : XObjectWrapper
 				_childNodes = new List<IXmlNode>();
 				foreach (XNode item in Container.Nodes())
 				{
-					_childNodes.Add(WrapNode((XObject)(object)item));
+					_childNodes.Add(WrapNode(item));
 				}
 			}
 			return _childNodes;
@@ -29,37 +29,21 @@ internal class XContainerWrapper : XObjectWrapper
 	{
 		get
 		{
-			if (((XObject)Container).Parent == null)
+			if (Container.Parent == null)
 			{
 				return null;
 			}
-			return WrapNode((XObject)(object)((XObject)Container).Parent);
+			return WrapNode(Container.Parent);
 		}
 	}
 
 	public XContainerWrapper(XContainer container)
-		: base((XObject)(object)container)
+		: base(container)
 	{
 	}
 
 	internal static IXmlNode WrapNode(XObject node)
 	{
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Expected O, but got Unknown
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Expected O, but got Unknown
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Expected O, but got Unknown
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Expected O, but got Unknown
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Expected O, but got Unknown
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Expected O, but got Unknown
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Expected O, but got Unknown
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Expected O, but got Unknown
 		if (node is XDocument)
 		{
 			return new XDocumentWrapper((XDocument)node);

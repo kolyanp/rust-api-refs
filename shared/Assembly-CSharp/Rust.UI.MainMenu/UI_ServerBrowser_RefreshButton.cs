@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace Rust.UI.MainMenu;
 
@@ -8,9 +7,6 @@ public class UI_ServerBrowser_RefreshButton : RustButton
 {
 	[SerializeField]
 	private UI_LoadingRotate loadingRotate;
-
-	[SerializeField]
-	private Image refreshOverview;
 
 	[SerializeField]
 	private RustText text;

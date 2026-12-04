@@ -172,7 +172,19 @@ public class Stdlib
 		{
 			registered_signals[(int)signum] = handler;
 		}
-		IntPtr handler2 = ((handler == SIG_DFL) ? sys_signal(signum2, _SIG_DFL) : ((handler == SIG_ERR) ? sys_signal(signum2, _SIG_ERR) : ((!(handler == SIG_IGN)) ? sys_signal(signum2, handler) : sys_signal(signum2, _SIG_IGN))));
+		IntPtr handler2;
+		if (handler == SIG_DFL)
+		{
+			handler2 = sys_signal(signum2, _SIG_DFL);
+		}
+		else if (handler == SIG_ERR)
+		{
+			handler2 = sys_signal(signum2, _SIG_ERR);
+		}
+		else
+		{
+			handler2 = ((!(handler == SIG_IGN)) ? sys_signal(signum2, handler) : sys_signal(signum2, _SIG_IGN));
+		}
 		return TranslateHandler(handler2);
 	}
 

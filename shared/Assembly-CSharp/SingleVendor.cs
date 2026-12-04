@@ -33,6 +33,7 @@ public class SingleVendor : FacepunchBehaviour, IComparable<SingleVendor>
 
 	public GameObject DroneIcon;
 
+	[NonSerialized]
 	public SellOrderContainer SellOrdersContainer;
 
 	private List<VendorListing> listings;

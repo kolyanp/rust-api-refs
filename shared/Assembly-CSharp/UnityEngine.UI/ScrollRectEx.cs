@@ -5,10 +5,10 @@ using UnityEngine.Events;
 
 namespace UnityEngine.UI;
 
-[SelectionBase]
 [AddComponentMenu("UI/Scroll Rect Ex", 37)]
-[RequireComponent(typeof(RectTransform))]
+[SelectionBase]
 [ExecuteInEditMode]
+[RequireComponent(typeof(RectTransform))]
 public class ScrollRectEx : UIBehaviour, IInitializePotentialDragHandler, IEventSystemHandler, IBeginDragHandler, IEndDragHandler, IDragHandler, IScrollHandler, ICanvasElement, ILayoutGroup, ILayoutController
 {
 	public enum MovementType
@@ -1437,52 +1437,61 @@ public class ScrollRectEx : UIBehaviour, IInitializePotentialDragHandler, IEvent
 
 	public void CenterOnPosition(Vector2 pos)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		normalizedPosition = GetNormalizedPositionToCenter(pos);
+	}
+
+	public Vector2 GetNormalizedPositionToCenter(Vector2 pos)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		Transform transform = ((Component)this).transform;
-		RectTransform val = (RectTransform)(object)((transform is RectTransform) ? transform : null);
-		Vector2 val2 = new Vector2(((Transform)content).localScale.x, ((Transform)content).localScale.y);
-		pos.x *= val2.x;
-		pos.y *= val2.y;
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		Vector2 val = normalizedPosition;
+		Vector3 localScale = ((Transform)content).localScale;
 		Rect rect = content.rect;
-		float num = rect.width * val2.x;
-		rect = val.rect;
-		float num2 = num - rect.width;
+		Vector2 val2 = Vector2.Scale(pos - rect.center, Vector2.op_Implicit(localScale));
 		rect = content.rect;
-		float num3 = rect.height * val2.y;
-		rect = val.rect;
-		Vector2 val3 = new Vector2(num2, num3 - rect.height);
-		pos.x = pos.x / val3.x + content.pivot.x;
-		pos.y = pos.y / val3.y + content.pivot.y;
+		Vector2 val3 = Vector2.Scale(rect.size, Vector2.op_Implicit(localScale));
+		rect = viewRect.rect;
+		Vector2 val4 = val3 - rect.size;
+		for (int i = 0; i < 2; i++)
+		{
+			if (val4[i] > 0f)
+			{
+				val[i] = val2[i] / val4[i] + 0.5f;
+			}
+		}
 		if (movementType != MovementType.Unrestricted)
 		{
-			pos.x = Mathf.Clamp(pos.x, 0f, 1f);
-			pos.y = Mathf.Clamp(pos.y, 0f, 1f);
+			val.x = Mathf.Clamp01(val.x);
+			val.y = Mathf.Clamp01(val.y);
 		}
-		normalizedPosition = pos;
+		return val;
 	}
 
 	public void LayoutComplete()

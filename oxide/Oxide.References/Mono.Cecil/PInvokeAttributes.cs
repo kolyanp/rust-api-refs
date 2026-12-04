@@ -10,7 +10,7 @@ public enum PInvokeAttributes : ushort
 	CharSetNotSpec = 0,
 	CharSetAnsi = 2,
 	CharSetUnicode = 4,
-	CharSetAuto = 6,
+	CharSetAuto = CharSetMask,
 	SupportsLastError = 0x40,
 	CallConvMask = 0x700,
 	CallConvWinapi = 0x100,

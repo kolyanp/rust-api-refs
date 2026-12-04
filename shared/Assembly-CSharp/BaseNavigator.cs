@@ -142,12 +142,6 @@ public class BaseNavigator : BaseMonoBehaviour
 
 	public Vector3 stuckCheckPosition;
 
-	protected bool traversingNavMeshLink;
-
-	protected string currentNavMeshLinkName;
-
-	protected Vector3 currentNavMeshLinkEndPos;
-
 	protected Stack<IAIPathNode> currentAStarPath;
 
 	protected IAIPathNode targetNode;
@@ -205,18 +199,6 @@ public class BaseNavigator : BaseMonoBehaviour
 
 	[HideInInspector]
 	public bool StuckOffNavmesh { get; private set; }
-
-	public virtual bool IsOnNavMeshLink
-	{
-		get
-		{
-			if (((Behaviour)Agent).enabled)
-			{
-				return Agent.isOnOffMeshLink;
-			}
-			return false;
-		}
-	}
 
 	public virtual bool HasPath
 	{
@@ -292,15 +274,7 @@ public class BaseNavigator : BaseMonoBehaviour
 
 	public void SetNavMeshEnabled(bool flag)
 	{
-		if ((Object)(object)Agent == (Object)null)
-		{
-			return;
-		}
-		if (flag)
-		{
-			Agent.TryEnableInternalUnityAgent();
-		}
-		if (((Behaviour)Agent).enabled == flag)
+		if ((Object)(object)Agent == (Object)null || ((Behaviour)Agent).enabled == flag)
 		{
 			return;
 		}
@@ -542,31 +516,27 @@ public class BaseNavigator : BaseMonoBehaviour
 
 	public bool SetDestination(Vector3 pos, float speedFraction = 1f, float updateInterval = 0f, float navmeshSampleDistance = 0f)
 	{
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0189: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0236: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0250: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0291: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0297: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0289: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0275: Unknown result type (might be due to invalid IL or missing references)
 		if (!AI.move)
 		{
 			return false;
@@ -575,7 +545,7 @@ public class BaseNavigator : BaseMonoBehaviour
 		{
 			return false;
 		}
-		if (!AI.useUnityNavmesh && CanUseNavMesh && !Agent.isOnNavMesh)
+		if (CanUseNavMesh && !Agent.isOnNavMesh)
 		{
 			return false;
 		}
@@ -591,17 +561,15 @@ public class BaseNavigator : BaseMonoBehaviour
 			return true;
 		}
 		NavigationType navigationType = NavigationType.NavMesh;
-		bool num = CanUseBaseNav && CanUseNavMesh;
-		NavigationType navigationType2 = NavigationType.None;
-		if (num)
+		if (CanUseBaseNav && CanUseNavMesh)
 		{
-			NavigationType navigationType3 = DetermineNavigationType(((Component)this).transform.position, out var navMeshPos);
-			navigationType2 = DetermineNavigationType(pos, out var _);
-			if (navigationType2 == NavigationType.NavMesh && navigationType3 == NavigationType.NavMesh && (CurrentNavigationType == NavigationType.None || CurrentNavigationType == NavigationType.Base))
+			NavigationType navigationType2 = DetermineNavigationType(((Component)this).transform.position, out var navMeshPos);
+			NavigationType navigationType3 = DetermineNavigationType(pos, out var _);
+			if (navigationType3 == NavigationType.NavMesh && navigationType2 == NavigationType.NavMesh && (CurrentNavigationType == NavigationType.None || CurrentNavigationType == NavigationType.Base))
 			{
 				Warp(navMeshPos);
 			}
-			if (navigationType2 == NavigationType.Base && navigationType3 != NavigationType.Base)
+			if (navigationType3 == NavigationType.Base && navigationType2 != NavigationType.Base)
 			{
 				BasePet basePet = BaseEntity as BasePet;
 				if ((Object)(object)basePet != (Object)null)
@@ -617,22 +585,7 @@ public class BaseNavigator : BaseMonoBehaviour
 					}
 				}
 			}
-			if (!AI.useUnityNavmesh)
-			{
-				navigationType = NavigationType.NavMesh;
-			}
-			else
-			{
-				switch (navigationType2)
-				{
-				case NavigationType.Base:
-					navigationType = ((navigationType3 == NavigationType.Base) ? NavigationType.Base : ((!(Vector3.Distance(BaseEntity.ServerPosition, pos) <= 10f) || !(Mathf.Abs(BaseEntity.ServerPosition.y - pos.y) <= 3f)) ? NavigationType.NavMesh : NavigationType.Base));
-					break;
-				case NavigationType.NavMesh:
-					navigationType = ((navigationType3 == NavigationType.NavMesh) ? NavigationType.NavMesh : NavigationType.Base);
-					break;
-				}
-			}
+			navigationType = NavigationType.NavMesh;
 		}
 		else
 		{
@@ -885,15 +838,15 @@ public class BaseNavigator : BaseMonoBehaviour
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
 		if (!AI.move || !CanUpdateMovement())
 		{
 			return;
@@ -915,10 +868,6 @@ public class BaseNavigator : BaseMonoBehaviour
 		if (CurrentNavigationType == NavigationType.Base)
 		{
 			moveToPosition = Destination;
-		}
-		else if (IsOnNavMeshLink)
-		{
-			HandleNavMeshLinkTraversal(delta, ref moveToPosition);
 		}
 		else if (HasPath)
 		{
@@ -1151,152 +1100,6 @@ public class BaseNavigator : BaseMonoBehaviour
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		return Vector3.Distance(position, ((Component)this).transform.position) <= StoppingDistance;
-	}
-
-	private void HandleNavMeshLinkTraversal(float delta, ref Vector3 moveToPosition)
-	{
-		if (!traversingNavMeshLink)
-		{
-			HandleNavMeshLinkTraversalStart(delta);
-		}
-		HandleNavMeshLinkTraversalTick(delta, ref moveToPosition);
-		if (IsNavMeshLinkTraversalComplete(delta, ref moveToPosition))
-		{
-			CompleteNavMeshLink();
-		}
-	}
-
-	private bool HandleNavMeshLinkTraversalStart(float delta)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		OffMeshLinkData currentOffMeshLinkData = Agent.currentOffMeshLinkData;
-		if (!currentOffMeshLinkData.valid || !currentOffMeshLinkData.activated)
-		{
-			return false;
-		}
-		Vector3 val = currentOffMeshLinkData.endPos - currentOffMeshLinkData.startPos;
-		Vector3 normalized = val.normalized;
-		normalized.y = 0f;
-		Vector3 desiredVelocityWS = Agent.desiredVelocityWS;
-		desiredVelocityWS.y = 0f;
-		if (Vector3.Dot(desiredVelocityWS, normalized) < 0.1f)
-		{
-			CompleteNavMeshLink();
-			return false;
-		}
-		currentNavMeshLinkName = ((object)currentOffMeshLinkData.linkType/*cast due to constrained. prefix*/).ToString();
-		Vector3 val2 = (((Object)(object)BaseEntity != (Object)null) ? BaseEntity.ServerPosition : ((Component)this).transform.position);
-		val = val2 - currentOffMeshLinkData.startPos;
-		float sqrMagnitude = val.sqrMagnitude;
-		val = val2 - currentOffMeshLinkData.endPos;
-		if (sqrMagnitude > val.sqrMagnitude)
-		{
-			currentNavMeshLinkEndPos = currentOffMeshLinkData.startPos;
-		}
-		else
-		{
-			currentNavMeshLinkEndPos = currentOffMeshLinkData.endPos;
-		}
-		traversingNavMeshLink = true;
-		Agent.ActivateCurrentOffMeshLink(activated: false);
-		Agent.obstacleAvoidanceType = (ObstacleAvoidanceType)0;
-		if (!(currentNavMeshLinkName == "OpenDoorLink") && !(currentNavMeshLinkName == "JumpRockLink"))
-		{
-			_ = currentNavMeshLinkName == "JumpFoundationLink";
-		}
-		return true;
-	}
-
-	private void HandleNavMeshLinkTraversalTick(float delta, ref Vector3 moveToPosition)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		if (currentNavMeshLinkName == "OpenDoorLink")
-		{
-			moveToPosition = Vector3.MoveTowards(moveToPosition, currentNavMeshLinkEndPos, Agent.speed * delta);
-		}
-		else if (currentNavMeshLinkName == "JumpRockLink")
-		{
-			moveToPosition = Vector3.MoveTowards(moveToPosition, currentNavMeshLinkEndPos, Agent.speed * delta);
-		}
-		else if (currentNavMeshLinkName == "JumpFoundationLink")
-		{
-			moveToPosition = Vector3.MoveTowards(moveToPosition, currentNavMeshLinkEndPos, Agent.speed * delta);
-		}
-		else
-		{
-			moveToPosition = Vector3.MoveTowards(moveToPosition, currentNavMeshLinkEndPos, Agent.speed * delta);
-		}
-	}
-
-	private bool IsNavMeshLinkTraversalComplete(float delta, ref Vector3 moveToPosition)
-	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		Vector3 val = moveToPosition - currentNavMeshLinkEndPos;
-		if (val.sqrMagnitude < 0.01f)
-		{
-			moveToPosition = currentNavMeshLinkEndPos;
-			traversingNavMeshLink = false;
-			currentNavMeshLinkName = string.Empty;
-			CompleteNavMeshLink();
-			return true;
-		}
-		return false;
-	}
-
-	private void CompleteNavMeshLink()
-	{
-		Agent.ActivateCurrentOffMeshLink(activated: true);
-		Agent.CompleteOffMeshLink();
-		Agent.isStopped = false;
-		Agent.obstacleAvoidanceType = (ObstacleAvoidanceType)4;
 	}
 
 	public bool IsPositionATopologyPreference(Vector3 position)

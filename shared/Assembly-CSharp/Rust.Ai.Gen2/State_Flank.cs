@@ -11,8 +11,6 @@ public class State_Flank : FSMStateBase
 
 	private NPCHumanoidAnimController _clientAnim;
 
-	private NpcBarkComponent _barkComponent;
-
 	private RustNavMeshPath _pathToLkp;
 
 	private RustNavMeshPath _pathToFlank;
@@ -22,8 +20,6 @@ public class State_Flank : FSMStateBase
 	private bool isOnSecondPath;
 
 	private NPCHumanoidAnimController ClientAnim => _clientAnim ?? (_clientAnim = ((Component)Owner).GetComponentInChildren<NPCHumanoidAnimController>());
-
-	private NpcBarkComponent BarkComponent => _barkComponent ?? (_barkComponent = ((Component)Owner).GetComponent<NpcBarkComponent>());
 
 	private RustNavMeshPath PathToLkp => _pathToLkp ?? (_pathToLkp = new RustNavMeshPath());
 
@@ -62,7 +58,6 @@ public class State_Flank : FSMStateBase
 		}
 		Agent.speed = Agent.GetSpeedForGait(speed);
 		isOnSecondPath = false;
-		BarkComponent.PlayVoicelineFromCategory(ENPCVoicelineCategory.Flank);
 		return base.OnStateEnter(payload);
 	}
 

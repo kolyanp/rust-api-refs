@@ -54,6 +54,7 @@ public class ChickenCoop : StorageContainer
 
 	public Transform SunSampler;
 
+	[NonSerialized]
 	public List<AnimalStatus> Animals = new List<AnimalStatus>();
 
 	public const Flags Hatching = Flags.Reserved1;
@@ -74,6 +75,7 @@ public class ChickenCoop : StorageContainer
 
 	private float currentSunValue;
 
+	[NonSerialized]
 	public Plane MovementPlane;
 
 	private Func<Item, int, bool> reservedSlotCallback;

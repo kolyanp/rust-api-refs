@@ -52,7 +52,7 @@ public sealed class NativeConvert
 
 	public static string ToOctalPermissionString(FilePermissions value)
 	{
-		string text = Convert.ToString((int)value & -61441, 8);
+		string text = Convert.ToString((int)(value & ~FilePermissions.S_IFMT), 8);
 		return new string('0', 4 - text.Length) + text;
 	}
 

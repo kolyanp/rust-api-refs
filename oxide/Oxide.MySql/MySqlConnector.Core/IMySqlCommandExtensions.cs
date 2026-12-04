@@ -6,7 +6,7 @@ namespace MySqlConnector.Core;
 
 internal static class IMySqlCommandExtensions
 {
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public static StatementPreparerOptions CreateStatementPreparerOptions(this IMySqlCommand command)
 	{
 		MySqlConnection connection = command.Connection;
@@ -32,14 +32,14 @@ internal static class IMySqlCommandExtensions
 			statementPreparerOptions |= StatementPreparerOptions.NoBackslashEscapes;
 		}
 		StatementPreparerOptions statementPreparerOptions2 = statementPreparerOptions;
-		return (StatementPreparerOptions)((int)statementPreparerOptions2 | (connection.GuidFormat switch
+		return statementPreparerOptions2 | (connection.GuidFormat switch
 		{
-			MySqlGuidFormat.Char36 => 32, 
-			MySqlGuidFormat.Char32 => 64, 
-			MySqlGuidFormat.Binary16 => 96, 
-			MySqlGuidFormat.TimeSwapBinary16 => 128, 
-			MySqlGuidFormat.LittleEndianBinary16 => 160, 
-			_ => 0, 
-		}));
+			MySqlGuidFormat.Char36 => StatementPreparerOptions.GuidFormatChar36, 
+			MySqlGuidFormat.Char32 => StatementPreparerOptions.GuidFormatChar32, 
+			MySqlGuidFormat.Binary16 => StatementPreparerOptions.GuidFormatBinary16, 
+			MySqlGuidFormat.TimeSwapBinary16 => StatementPreparerOptions.GuidFormatTimeSwapBinary16, 
+			MySqlGuidFormat.LittleEndianBinary16 => StatementPreparerOptions.GuidFormatLittleEndianBinary16, 
+			_ => StatementPreparerOptions.None, 
+		});
 	}
 }

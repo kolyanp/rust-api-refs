@@ -2,15 +2,17 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
-using UnityEngine;
 
 namespace Rust.Ai.Gen2;
 
 [Serializable]
 public abstract class Trans_Composite : FSMTransitionBase, IEnumerable<FSMTransitionBase>, IEnumerable
 {
-	[SerializeField]
 	protected List<FSMTransitionBase> transitions = new List<FSMTransitionBase>();
+
+	private FSMTransitionBase[] transitionArray;
+
+	protected FSMTransitionBase[] TransitionArray => transitionArray ?? (transitionArray = transitions.ToArray());
 
 	public IEnumerator<FSMTransitionBase> GetEnumerator()
 	{
@@ -25,6 +27,7 @@ public abstract class Trans_Composite : FSMTransitionBase, IEnumerable<FSMTransi
 	public void Add(FSMTransitionBase transition)
 	{
 		transitions.Add(transition);
+		transitionArray = null;
 	}
 
 	public Trans_Composite()
@@ -104,6 +107,7 @@ public abstract class Trans_Composite : FSMTransitionBase, IEnumerable<FSMTransi
 	{
 		Trans_Composite obj = base.Clone() as Trans_Composite;
 		obj.transitions = new List<FSMTransitionBase>();
+		obj.transitionArray = null;
 		return obj;
 	}
 }

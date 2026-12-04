@@ -11,6 +11,8 @@ public class ChatEntry : MonoBehaviour
 
 	public HttpImage httpAvatar;
 
+	public GameObject premiumFrame;
+
 	public CanvasGroup canvasGroup;
 
 	public Phrase LocalPhrase = new Phrase("local", "local");

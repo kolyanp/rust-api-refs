@@ -49,10 +49,30 @@ public class DungeonGridInfo : LandmarkInfo
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
 		OBB bounds = ((Component)this).GetComponentInChildren<DungeonVolume>().GetBounds(position, Quaternion.identity);
 		Vector3 val = WorldSpaceGrid.ClosestGridCell(bounds.position, TerrainMeta.Size.x, (float)CellSize, (RoundingMode)1);
 		Vector3 val2 = bounds.position - val;
+		float num = (float)(WorldSpaceGrid.CalculateCellCount(TerrainMeta.Size.x, (float)CellSize, (RoundingMode)1) - 1) * 0.5f * (float)CellSize;
+		bool flag = Mathf.Abs(val.x) >= num;
+		bool flag2 = Mathf.Abs(val.z) >= num;
+		if (flag & flag2)
+		{
+			return false;
+		}
+		if (flag)
+		{
+			return Mathf.Abs(val2.z) > 3f;
+		}
+		if (flag2)
+		{
+			return Mathf.Abs(val2.x) > 3f;
+		}
 		if (!(Mathf.Abs(val2.x) > 3f))
 		{
 			return Mathf.Abs(val2.z) > 3f;

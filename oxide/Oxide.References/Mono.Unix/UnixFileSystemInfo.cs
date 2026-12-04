@@ -514,8 +514,7 @@ public abstract class UnixFileSystemInfo
 
 	public static UnixFileSystemInfo GetFileSystemEntry(string path)
 	{
-		Stat buf;
-		int num = Syscall.lstat(path, out buf);
+		int num = Syscall.lstat(path, out var buf);
 		if (num == -1 && Stdlib.GetLastError() == Errno.ENOENT)
 		{
 			return new UnixFileInfo(path);

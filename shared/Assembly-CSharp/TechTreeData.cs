@@ -132,6 +132,18 @@ public class TechTreeData : ScriptableObject
 
 	public bool CheckChainRecursive(BasePlayer player, NodeInstance start, NodeInstance target)
 	{
+		HashSet<int> searched = Pool.Get<HashSet<int>>();
+		bool result = CheckChainRecursive(player, start, target, searched);
+		Pool.FreeUnmanaged<int>(ref searched);
+		return result;
+	}
+
+	private bool CheckChainRecursive(BasePlayer player, NodeInstance start, NodeInstance target, HashSet<int> searched)
+	{
+		if (!searched.Add(start.id))
+		{
+			return false;
+		}
 		if (start.groupName != "Entry")
 		{
 			if (start.IsGroup())
@@ -149,19 +161,14 @@ public class TechTreeData : ScriptableObject
 				return false;
 			}
 		}
-		bool result = false;
 		foreach (int output in start.outputs)
 		{
-			if (output == target.id)
+			if (output == target.id || CheckChainRecursive(player, GetByID(output), target, searched))
 			{
 				return true;
 			}
-			if (CheckChainRecursive(player, GetByID(output), target))
-			{
-				result = true;
-			}
 		}
-		return result;
+		return false;
 	}
 
 	public bool PlayerCanUnlock(BasePlayer player, NodeInstance node)
@@ -191,44 +198,64 @@ public class TechTreeData : ScriptableObject
 
 	public void GetNodesRequiredToUnlock(BasePlayer player, NodeInstance node, List<NodeInstance> foundNodes)
 	{
+		Dictionary<int, List<NodeInstance>> dictionary = Pool.Get<Dictionary<int, List<NodeInstance>>>();
+		foundNodes.AddRange(GetNodesRequiredToUnlock(player, node, dictionary));
+		foreach (List<NodeInstance> value in dictionary.Values)
+		{
+			List<NodeInstance> current = value;
+			Pool.FreeUnmanaged<NodeInstance>(ref current);
+		}
+		Pool.FreeUnmanaged<int, List<NodeInstance>>(ref dictionary);
+	}
+
+	private List<NodeInstance> GetNodesRequiredToUnlock(BasePlayer player, NodeInstance node, Dictionary<int, List<NodeInstance>> known)
+	{
+		if (known.TryGetValue(node.id, out var value))
+		{
+			return value;
+		}
+		value = Pool.Get<List<NodeInstance>>();
+		known[node.id] = value;
 		if ((Object)(object)node.itemDef != (Object)null && node.itemDef.IsAllowed((EraRestriction)4))
 		{
-			foundNodes.Add(node);
+			value.Add(node);
 		}
 		if (node == GetEntryNode())
 		{
-			foundNodes.Add(node);
-			return;
+			value.Add(node);
+			return value;
 		}
 		if (node.inputs.Count == 1)
 		{
-			GetNodesRequiredToUnlock(player, GetByID(node.inputs[0]), foundNodes);
-			return;
+			value.AddRange(GetNodesRequiredToUnlock(player, GetByID(node.inputs[0]), known));
 		}
-		List<NodeInstance> list = Pool.Get<List<NodeInstance>>();
-		int num = int.MaxValue;
-		foreach (int input in node.inputs)
+		else
 		{
-			List<NodeInstance> list2 = Pool.Get<List<NodeInstance>>();
-			GetNodesRequiredToUnlock(player, GetByID(input), list2);
-			int num2 = 0;
-			foreach (NodeInstance item in list2)
+			List<NodeInstance> list = null;
+			int num = int.MaxValue;
+			foreach (int input in node.inputs)
 			{
-				if (!((Object)(object)item.itemDef == (Object)null) && !HasPlayerUnlocked(player, item) && item.itemDef.IsAllowed((EraRestriction)4))
+				List<NodeInstance> nodesRequiredToUnlock = GetNodesRequiredToUnlock(player, GetByID(input), known);
+				int num2 = 0;
+				foreach (NodeInstance item in nodesRequiredToUnlock)
 				{
-					num2 += Workbench.FragmentsForResearch(item.itemDef, 0, out var _);
+					if (!((Object)(object)item.itemDef == (Object)null) && !HasPlayerUnlocked(player, item) && item.itemDef.IsAllowed((EraRestriction)4))
+					{
+						num2 += Workbench.FragmentsForResearch(item.itemDef, 0, out var _);
+					}
+				}
+				if (num2 < num)
+				{
+					list = nodesRequiredToUnlock;
+					num = num2;
 				}
 			}
-			if (num2 < num)
+			if (list != null)
 			{
-				list.Clear();
-				list.AddRange(list2);
-				num = num2;
+				value.AddRange(list);
 			}
-			Pool.FreeUnmanaged<NodeInstance>(ref list2);
 		}
-		foundNodes.AddRange(list);
-		Pool.FreeUnmanaged<NodeInstance>(ref list);
+		return value;
 	}
 
 	public bool IsAllowedInEra(Era era)

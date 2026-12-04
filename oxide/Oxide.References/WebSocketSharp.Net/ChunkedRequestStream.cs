@@ -55,7 +55,7 @@ internal class ChunkedRequestStream : RequestStream
 			{
 				asyncResult2.Offset = 0;
 				asyncResult2.Count = Math.Min(8192, _decoder.ChunkLeft + 6);
-				base.BeginRead(asyncResult2.Buffer, asyncResult2.Offset, asyncResult2.Count, (AsyncCallback)onRead, (object)readBufferState);
+				base.BeginRead(asyncResult2.Buffer, asyncResult2.Offset, asyncResult2.Count, onRead, readBufferState);
 			}
 		}
 		catch (Exception ex)
@@ -115,7 +115,7 @@ internal class ChunkedRequestStream : RequestStream
 		httpStreamAsyncResult.Count = 8192;
 		ReadBufferState readBufferState = new ReadBufferState(buffer, offset, count, httpStreamAsyncResult);
 		readBufferState.InitialCount += num2;
-		base.BeginRead(httpStreamAsyncResult.Buffer, httpStreamAsyncResult.Offset, httpStreamAsyncResult.Count, (AsyncCallback)onRead, (object)readBufferState);
+		base.BeginRead(httpStreamAsyncResult.Buffer, httpStreamAsyncResult.Offset, httpStreamAsyncResult.Count, onRead, readBufferState);
 		return httpStreamAsyncResult;
 	}
 

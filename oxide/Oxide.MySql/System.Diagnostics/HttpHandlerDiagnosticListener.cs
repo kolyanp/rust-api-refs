@@ -619,7 +619,7 @@ internal sealed class HttpHandlerDiagnosticListener : DiagnosticListener
 		}
 		if (s_connectionGroupListField == null || s_connectionGroupType == null || s_connectionListField == null || s_connectionType == null || s_writeListField == null || s_httpResponseAccessor == null || s_autoRedirectsAccessor == null || s_coreResponseDataType == null || s_coreStatusCodeAccessor == null || s_coreHeadersAccessor == null)
 		{
-			throw new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.UnableToInitialize);
+			throw new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.UnableToInitialize);
 		}
 	}
 
@@ -628,7 +628,7 @@ internal sealed class HttpHandlerDiagnosticListener : DiagnosticListener
 		FieldInfo field = typeof(ServicePointManager).GetField("s_ServicePointTable", BindingFlags.Static | BindingFlags.NonPublic);
 		if (field == null)
 		{
-			throw new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.UnableAccessServicePointTable);
+			throw new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.UnableAccessServicePointTable);
 		}
 		Hashtable hashtable = field.GetValue(null) as Hashtable;
 		ServicePointHashtable value = new ServicePointHashtable(hashtable ?? new Hashtable());

@@ -24,19 +24,15 @@ internal sealed class ReadOnlySequenceDebugView<T>
 	{
 		_array = BuffersExtensions.ToArray(ref sequence);
 		int num = 0;
-		ReadOnlySequence<T>.Enumerator enumerator = sequence.GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (ReadOnlyMemory<T> item in sequence)
 		{
-			ReadOnlyMemory<T> current = enumerator.Current;
 			num++;
 		}
 		ReadOnlyMemory<T>[] array = new ReadOnlyMemory<T>[num];
 		int num2 = 0;
-		ReadOnlySequence<T>.Enumerator enumerator2 = sequence.GetEnumerator();
-		while (enumerator2.MoveNext())
+		foreach (ReadOnlyMemory<T> item2 in sequence)
 		{
-			ReadOnlyMemory<T> current2 = enumerator2.Current;
-			array[num2] = current2;
+			array[num2] = item2;
 			num2++;
 		}
 		_segments = new ReadOnlySequenceDebugViewSegments

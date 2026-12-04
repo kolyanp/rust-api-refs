@@ -61,7 +61,7 @@ internal class UnixBinaryCore
 	public void Init()
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Expected O, but got Unknown
+		//IL_0006: Expected Obj, but got Unknown
 		RemotingSurrogateSelector selector = new RemotingSurrogateSelector();
 		StreamingContext context = new StreamingContext(StreamingContextStates.Remoting, null);
 		_serializationFormatter = new BinaryFormatter((ISurrogateSelector?)selector, context);

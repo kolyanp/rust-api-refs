@@ -257,7 +257,7 @@ public class FlameThrower : AttackEntity
 		{
 			return (Item)obj;
 		}
-		return ownerPlayer.inventory.FindItemByItemName(fuelType.shortname);
+		return ownerPlayer.inventory.FindItemByItemName(fuelType.shortname, includeBackpack: false);
 	}
 
 	public override void Load(LoadInfo info)

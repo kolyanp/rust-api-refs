@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ConVar;
 using Facepunch;
@@ -6,6 +7,7 @@ using UnityEngine;
 
 public class SimplePrivilege : BaseEntity, IPrivilege
 {
+	[NonSerialized]
 	public HashSet<ulong> authorizedPlayers = new HashSet<ulong>();
 
 	public const Flags Flag_MaxAuths = Flags.Reserved5;

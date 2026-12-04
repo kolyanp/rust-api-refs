@@ -135,14 +135,26 @@ public static class Server
 	}
 
 	[PoolAnalyzerNonCaching]
-	public static void Broadcast(CameraTarget target, AppBroadcast broadcast)
+	public static void Broadcast(List<Connection> connections, AppBroadcast broadcast)
 	{
-		Listener?.CameraSubscribers?.Send(target, broadcast);
+		Listener?.BroadcastTo(connections, broadcast);
 	}
 
-	public static bool HasAnySubscribers(CameraTarget target)
+	public static void GetCameraViewers(CameraTarget target, List<Connection> viewers, List<Connection> rayViewers, List<Connection> entityViewers)
 	{
-		return Listener?.CameraSubscribers?.HasAnySubscribers(target) == true;
+		Listener?.CameraSubscribers?.GetSubscribers(target, viewers);
+		foreach (Connection viewer in viewers)
+		{
+			bool flag = viewer.CameraViewVersion >= 2;
+			if (flag)
+			{
+				entityViewers.Add(viewer);
+			}
+			if (!flag || !viewer.SkipCameraRays)
+			{
+				rayViewers.Add(viewer);
+			}
+		}
 	}
 
 	public static bool CanSendPairingNotification(ulong playerId)

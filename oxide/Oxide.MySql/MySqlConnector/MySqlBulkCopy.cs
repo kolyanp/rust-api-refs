@@ -21,8 +21,8 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 public sealed class MySqlBulkCopy
 {
 	private static readonly char[] s_specialCharacters = new char[3] { '\t', '\\', '\n' };
@@ -31,14 +31,14 @@ public sealed class MySqlBulkCopy
 
 	private readonly MySqlConnection m_connection;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private readonly MySqlTransaction m_transaction;
 
 	private readonly ILogger m_logger;
 
 	private int m_rowsCopied;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private IValuesEnumerator m_valuesEnumerator;
 
 	private bool m_wasAborted;
@@ -47,13 +47,13 @@ public sealed class MySqlBulkCopy
 
 	public int BulkCopyTimeout { get; set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public string DestinationTableName
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		set;
 	}
 
@@ -64,12 +64,12 @@ public sealed class MySqlBulkCopy
 	[Obsolete("Use the MySqlBulkCopyResult.RowsInserted property returned by WriteToServer.")]
 	public int RowsCopied => m_rowsCopied;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[method: _003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[method: _003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public event MySqlRowsCopiedEventHandler MySqlRowsCopied;
 
-	public MySqlBulkCopy(MySqlConnection connection, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] MySqlTransaction transaction = null)
+	public MySqlBulkCopy(MySqlConnection connection, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] MySqlTransaction transaction = null)
 	{
 		if (connection == null)
 		{
@@ -91,7 +91,7 @@ public sealed class MySqlBulkCopy
 		return WriteToServerAsync(IOBehavior.Synchronous, CancellationToken.None).GetAwaiter().GetResult();
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	public async ValueTask<MySqlBulkCopyResult> WriteToServerAsync(DataTable dataTable, CancellationToken cancellationToken = default(CancellationToken))
 	{
 		if (dataTable == null)
@@ -112,7 +112,7 @@ public sealed class MySqlBulkCopy
 		return WriteToServerAsync(IOBehavior.Synchronous, CancellationToken.None).GetAwaiter().GetResult();
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	public async ValueTask<MySqlBulkCopyResult> WriteToServerAsync(IEnumerable<DataRow> dataRows, int columnCount, CancellationToken cancellationToken = default(CancellationToken))
 	{
 		if (dataRows == null)
@@ -133,7 +133,7 @@ public sealed class MySqlBulkCopy
 		return WriteToServerAsync(IOBehavior.Synchronous, CancellationToken.None).GetAwaiter().GetResult();
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	public async ValueTask<MySqlBulkCopyResult> WriteToServerAsync(IDataReader dataReader, CancellationToken cancellationToken = default(CancellationToken))
 	{
 		if (dataReader == null)
@@ -144,7 +144,7 @@ public sealed class MySqlBulkCopy
 		return await WriteToServerAsync(IOBehavior.Asynchronous, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	private async ValueTask<MySqlBulkCopyResult> WriteToServerAsync(IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		string tableName = DestinationTableName ?? throw new InvalidOperationException("DestinationTableName must be set before calling WriteToServer");
@@ -216,7 +216,7 @@ public sealed class MySqlBulkCopy
 		int j;
 		for (j = 0; j < m_valuesEnumerator.FieldCount; j++)
 		{
-			MySqlBulkCopyColumnMapping mySqlBulkCopyColumnMapping = columnMappings.FirstOrDefault([_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)] (MySqlBulkCopyColumnMapping x) => x.SourceOrdinal == j);
+			MySqlBulkCopyColumnMapping mySqlBulkCopyColumnMapping = columnMappings.FirstOrDefault([_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)] (MySqlBulkCopyColumnMapping x) => x.SourceOrdinal == j);
 			if (mySqlBulkCopyColumnMapping == null)
 			{
 				Log.IgnoringColumn(m_logger, j);
@@ -248,7 +248,7 @@ public sealed class MySqlBulkCopy
 			}
 		}
 		List<MySqlError> errors = new List<MySqlError>();
-		MySqlInfoMessageEventHandler infoMessageHandler = delegate(object s, MySqlInfoMessageEventArgs e)
+		MySqlInfoMessageEventHandler infoMessageHandler = (object s, MySqlInfoMessageEventArgs e) =>
 		{
 			errors.AddRange(e.Errors);
 		};
@@ -283,7 +283,7 @@ public sealed class MySqlBulkCopy
 		static void AddColumnMapping(ILogger logger, List<MySqlBulkCopyColumnMapping> list, bool flag4, int destinationOrdinal, string destinationColumn, string variableName, string expression)
 		{
 			expression = expression.Replace("%COL%", "`" + destinationColumn + "`").Replace("%VAR%", variableName);
-			MySqlBulkCopyColumnMapping mySqlBulkCopyColumnMapping2 = list.FirstOrDefault([_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)] (MySqlBulkCopyColumnMapping x) => destinationColumn.Equals(x.DestinationColumn, StringComparison.OrdinalIgnoreCase));
+			MySqlBulkCopyColumnMapping mySqlBulkCopyColumnMapping2 = list.FirstOrDefault([_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)] (MySqlBulkCopyColumnMapping x) => destinationColumn.Equals(x.DestinationColumn, StringComparison.OrdinalIgnoreCase));
 			if (mySqlBulkCopyColumnMapping2 != null)
 			{
 				if (mySqlBulkCopyColumnMapping2.Expression != null)
@@ -315,7 +315,7 @@ public sealed class MySqlBulkCopy
 		int outputIndex = 0;
 		m_rowsCopied = 0;
 		MySqlRowsCopiedEventArgs eventArgs = null;
-		if (NotifyAfter > 0 && this.MySqlRowsCopied != null)
+		if (NotifyAfter > 0 && MySqlRowsCopied != null)
 		{
 			eventArgs = new MySqlRowsCopiedEventArgs();
 		}
@@ -359,7 +359,7 @@ public sealed class MySqlBulkCopy
 				if (eventArgs != null && m_rowsCopied % NotifyAfter == 0)
 				{
 					eventArgs.RowsCopied = m_rowsCopied;
-					this.MySqlRowsCopied(this, eventArgs);
+					MySqlRowsCopied(this, eventArgs);
 					if (eventArgs.Abort)
 					{
 						break;
@@ -377,7 +377,7 @@ public sealed class MySqlBulkCopy
 			ArrayPool<byte>.Shared.Return(buffer);
 			m_wasAborted = eventArgs?.Abort ?? false;
 		}
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 		static bool WriteBytes(ReadOnlySpan<byte> readOnlySpan2, ref int reference2, Span<byte> output, out int reference)
 		{
 			ReadOnlySpan<byte> readOnlySpan = "0123456789ABCDEF"u8;
@@ -393,8 +393,8 @@ public sealed class MySqlBulkCopy
 			}
 			return reference2 == readOnlySpan2.Length;
 		}
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
-		static bool WriteString([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] string value2, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ref Encoder utf8Encoder2, Span<byte> output, out int reference)
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
+		static bool WriteString([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] string value2, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ref Encoder utf8Encoder2, Span<byte> output, out int reference)
 		{
 			int inputIndex2 = 0;
 			if (WriteSubstring(value2, ref inputIndex2, ref utf8Encoder2, output, out reference))
@@ -404,8 +404,8 @@ public sealed class MySqlBulkCopy
 			reference = 0;
 			return false;
 		}
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
-		static bool WriteSubstring([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] string text, ref int reference2, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ref Encoder reference4, Span<byte> output, out int reference)
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
+		static bool WriteSubstring([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] string text, ref int reference2, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ref Encoder reference4, Span<byte> output, out int reference)
 		{
 			reference = 0;
 			while (reference2 < text.Length)
@@ -452,7 +452,7 @@ public sealed class MySqlBulkCopy
 			}
 			return true;
 		}
-		static bool WriteValue(MySqlConnection mySqlConnection, object obj, ref int inputIndex2, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ref Encoder utf8Encoder2, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)] Span<byte> output, out int reference)
+		static bool WriteValue(MySqlConnection mySqlConnection, object obj, ref int inputIndex2, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ref Encoder utf8Encoder2, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)] Span<byte> output, out int reference)
 		{
 			if (output.Length == 0)
 			{
@@ -517,7 +517,23 @@ public sealed class MySqlBulkCopy
 			}
 			if ((obj is byte[] || obj is ReadOnlyMemory<byte> || obj is Memory<byte> || obj is ArraySegment<byte> || obj is MySqlGeometry) ? true : false)
 			{
-				ReadOnlySpan<byte> value12 = ((obj is byte[] array) ? ((ReadOnlySpan<byte>)MemoryExtensions.AsSpan(array)) : ((obj is ArraySegment<byte> segment) ? ((ReadOnlySpan<byte>)MemoryExtensions.AsSpan(segment)) : ((obj is Memory<byte> memory) ? ((ReadOnlySpan<byte>)memory.Span) : ((!(obj is MySqlGeometry mySqlGeometry)) ? ((ReadOnlyMemory<byte>)obj).Span : mySqlGeometry.ValueSpan))));
+				ReadOnlySpan<byte> value12;
+				if (obj is byte[] array)
+				{
+					value12 = MemoryExtensions.AsSpan(array);
+				}
+				else if (obj is ArraySegment<byte> segment)
+				{
+					value12 = MemoryExtensions.AsSpan(segment);
+				}
+				else if (obj is Memory<byte> memory)
+				{
+					value12 = memory.Span;
+				}
+				else
+				{
+					value12 = ((!(obj is MySqlGeometry mySqlGeometry)) ? ((ReadOnlyMemory<byte>)obj).Span : mySqlGeometry.ValueSpan);
+				}
 				return WriteBytes(value12, ref inputIndex2, output, out reference);
 			}
 			if (obj is bool flag)

@@ -11,7 +11,7 @@ internal sealed class DeferredModuleReader : ModuleReader
 
 	protected override void ReadModule()
 	{
-		module.Read(module, delegate(ModuleDefinition module, MetadataReader reader)
+		module.Read(module, (ModuleDefinition module, MetadataReader reader) =>
 		{
 			ReadModuleManifest(reader);
 			return module;

@@ -45,6 +45,32 @@ public class SpringUtil
 		SimpleDampedSpring(ref val.z, ref velocity.z, targetValue.z, dampening, num, delta);
 	}
 
+	public static AnimationCurve BakeSpringCurve(float dampening, float frequency, float duration)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Expected Obj, but got Unknown
+		AnimationCurve val = new AnimationCurve();
+		float val2 = 0f;
+		float velocity = 0f;
+		for (int i = 0; i < 30; i++)
+		{
+			val.AddKey((float)i / 30f, val2);
+			for (int j = 0; j < 4; j++)
+			{
+				SimpleDampedSpring(ref val2, ref velocity, 1f, dampening, frequency, duration / 120f);
+			}
+		}
+		val.AddKey(1f, 1f);
+		return val;
+	}
+
+	public static float KickForPeak(float peak, float dampening, float frequency)
+	{
+		float num = Mathf.Min(dampening, 0.999f);
+		float num2 = Mathf.Sqrt(1f - num * num);
+		return peak * frequency / Mathf.Exp((0f - num) / num2 * Mathf.Atan2(num2, num));
+	}
+
 	private static float FrequencyInHertz(float rawFrequency)
 	{
 		return MathF.PI * 2f * rawFrequency;

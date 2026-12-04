@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Rust.UI.MainMenu;
 
-[RequireComponent(typeof(FlexGridsElement))]
 public class UI_StoreItemGrid : MonoBehaviour
 {
 	public enum OrderingRule
@@ -82,14 +81,14 @@ public class UI_StoreItemGrid : MonoBehaviour
 	}
 
 	[SerializeField]
-	private FlexGridsElement grid;
+	private FlexElementBase grid;
 
 	[Tooltip("The source of the items, for analytics")]
 	[SerializeField]
 	private StoreSource source;
 
-	[SerializeField]
 	[Space]
+	[SerializeField]
 	private UI_StoreItemTile skinItemTilePrefab;
 
 	[SerializeField]
@@ -143,7 +142,7 @@ public class UI_StoreItemGrid : MonoBehaviour
 	[SerializeField]
 	private List<StoreFilterRule> rules = new List<StoreFilterRule>();
 
-	public FlexGridsElement Grid => grid;
+	public FlexElementBase Grid => grid;
 
 	private UI_Store store => UI_Store.Instance;
 

@@ -14,6 +14,8 @@ public class SteamInventory : EntityComponent<BasePlayer>
 
 	public IPlayerItem[] Items;
 
+	private readonly HashSet<int> ownedDefinitionIds = new HashSet<int>();
+
 	private HashSet<string> workshopSkinShortNames;
 
 	private int workshopSkinVersion = -1;
@@ -76,19 +78,7 @@ public class SteamInventory : EntityComponent<BasePlayer>
 		{
 			return baseEntity.AllSkinsUnlocked;
 		}
-		if (Items == null)
-		{
-			return false;
-		}
-		IPlayerItem[] items = Items;
-		for (int i = 0; i < items.Length; i++)
-		{
-			if (items[i].DefinitionId == itemid)
-			{
-				return true;
-			}
-		}
-		return false;
+		return ownedDefinitionIds.Contains(itemid);
 	}
 
 	public bool HasWorkshopSkin(ItemDefinition itemDefinition)
@@ -140,12 +130,20 @@ public class SteamInventory : EntityComponent<BasePlayer>
 	private void SetItems(IPlayerItem[] items)
 	{
 		Items = items;
+		ownedDefinitionIds.Clear();
+		if (items != null)
+		{
+			foreach (IPlayerItem val in items)
+			{
+				ownedDefinitionIds.Add(val.DefinitionId);
+			}
+		}
 		workshopSkinShortNames = null;
 		workshopSkinVersion = -1;
 	}
 
-	[BaseEntity.RPC_Server.FromOwner]
 	[BaseEntity.RPC_Server]
+	[BaseEntity.RPC_Server.FromOwner]
 	private async Task UpdateSteamInventory(BaseEntity.RPCMessage msg)
 	{
 		byte[] array = msg.read.BytesWithSize();
@@ -171,6 +169,7 @@ public class SteamInventory : EntityComponent<BasePlayer>
 		{
 			SetItems(val.Items.ToArray());
 			Interface.CallHook("OnSteamInventoryUpdated", this);
+			baseEntity.OnSteamInventoryChanged();
 			((IDisposable)val).Dispose();
 			baseEntity.inventory.OnSteamInventoryUpdated();
 		}

@@ -347,15 +347,14 @@ public class LivestockVendor : NPCTalking
 
 	private bool TryTakeGoods(BasePlayer player, Negotiation negotiation, NetworkableId subjectId)
 	{
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		if (negotiation.kind == SaleKind.Wool)
 		{
-			if ((Object)(object)woolItem == (Object)null || IsShortOfLot(player, negotiation))
+			if ((Object)(object)woolItem != (Object)null)
 			{
-				return false;
+				return player.inventory.TryTake(woolItem.itemid, negotiation.lotAmount);
 			}
-			player.inventory.UseAmount(woolItem, negotiation.lotAmount);
-			return true;
+			return false;
 		}
 		if (!TryFindSellable(subjectId, out var found) || !found.IsFollowing(player))
 		{
@@ -849,18 +848,18 @@ public class LivestockVendor : NPCTalking
 
 	private void ProcessAnimalTransaction(GameObjectRef toCreate, int cost, BasePlayer targetPlayer, bool isMale)
 	{
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		if (targetPlayer.inventory.GetAmount(ItemManager.Items.Scrap) >= cost && !LivestockAnimal.HasTooManyOnLeads(targetPlayer))
 		{
 			LivestockAnimal livestockAnimal = gameManager.CreateEntity(toCreate.resourcePath, ((Component)this).transform.position + ((Component)this).transform.forward * 2f) as LivestockAnimal;
 			if (!((Object)(object)livestockAnimal == (Object)null))
 			{
-				targetPlayer.inventory.UseAmount(ItemManager.Items.Scrap, cost);
+				targetPlayer.inventory.Take(null, ItemManager.Items.Scrap.itemid, cost);
 				livestockAnimal.IsBeingPurchased = true;
 				livestockAnimal.IsMale = isMale;
 				livestockAnimal.Spawn();

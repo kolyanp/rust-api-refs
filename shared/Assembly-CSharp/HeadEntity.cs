@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Facepunch;
 using ProtoBuf;
@@ -5,6 +6,7 @@ using UnityEngine;
 
 public class HeadEntity : BaseEntity
 {
+	[NonSerialized]
 	public HeadData CurrentTrophyData;
 
 	private const Wearable.OccupationSlots HeadMask = Wearable.OccupationSlots.HeadTop | Wearable.OccupationSlots.Face | Wearable.OccupationSlots.HeadBack | Wearable.OccupationSlots.Mouth | Wearable.OccupationSlots.Eyes;

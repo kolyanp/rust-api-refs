@@ -9,15 +9,15 @@ namespace MySqlConnector.Protocol.Serialization;
 
 internal sealed class StreamByteHandler : IByteHandler, IDisposable
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	private readonly Stream m_stream;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	private readonly Action m_closeStream;
 
 	public int RemainingTimeout { get; set; }
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public StreamByteHandler(Stream stream)
 	{
 		m_stream = stream;
@@ -45,7 +45,7 @@ internal sealed class StreamByteHandler : IByteHandler, IDisposable
 			return new ValueTask<int>(DoReadBytesAsync(buffer));
 		}
 		return ValueTaskExtensions.FromException<int>(MySqlException.CreateForTimeout());
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 		async Task<int> DoReadBytesAsync(Memory<byte> buffer2)
 		{
 			int startTime = ((RemainingTimeout != int.MaxValue) ? Environment.TickCount : 0);
@@ -55,7 +55,7 @@ internal sealed class StreamByteHandler : IByteHandler, IDisposable
 			{
 				result = await m_stream.ReadAsync(buffer2).ConfigureAwait(continueOnCapturedContext: false);
 			}
-			catch (Exception ex) when (((ex is ObjectDisposedException || ex is IOException) ? 1 : 0) != 0)
+			catch (Exception ex) when ((ex is ObjectDisposedException || ex is IOException) ? true : false)
 			{
 				if (RemainingTimeout != int.MaxValue)
 				{
@@ -118,7 +118,7 @@ internal sealed class StreamByteHandler : IByteHandler, IDisposable
 		try
 		{
 			m_stream.Write(data);
-			return default(ValueTask);
+			return default;
 		}
 		catch (Exception exception)
 		{

@@ -18,7 +18,7 @@ public static class TypeReferenceRocks
 		ArrayType arrayType = new ArrayType(self);
 		for (int i = 1; i < rank; i++)
 		{
-			arrayType.Dimensions.Add(default(ArrayDimension));
+			arrayType.Dimensions.Add(default);
 		}
 		return arrayType;
 	}

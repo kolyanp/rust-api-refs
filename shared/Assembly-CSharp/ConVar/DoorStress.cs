@@ -212,16 +212,6 @@ public class DoorStress : ConsoleSystem
 
 	private static bool EnsureBackend(Arg arg)
 	{
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			arg.ReplyWith("Restart the editor without command line argument -useOldNavmesh");
-			return false;
-		}
-		if (AI.useUnityNavmesh)
-		{
-			arg.ReplyWith("ai.useUnityNavmesh is True, there is no door gating to measure on that backend");
-			return false;
-		}
 		RustNavigation instance = RustNavigation.Instance;
 		if ((Object)(object)instance == (Object)null || !instance.IsDefaultNavmeshBuilt())
 		{
@@ -450,7 +440,7 @@ public class DoorStress : ConsoleSystem
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		if (corpusEntities.Count == 0)
 		{
 			arg.ReplyWith("no corpus pasted");
@@ -458,7 +448,7 @@ public class DoorStress : ConsoleSystem
 		}
 		Bounds rebuildBounds = RebakeBounds(corpusOrigin, corpusRadius);
 		int num = ClearCorpus();
-		if ((Object)(object)RustNavigation.Instance != (Object)null && !AI.useUnityNavmesh)
+		if ((Object)(object)RustNavigation.Instance != (Object)null)
 		{
 			RustNavigation.Instance.RebuildTilesInBounds(rebuildBounds);
 		}
@@ -693,7 +683,7 @@ public class DoorStress : ConsoleSystem
 
 	private static double TogglePass(List<Door> doors, bool gating, List<double> samples, bool profile)
 	{
-		bool useUnityNavmesh = AI.useUnityNavmesh;
+		bool gatesEnabled = RustNavDoorGates.gatesEnabled;
 		Stopwatch stopwatch = new Stopwatch();
 		double num = 0.0;
 		int num2 = 0;
@@ -701,7 +691,7 @@ public class DoorStress : ConsoleSystem
 		{
 			if (!gating)
 			{
-				AI.useUnityNavmesh = true;
+				RustNavDoorGates.gatesEnabled = false;
 			}
 			for (int i = 0; i < doors.Count; i++)
 			{
@@ -724,7 +714,7 @@ public class DoorStress : ConsoleSystem
 		}
 		finally
 		{
-			AI.useUnityNavmesh = useUnityNavmesh;
+			RustNavDoorGates.gatesEnabled = gatesEnabled;
 			RustNavDoorGates.Profile.enabled = false;
 		}
 		if (num2 <= 0)

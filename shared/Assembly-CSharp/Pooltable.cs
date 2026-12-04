@@ -41,8 +41,8 @@ public class Pooltable : BaseCombatEntity
 	[SerializeField]
 	private float splineTableCloseness = 0.25f;
 
-	[SerializeField]
 	[Tooltip("Block walking the mountable into geometry (e.g. an adjacent boat's hull). Turn off to restore pre-check behaviour.")]
+	[SerializeField]
 	private bool runWalkClippingChecks = true;
 
 	[Tooltip("Player body volume tested at each candidate walk pose, in MOUNTABLE space: origin is the pulled spline point, +z points at the cue ball, y=0 is 1m above the player's feet.")]
@@ -87,9 +87,9 @@ public class Pooltable : BaseCombatEntity
 	[SerializeField]
 	private float ballCollisionSoundInterval = 0.02f;
 
-	[SerializeField]
-	[Tooltip("All pocketed balls spawn a fake visual at the start of this path and follow it into the basket.")]
 	[Header("Ball Return")]
+	[Tooltip("All pocketed balls spawn a fake visual at the start of this path and follow it into the basket.")]
+	[SerializeField]
 	private WorldSpline ballReturnPath;
 
 	[Tooltip("Preplaced basket balls enabled in order as balls arrive, independent of ball ID.")]
@@ -505,8 +505,8 @@ public class Pooltable : BaseCombatEntity
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	public void RPC_StartMultiplayerGame(RPCMessage msg)
 	{
 		if (!((Object)(object)msg.player == (Object)null) && msg.player.CanInteract())
@@ -647,8 +647,8 @@ public class Pooltable : BaseCombatEntity
 		}
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	public void RPC_RequestCancelGame(RPCMessage msg)
 	{
 		if (!((Object)(object)msg.player == (Object)null) && CanCancelGame(msg.player))

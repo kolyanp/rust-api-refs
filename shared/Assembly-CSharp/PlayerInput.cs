@@ -3,6 +3,7 @@ using Rust;
 
 public class PlayerInput : EntityComponent<BasePlayer>
 {
+	[NonSerialized]
 	public InputState state = new InputState();
 
 	[NonSerialized]

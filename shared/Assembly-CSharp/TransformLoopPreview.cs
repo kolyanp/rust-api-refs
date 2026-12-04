@@ -32,16 +32,16 @@ public class TransformLoopPreview : MonoBehaviour
 	[SerializeField]
 	private MovementAxis movementAxis = MovementAxis.PositiveZ;
 
-	[HideInInspector]
 	[SerializeField]
+	[HideInInspector]
 	private Vector3 originPosition;
 
 	[SerializeField]
 	[HideInInspector]
 	private bool originCaptured;
 
-	[HideInInspector]
 	[SerializeField]
+	[HideInInspector]
 	private float travelledDistance;
 
 	private void OnEnable()

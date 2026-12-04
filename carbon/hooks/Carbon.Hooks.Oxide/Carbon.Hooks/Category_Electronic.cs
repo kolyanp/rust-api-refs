@@ -14,13 +14,13 @@ public class Category_Electronic
 	public class Electronic_IOEntity
 	{
 		[Patch("OnOutputUpdate", "OnOutputUpdate", "IOEntity", "UpdateOutputs", new string[] { })]
-		[Identifier("8d568005b2e1405aac1e2eaebfa6dc01")]
+		[Identifier("e008224a150a47cb8f7df77f76a86993")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "IOEntity", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_IOEntity_8d568005b2e1405aac1e2eaebfa6dc01 : Patch
+		public class Electronic_IOEntity_e008224a150a47cb8f7df77f76a86993 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -52,13 +52,13 @@ public class Category_Electronic
 		}
 
 		[Patch("OnInputUpdate", "OnInputUpdate", "IOEntity", "UpdateFromInput", new string[] { "System.Int32", "System.Int32" })]
-		[Identifier("2914edc905ab45bca04eccd9bd885285")]
+		[Identifier("028fdc0e9d484d3fb7c8b835ddca5778")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "IOEntity", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_IOEntity_2914edc905ab45bca04eccd9bd885285 : Patch
+		public class Electronic_IOEntity_028fdc0e9d484d3fb7c8b835ddca5778 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -97,7 +97,7 @@ public class Category_Electronic
 	public class Electronic_CardReader
 	{
 		[Patch("OnCardSwipe", "OnCardSwipe", "CardReader", "ServerCardSwiped", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("0c353dd33c114e2f8e57ee5da4956db5")]
+		[Identifier("1f99798ccc234c42951178a376f71cdd")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "CardReader", false)]
 		[Parameter("local2", "Keycard", false)]
@@ -105,7 +105,7 @@ public class Category_Electronic
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_CardReader_0c353dd33c114e2f8e57ee5da4956db5 : Patch
+		public class Electronic_CardReader_1f99798ccc234c42951178a376f71cdd : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -142,13 +142,13 @@ public class Category_Electronic
 	public class Electronic_DigitalClock
 	{
 		[Patch("OnDigitalClockRing", "OnDigitalClockRing", "DigitalClock", "Ring", new string[] { })]
-		[Identifier("c963626551eb4294bcc8f9bb4ef29ab4")]
+		[Identifier("682d37ab062740618b8399b1f4bf0292")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "DigitalClock", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_DigitalClock_c963626551eb4294bcc8f9bb4ef29ab4 : Patch
+		public class Electronic_DigitalClock_682d37ab062740618b8399b1f4bf0292 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -178,13 +178,13 @@ public class Category_Electronic
 		}
 
 		[Patch("OnDigitalClockRingStop", "OnDigitalClockRingStop", "DigitalClock", "StopRinging", new string[] { })]
-		[Identifier("fef7c111527c4c3da5e1c4f8d531e8f8")]
+		[Identifier("a5ff16aa022747fea3283e1ecae6c233")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "DigitalClock", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_DigitalClock_fef7c111527c4c3da5e1c4f8d531e8f8 : Patch
+		public class Electronic_DigitalClock_a5ff16aa022747fea3283e1ecae6c233 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -214,14 +214,14 @@ public class Category_Electronic
 		}
 
 		[Patch("OnDigitalClockAlarmsSet", "OnDigitalClockAlarmsSet", "DigitalClock", "RPC_SetAlarms", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("7b30dbf84d7a435b85b5e18e688ab5e4")]
+		[Identifier("1fe034f7d4584552a3f1d75fd057d35f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "DigitalClock", false)]
 		[Parameter("local0", "ProtoBuf.DigitalClockMessage", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_DigitalClock_7b30dbf84d7a435b85b5e18e688ab5e4 : Patch
+		public class Electronic_DigitalClock_1fe034f7d4584552a3f1d75fd057d35f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -258,14 +258,14 @@ public class Category_Electronic
 	public class Electronic_PressButton
 	{
 		[Patch("OnButtonPress", "OnButtonPress", "PressButton", "RPC_Press", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("d984f292de30463ba1dbfaacb5bc514d")]
+		[Identifier("433f253219eb44fdbee2c0d0517d5be4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PressButton", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PressButton_d984f292de30463ba1dbfaacb5bc514d : Patch
+		public class Electronic_PressButton_433f253219eb44fdbee2c0d0517d5be4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -301,7 +301,7 @@ public class Category_Electronic
 	public class Electronic_PhoneController
 	{
 		[Patch("OnPhoneNameUpdate", "OnPhoneNameUpdate", "PhoneController", "UpdatePhoneName", new string[] { "System.String" })]
-		[Identifier("5d1b8ad659d04166887a9c0a949f0fcf")]
+		[Identifier("b04401a90b3e4f35aaced663a4ea23e9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PhoneController", false)]
 		[Parameter("newName", "System.String", false)]
@@ -309,7 +309,7 @@ public class Category_Electronic
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PhoneController_5d1b8ad659d04166887a9c0a949f0fcf : Patch
+		public class Electronic_PhoneController_b04401a90b3e4f35aaced663a4ea23e9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -344,7 +344,7 @@ public class Category_Electronic
 		}
 
 		[Patch("OnPhoneNameUpdated", "OnPhoneNameUpdated", "PhoneController", "UpdatePhoneName", new string[] { "System.String" })]
-		[Identifier("e1e8cc2160b34a5fa081746a8bdd0a0d")]
+		[Identifier("1a9864d6f5854d27b2177626af97f6f8")]
 		[Dependencies(new string[] { "OnPhoneNameUpdate" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PhoneController", false)]
@@ -353,7 +353,7 @@ public class Category_Electronic
 		[Return(typeof(void), Discarded = true)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PhoneController_e1e8cc2160b34a5fa081746a8bdd0a0d : Patch
+		public class Electronic_PhoneController_1a9864d6f5854d27b2177626af97f6f8 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -388,14 +388,14 @@ public class Category_Electronic
 	public class Electronic_SolarPanel
 	{
 		[Patch("OnSolarPanelSunUpdate", "OnSolarPanelSunUpdate", "SolarPanel", "SunUpdate", new string[] { })]
-		[Identifier("a248ce626163446c95b59258ff8bab8c")]
+		[Identifier("3e1e46b30e1446efac0e36218e0f385f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "SolarPanel", false)]
 		[Parameter("local0", "System.Int32", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_SolarPanel_a248ce626163446c95b59258ff8bab8c : Patch
+		public class Electronic_SolarPanel_3e1e46b30e1446efac0e36218e0f385f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -431,13 +431,13 @@ public class Category_Electronic
 	public class Electronic_AutoTurret
 	{
 		[Patch("OnEntityControl", "OnEntityControl [AutoTurret]", "AutoTurret", "CanControl", new string[] { "System.UInt64" })]
-		[Identifier("a7f01e554b1a42f68d24eaa44f827e94")]
+		[Identifier("c662f588b80e4bafaae0938ee0cda5ee")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "AutoTurret", false)]
 		[Return(typeof(bool))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_AutoTurret_a7f01e554b1a42f68d24eaa44f827e94 : Patch
+		public class Electronic_AutoTurret_c662f588b80e4bafaae0938ee0cda5ee : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -479,13 +479,13 @@ public class Category_Electronic
 	public class Electronic_PoweredRemoteControlEntity
 	{
 		[Patch("OnEntityControl", "OnEntityControl [PoweredRemoteControl]", "PoweredRemoteControlEntity", "CanControl", new string[] { "System.UInt64" })]
-		[Identifier("1d4e861f73214dc1905d6be47b05f4c2")]
+		[Identifier("7f66f6ba36264ebcb30a49330cc820e3")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PoweredRemoteControlEntity", false)]
 		[Return(typeof(bool))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PoweredRemoteControlEntity_1d4e861f73214dc1905d6be47b05f4c2 : Patch
+		public class Electronic_PoweredRemoteControlEntity_7f66f6ba36264ebcb30a49330cc820e3 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -527,13 +527,13 @@ public class Category_Electronic
 	public class Electronic_RemoteControlEntity
 	{
 		[Patch("OnEntityControl", "OnEntityControl [RemoteControlEntity]", "RemoteControlEntity", "CanControl", new string[] { "System.UInt64" })]
-		[Identifier("ffbf0024942d4c0291e195d1f1449036")]
+		[Identifier("de5c1557c6744af89e03c87dc104a3a1")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "RemoteControlEntity", false)]
 		[Return(typeof(bool))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_RemoteControlEntity_ffbf0024942d4c0291e195d1f1449036 : Patch
+		public class Electronic_RemoteControlEntity_de5c1557c6744af89e03c87dc104a3a1 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -575,14 +575,14 @@ public class Category_Electronic
 	public class Electronic_IOEntityIORef
 	{
 		[Patch("OnIORefCleared", "OnIORefCleared", "IOEntity/IORef", "Clear", new string[] { })]
-		[Identifier("272892c163084aebb88591a68dc3bac0")]
+		[Identifier("d3720c0378744671aeb49fa623d2b70f")]
 		[Dependencies(new string[] { "OnIORefCleared [patch]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "IOEntity+IORef", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_IOEntityIORef_272892c163084aebb88591a68dc3bac0 : Patch
+		public class Electronic_IOEntityIORef_d3720c0378744671aeb49fa623d2b70f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -610,11 +610,11 @@ public class Category_Electronic
 		}
 
 		[Patch("OnIORefCleared [patch]", "OnIORefCleared [patch]", "IOEntity/IORef", "Clear", new string[] { })]
-		[Identifier("f08f38c71b494fbe8dab1141bc23cc66")]
+		[Identifier("58e009a4d2d34e83a697e028e455e144")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_IOEntityIORef_f08f38c71b494fbe8dab1141bc23cc66 : Patch
+		public class Electronic_IOEntityIORef_58e009a4d2d34e83a697e028e455e144 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -640,14 +640,14 @@ public class Category_Electronic
 	public class Electronic_CCTVRC
 	{
 		[Patch("OnCCTVDirectionChange", "OnCCTVDirectionChange", "CCTV_RC", "Server_SetDir", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("70f911dc6d114183a663caea9b6031a4")]
+		[Identifier("ec4f4802587a454f96b9fb326edccb10")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "CCTV_RC", false)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_CCTVRC_70f911dc6d114183a663caea9b6031a4 : Patch
+		public class Electronic_CCTVRC_ec4f4802587a454f96b9fb326edccb10 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -682,14 +682,14 @@ public class Category_Electronic
 	public class Electronic_ExcavatorSignalComputer
 	{
 		[Patch("OnExcavatorSuppliesRequest", "OnExcavatorSuppliesRequest", "ExcavatorSignalComputer", "RequestSupplies", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("599c2cf30d9e40bca31aa767a353ca6f")]
+		[Identifier("682b54c160de466fa9c4932a6917aa50")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "ExcavatorSignalComputer", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_ExcavatorSignalComputer_599c2cf30d9e40bca31aa767a353ca6f : Patch
+		public class Electronic_ExcavatorSignalComputer_682b54c160de466fa9c4932a6917aa50 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -724,7 +724,7 @@ public class Category_Electronic
 		}
 
 		[Patch("OnExcavatorSuppliesRequested", "OnExcavatorSuppliesRequested", "ExcavatorSignalComputer", "RequestSupplies", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("46e5aa3b8d724225bb1e4590d84987e6")]
+		[Identifier("b34d7093e9d741768ae2ce922293769b")]
 		[Dependencies(new string[] { "OnExcavatorSuppliesRequest" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "ExcavatorSignalComputer", false)]
@@ -733,7 +733,7 @@ public class Category_Electronic
 		[Return(typeof(void), Discarded = true)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_ExcavatorSignalComputer_46e5aa3b8d724225bb1e4590d84987e6 : Patch
+		public class Electronic_ExcavatorSignalComputer_b34d7093e9d741768ae2ce922293769b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -767,14 +767,14 @@ public class Category_Electronic
 	public class Electronic_PowergridManager
 	{
 		[Patch("OnPowergridStageChange", "OnPowergridStageChange", "PowergridManager", "ServerTick", new string[] { })]
-		[Identifier("cc6ff5ff325641ccb702af8beeeff810")]
+		[Identifier("bd9e7e3c57e34d1abc5629e50a6465fe")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PowergridManager", false)]
 		[Parameter("local2", "System.Int32", false)]
 		[Return(typeof(void))]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PowergridManager_cc6ff5ff325641ccb702af8beeeff810 : Patch
+		public class Electronic_PowergridManager_bd9e7e3c57e34d1abc5629e50a6465fe : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -809,7 +809,7 @@ public class Category_Electronic
 		}
 
 		[Patch("OnPowergridStageChanged", "OnPowergridStageChanged", "PowergridManager", "ServerTick", new string[] { })]
-		[Identifier("b5e572a22a8c42bd90333d67a8847215")]
+		[Identifier("edd44a47edb64b74bc9490b0aadba625")]
 		[Dependencies(new string[] { "OnPowergridStageChange [Patch]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PowergridManager", false)]
@@ -817,7 +817,7 @@ public class Category_Electronic
 		[Return(typeof(void), Discarded = true)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PowergridManager_b5e572a22a8c42bd90333d67a8847215 : Patch
+		public class Electronic_PowergridManager_edd44a47edb64b74bc9490b0aadba625 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -846,12 +846,12 @@ public class Category_Electronic
 		}
 
 		[Patch("OnPowergridStageChange", "OnPowergridStageChange [Patch]", "PowergridManager", "ServerTick", new string[] { })]
-		[Identifier("d0295e3871d943bfa5208c873c2acaf0")]
+		[Identifier("a0ab7b56fa37428fbb37a0061979701a")]
 		[Dependencies(new string[] { "OnPowergridStageChange" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PowergridManager_d0295e3871d943bfa5208c873c2acaf0 : Patch
+		public class Electronic_PowergridManager_a0ab7b56fa37428fbb37a0061979701a : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -895,11 +895,11 @@ public class Category_Electronic
 	public class Electronic_PowerCounter
 	{
 		[Patch("OnCounterTargetChange", "OnCounterTargetChange", "PowerCounter", "SERVER_SetTarget", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("cf650e5ccf8f45f98e35a17b994afc49")]
+		[Identifier("65ae06e72e5c47e7849406b4e1fbabaf")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PowerCounter_cf650e5ccf8f45f98e35a17b994afc49 : Patch
+		public class Electronic_PowerCounter_65ae06e72e5c47e7849406b4e1fbabaf : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -959,12 +959,12 @@ public class Category_Electronic
 		}
 
 		[Patch("OnCounterTargetChange [patch]", "OnCounterTargetChange [patch]", "PowerCounter", "SERVER_SetTarget", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("d261d4ce63014c228d2bb0246a77622d")]
+		[Identifier("755fbe0890a1483b9f735c968b9985d3")]
 		[Dependencies(new string[] { "OnCounterTargetChange" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PowerCounter_d261d4ce63014c228d2bb0246a77622d : Patch
+		public class Electronic_PowerCounter_755fbe0890a1483b9f735c968b9985d3 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1004,11 +1004,11 @@ public class Category_Electronic
 		}
 
 		[Patch("OnCounterModeToggle", "OnCounterModeToggle", "PowerCounter", "ToggleDisplayMode", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("c66d967a62324974a3ee4dc04fa8973c")]
+		[Identifier("8a9f637c2cfb49158abf447e24dc49d7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PowerCounter_c66d967a62324974a3ee4dc04fa8973c : Patch
+		public class Electronic_PowerCounter_8a9f637c2cfb49158abf447e24dc49d7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1068,12 +1068,12 @@ public class Category_Electronic
 		}
 
 		[Patch("OnCounterModeToggle [patch]", "OnCounterModeToggle [patch]", "PowerCounter", "ToggleDisplayMode", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("638c096c7da44fe0a2cac46778a5a5d9")]
+		[Identifier("2f9fdbd30811474b8d579a8a7fc811d7")]
 		[Dependencies(new string[] { "OnCounterModeToggle" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_PowerCounter_638c096c7da44fe0a2cac46778a5a5d9 : Patch
+		public class Electronic_PowerCounter_2f9fdbd30811474b8d579a8a7fc811d7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1116,11 +1116,11 @@ public class Category_Electronic
 	public class Electronic_HBHFSensor
 	{
 		[Patch("OnSensorDetect", "OnSensorDetect", "HBHFSensor", "CountDetectedPlayers", new string[] { })]
-		[Identifier("d56de4b5344d4b25bea0a45b04d272b0")]
+		[Identifier("24a1d2b3d6a24027aad40239f698fab7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Electronic")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Electronic_HBHFSensor_d56de4b5344d4b25bea0a45b04d272b0 : Patch
+		public class Electronic_HBHFSensor_24a1d2b3d6a24027aad40239f698fab7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1130,8 +1130,8 @@ public class Category_Electronic
 				//IL_0033: Expected Obj, but got Unknown
 				//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 				//IL_009d: Expected Obj, but got Unknown
-				//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-				//IL_00c5: Expected Obj, but got Unknown
+				//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+				//IL_00c2: Expected Obj, but got Unknown
 				List<CodeInstruction> list = new List<CodeInstruction>();
 				List<CodeInstruction> list2 = new List<CodeInstruction>(Instructions);
 				list.Add(new CodeInstruction(OpCodes.Ldstr, (object)"OnSensorDetect"));
@@ -1144,7 +1144,7 @@ public class Category_Electronic
 					typeof(object)
 				}, (Type[])null)));
 				Label label = Generator.DefineLabel();
-				CodeInstruction val = list2[135];
+				CodeInstruction val = list2[125];
 				list.Add(new CodeInstruction(OpCodes.Brtrue_S, (object)label));
 				if (list.Count > 0)
 				{

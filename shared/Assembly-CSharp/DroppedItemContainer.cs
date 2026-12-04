@@ -9,7 +9,7 @@ using ProtoBuf;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-public class DroppedItemContainer : BaseCombatEntity, LootPanel.IHasLootPanel, IContainerSounds, ILootableEntity, IInventoryProvider
+public class DroppedItemContainer : BaseCombatEntity, IHasLootPanel, IContainerSounds, ILootableEntity, IInventoryProvider, Hopper.IHopperTarget
 {
 	public string lootPanelName = "generic";
 
@@ -40,6 +40,7 @@ public class DroppedItemContainer : BaseCombatEntity, LootPanel.IHasLootPanel, I
 	[NonSerialized]
 	private bool firstLooted;
 
+	[NonSerialized]
 	public ItemContainer inventory;
 
 	public Phrase LootPanelTitle => Phrase.op_Implicit(playerName);
@@ -65,6 +66,14 @@ public class DroppedItemContainer : BaseCombatEntity, LootPanel.IHasLootPanel, I
 	public ulong LastLootedBy { get; set; }
 
 	public BasePlayer LastLootedByPlayer { get; set; }
+
+	public BaseEntity ToEntity => this;
+
+	public Rigidbody Rigidbody => ((Component)this).GetComponent<Rigidbody>();
+
+	public int NumberOfItemsToTransfer => inventory.itemList.Count;
+
+	public float EndPositionToleranceMultiplier => 2f;
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{
@@ -371,6 +380,48 @@ public class DroppedItemContainer : BaseCombatEntity, LootPanel.IHasLootPanel, I
 		list.Add(inventory);
 	}
 
+	public override bool ShouldInheritNetworkGroup()
+	{
+		return false;
+	}
+
+	public void PrepareForHopper()
+	{
+		using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
+		flagsUpdateScope.Set(Flags.Reserved3, b: true);
+	}
+
+	public void HopperCancelled()
+	{
+		using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
+		flagsUpdateScope.Set(Flags.Reserved3, b: false);
+	}
+
+	public void TransferAllItemsToContainer(ItemContainer itemContainer, Vector3 fallbackWorldPos)
+	{
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		if (inventory != null && inventory.itemList != null)
+		{
+			PooledList<Item> val = Pool.Get<PooledList<Item>>();
+			try
+			{
+				((List<Item>)(object)val).AddRange((IEnumerable<Item>)inventory.itemList);
+				foreach (Item item in (List<Item>)(object)val)
+				{
+					if (!item.MoveToContainer(itemContainer))
+					{
+						item.DropAndTossUpwards(fallbackWorldPos);
+					}
+				}
+			}
+			finally
+			{
+				((IDisposable)val)?.Dispose();
+			}
+		}
+		Kill();
+	}
+
 	public override void Load(LoadInfo info)
 	{
 		base.Load(info);
@@ -395,10 +446,5 @@ public class DroppedItemContainer : BaseCombatEntity, LootPanel.IHasLootPanel, I
 	public bool CanLoot(BasePlayer player)
 	{
 		return !player.IsBlockedFromLootingByMountable();
-	}
-
-	public override bool ShouldInheritNetworkGroup()
-	{
-		return false;
 	}
 }

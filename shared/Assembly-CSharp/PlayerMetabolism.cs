@@ -358,6 +358,7 @@ public class PlayerMetabolism : BaseMetabolism<BasePlayer>
 					if (radiation_level.value > 0f)
 					{
 						radiation_poison.Add(radiation_level.value * delta);
+						owner?.FadeTattoos(radiation_level.value * delta);
 					}
 				}
 				else if (radiation_level.value > 0f)

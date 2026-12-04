@@ -1,8 +1,3 @@
-using UnityEngine;
-
-public class BuildCostIndicator : SingletonComponent<BuildCostIndicator>, IClientComponent
+public static class BuildCostIndicator
 {
-	public BuildCostIndicatorRow[] Rows;
-
-	public CanvasGroup Fader;
 }

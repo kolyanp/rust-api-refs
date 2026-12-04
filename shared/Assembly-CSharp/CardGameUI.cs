@@ -48,8 +48,8 @@ public class CardGameUI : UIDialog
 		void UpdateInGameUI_NoPlayer(CardGameUI ui);
 	}
 
-	[SerializeField]
 	[Header("Card Game")]
+	[SerializeField]
 	private InfoTextUI primaryInfo;
 
 	[SerializeField]
@@ -125,7 +125,7 @@ public class CardGameUI : UIDialog
 	private RustSlider timerSlider;
 
 	[SerializeField]
-	private UIChat chat;
+	private UIChatUGui chat;
 
 	[SerializeField]
 	private HudElement Hunger;

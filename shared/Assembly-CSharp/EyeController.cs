@@ -22,6 +22,9 @@ public class EyeController : MonoBehaviour
 
 	public Vector3 FlickerRange;
 
+	[Tooltip("Maximum horizontal and vertical gaze angles relative to the head, including flicker.")]
+	public Vector2 LookAngleLimits = new Vector2(20f, 8f);
+
 	private Transform Focus;
 
 	private float FocusUpdateTime;
@@ -32,5 +35,7 @@ public class EyeController : MonoBehaviour
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

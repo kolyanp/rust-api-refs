@@ -3,8 +3,8 @@ using System.Runtime.CompilerServices;
 
 namespace MySqlConnector;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 public struct MySqlDateTime(int year, int month, int day, int hour, int minute, int second, int microsecond) : IComparable, IComparable<MySqlDateTime>, IConvertible, IEquatable<MySqlDateTime>
 {
 	public readonly bool IsValidDateTime
@@ -64,7 +64,7 @@ public struct MySqlDateTime(int year, int month, int day, int hour, int minute, 
 		throw new MySqlConversionException("Cannot convert MySqlDateTime to DateTime when IsValidDateTime is false.");
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public override readonly string ToString()
 	{
 		if (!IsValidDateTime)
@@ -203,8 +203,8 @@ public struct MySqlDateTime(int year, int month, int day, int hour, int minute, 
 		return GetDateTime();
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	string IConvertible.ToString([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] IFormatProvider provider)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	string IConvertible.ToString([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] IFormatProvider provider)
 	{
 		if (!IsValidDateTime)
 		{
@@ -213,8 +213,8 @@ public struct MySqlDateTime(int year, int month, int day, int hour, int minute, 
 		return GetDateTime().ToString(provider);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	object IConvertible.ToType(Type conversionType, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] IFormatProvider provider)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	object IConvertible.ToType(Type conversionType, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] IFormatProvider provider)
 	{
 		if (!(conversionType == typeof(DateTime)))
 		{

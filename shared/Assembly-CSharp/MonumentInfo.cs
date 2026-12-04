@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MonumentInfo : LandmarkInfo, IPrefabPreProcess
+public class MonumentInfo : LandmarkInfo
 {
 	public enum DetatchChildrenMode
 	{
@@ -35,6 +35,9 @@ public class MonumentInfo : LandmarkInfo, IPrefabPreProcess
 
 	[HideInInspector]
 	public DungeonGridInfo DungeonEntrance;
+
+	[HideInInspector]
+	public uint PrefabID;
 
 	private OBB obbBounds;
 
@@ -256,11 +259,13 @@ public class MonumentInfo : LandmarkInfo, IPrefabPreProcess
 		return num;
 	}
 
-	public void PreProcess(IPrefabProcessor preProcess, GameObject rootObj, string name, bool serverside, bool clientside, bool bundling)
+	public override void PreProcess(IPrefabProcessor preProcess, GameObject rootObj, string name, bool serverside, bool clientside, bool bundling)
 	{
+		base.PreProcess(preProcess, rootObj, name, serverside, clientside, bundling);
 		HasDungeonLink = DetermineHasDungeonLink();
 		WantsDungeonLink = DetermineWantsDungeonLink();
 		DungeonEntrance = FindDungeonEntrance();
+		PrefabID = StringPool.Get(name);
 	}
 
 	private DungeonGridInfo FindDungeonEntrance()

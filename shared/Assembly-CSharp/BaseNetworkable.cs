@@ -312,10 +312,10 @@ public abstract class BaseNetworkable : BaseMonoBehaviour, IPrefabPostProcess, I
 
 	private const bool UsePlayerOnlyOnMediumLayerShortcut = true;
 
-	[FormerlySerializedAs("prefabID")]
 	[Header("BaseNetworkable")]
 	[ReadOnly]
 	[SerializeField]
+	[FormerlySerializedAs("prefabID")]
 	private uint serializedPrefabID;
 
 	[NonSerialized]

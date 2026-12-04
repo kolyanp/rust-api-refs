@@ -16,11 +16,11 @@ public class RoomOcclusionDelivery
 
 		public Room Body;
 
-		public int BodyStamp;
+		public int BodyClusterVersion;
 
 		public int Version;
 
-		public int Regrouped;
+		public int Regions;
 
 		public Vector3 Position;
 
@@ -71,7 +71,7 @@ public class RoomOcclusionDelivery
 
 	private static ListHashSet<Room> dirtyRooms = new ListHashSet<Room>();
 
-	private static List<Bounds> dirtyRegions = new List<Bounds>();
+	private static List<Bounds> changedRegions = new List<Bounds>();
 
 	private static bool assignAll = true;
 
@@ -154,7 +154,7 @@ public class RoomOcclusionDelivery
 		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = SeesEverything(player);
-		Room bodyRoom = (flag ? null : RoomEntityBridge.GetRoomForPlayer(player));
+		Room bodyRoom = (flag ? null : RoomLookup.GetRoomForPlayer(player));
 		bool flag2 = flag || IsViewingRemotely(player);
 		inputsByPlayer.TryGetValue(player, out var value);
 		if (!flag2 && Unchanged(value, player, bodyRoom, now))
@@ -234,7 +234,7 @@ public class RoomOcclusionDelivery
 		{
 			return false;
 		}
-		if (inputs.BodyStamp != RoomVisibility.StampOf(bodyRoom))
+		if (inputs.BodyClusterVersion != RoomClusters.ClusterVersionOf(bodyRoom))
 		{
 			return false;
 		}
@@ -252,7 +252,7 @@ public class RoomOcclusionDelivery
 		{
 			return false;
 		}
-		return !RoomNetworkGroups.RegroupedNear(position, inputs.NearbyRange + inputs.Margin, inputs.Regrouped);
+		return !RoomNetworkGroups.ChangedNear(position, inputs.NearbyRange + inputs.Margin, inputs.Regions);
 	}
 
 	private static void Remember(BasePlayer player, ref Inputs inputs, bool composedEveryPass, Room bodyRoom, ListHashSet<Group> visible, float margin)
@@ -276,9 +276,9 @@ public class RoomOcclusionDelivery
 			inputs.Visible.Add(visible[i]);
 		}
 		inputs.Body = bodyRoom;
-		inputs.BodyStamp = RoomVisibility.StampOf(bodyRoom);
+		inputs.BodyClusterVersion = RoomClusters.ClusterVersionOf(bodyRoom);
 		inputs.Version = RoomNetworkGroups.Version;
-		inputs.Regrouped = RoomNetworkGroups.Regrouped;
+		inputs.Regions = RoomNetworkGroups.RegionCount;
 		inputs.Position = ((Component)player).transform.position;
 		inputs.Margin = Mathf.Max(0f, margin - 0.001f);
 		inputs.Linger = RoomOcclusion.occlusion_linger;
@@ -558,7 +558,7 @@ public class RoomOcclusionDelivery
 		return true;
 	}
 
-	public static void RefreshForOpenedPortal(BaseEntity portal)
+	public static void RefreshForOpenedDoorway(BaseEntity door)
 	{
 		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
@@ -580,12 +580,12 @@ public class RoomOcclusionDelivery
 					item.SendNetworkUpdateImmediate();
 				}
 			}
-			List<Connection> list2 = portal?.net?.group?.subscribers;
+			List<Connection> list2 = door?.net?.group?.subscribers;
 			if (list2 == null)
 			{
 				return;
 			}
-			Vector3 position = ((Component)portal).transform.position;
+			Vector3 position = ((Component)door).transform.position;
 			float occlusion_door_immediate_range = RoomOcclusion.occlusion_door_immediate_range;
 			foreach (Connection item2 in list2)
 			{
@@ -604,7 +604,7 @@ public class RoomOcclusionDelivery
 		}
 	}
 
-	public static bool SendsImmediately(Vector3 portalPosition, Vector3 viewerPosition, bool immediate, float range)
+	public static bool SendsImmediately(Vector3 doorPosition, Vector3 viewerPosition, bool immediate, float range)
 	{
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
@@ -618,7 +618,7 @@ public class RoomOcclusionDelivery
 		{
 			return true;
 		}
-		Vector3 val = portalPosition - viewerPosition;
+		Vector3 val = doorPosition - viewerPosition;
 		return val.sqrMagnitude <= range * range;
 	}
 
@@ -635,7 +635,7 @@ public class RoomOcclusionDelivery
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		if (IsEnforcing)
 		{
-			dirtyRegions.Add(bounds);
+			changedRegions.Add(bounds);
 		}
 	}
 
@@ -676,10 +676,10 @@ public class RoomOcclusionDelivery
 		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		assignAll = false;
 		dirtyRooms.Clear();
-		dirtyRegions.Clear();
+		changedRegions.Clear();
 		foreach (Room room in rooms)
 		{
-			if (!room.IsOutside)
+			if (!room.IsExterior)
 			{
 				GatherBlocks(room, into);
 				GatherContents(room.Bounds, into);
@@ -704,12 +704,12 @@ public class RoomOcclusionDelivery
 		{
 			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 		}
-		foreach (Bounds dirtyRegion in dirtyRegions)
+		foreach (Bounds changedRegion in changedRegions)
 		{
-			GatherContents(dirtyRegion, into);
+			GatherContents(changedRegion, into);
 		}
 		dirtyRooms.Clear();
-		dirtyRegions.Clear();
+		changedRegions.Clear();
 	}
 
 	private static void AllocateGroups(ListHashSet<BaseEntity> candidates)
@@ -909,7 +909,7 @@ public class RoomOcclusionDelivery
 		ClearAllLingerClocks();
 		tracked.Clear();
 		dirtyRooms.Clear();
-		dirtyRegions.Clear();
+		changedRegions.Clear();
 		assignAll = true;
 	}
 

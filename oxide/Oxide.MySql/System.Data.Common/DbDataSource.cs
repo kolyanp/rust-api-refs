@@ -4,8 +4,8 @@ using System.Threading.Tasks;
 
 namespace System.Data.Common;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 internal abstract class DbDataSource : IDisposable
 {
 	public abstract string ConnectionString { get; }
@@ -20,13 +20,13 @@ internal abstract class DbDataSource : IDisposable
 		return OpenDbConnection();
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	public ValueTask<DbConnection> OpenConnectionAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return OpenDbConnectionAsync(cancellationToken);
 	}
 
-	public DbCommand CreateCommand([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string commandText = null)
+	public DbCommand CreateCommand([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string commandText = null)
 	{
 		return CreateDbCommand(commandText);
 	}
@@ -61,7 +61,7 @@ internal abstract class DbDataSource : IDisposable
 		}
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	protected virtual async ValueTask<DbConnection> OpenDbConnectionAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		DbConnection connection = CreateDbConnection();
@@ -77,7 +77,7 @@ internal abstract class DbDataSource : IDisposable
 		}
 	}
 
-	protected virtual DbCommand CreateDbCommand([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string commandText = null)
+	protected virtual DbCommand CreateDbCommand([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string commandText = null)
 	{
 		throw new NotSupportedException();
 	}
@@ -88,6 +88,6 @@ internal abstract class DbDataSource : IDisposable
 
 	protected virtual ValueTask DisposeAsyncCore()
 	{
-		return default(ValueTask);
+		return default;
 	}
 }

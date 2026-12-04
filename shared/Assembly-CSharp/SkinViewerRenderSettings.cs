@@ -24,6 +24,9 @@ public class SkinViewerRenderSettings : MonoBehaviour
 
 	public Vector2 minMaxZoom = new Vector2(20f, 8f);
 
+	[Tooltip("Field of view fullscreen opens at, 0 opens at the widest")]
+	public float fullScreenStartZoom;
+
 	[Space]
 	public bool limitVerticalRotation;
 

@@ -15,11 +15,11 @@ public class ResolutionConverter : JsonConverter
 		Resolution val = (Resolution)value;
 		writer.WriteStartObject();
 		writer.WritePropertyName("height");
-		writer.WriteValue(((Resolution)(ref val)).height);
+		writer.WriteValue(val.height);
 		writer.WritePropertyName("width");
-		writer.WriteValue(((Resolution)(ref val)).width);
+		writer.WriteValue(val.width);
 		writer.WritePropertyName("refreshRate");
-		writer.WriteValue(((Resolution)(ref val)).refreshRate);
+		writer.WriteValue(val.refreshRate);
 		writer.WriteEndObject();
 	}
 
@@ -33,10 +33,10 @@ public class ResolutionConverter : JsonConverter
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		JObject jObject = JObject.Load(reader);
-		Resolution val = default(Resolution);
-		((Resolution)(ref val)).height = (int)jObject["height"];
-		((Resolution)(ref val)).width = (int)jObject["width"];
-		((Resolution)(ref val)).refreshRate = (int)jObject["refreshRate"];
+		Resolution val = default;
+		val.height = (int)jObject["height"];
+		val.width = (int)jObject["width"];
+		val.refreshRate = (int)jObject["refreshRate"];
 		return val;
 	}
 }

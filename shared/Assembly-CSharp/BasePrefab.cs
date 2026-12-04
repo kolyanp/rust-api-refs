@@ -4,9 +4,9 @@ using UnityEngine.Serialization;
 
 public class BasePrefab : BaseMonoBehaviour, IPrefabPreProcess, ISerializationCallbackReceiver
 {
-	[FormerlySerializedAs("prefabID")]
 	[SerializeField]
 	[HideInInspector]
+	[FormerlySerializedAs("prefabID")]
 	private uint serializedPrefabID;
 
 	[NonSerialized]
@@ -26,6 +26,8 @@ public class BasePrefab : BaseMonoBehaviour, IPrefabPreProcess, ISerializationCa
 			prefabIDValue.Set(value);
 		}
 	}
+
+	public string PrefabName => StringPool.Get(prefabID);
 
 	public bool isServer => !isClient;
 

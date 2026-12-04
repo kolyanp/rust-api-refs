@@ -19,6 +19,7 @@ public class WipeLaptopEntity : BaseEntity
 
 	public float DisarmTime = 5f;
 
+	[NonSerialized]
 	public TimeUntil TimeLeft;
 
 	public Text MiddleText;
@@ -129,8 +130,8 @@ public class WipeLaptopEntity : BaseEntity
 		base.Load(info);
 	}
 
-	[RPC_Server.IsVisible(5f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(5f)]
 	public void ArmLaptop(RPCMessage msg)
 	{
 		if (msg.read.Int32() == 3 && !IsArmed())
@@ -143,8 +144,8 @@ public class WipeLaptopEntity : BaseEntity
 	{
 	}
 
-	[RPC_Server.IsVisible(5f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(5f)]
 	public void DefuseLaptop(RPCMessage msg)
 	{
 		if (msg.read.Int32() == 3 && IsArmed())

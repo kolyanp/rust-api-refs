@@ -16,13 +16,13 @@ public class Category_NPC
 	public class NPC_BaseNpc
 	{
 		[Patch("CanNpcEat", "CanNpcEat [BaseNpc]", "BaseNpc", "WantsToEat", new string[] { "BaseEntity" })]
-		[Identifier("33377ebb801548ceb82168db0a79e5b9")]
+		[Identifier("c1c2db9640704a5e996c9108ca1f6c96")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseNpc", false)]
 		[Return(typeof(bool))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BaseNpc_33377ebb801548ceb82168db0a79e5b9 : Patch
+		public class NPC_BaseNpc_c1c2db9640704a5e996c9108ca1f6c96 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -58,90 +58,12 @@ public class Category_NPC
 				}
 			}
 		}
-
-		[Patch("OnNpcAttack", "OnNpcAttack [BaseNpc]", "BaseNpc", "StartAttack", new string[] { })]
-		[Identifier("dce407c370bf49b0ba06214dae2a9699")]
-		[Options(/*Could not decode attribute arguments.*/)]
-		[Parameter("self", "BaseNpc", false)]
-		[Parameter("attackTarget", "BaseEntity", false)]
-		[Return(typeof(void))]
-		[Category("NPC")]
-		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BaseNpc_dce407c370bf49b0ba06214dae2a9699 : Patch
-		{
-			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
-			{
-				int x = 0;
-				foreach (CodeInstruction instruction in Instructions)
-				{
-					if (x++ != 9)
-					{
-						yield return instruction;
-						continue;
-					}
-					yield return CodeInstructionExtensions.MoveBlocksFrom(CodeInstructionExtensions.MoveLabelsFrom(new CodeInstruction(OpCodes.Ldc_I4, (object)(-1553899915)), instruction), instruction);
-					yield return new CodeInstruction(OpCodes.Ldarg_0, (object)null);
-					yield return new CodeInstruction(OpCodes.Ldarg_0, (object)null);
-					yield return new CodeInstruction(OpCodes.Callvirt, (object)AccessTools.Method(AccessToolsEx.TypeByName("BaseNpc"), "get_AttackTarget", (Type[])null, (Type[])null));
-					yield return new CodeInstruction(OpCodes.Call, (object)AccessTools.Method(typeof(HookCaller), "CallStaticHook", new Type[3]
-					{
-						typeof(uint),
-						typeof(object),
-						typeof(object)
-					}, (Type[])null));
-					Label label = Generator.DefineLabel();
-					instruction.labels.Add(label);
-					yield return new CodeInstruction(OpCodes.Ldnull, (object)null);
-					yield return new CodeInstruction(OpCodes.Beq_S, (object)label);
-					yield return new CodeInstruction(OpCodes.Ret, (object)null);
-					yield return instruction;
-				}
-			}
-		}
-
-		[Patch("IOnNpcTarget", "IOnNpcTarget [BaseNpc]", "BaseNpc", "GetWantsToAttack", new string[] { "BaseEntity" })]
-		[Identifier("16c3a8bb1bf94295afe6d533dc89e670")]
-		[Options(/*Could not decode attribute arguments.*/)]
-		[Parameter("self", "BaseNpc", false)]
-		[Return(typeof(float))]
-		[Category("NPC")]
-		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BaseNpc_16c3a8bb1bf94295afe6d533dc89e670 : Patch
-		{
-			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
-			{
-				int x = 0;
-				foreach (CodeInstruction instruction in Instructions)
-				{
-					if (x++ != 0)
-					{
-						yield return instruction;
-						continue;
-					}
-					yield return CodeInstructionExtensions.MoveBlocksFrom(CodeInstructionExtensions.MoveLabelsFrom(new CodeInstruction(OpCodes.Ldarg_0, (object)null), instruction), instruction);
-					yield return new CodeInstruction(OpCodes.Ldarg_1, (object)null);
-					yield return new CodeInstruction(OpCodes.Call, (object)AccessTools.Method(typeof(CorePlugin), "IOnNpcTarget", (Type[])null, (Type[])null));
-					Label label1 = Generator.DefineLabel();
-					object retvar = Generator.DeclareLocal(typeof(object));
-					instruction.labels.Add(label1);
-					yield return new CodeInstruction(OpCodes.Stloc, retvar);
-					yield return new CodeInstruction(OpCodes.Ldloc, retvar);
-					yield return new CodeInstruction(OpCodes.Isinst, (object)typeof(float));
-					yield return new CodeInstruction(OpCodes.Ldnull, (object)null);
-					yield return new CodeInstruction(OpCodes.Beq_S, (object)label1);
-					yield return new CodeInstruction(OpCodes.Ldloc, retvar);
-					yield return new CodeInstruction(OpCodes.Unbox_Any, (object)typeof(float));
-					yield return new CodeInstruction(OpCodes.Ret, (object)null);
-					yield return instruction;
-				}
-			}
-		}
 	}
 
 	public class NPC_NPCVendingMachine
 	{
 		[Patch("OnNpcGiveSoldItem", "OnNpcGiveSoldItem", "NPCVendingMachine", "GiveSoldItem", new string[] { "Item", "BasePlayer" })]
-		[Identifier("fae22269af214103af678bf6ffbaaec8")]
+		[Identifier("28d6dee18ddb48ae86dbbb4a686961f1")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "NPCVendingMachine", false)]
 		[Parameter("soldItem", "Item", false)]
@@ -149,7 +71,7 @@ public class Category_NPC
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_NPCVendingMachine_fae22269af214103af678bf6ffbaaec8 : Patch
+		public class NPC_NPCVendingMachine_28d6dee18ddb48ae86dbbb4a686961f1 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -186,13 +108,13 @@ public class Category_NPC
 	public class NPC_ScientistNPC
 	{
 		[Patch("OnNpcRadioChatter", "OnNpcRadioChatter [ScientistNPC]", "ScientistNPC", "PlayRadioChatter", new string[] { })]
-		[Identifier("e0f109a390194a01b82d1337c9fb5d68")]
+		[Identifier("1edc7927456448cb9aad7508b8de4b41")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "ScientistNPC", false)]
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_ScientistNPC_e0f109a390194a01b82d1337c9fb5d68 : Patch
+		public class NPC_ScientistNPC_1edc7927456448cb9aad7508b8de4b41 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -222,13 +144,13 @@ public class Category_NPC
 		}
 
 		[Patch("OnNpcAlert", "OnNpcAlert [ScientistNPC]", "ScientistNPC", "Alert", new string[] { })]
-		[Identifier("65e738c6aeb248588e53de8305da5784")]
+		[Identifier("fe4cce57c1904e11b68f367cf532cbfa")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "ScientistNPC", false)]
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_ScientistNPC_65e738c6aeb248588e53de8305da5784 : Patch
+		public class NPC_ScientistNPC_fe4cce57c1904e11b68f367cf532cbfa : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -258,14 +180,14 @@ public class Category_NPC
 		}
 
 		[Patch("OnNpcEquipWeapon", "OnNpcEquipWeapon [ScientistNPC]", "ScientistNPC", "EquipWeapon", new string[] { "System.Boolean" })]
-		[Identifier("f2fe66dbbffa4f45beb895d49fb8b95c")]
+		[Identifier("6a20ddb31b0b4672b1ba50ecb1baa210")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "ScientistNPC", false)]
 		[Parameter("local1", "Item", false)]
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_ScientistNPC_f2fe66dbbffa4f45beb895d49fb8b95c : Patch
+		public class NPC_ScientistNPC_6a20ddb31b0b4672b1ba50ecb1baa210 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -300,14 +222,14 @@ public class Category_NPC
 	public class NPC_NPCPlayer
 	{
 		[Patch("OnNpcEquipWeapon", "OnNpcEquipWeapon [NPCPlayer]", "NPCPlayer", "EquipWeapon", new string[] { "System.Boolean" })]
-		[Identifier("078ba49cecff4879abde39c7d5bb46c1")]
+		[Identifier("3aafee0f05e94ac9bbe5bfe3b0d567fa")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "NPCPlayer", false)]
 		[Parameter("local0", "Item", false)]
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_NPCPlayer_078ba49cecff4879abde39c7d5bb46c1 : Patch
+		public class NPC_NPCPlayer_3aafee0f05e94ac9bbe5bfe3b0d567fa : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -339,14 +261,14 @@ public class Category_NPC
 		}
 
 		[Patch("OnCorpsePopulate", "OnCorpsePopulate", "NPCPlayer", "CreateCorpse", new string[] { "BasePlayer/PlayerFlags", "UnityEngine.Vector3", "UnityEngine.Quaternion", "System.Collections.Generic.List`1<TriggerBase>", "System.Boolean" })]
-		[Identifier("17f6c3a3e10c40ce85702fc03da68dff")]
+		[Identifier("bedfb6a86c0e4b32ae7df0dbcd9dda70")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "NPCPlayer", false)]
 		[Parameter("local1", "NPCPlayerCorpse", false)]
 		[Return(typeof(BaseCorpse))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_NPCPlayer_17f6c3a3e10c40ce85702fc03da68dff : Patch
+		public class NPC_NPCPlayer_bedfb6a86c0e4b32ae7df0dbcd9dda70 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -387,13 +309,13 @@ public class Category_NPC
 	public class NPC_HumanNPC
 	{
 		[Patch("OnNpcDuck", "OnNpcDuck [HumanNPC]", "HumanNPC", "SetDucked", new string[] { "System.Boolean" })]
-		[Identifier("946c59da9d6643d4aa37ec907842e6db")]
+		[Identifier("f19b8e698dc24734885f85648bde7582")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "HumanNPC", false)]
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_HumanNPC_946c59da9d6643d4aa37ec907842e6db : Patch
+		public class NPC_HumanNPC_f19b8e698dc24734885f85648bde7582 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -423,11 +345,11 @@ public class Category_NPC
 		}
 
 		[Patch("OnNpcTarget", "OnNpcTarget [HumanNPC]", "HumanNPC", "GetBestTarget", new string[] { })]
-		[Identifier("30c08b11e4bc493c9d73b4068cc0307b")]
+		[Identifier("c25f5023f608460d8fbf35197044e4d8")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_HumanNPC_30c08b11e4bc493c9d73b4068cc0307b : Patch
+		public class NPC_HumanNPC_c25f5023f608460d8fbf35197044e4d8 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -467,7 +389,7 @@ public class Category_NPC
 	public class NPC_NPCTalking
 	{
 		[Patch("OnNpcConversationRespond", "OnNpcConversationRespond", "NPCTalking", "HandleResponse", new string[] { "BasePlayer", "System.Int32", "System.Int32", "System.UInt32", "System.UInt32", "NetworkableId" })]
-		[Identifier("55b7a7fbd5374076b056d4d557d04151")]
+		[Identifier("9226139f67544384bc730b9a8dce63f7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "NPCTalking", false)]
 		[Parameter("ply", "BasePlayer", false)]
@@ -477,7 +399,7 @@ public class Category_NPC
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_NPCTalking_55b7a7fbd5374076b056d4d557d04151 : Patch
+		public class NPC_NPCTalking_9226139f67544384bc730b9a8dce63f7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -516,7 +438,7 @@ public class Category_NPC
 		}
 
 		[Patch("OnNpcConversationResponded", "OnNpcConversationResponded", "NPCTalking", "HandleResponse", new string[] { "BasePlayer", "System.Int32", "System.Int32", "System.UInt32", "System.UInt32", "NetworkableId" })]
-		[Identifier("51bc1eb9ef7c49c3871483c572db5837")]
+		[Identifier("44e42ad1d05e449d97400dcb53fe9457")]
 		[Dependencies(new string[] { "OnNpcConversationRespond" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "NPCTalking", false)]
@@ -527,7 +449,7 @@ public class Category_NPC
 		[Return(typeof(void), Discarded = true)]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_NPCTalking_51bc1eb9ef7c49c3871483c572db5837 : Patch
+		public class NPC_NPCTalking_44e42ad1d05e449d97400dcb53fe9457 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -562,13 +484,13 @@ public class Category_NPC
 		}
 
 		[Patch("OnNpcConversationEnded", "OnNpcConversationEnded", "NPCTalking", "OnConversationEnded", new string[] { "BasePlayer" })]
-		[Identifier("f5d5ac0f95b640a6a04e6b4b8ca676c4")]
+		[Identifier("905c5d5835904d5a9ecaa4e045f9acf5")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "NPCTalking", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_NPCTalking_f5d5ac0f95b640a6a04e6b4b8ca676c4 : Patch
+		public class NPC_NPCTalking_905c5d5835904d5a9ecaa4e045f9acf5 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -596,7 +518,7 @@ public class Category_NPC
 		}
 
 		[Patch("OnNpcConversationStart", "OnNpcConversationStart", "NPCTalking", "Server_BeginTalking", new string[] { "BasePlayer" })]
-		[Identifier("20b82b178bdf411ea3c0cd0d8c338f16")]
+		[Identifier("d2d521e61ae94741adff28d0a06da264")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "NPCTalking", false)]
 		[Parameter("ply", "BasePlayer", false)]
@@ -604,7 +526,7 @@ public class Category_NPC
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_NPCTalking_20b82b178bdf411ea3c0cd0d8c338f16 : Patch
+		public class NPC_NPCTalking_d2d521e61ae94741adff28d0a06da264 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -643,7 +565,7 @@ public class Category_NPC
 	public class NPC_RustAiSimpleAIMemory
 	{
 		[Patch("OnNpcTargetSense", "OnNpcTargetSense", "Rust.Ai.SimpleAIMemory", "SetKnown", new string[] { "BaseEntity", "BaseEntity", "AIBrainSenses" })]
-		[Identifier("7af7a7e289ed43258cef9b5738c903a0")]
+		[Identifier("9ddda637ab3f4e0c8135e8b1cb5c817d")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("owner", "BaseEntity", false)]
 		[Parameter("ent", "BaseEntity", false)]
@@ -651,7 +573,7 @@ public class Category_NPC
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_RustAiSimpleAIMemory_7af7a7e289ed43258cef9b5738c903a0 : Patch
+		public class NPC_RustAiSimpleAIMemory_9ddda637ab3f4e0c8135e8b1cb5c817d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -688,7 +610,7 @@ public class Category_NPC
 	public class NPC_BaseAIBrain
 	{
 		[Patch("OnAIBrainStateSwitch", "OnAIBrainStateSwitch", "BaseAIBrain", "SwitchToState", new string[] { "BaseAIBrain/BasicAIState", "System.Int32" })]
-		[Identifier("a5d347dc287b48ba8f4595654383d3e3")]
+		[Identifier("8e7725ba1e7344f8a62efc34f5ab59a7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseAIBrain", false)]
 		[Parameter("currentState", "BaseAIBrain+BasicAIState", false)]
@@ -696,7 +618,7 @@ public class Category_NPC
 		[Return(typeof(bool))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BaseAIBrain_a5d347dc287b48ba8f4595654383d3e3 : Patch
+		public class NPC_BaseAIBrain_8e7725ba1e7344f8a62efc34f5ab59a7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -741,7 +663,7 @@ public class Category_NPC
 		}
 
 		[Patch("OnAIBrainStateSwitched", "OnAIBrainStateSwitched", "BaseAIBrain", "SwitchToState", new string[] { "BaseAIBrain/BasicAIState", "System.Int32" })]
-		[Identifier("377c3376efd04443b46fa152a69e53db")]
+		[Identifier("f666098262994833ac96fa7159868776")]
 		[Dependencies(new string[] { "OnAIBrainStateSwitch" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseAIBrain", false)]
@@ -749,7 +671,7 @@ public class Category_NPC
 		[Return(typeof(void), Discarded = true)]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BaseAIBrain_377c3376efd04443b46fa152a69e53db : Patch
+		public class NPC_BaseAIBrain_f666098262994833ac96fa7159868776 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -781,13 +703,13 @@ public class Category_NPC
 	public class NPC_BradleyAPC
 	{
 		[Patch("CanDeployScientists", "CanDeployScientists [BradleyAPC]", "BradleyAPC", "CanDeployScientists", new string[] { "BaseEntity", "System.Collections.Generic.List`1<GameObjectRef>", "System.Collections.Generic.List`1<UnityEngine.Vector3>" })]
-		[Identifier("2d42371a55e44fdbb89d676e6b4cf76a")]
+		[Identifier("ace4daf40afd4bc79e94fb7962aa9a10")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BradleyAPC", false)]
 		[Return(typeof(bool))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BradleyAPC_2d42371a55e44fdbb89d676e6b4cf76a : Patch
+		public class NPC_BradleyAPC_ace4daf40afd4bc79e94fb7962aa9a10 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -829,7 +751,7 @@ public class Category_NPC
 		}
 
 		[Patch("OnScientistInitialized", "OnScientistInitialized [BradleyAPC]", "BradleyAPC", "InitScientist", new string[] { "ScientistNPC", "UnityEngine.Vector3", "BasePlayer", "System.Boolean", "System.Boolean" })]
-		[Identifier("48de0b8889fa452d9b79e02f52a23187")]
+		[Identifier("bce2d739011c4dcc97d34cdafb41d936")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BradleyAPC", false)]
 		[Parameter("scientist", "ScientistNPC", false)]
@@ -837,7 +759,7 @@ public class Category_NPC
 		[Return(typeof(void), Discarded = true)]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BradleyAPC_48de0b8889fa452d9b79e02f52a23187 : Patch
+		public class NPC_BradleyAPC_bce2d739011c4dcc97d34cdafb41d936 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -868,13 +790,13 @@ public class Category_NPC
 		}
 
 		[Patch("OnScientistRecalled", "OnScientistRecalled [BradleyAPC]", "BradleyAPC", "OnScientistMounted", new string[] { "ScientistNPC" })]
-		[Identifier("f867e98fb2ba4dbba8ee247dd5d21371")]
+		[Identifier("92ccbd70198e47e2a39f1455569a4615")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BradleyAPC", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BradleyAPC_f867e98fb2ba4dbba8ee247dd5d21371 : Patch
+		public class NPC_BradleyAPC_92ccbd70198e47e2a39f1455569a4615 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -905,13 +827,13 @@ public class Category_NPC
 	public class NPC_RustAiGen2SenseComponent
 	{
 		[Patch("IOnNpcTarget", "IOnNpcTarget [SenseComponent]", "Rust.Ai.Gen2.SenseComponent", "CanTarget", new string[] { "BaseEntity" })]
-		[Identifier("fa4fbbaa6e4e44389e2a85eae65e6569")]
+		[Identifier("68b19e5cf33345b1be27ae806031933b")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.SenseComponent", false)]
 		[Return(typeof(bool))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_RustAiGen2SenseComponent_fa4fbbaa6e4e44389e2a85eae65e6569 : Patch
+		public class NPC_RustAiGen2SenseComponent_68b19e5cf33345b1be27ae806031933b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -946,14 +868,14 @@ public class Category_NPC
 	public class NPC_WildlifeHazard
 	{
 		[Patch("IOnNpcTarget", "IOnNpcTarget [WildlifeHazard]", "WildlifeHazard", "ShouldStartHazard", new string[] { "BasePlayer" })]
-		[Identifier("37cd36a574984393a4d466fb295dc105")]
+		[Identifier("b2fb06fe3ead4823802c30310f1edde4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "WildlifeHazard", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_WildlifeHazard_37cd36a574984393a4d466fb295dc105 : Patch
+		public class NPC_WildlifeHazard_b2fb06fe3ead4823802c30310f1edde4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -988,14 +910,14 @@ public class Category_NPC
 	public class NPC_BoatAI
 	{
 		[Patch("IOnNpcTarget", "IOnNpcTarget [BoatAI]", "BoatAI", "IsPlayerTargetValid", new string[] { "BasePlayer" })]
-		[Identifier("5986a65447ad4e8db22c91d90310668a")]
+		[Identifier("80915844887743249cd45fa1742bbc72")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BoatAI", false)]
 		[Parameter("ply", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_BoatAI_5986a65447ad4e8db22c91d90310668a : Patch
+		public class NPC_BoatAI_80915844887743249cd45fa1742bbc72 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1030,14 +952,14 @@ public class Category_NPC
 	public class NPC_RustAiGen2StateDead
 	{
 		[Patch("OnCorpsePopulate", "OnCorpsePopulate [Rust.Ai.Gen2.State_Dead]", "Rust.Ai.Gen2.State_Dead", "StartRagdoll", new string[] { })]
-		[Identifier("11db3f854d2c4840b4a32658e1e46cbd")]
+		[Identifier("a2221dafeadd4bb2b5a0361fe14074db")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("owner", "BaseEntity", false)]
 		[Parameter("local1", "LootableCorpse", false)]
 		[Return(typeof(void))]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_RustAiGen2StateDead_11db3f854d2c4840b4a32658e1e46cbd : Patch
+		public class NPC_RustAiGen2StateDead_a2221dafeadd4bb2b5a0361fe14074db : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1070,12 +992,12 @@ public class Category_NPC
 		}
 
 		[Patch("OnCorpsePopulate", "OnCorpsePopulate [Rust.Ai.Gen2.State_Dead] [Patch]", "Rust.Ai.Gen2.State_Dead", "StartRagdoll", new string[] { })]
-		[Identifier("8b0b22918c144d5fb1679bf570c6cc73")]
+		[Identifier("c94f7afad3c84b9091d46a697d336c1b")]
 		[Dependencies(new string[] { "OnCorpsePopulate [Rust.Ai.Gen2.State_Dead]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_RustAiGen2StateDead_8b0b22918c144d5fb1679bf570c6cc73 : Patch
+		public class NPC_RustAiGen2StateDead_c94f7afad3c84b9091d46a697d336c1b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1114,11 +1036,11 @@ public class Category_NPC
 	public class NPC_AIBrainSenses
 	{
 		[Patch("OnNpcTarget", "OnNpcTarget [AIBrainSenses]", "AIBrainSenses", "GetNearest", new string[] { "System.Collections.Generic.List`1<BaseEntity>", "System.Single" })]
-		[Identifier("8c40ec139f964c5da985b620426350a1")]
+		[Identifier("5427a61e0ca9491198624942f39d8fcc")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("NPC")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class NPC_AIBrainSenses_8c40ec139f964c5da985b620426350a1 : Patch
+		public class NPC_AIBrainSenses_5427a61e0ca9491198624942f39d8fcc : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

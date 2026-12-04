@@ -197,7 +197,7 @@ public class WebSocketServiceManager
 
 	private void broadcastAsync(Opcode opcode, byte[] data, Action completed)
 	{
-		ThreadPool.QueueUserWorkItem(delegate
+		ThreadPool.QueueUserWorkItem((object state) =>
 		{
 			broadcast(opcode, data, completed);
 		});
@@ -205,7 +205,7 @@ public class WebSocketServiceManager
 
 	private void broadcastAsync(Opcode opcode, Stream stream, Action completed)
 	{
-		ThreadPool.QueueUserWorkItem(delegate
+		ThreadPool.QueueUserWorkItem((object state) =>
 		{
 			broadcast(opcode, stream, completed);
 		});
@@ -394,7 +394,7 @@ public class WebSocketServiceManager
 			_logger.Error(text);
 			return;
 		}
-		stream.ReadBytesAsync(length, delegate(byte[] data)
+		stream.ReadBytesAsync(length, (byte[] data) =>
 		{
 			int num = data.Length;
 			if (num == 0)
@@ -416,7 +416,7 @@ public class WebSocketServiceManager
 					broadcast(Opcode.Binary, new MemoryStream(data), completed);
 				}
 			}
-		}, delegate(Exception ex)
+		}, (Exception ex) =>
 		{
 			_logger.Fatal(ex.ToString());
 		});

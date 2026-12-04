@@ -139,6 +139,9 @@ public class HeldEntity : BaseEntity
 
 	public bool CanSetLightsOn;
 
+	[Tooltip("Hold poses push the owner's arms out past their bounds, so antihack forgives arm hits along their view by antihack.limbreach")]
+	public bool extendsLimbReach;
+
 	public HolsterInfo holsterInfo;
 
 	[Header("Camera")]
@@ -667,9 +670,13 @@ public class HeldEntity : BaseEntity
 	{
 	}
 
-	public virtual float AntiHackLimbReach()
+	public float AntiHackLimbReach()
 	{
-		return 0f;
+		if (!extendsLimbReach)
+		{
+			return 0f;
+		}
+		return ConVar.AntiHack.limbreach;
 	}
 
 	public override void SwitchParent(BaseEntity ent)

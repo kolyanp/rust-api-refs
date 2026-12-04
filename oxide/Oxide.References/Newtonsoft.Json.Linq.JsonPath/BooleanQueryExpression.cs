@@ -20,7 +20,7 @@ internal class BooleanQueryExpression : QueryExpression
 		{
 			if (item is JValue jValue)
 			{
-				switch (base.Operator)
+				switch (Operator)
 				{
 				case QueryOperator.Equals:
 					if (EqualsWithStringCoercion(jValue, Value))
@@ -64,7 +64,7 @@ internal class BooleanQueryExpression : QueryExpression
 			}
 			else
 			{
-				QueryOperator queryOperator = base.Operator;
+				QueryOperator queryOperator = Operator;
 				if (queryOperator == QueryOperator.NotEquals || queryOperator == QueryOperator.Exists)
 				{
 					return true;

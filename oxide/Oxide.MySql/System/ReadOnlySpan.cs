@@ -4,25 +4,25 @@ using System.Runtime.CompilerServices;
 
 namespace System;
 
-[_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+[_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 [DebuggerDisplay("{ToString(),raw}")]
-[DebuggerTypeProxy(typeof(System.SpanDebugView<>))]
-[_003C439493f3_002Da3f7_002D4dc9_002Db609_002D17ad8331cd81_003EIsByRefLike]
-[DebuggerTypeProxy(typeof(System.SpanDebugView<>))]
+[DebuggerTypeProxy(typeof(SpanDebugView<>))]
+[_003Ca3a08a36_002Da24e_002D4c1b_002Db4ff_002D2bdf11e79d7d_003EIsByRefLike]
+[DebuggerTypeProxy(typeof(SpanDebugView<>))]
 internal struct ReadOnlySpan<T>
 {
-	[_003C439493f3_002Da3f7_002D4dc9_002Db609_002D17ad8331cd81_003EIsByRefLike]
+	[_003Ca3a08a36_002Da24e_002D4c1b_002Db4ff_002D2bdf11e79d7d_003EIsByRefLike]
 	public struct Enumerator
 	{
 		private readonly ReadOnlySpan<T> _span;
 
 		private int _index;
 
-		[_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+		[_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 		public ref T Current
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
-			[return: _003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+			[return: _003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 			get
 			{
 				return ref _span[_index];
@@ -59,18 +59,18 @@ internal struct ReadOnlySpan<T>
 
 	public bool IsEmpty => _length == 0;
 
-	public static ReadOnlySpan<T> Empty => default(ReadOnlySpan<T>);
+	public static ReadOnlySpan<T> Empty => default;
 
-	[_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+	[_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 	public unsafe ref T this[int index]
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[return: _003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+		[return: _003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 		get
 		{
 			if ((uint)index >= (uint)_length)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowIndexOutOfRangeException();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowIndexOutOfRangeException();
 			}
 			if (_pinnable == null)
 			{
@@ -94,14 +94,14 @@ internal struct ReadOnlySpan<T>
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	public override bool Equals(object obj)
 	{
-		throw new NotSupportedException(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.NotSupported_CannotCallEqualsOnSpan);
+		throw new NotSupportedException(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.NotSupported_CannotCallEqualsOnSpan);
 	}
 
 	[Obsolete("GetHashCode() on ReadOnlySpan will always throw an exception.")]
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	public override int GetHashCode()
 	{
-		throw new NotSupportedException(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.NotSupported_CannotCallGetHashCodeOnSpan);
+		throw new NotSupportedException(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.NotSupported_CannotCallGetHashCodeOnSpan);
 	}
 
 	public static implicit operator ReadOnlySpan<T>(T[] array)
@@ -124,12 +124,12 @@ internal struct ReadOnlySpan<T>
 	{
 		if (array == null)
 		{
-			this = default(ReadOnlySpan<T>);
+			this = default;
 			return;
 		}
 		_length = array.Length;
 		_pinnable = Unsafe.As<Pinnable<T>>(array);
-		_byteOffset = System.SpanHelpers.PerTypeValues<T>.ArrayAdjustment;
+		_byteOffset = SpanHelpers.PerTypeValues<T>.ArrayAdjustment;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -139,31 +139,31 @@ internal struct ReadOnlySpan<T>
 		{
 			if (start != 0 || length != 0)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 			}
-			this = default(ReadOnlySpan<T>);
+			this = default;
 			return;
 		}
 		if ((uint)start > (uint)array.Length || (uint)length > (uint)(array.Length - start))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 		}
 		_length = length;
 		_pinnable = Unsafe.As<Pinnable<T>>(array);
-		_byteOffset = System.SpanHelpers.PerTypeValues<T>.ArrayAdjustment.Add<T>(start);
+		_byteOffset = SpanHelpers.PerTypeValues<T>.ArrayAdjustment.Add<T>(start);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[CLSCompliant(false)]
 	public unsafe ReadOnlySpan(void* pointer, int length)
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<T>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<T>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
 		}
 		if (length < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 		}
 		_length = length;
 		_pinnable = null;
@@ -179,7 +179,7 @@ internal struct ReadOnlySpan<T>
 	}
 
 	[EditorBrowsable(EditorBrowsableState.Never)]
-	[return: _003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+	[return: _003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 	public unsafe ref T GetPinnableReference()
 	{
 		if (_length != 0)
@@ -198,7 +198,7 @@ internal struct ReadOnlySpan<T>
 	{
 		if (!TryCopyTo(destination))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_DestinationTooShort();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_DestinationTooShort();
 		}
 	}
 
@@ -215,7 +215,7 @@ internal struct ReadOnlySpan<T>
 			return false;
 		}
 		ref T src = ref DangerousGetPinnableReference();
-		System.SpanHelpers.CopyTo(ref destination.DangerousGetPinnableReference(), length2, ref src, length);
+		SpanHelpers.CopyTo(ref destination.DangerousGetPinnableReference(), length2, ref src, length);
 		return true;
 	}
 
@@ -253,7 +253,7 @@ internal struct ReadOnlySpan<T>
 	{
 		if ((uint)start > (uint)_length)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 		}
 		IntPtr byteOffset = _byteOffset.Add<T>(start);
 		int length = _length - start;
@@ -265,7 +265,7 @@ internal struct ReadOnlySpan<T>
 	{
 		if ((uint)start > (uint)_length || (uint)length > (uint)(_length - start))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 		}
 		IntPtr byteOffset = _byteOffset.Add<T>(start);
 		return new ReadOnlySpan<T>(_pinnable, byteOffset, length);
@@ -275,7 +275,7 @@ internal struct ReadOnlySpan<T>
 	{
 		if (_length == 0)
 		{
-			return System.SpanHelpers.PerTypeValues<T>.EmptyArray;
+			return SpanHelpers.PerTypeValues<T>.EmptyArray;
 		}
 		T[] array = new T[_length];
 		CopyTo(array);

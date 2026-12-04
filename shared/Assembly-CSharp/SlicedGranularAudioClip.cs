@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Facepunch;
 using UnityEngine;
@@ -128,6 +129,7 @@ public class SlicedGranularAudioClip : MonoBehaviour, IClientComponent
 
 	public int samplesUntilNextGrain;
 
+	[NonSerialized]
 	public List<Grain> grains = new List<Grain>();
 
 	public List<int> startPositions = new List<int>();

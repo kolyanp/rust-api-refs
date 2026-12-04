@@ -337,7 +337,7 @@ internal class MetadataImporter
 		try
 		{
 			MethodInfo methodInfo = method as MethodInfo;
-			methodReference.ReturnType = ((methodInfo != null) ? ImportType(methodInfo.ReturnType, context) : ImportType(typeof(void), default(ImportGenericContext)));
+			methodReference.ReturnType = ((methodInfo != null) ? ImportType(methodInfo.ReturnType, context) : ImportType(typeof(void), default));
 			ParameterInfo[] parameters = method.GetParameters();
 			Collection<ParameterDefinition> parameters2 = methodReference.Parameters;
 			for (int i = 0; i < parameters.Length; i++)

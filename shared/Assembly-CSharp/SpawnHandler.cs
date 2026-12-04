@@ -6,6 +6,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ConVar;
+using ProtoBuf;
+using Unity.Collections;
 using UnityEngine;
 
 public class SpawnHandler : SingletonComponent<SpawnHandler>, SpawnPopulationBase.ISpawnHandler
@@ -67,6 +69,24 @@ public class SpawnHandler : SingletonComponent<SpawnHandler>, SpawnPopulationBas
 
 	public float CharacterSpawnCutoff;
 
+	[Tooltip("Player spawns must be within this distance of Oceanside topology, for filters that don't require Oceanside on the spawn itself")]
+	public float CharacterSpawnOceansideReach;
+
+	[Tooltip("Player spawns can't be deeper than this below sea level, negative turns the check off")]
+	public float CharacterSpawnMaxWaterDepth = -1f;
+
+	[Tooltip("Player spawns stay this far from Monument topology, 0 keeps the 50 m monument bounds check instead")]
+	public float CharacterSpawnMonumentGap;
+
+	[Tooltip("Prefab path prefixes whose own Monument topology doesn't push player spawns away")]
+	public string[] CharacterSpawnGapExemptPrefabs = new string[0];
+
+	[Tooltip("Arid and Jungle player spawns must be within this distance of a Temperate or Tundra region of at least 0.25 sq km, 0 turns the check off")]
+	public float CharacterSpawnOutskirts;
+
+	[Tooltip("A beach's share of player spawns scales with its area to this power: 1 is proportional, 0.5 favours small beaches")]
+	public float CharacterSpawnBeachPower = 1f;
+
 	public SpawnPopulationBase[] SpawnPopulations;
 
 	public SpawnDistribution[] SpawnDistributions;
@@ -88,6 +108,8 @@ public class SpawnHandler : SingletonComponent<SpawnHandler>, SpawnPopulationBas
 	private bool spawnTick;
 
 	public SpawnPopulationBase[] AllSpawnPopulations;
+
+	private bool[] gapExemptTopology;
 
 	private static int PlayerCount
 	{
@@ -128,8 +150,8 @@ public class SpawnHandler : SingletonComponent<SpawnHandler>, SpawnPopulationBas
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
 		if (teamId == 0L)
 		{
 			return null;
@@ -152,59 +174,109 @@ public class SpawnHandler : SingletonComponent<SpawnHandler>, SpawnPopulationBas
 		for (int i = 0; i < party.maxpartyspawnattempts; i++)
 		{
 			BasePlayer.SpawnPoint spawnPoint2 = GetSpawnPoint();
-			float num2 = Vector3Ex.Distance2D(spawnPoint2.pos, playerTeam.firstSpawnLocation);
-			if (num2 < num || spawnPoint == null)
+			if (spawnPoint2 != null)
 			{
-				spawnPoint = spawnPoint2;
-				num = num2;
-			}
-			if (num2 < (float)party.maxpartyspawndistance)
-			{
-				return spawnPoint2;
+				float num2 = Vector3Ex.Distance2D(spawnPoint2.pos, playerTeam.firstSpawnLocation);
+				if (num2 < num || spawnPoint == null)
+				{
+					spawnPoint = spawnPoint2;
+					num = num2;
+				}
+				if (num2 < (float)party.maxpartyspawndistance)
+				{
+					return spawnPoint2;
+				}
 			}
 		}
 		return spawnPoint;
 	}
 
+	public static bool IsArctic(Vector3 position)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		if ((Object)(object)TerrainMeta.BiomeMap != (Object)null)
+		{
+			return TerrainMeta.BiomeMap.GetBiomeMaxType(position) == 8;
+		}
+		return false;
+	}
+
 	private static bool GetSpawnPointStandard(BasePlayer.SpawnPoint spawnPoint)
 	{
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = false;
+		Vector3 val = Vector3.zero;
+		Quaternion rot = Quaternion.identity;
 		for (int i = 0; i < 60; i++)
 		{
 			if (!SingletonComponent<SpawnHandler>.Instance.CharDistribution.Sample(out spawnPoint.pos, out spawnPoint.rot, alignToNormal: false, 0f, 0.5f, SingletonComponent<SpawnHandler>.Instance.CharacterSpawn, SingletonComponent<SpawnHandler>.Instance.CharacterSpawnCutoff))
 			{
 				continue;
 			}
-			bool flag = true;
-			if ((Object)(object)TerrainMeta.Path != (Object)null)
+			bool flag2 = true;
+			if ((Object)(object)TerrainMeta.Path != (Object)null && SingletonComponent<SpawnHandler>.Instance.CharacterSpawnMonumentGap <= 0f)
 			{
 				foreach (MonumentInfo monument in TerrainMeta.Path.Monuments)
 				{
 					if (monument.Distance(spawnPoint.pos) < 50f)
 					{
-						flag = false;
+						flag2 = false;
 						break;
 					}
 				}
 			}
-			if (flag)
+			if (flag2 && spawnPoint.pos.y < WaterSystem.OceanLevel - 0.71999997f)
+			{
+				if (!flag || spawnPoint.pos.y > val.y)
+				{
+					flag = true;
+					val = spawnPoint.pos;
+					rot = spawnPoint.rot;
+				}
+				flag2 = false;
+			}
+			if (flag2)
 			{
 				return true;
 			}
 		}
+		if (flag)
+		{
+			spawnPoint.pos = val;
+			spawnPoint.rot = rot;
+			return true;
+		}
 		return false;
+	}
+
+	public void CacheGapExemptTopology()
+	{
+		gapExemptTopology = GetExemptMonumentTopology(CharacterSpawnGapExemptPrefabs);
 	}
 
 	public void UpdateDistributions()
 	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 		if (World.Size == 0)
 		{
 			return;
@@ -227,20 +299,504 @@ public class SpawnHandler : SingletonComponent<SpawnHandler>, SpawnPopulationBas
 			population2distribution.Add(spawnPopulationBase, value);
 		}
 		int char_res = Mathf.NextPowerOfTwo((int)((float)World.Size * 0.5f));
+		CharDistribution = new SpawnDistribution(this, BuildCharacterSpawnMap(char_res), position, size);
+	}
+
+	private byte[] BuildCharacterSpawnMap(int char_res)
+	{
 		byte[] map = new byte[char_res * char_res];
 		SpawnFilter filter = CharacterSpawn;
 		float cutoff = CharacterSpawnCutoff;
 		Parallel.For(0, char_res, (int z) =>
 		{
-			for (int j = 0; j < char_res; j++)
+			for (int i = 0; i < char_res; i++)
 			{
-				float normX = ((float)j + 0.5f) / (float)char_res;
+				float normX = ((float)i + 0.5f) / (float)char_res;
 				float normZ = ((float)z + 0.5f) / (float)char_res;
 				float factor = filter.GetFactor(normX, normZ);
-				map[z * char_res + j] = (byte)((factor > cutoff) ? (255f * factor) : 0f);
+				map[z * char_res + i] = (byte)((factor > cutoff) ? (255f * factor) : 0f);
 			}
 		});
-		CharDistribution = new SpawnDistribution(this, map, position, size);
+		RemoveLandlockedShores(map, char_res);
+		List<int> list = new List<int>();
+		for (int num = 0; num < map.Length; num++)
+		{
+			if (map[num] > 0)
+			{
+				list.Add(num);
+			}
+		}
+		RemoveCells(map, list, FindCellsAwayFromOceanside(list, char_res, CharacterSpawnOceansideReach));
+		RemoveCells(map, list, FindUnderwaterCells(list, char_res, CharacterSpawnMaxWaterDepth));
+		RemoveCells(map, list, FindDeepBiomeCells(list, char_res, CharacterSpawnOutskirts));
+		RemoveCells(map, list, FindCellsNearMonuments(list, char_res, CharacterSpawnMonumentGap, gapExemptTopology));
+		WeightBeaches(map, list, char_res, CharacterSpawnBeachPower);
+		return map;
+	}
+
+	private static void RemoveLandlockedShores(byte[] map, int res)
+	{
+		TerrainTopologyMap topology = TerrainMeta.TopologyMap;
+		bool[] landlocked = topology.GetNearestOceanLandlockedMask();
+		if (landlocked == null)
+		{
+			return;
+		}
+		bool flag = false;
+		for (int i = 0; i < map.Length; i++)
+		{
+			if (flag)
+			{
+				break;
+			}
+			flag = map[i] > 0 && !IsLandlocked(i);
+		}
+		if (!flag)
+		{
+			return;
+		}
+		for (int j = 0; j < map.Length; j++)
+		{
+			if (map[j] > 0 && IsLandlocked(j))
+			{
+				map[j] = 0;
+			}
+		}
+		bool IsLandlocked(int cell)
+		{
+			int num = topology.Index(((float)(cell % res) + 0.5f) / (float)res);
+			int num2 = topology.Index(((float)(cell / res) + 0.5f) / (float)res);
+			return landlocked[num2 * topology.res + num];
+		}
+	}
+
+	private static void RemoveCells(byte[] map, List<int> cells, List<int> removed)
+	{
+		if (removed == null || removed.Count == 0 || removed.Count == cells.Count)
+		{
+			return;
+		}
+		foreach (int item in removed)
+		{
+			map[item] = 0;
+		}
+		cells.RemoveAll((int cell) => map[cell] == 0);
+	}
+
+	private static List<int> FindCellsAwayFromOceanside(List<int> cells, int res, float reach)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if (reach <= 0f)
+		{
+			return null;
+		}
+		TerrainTopologyMap topology = TerrainMeta.TopologyMap;
+		float radius = reach / (TerrainMeta.Size.x / (float)topology.res);
+		TerrainTopologyHierarchy.Query query = topology.GetHierarchyQuery();
+		return cells.Where((int cell) => QueryCircle(query, topology, cell, res, radius, 256) == 0).ToList();
+	}
+
+	private static int QueryCircle(TerrainTopologyHierarchy.Query query, TerrainMap map, int cell, int res, float radius, int mask)
+	{
+		int num = map.Index(((float)(cell % res) + 0.5f) / (float)res);
+		int num2 = map.Index(((float)(cell / res) + 0.5f) / (float)res);
+		int num3 = Mathf.CeilToInt(radius);
+		return query.Or(Mathf.Max(num - num3, 0), num, Mathf.Min(num + num3, map.res - 1), Mathf.Max(num2 - num3, 0), num2, Mathf.Min(num2 + num3, map.res - 1), radius * radius, mask, stopOnAny: true);
+	}
+
+	private static List<int> FindUnderwaterCells(List<int> cells, int res, float maxDepth)
+	{
+		if (maxDepth < 0f)
+		{
+			return null;
+		}
+		TerrainHeightMap heightMap = TerrainMeta.HeightMap;
+		float minHeight = WaterSystem.OceanLevel - maxDepth;
+		return cells.Where((int cell) => heightMap.GetHeight(((float)(cell % res) + 0.5f) / (float)res, ((float)(cell / res) + 0.5f) / (float)res) < minHeight).ToList();
+	}
+
+	private static List<int> FindDeepBiomeCells(List<int> cells, int res, float outskirts)
+	{
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		if (outskirts <= 0f)
+		{
+			return null;
+		}
+		TerrainBiomeMap biomeMap = TerrainMeta.BiomeMap;
+		List<int> list = cells.Where((int cell) => (biomeMap.GetBiomeMaxType(((float)(cell % res) + 0.5f) / (float)res, ((float)(cell / res) + 0.5f) / (float)res) & 0x11) != 0).ToList();
+		if (list.Count == 0)
+		{
+			return null;
+		}
+		float radius = outskirts / (TerrainMeta.Size.x / (float)biomeMap.res);
+		NativeArray<int> val = new NativeArray<int>(GetTemperateRegions(biomeMap), (Allocator)4);
+		try
+		{
+			TerrainTopologyHierarchy terrainTopologyHierarchy = new TerrainTopologyHierarchy(biomeMap.res);
+			try
+			{
+				terrainTopologyHierarchy.Build(val.AsReadOnly());
+				TerrainTopologyHierarchy.Query query = terrainTopologyHierarchy.GetQuery(val.AsReadOnly());
+				return list.Where((int cell) => QueryCircle(query, biomeMap, cell, res, radius, 1) == 0).ToList();
+			}
+			finally
+			{
+				terrainTopologyHierarchy.Dispose();
+			}
+		}
+		finally
+		{
+			((IDisposable)val/*cast due to constrained. prefix*/).Dispose();
+		}
+	}
+
+	private static int[] GetTemperateRegions(TerrainBiomeMap biomeMap)
+	{
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		int res = biomeMap.res;
+		bool[] temperate = new bool[res * res];
+		Parallel.For(0, res, (int z) =>
+		{
+			for (int i = 0; i < res; i++)
+			{
+				temperate[z * res + i] = (biomeMap.GetBiomeMaxType(i, z) & 6) != 0;
+			}
+		});
+		float num = TerrainMeta.Size.x / (float)res * (TerrainMeta.Size.z / (float)res);
+		int[] array = new int[res * res];
+		bool[] array2 = new bool[res * res];
+		List<int> list = new List<int>();
+		Queue<int> queue = new Queue<int>();
+		for (int num2 = 0; num2 < temperate.Length; num2++)
+		{
+			if (!temperate[num2] || array2[num2])
+			{
+				continue;
+			}
+			list.Clear();
+			array2[num2] = true;
+			queue.Enqueue(num2);
+			while (queue.Count > 0)
+			{
+				int num3 = queue.Dequeue();
+				list.Add(num3);
+				int num4 = num3 % res;
+				int num5 = num3 / res;
+				for (int num6 = Mathf.Max(num5 - 1, 0); num6 <= Mathf.Min(num5 + 1, res - 1); num6++)
+				{
+					for (int num7 = Mathf.Max(num4 - 1, 0); num7 <= Mathf.Min(num4 + 1, res - 1); num7++)
+					{
+						int num8 = num6 * res + num7;
+						if (temperate[num8] && !array2[num8])
+						{
+							array2[num8] = true;
+							queue.Enqueue(num8);
+						}
+					}
+				}
+			}
+			if ((float)list.Count * num < 250000f)
+			{
+				continue;
+			}
+			foreach (int item in list)
+			{
+				array[item] = 1;
+			}
+		}
+		return array;
+	}
+
+	private static List<int> FindCellsNearMonuments(List<int> cells, int res, float gap, bool[] exemptOnly)
+	{
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		if (gap <= 0f)
+		{
+			return null;
+		}
+		TerrainTopologyMap topology = TerrainMeta.TopologyMap;
+		int topologyRes = topology.res;
+		float num = TerrainMeta.Size.x / (float)topologyRes;
+		float num2 = TerrainMeta.Size.x / (float)res;
+		float radius = (gap + num * Mathf.Sqrt(2f) + num2 * Mathf.Sqrt(0.5f)) / num;
+		int span = Mathf.CeilToInt(radius);
+		TerrainTopologyHierarchy.Query query = topology.GetHierarchyQuery();
+		return cells.Where((int cell) =>
+		{
+			int num3 = topology.Index(((float)(cell % res) + 0.5f) / (float)res);
+			int num4 = topology.Index(((float)(cell / res) + 0.5f) / (float)res);
+			int num5 = Mathf.Max(num3 - span, 0);
+			int num6 = Mathf.Min(num3 + span, topologyRes - 1);
+			int num7 = Mathf.Max(num4 - span, 0);
+			int num8 = Mathf.Min(num4 + span, topologyRes - 1);
+			if (query.Or(num5, num3, num6, num7, num4, num8, radius * radius, 1024, stopOnAny: true) == 0)
+			{
+				return false;
+			}
+			if (exemptOnly == null)
+			{
+				return true;
+			}
+			for (int i = num7; i <= num8; i++)
+			{
+				for (int j = num5; j <= num6; j++)
+				{
+					int num9 = j - num3;
+					int num10 = i - num4;
+					if (!((float)(num9 * num9 + num10 * num10) > radius * radius) && (topology.GetTopology(j, i) & 0x400) != 0 && !exemptOnly[i * topologyRes + j])
+					{
+						return true;
+					}
+				}
+			}
+			return false;
+		}).ToList();
+	}
+
+	private static bool[] GetExemptMonumentTopology(string[] exemptPrefabs)
+	{
+		if (exemptPrefabs == null || exemptPrefabs.Length == 0)
+		{
+			return null;
+		}
+		int res = TerrainMeta.TopologyMap.res;
+		bool[] array = new bool[res * res];
+		bool[] array2 = new bool[res * res];
+		List<Rect> exemptAreas = new List<Rect>();
+		Dictionary<Monument, TextureData> textures = new Dictionary<Monument, TextureData>();
+		bool[] array3 = new bool[2] { true, false };
+		foreach (bool flag in array3)
+		{
+			foreach (PrefabData prefab in World.Serialization.world.prefabs)
+			{
+				string text = StringPool.Get(prefab.id);
+				if (!string.IsNullOrEmpty(text) && IsExempt(text) == flag)
+				{
+					MarkMonumentTopology(prefab, flag ? array : array2, exemptAreas, flag, textures);
+				}
+			}
+		}
+		for (int j = 0; j < array.Length; j++)
+		{
+			array[j] &= !array2[j];
+		}
+		return array;
+		bool IsExempt(string path)
+		{
+			return exemptPrefabs.Any((string prefix) => path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+		}
+	}
+
+	private static void MarkMonumentTopology(PrefabData prefab, bool[] painted, List<Rect> exemptAreas, bool isExempt, Dictionary<Monument, TextureData> textures)
+	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0233: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0245: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0282: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
+		TerrainTopologyMap topologyMap = TerrainMeta.TopologyMap;
+		int res = topologyMap.res;
+		Vector3 val = VectorData.op_Implicit(prefab.position);
+		Quaternion val2 = VectorData.op_Implicit(prefab.rotation);
+		Vector3 val3 = VectorData.op_Implicit(prefab.scale);
+		TerrainPlacement[] array = PrefabAttribute.server.FindAll<TerrainPlacement>(prefab.id);
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (!(array[i] is Monument monument) || (monument.TopologyMask & 0x400) == 0 || !monument.topologymap.isValid)
+			{
+				continue;
+			}
+			Matrix4x4 localToWorld = Matrix4x4.TRS(val + val2 * Vector3.Scale(monument.worldPosition, val3), val2 * monument.worldRotation, val3);
+			Vector3 val4 = localToWorld.MultiplyPoint3x4(monument.offset);
+			float num = Mathf.Max(new float[3]
+			{
+				monument.Radius,
+				monument.extents.x,
+				monument.extents.z
+			}) * Mathf.Max(val3.x, val3.z) * Mathf.Sqrt(2f);
+			if (Include(new Rect(val4.x - num, val4.z - num, num * 2f, num * 2f)))
+			{
+				if (!textures.TryGetValue(monument, out var value))
+				{
+					value = (textures[monument] = new TextureData(monument.topologymap.Get()));
+				}
+				monument.ForEachPaintedTexel(localToWorld, value, 1024, (int x, int z) =>
+				{
+					painted[z * res + x] = true;
+				});
+			}
+		}
+		TerrainModifier[] array2 = PrefabAttribute.server.FindAll<TerrainModifier>(prefab.id);
+		foreach (TerrainModifier terrainModifier in array2)
+		{
+			if (!(terrainModifier is TerrainTopologyAdd terrainTopologyAdd) || (terrainTopologyAdd.TopologyType & 0x400) == 0)
+			{
+				continue;
+			}
+			Vector3 val5 = val + val2 * Vector3.Scale(terrainModifier.worldPosition, val3);
+			float num2 = val3.y * terrainModifier.Radius;
+			if (!Include(new Rect(val5.x - num2, val5.z - num2, num2 * 2f, num2 * 2f)))
+			{
+				continue;
+			}
+			topologyMap.ApplyFilter(TerrainMeta.NormalizeX(val5.x), TerrainMeta.NormalizeZ(val5.z), num2, val3.y * terrainModifier.Fade, (int x, int z, float lerp) =>
+			{
+				if (lerp > 0.5f)
+				{
+					painted[z * res + x] = true;
+				}
+			});
+		}
+		bool Include(Rect area)
+		{
+			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+			if (isExempt)
+			{
+				exemptAreas.Add(area);
+			}
+			if (!isExempt)
+			{
+				return exemptAreas.Any((Rect exemptArea) =>
+				{
+					//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+					return exemptArea.Overlaps(area);
+				});
+			}
+			return true;
+		}
+	}
+
+	private static void WeightBeaches(byte[] map, List<int> cells, int res, float power)
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		if (!(power >= 1f) && cells.Count != 0)
+		{
+			float num = TerrainMeta.Size.x / (float)res;
+			int[] array = GroupCells(cells, res, 25f / num);
+			Dictionary<int, int> dictionary = new Dictionary<int, int>();
+			int[] array2 = array;
+			foreach (int key in array2)
+			{
+				dictionary[key] = ((!dictionary.TryGetValue(key, out var value)) ? 1 : (value + 1));
+			}
+			for (int j = 0; j < cells.Count; j++)
+			{
+				float num2 = Mathf.Max((float)dictionary[array[j]] * num * num, 40f);
+				float num3 = Mathf.Pow(40f / num2, 1f - Mathf.Clamp01(power));
+				map[cells[j]] = (byte)Mathf.Max(1, Mathf.RoundToInt((float)(int)map[cells[j]] * num3));
+			}
+		}
+	}
+
+	private static int[] GroupCells(List<int> cells, int res, float maxDistance)
+	{
+		int[] parent = Enumerable.Range(0, cells.Count).ToArray();
+		int num = Mathf.Max(1, Mathf.CeilToInt(maxDistance));
+		Dictionary<long, List<int>> dictionary = new Dictionary<long, List<int>>();
+		for (int i = 0; i < cells.Count; i++)
+		{
+			long key = Key(cells[i] % res / num, cells[i] / res / num);
+			if (!dictionary.TryGetValue(key, out var value))
+			{
+				value = (dictionary[key] = new List<int>());
+			}
+			value.Add(i);
+		}
+		foreach (KeyValuePair<long, List<int>> item in dictionary)
+		{
+			int num2 = (int)(item.Key >> 32);
+			int num3 = (int)item.Key;
+			for (int j = -1; j <= 1; j++)
+			{
+				for (int k = -1; k <= 1; k++)
+				{
+					if (!dictionary.TryGetValue(Key(num2 + k, num3 + j), out var value2))
+					{
+						continue;
+					}
+					foreach (int item2 in item.Value)
+					{
+						foreach (int item3 in value2)
+						{
+							if (item3 > item2)
+							{
+								int num4 = cells[item2] % res - cells[item3] % res;
+								int num5 = cells[item2] / res - cells[item3] / res;
+								if (!((float)(num4 * num4 + num5 * num5) > maxDistance * maxDistance))
+								{
+									parent[Find(item2)] = Find(item3);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		return Enumerable.Range(0, cells.Count).Select(Find).ToArray();
+		int Find(int num6)
+		{
+			while (parent[num6] != num6)
+			{
+				num6 = (parent[num6] = parent[parent[num6]]);
+			}
+			return num6;
+		}
+		static long Key(int bx, int bz)
+		{
+			return ((long)bx << 32) | (uint)bz;
+		}
 	}
 
 	public void FillPopulations()

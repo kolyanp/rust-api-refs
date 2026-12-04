@@ -151,7 +151,7 @@ public class DefaultContractResolver : IContractResolver
 					{
 						list2.Add(item);
 					}
-					else if (objectMemberSerialization == MemberSerialization.Fields && item.MemberType() == MemberTypes.Field)
+					else if (objectMemberSerialization == MemberSerialization.Fields && Newtonsoft.Json.Utilities.TypeExtensions.MemberType(item) == MemberTypes.Field)
 					{
 						list2.Add(item);
 					}
@@ -177,7 +177,7 @@ public class DefaultContractResolver : IContractResolver
 
 	private bool ShouldSerializeEntityMember(MemberInfo memberInfo)
 	{
-		if (memberInfo is PropertyInfo propertyInfo && propertyInfo.PropertyType.IsGenericType() && propertyInfo.PropertyType.GetGenericTypeDefinition().FullName == "System.Data.Objects.DataClasses.EntityReference`1")
+		if (memberInfo is PropertyInfo propertyInfo && Newtonsoft.Json.Utilities.TypeExtensions.IsGenericType(propertyInfo.PropertyType) && propertyInfo.PropertyType.GetGenericTypeDefinition().FullName == "System.Data.Objects.DataClasses.EntityReference`1")
 		{
 			return false;
 		}
@@ -231,15 +231,15 @@ public class DefaultContractResolver : IContractResolver
 
 	private MemberInfo GetExtensionDataMemberForType(Type type)
 	{
-		return GetClassHierarchyForType(type).SelectMany(delegate(Type baseType)
+		return GetClassHierarchyForType(type).SelectMany((Type baseType) =>
 		{
 			List<MemberInfo> list = new List<MemberInfo>();
 			CollectionUtils.AddRange(list, baseType.GetProperties(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
 			CollectionUtils.AddRange(list, baseType.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
 			return list;
-		}).LastOrDefault(delegate(MemberInfo m)
+		}).LastOrDefault((MemberInfo m) =>
 		{
-			MemberTypes memberTypes = m.MemberType();
+			MemberTypes memberTypes = Newtonsoft.Json.Utilities.TypeExtensions.MemberType(m);
 			if (memberTypes != MemberTypes.Property && memberTypes != MemberTypes.Field)
 			{
 				return false;
@@ -284,7 +284,7 @@ public class DefaultContractResolver : IContractResolver
 			Func<object> createExtensionDataDictionary = JsonTypeReflector.ReflectionDelegateFactory.CreateDefaultConstructor<object>(type3);
 			MethodInfo method = memberUnderlyingType.GetMethod("Add", new Type[2] { type, type2 });
 			MethodCall<object, object> setExtensionDataDictionaryValue = JsonTypeReflector.ReflectionDelegateFactory.CreateMethodCall<object>(method);
-			ExtensionDataSetter extensionDataSetter = delegate(object o, string key, object value)
+			ExtensionDataSetter extensionDataSetter = (object o, string key, object value) =>
 			{
 				object obj = getExtensionDataDictionary(o);
 				if (obj == null)
@@ -304,7 +304,7 @@ public class DefaultContractResolver : IContractResolver
 		{
 			ConstructorInfo method2 = typeof(EnumerableDictionaryWrapper<, >).MakeGenericType(type, type2).GetConstructors().First();
 			ObjectConstructor<object> createEnumerableWrapper = JsonTypeReflector.ReflectionDelegateFactory.CreateParameterizedConstructor(method2);
-			ExtensionDataGetter extensionDataGetter = delegate(object o)
+			ExtensionDataGetter extensionDataGetter = (object o) =>
 			{
 				object obj = getExtensionDataDictionary(o);
 				return (obj == null) ? null : ((IEnumerable<KeyValuePair<object, object>>)createEnumerableWrapper(obj));
@@ -429,10 +429,10 @@ public class DefaultContractResolver : IContractResolver
 		}
 		contract.Converter = ResolveContractConverter(contract.NonNullableUnderlyingType);
 		contract.InternalConverter = JsonSerializer.GetMatchingConverter(BuiltInConverters, contract.NonNullableUnderlyingType);
-		if (contract.IsInstantiable && (ReflectionUtils.HasDefaultConstructor(contract.CreatedType, nonPublic: true) || contract.CreatedType.IsValueType()))
+		if (contract.IsInstantiable && (ReflectionUtils.HasDefaultConstructor(contract.CreatedType, nonPublic: true) || Newtonsoft.Json.Utilities.TypeExtensions.IsValueType(contract.CreatedType)))
 		{
 			contract.DefaultCreator = GetDefaultCreator(contract.CreatedType);
-			contract.DefaultCreatorNonPublic = !contract.CreatedType.IsValueType() && (object)ReflectionUtils.GetDefaultConstructor(contract.CreatedType) == null;
+			contract.DefaultCreatorNonPublic = !Newtonsoft.Json.Utilities.TypeExtensions.IsValueType(contract.CreatedType) && (object)ReflectionUtils.GetDefaultConstructor(contract.CreatedType) == null;
 		}
 		ResolveCallbackMethods(contract, contract.NonNullableUnderlyingType);
 	}
@@ -537,7 +537,7 @@ public class DefaultContractResolver : IContractResolver
 		while ((object)type2 != null && (object)type2 != typeof(object))
 		{
 			list.Add(type2);
-			type2 = type2.BaseType();
+			type2 = Newtonsoft.Json.Utilities.TypeExtensions.BaseType(type2);
 		}
 		list.Reverse();
 		return list;
@@ -753,7 +753,7 @@ public class DefaultContractResolver : IContractResolver
 
 	internal static string GetClrTypeFullName(Type type)
 	{
-		if (type.IsGenericTypeDefinition() || !type.ContainsGenericParameters())
+		if (Newtonsoft.Json.Utilities.TypeExtensions.IsGenericTypeDefinition(type) || !Newtonsoft.Json.Utilities.TypeExtensions.ContainsGenericParameters(type))
 		{
 			return type.FullName;
 		}
@@ -762,9 +762,9 @@ public class DefaultContractResolver : IContractResolver
 
 	protected virtual IList<JsonProperty> CreateProperties(Type type, MemberSerialization memberSerialization)
 	{
-		List<MemberInfo> obj = GetSerializableMembers(type) ?? throw new JsonSerializationException("Null collection of seralizable members returned.");
+		List<MemberInfo> list = GetSerializableMembers(type) ?? throw new JsonSerializationException("Null collection of seralizable members returned.");
 		JsonPropertyCollection jsonPropertyCollection = new JsonPropertyCollection(type);
-		foreach (MemberInfo item in obj)
+		foreach (MemberInfo item in list)
 		{
 			JsonProperty jsonProperty = CreateProperty(item, memberSerialization);
 			if (jsonProperty != null)
@@ -815,7 +815,15 @@ public class DefaultContractResolver : IContractResolver
 		DataMemberAttribute dataMemberAttribute = ((dataContractAttribute == null || (object)memberInfo == null) ? null : JsonTypeReflector.GetDataMemberAttribute(memberInfo));
 		JsonPropertyAttribute attribute = JsonTypeReflector.GetAttribute<JsonPropertyAttribute>(attributeProvider);
 		JsonRequiredAttribute attribute2 = JsonTypeReflector.GetAttribute<JsonRequiredAttribute>(attributeProvider);
-		string propertyName = ((attribute != null && attribute.PropertyName != null) ? attribute.PropertyName : ((dataMemberAttribute == null || dataMemberAttribute.Name == null) ? name : dataMemberAttribute.Name));
+		string propertyName;
+		if (attribute != null && attribute.PropertyName != null)
+		{
+			propertyName = attribute.PropertyName;
+		}
+		else
+		{
+			propertyName = ((dataMemberAttribute == null || dataMemberAttribute.Name == null) ? name : dataMemberAttribute.Name);
+		}
 		property.PropertyName = ResolvePropertyName(propertyName);
 		property.UnderlyingName = name;
 		bool flag = false;
@@ -843,7 +851,7 @@ public class DefaultContractResolver : IContractResolver
 		if (memberSerialization != MemberSerialization.OptIn)
 		{
 			bool flag3 = false;
-			property.Ignored = flag2 || flag3;
+			property.Ignored = flag2 | flag3;
 		}
 		else
 		{

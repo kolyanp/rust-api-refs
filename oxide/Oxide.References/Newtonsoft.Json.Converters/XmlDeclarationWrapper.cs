@@ -33,7 +33,7 @@ internal class XmlDeclarationWrapper : XmlNodeWrapper, IXmlDeclaration, IXmlNode
 	}
 
 	public XmlDeclarationWrapper(XmlDeclaration declaration)
-		: base((XmlNode)(object)declaration)
+		: base(declaration)
 	{
 		_declaration = declaration;
 	}

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LandmarkInfo : MonoBehaviour
+public class LandmarkInfo : BasePrefab
 {
 	[Header("LandmarkInfo")]
 	public bool shouldDisplayOnMap;

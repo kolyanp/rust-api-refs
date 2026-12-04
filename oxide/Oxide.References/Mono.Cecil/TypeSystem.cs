@@ -29,7 +29,7 @@ public abstract class TypeSystem
 			{
 				Initialize(module.Types);
 			}
-			return module.Read(new Row<string, string>(@namespace, name), delegate(Row<string, string> row, MetadataReader reader)
+			return module.Read(new Row<string, string>(@namespace, name), (Row<string, string> row, MetadataReader reader) =>
 			{
 				TypeDefinition[] types = reader.metadata.Types;
 				for (int i = 0; i < types.Length; i++)

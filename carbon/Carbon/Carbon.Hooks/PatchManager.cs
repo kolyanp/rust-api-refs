@@ -275,24 +275,16 @@ public sealed class PatchManager : CarbonBehaviour, IPatchManager, IDisposable
 				}
 				if (flag)
 				{
-					if (!isInstalled)
+					if (!isInstalled && hookById.ApplyPatch())
 					{
-						if (!hookById.ApplyPatch())
-						{
-							return;
-						}
 						_installed.Add(hookById);
 					}
 				}
 				else
 				{
-					if (!isInstalled)
+					if (!isInstalled || !hookById.RemovePatch())
 					{
 						continue;
-					}
-					if (!hookById.RemovePatch())
-					{
-						return;
 					}
 					_installed.Remove(hookById);
 					if (!hookById.HasDependencies())

@@ -36,10 +36,13 @@ public class DeliveryDrone : Drone
 
 	public GameObjectRef mapMarkerPrefab;
 
+	[NonSerialized]
 	public EntityRef<Marketplace> sourceMarketplace;
 
+	[NonSerialized]
 	public EntityRef<MarketTerminal> sourceTerminal;
 
+	[NonSerialized]
 	public EntityRef<VendingMachine> targetVendingMachine;
 
 	public State _state;

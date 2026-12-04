@@ -1,8 +1,10 @@
+using System;
 using ConVar;
 using UnityEngine;
 
 namespace Rust.Ai.Gen2;
 
+[Serializable]
 public abstract class State_PlayAnimationBase : FSMStateBase
 {
 	[SerializeField]

@@ -77,18 +77,6 @@ public class NPCPlayer : BasePlayer
 		}
 	}
 
-	public virtual bool IsOnNavMeshLink
-	{
-		get
-		{
-			if (IsNavRunning())
-			{
-				return NavAgent.isOnOffMeshLink;
-			}
-			return false;
-		}
-	}
-
 	public virtual bool HasPath
 	{
 		get

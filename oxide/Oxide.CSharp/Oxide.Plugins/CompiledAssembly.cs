@@ -66,7 +66,7 @@ public class CompiledAssembly
 		{
 			return;
 		}
-		ValidateAssembly(delegate(byte[] rawAssembly)
+		ValidateAssembly((byte[] rawAssembly) =>
 		{
 			if (rawAssembly == null)
 			{
@@ -99,7 +99,7 @@ public class CompiledAssembly
 			return;
 		}
 		isPatching = true;
-		ThreadPool.QueueUserWorkItem(delegate
+		ThreadPool.QueueUserWorkItem((object _) =>
 		{
 			try
 			{
@@ -157,7 +157,7 @@ public class CompiledAssembly
 					});
 					PatchedAssembly = memoryStream.ToArray();
 				}
-				Interface.Oxide.NextTick(delegate
+				Interface.Oxide.NextTick(() =>
 				{
 					isPatching = false;
 					callback(PatchedAssembly);
@@ -167,7 +167,7 @@ public class CompiledAssembly
 			{
 				Exception ex2 = ex;
 				Exception ex3 = ex2;
-				Interface.Oxide.NextTick(delegate
+				Interface.Oxide.NextTick(() =>
 				{
 					isPatching = false;
 					Interface.Oxide.RootLogger.WriteDebug(LogType.Warning, LogEvent.Compile, "CSharp", "Failed to patch DirectCallHook method on plugins " + PluginNames.ToSentence() + ", performance may be degraded.", ex3);

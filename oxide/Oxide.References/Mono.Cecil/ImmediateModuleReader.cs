@@ -12,7 +12,7 @@ internal sealed class ImmediateModuleReader : ModuleReader
 
 	protected override void ReadModule()
 	{
-		module.Read(module, delegate(ModuleDefinition module, MetadataReader reader)
+		module.Read(module, (ModuleDefinition module, MetadataReader reader) =>
 		{
 			ReadModuleManifest(reader);
 			ReadModule(module);

@@ -748,6 +748,7 @@ public class BaseAIBrain : EntityComponent<BaseEntity>, IPet, IAISleepable, IAID
 
 	public List<AIDesignSO> Designs = new List<AIDesignSO>();
 
+	[NonSerialized]
 	public AIDesign InstanceSpecificDesign;
 
 	public float SenseRange = 10f;
@@ -1194,8 +1195,8 @@ public class BaseAIBrain : EntityComponent<BaseEntity>, IPet, IAISleepable, IAID
 		return true;
 	}
 
-	[BaseEntity.RPC_Server.IsVisible(3f)]
 	[BaseEntity.RPC_Server]
+	[BaseEntity.RPC_Server.IsVisible(3f)]
 	[BaseEntity.RPC_Server.CallsPerSecond(5uL)]
 	[BaseEntity.RPC_Server.MaxDistance(3f)]
 	private void RequestAIDesign(BaseEntity.RPCMessage msg)

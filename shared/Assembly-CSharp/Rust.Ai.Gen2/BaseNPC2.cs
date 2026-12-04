@@ -22,6 +22,10 @@ public class BaseNPC2 : BaseCombatEntity
 
 	private NpcRandom rng;
 
+	private SenseComponent senses;
+
+	private bool sensesFound;
+
 	private int safeZoneCheckedFrame = -1;
 
 	private bool inSafeZone;
@@ -92,6 +96,19 @@ public class BaseNPC2 : BaseCombatEntity
 	}
 
 	public NpcRandom Rng => rng ?? (rng = NpcRandom.ForSpawn());
+
+	public SenseComponent Senses
+	{
+		get
+		{
+			if (!sensesFound)
+			{
+				sensesFound = true;
+				((Component)this).TryGetComponent<SenseComponent>(ref senses);
+			}
+			return senses;
+		}
+	}
 
 	public bool StartMountTo(NPCMountable mountable, int index)
 	{
@@ -293,10 +310,9 @@ public class BaseNPC2 : BaseCombatEntity
 
 	public override void Hurt(HitInfo info)
 	{
-		SenseComponent senseComponent = default;
-		if (((Component)this).TryGetComponent<SenseComponent>(ref senseComponent))
+		if (Senses != null)
 		{
-			senseComponent.NoteAttacker(info.Initiator);
+			Senses.NoteAttacker(info.Initiator);
 		}
 		base.Hurt(info);
 	}

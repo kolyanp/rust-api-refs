@@ -51,17 +51,18 @@ public class App : ConsoleSystem
 	{
 		try
 		{
-			BasePlayer basePlayer = ArgEx.Player(arg);
-			if (!((Object)(object)basePlayer == (Object)null))
+			BasePlayer player = ArgEx.Player(arg);
+			if (!((Object)(object)player == (Object)null))
 			{
-				Dictionary<string, string> dictionary = Util.TryGetPlayerPairingData(basePlayer);
+				Dictionary<string, string> dictionary = Util.TryGetPlayerPairingData(player);
 				if (dictionary == null)
 				{
 					arg.ReplyWith("This server is not configured to allow Rust+ connections.");
 					return;
 				}
-				NotificationSendResult notificationSendResult = await Util.SendPairNotification("server", basePlayer, StringExtensions.Truncate(Server.hostname, 128, (string)null), "Tap to pair with this server.", dictionary);
+				NotificationSendResult notificationSendResult = await Util.SendPairNotification("server", player, StringExtensions.Truncate(Server.hostname, 128, (string)null), "Tap to pair with this server.", dictionary);
 				arg.ReplyWith((notificationSendResult == NotificationSendResult.Sent) ? "Sent pairing notification." : notificationSendResult.ToErrorMessage().english);
+				player.ClientRPC(RpcTarget.Player("HandleCompanionServerPairingResult", player), (int)notificationSendResult);
 			}
 		}
 		catch (Exception ex)

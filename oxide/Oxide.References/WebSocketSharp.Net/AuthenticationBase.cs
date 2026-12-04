@@ -49,7 +49,15 @@ internal abstract class AuthenticationBase
 		{
 			int num = item.IndexOf('=');
 			string name = ((num > 0) ? item.Substring(0, num).Trim() : null);
-			string value2 = ((num < 0) ? item.Trim().Trim(new char[1] { '"' }) : ((num < item.Length - 1) ? item.Substring(num + 1).Trim().Trim(new char[1] { '"' }) : string.Empty));
+			string value2;
+			if (num < 0)
+			{
+				value2 = item.Trim().Trim(new char[1] { '"' });
+			}
+			else
+			{
+				value2 = ((num < item.Length - 1) ? item.Substring(num + 1).Trim().Trim(new char[1] { '"' }) : string.Empty);
+			}
 			nameValueCollection.Add(name, value2);
 		}
 		return nameValueCollection;
@@ -61,6 +69,15 @@ internal abstract class AuthenticationBase
 
 	public override string ToString()
 	{
-		return (_scheme == AuthenticationSchemes.Basic) ? ToBasicString() : ((_scheme == AuthenticationSchemes.Digest) ? ToDigestString() : string.Empty);
+		string result;
+		if (_scheme == AuthenticationSchemes.Basic)
+		{
+			result = ToBasicString();
+		}
+		else
+		{
+			result = ((_scheme == AuthenticationSchemes.Digest) ? ToDigestString() : string.Empty);
+		}
+		return result;
 	}
 }

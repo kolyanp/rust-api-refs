@@ -3,25 +3,25 @@ using System.Runtime.CompilerServices;
 
 namespace System.Diagnostics;
 
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
 internal abstract class DiagnosticSource
 {
 	internal const string WriteRequiresUnreferencedCode = "The type of object being written to DiagnosticSource cannot be discovered statically.";
 
 	[RequiresUnreferencedCode("The type of object being written to DiagnosticSource cannot be discovered statically.")]
-	public abstract void Write(string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object value);
+	public abstract void Write(string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object value);
 
 	public abstract bool IsEnabled(string name);
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
-	public virtual bool IsEnabled([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, object arg1, object arg2 = null)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
+	public virtual bool IsEnabled([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, object arg1, object arg2 = null)
 	{
 		return IsEnabled(name);
 	}
 
 	[RequiresUnreferencedCode("The type of object being written to DiagnosticSource cannot be discovered statically.")]
-	public Activity StartActivity(Activity activity, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object args)
+	public Activity StartActivity(Activity activity, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object args)
 	{
 		activity.Start();
 		Write(activity.OperationName + ".Start", args);
@@ -29,7 +29,7 @@ internal abstract class DiagnosticSource
 	}
 
 	[RequiresUnreferencedCode("The type of object being written to DiagnosticSource cannot be discovered statically.")]
-	public void StopActivity(Activity activity, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object args)
+	public void StopActivity(Activity activity, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object args)
 	{
 		if (activity.Duration == TimeSpan.Zero)
 		{
@@ -39,11 +39,11 @@ internal abstract class DiagnosticSource
 		activity.Stop();
 	}
 
-	public virtual void OnActivityImport(Activity activity, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object payload)
+	public virtual void OnActivityImport(Activity activity, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object payload)
 	{
 	}
 
-	public virtual void OnActivityExport(Activity activity, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object payload)
+	public virtual void OnActivityExport(Activity activity, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object payload)
 	{
 	}
 }

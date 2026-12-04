@@ -51,7 +51,10 @@ public abstract class BaseMonoBehaviour : FacepunchBehaviour
 
 	protected virtual string GetLogIdentity()
 	{
-		return $"{this} (InstID: {((Object)((Component)this).gameObject).GetInstanceID():x})";
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		EntityId entityId = ((Object)((Component)this).gameObject).GetEntityId();
+		return string.Format("{0} (InstID: {1})", this, entityId.ToString("x"));
 	}
 
 	private void LogImpl(RustLog.EntryType entryType, int level, string message)

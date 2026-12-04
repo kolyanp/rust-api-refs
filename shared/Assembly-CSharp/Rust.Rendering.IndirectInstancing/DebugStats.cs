@@ -12,7 +12,7 @@ public ref struct DebugStats
 
 	public int num_graphics_calls_multi_draw;
 
-	public int num_graphics_calls_mesh_draw;
+	public int num_graphics_calls_single_draw;
 
 	public long cull_result_bits_0;
 

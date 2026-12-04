@@ -24,6 +24,7 @@ public class TutorialIsland : BaseEntity, IEntityPingSource
 		}
 	}
 
+	[NonSerialized]
 	public EntityRef<BasePlayer> ForPlayer;
 
 	public Transform InitialSpawnPoint;

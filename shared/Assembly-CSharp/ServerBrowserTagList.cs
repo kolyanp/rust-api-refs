@@ -8,5 +8,9 @@ public class ServerBrowserTagList : MonoBehaviour
 
 	public GameObject secureTag;
 
+	public GameObject verifiedTag;
+
+	public GameObject queueSkipTag;
+
 	private ServerBrowserTagGroup[] _groups;
 }

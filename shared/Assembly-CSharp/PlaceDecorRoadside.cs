@@ -211,10 +211,16 @@ public class PlaceDecorRoadside : ProceduralComponent
 		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 pos = position;
 		Quaternion rot = rotation;
 		Vector3 scale = prefab.Object.transform.localScale;
@@ -249,6 +255,12 @@ public class PlaceDecorRoadside : ProceduralComponent
 			rejectedLocation++;
 			return false;
 		}
+		if (!prefab.CheckTerrainFootprint(pos, rot, scale))
+		{
+			rejectedAnchors++;
+			return false;
+		}
+		prefab.FillTerrainFootprint(pos, rot, scale);
 		World.AddPrefab("Decor", prefab, pos, rot, scale);
 		placedPositions.Add(pos);
 		return true;

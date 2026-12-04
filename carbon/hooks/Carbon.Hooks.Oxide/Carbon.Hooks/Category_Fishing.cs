@@ -15,14 +15,14 @@ public class Category_Fishing
 	public class Fishing_BaseFishingRod
 	{
 		[Patch("OnFishingStopped", "OnFishingStopped", "BaseFishingRod", "Server_Cancel", new string[] { "BaseFishingRod/FailReason" })]
-		[Identifier("f4a54cea2cda42189efcca4f4dc295eb")]
+		[Identifier("e01f14344c054f50b5bbf9db300e1f98")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseFishingRod", false)]
 		[Parameter("reason", "BaseFishingRod+FailReason", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Fishing")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Fishing_BaseFishingRod_f4a54cea2cda42189efcca4f4dc295eb : Patch
+		public class Fishing_BaseFishingRod_e01f14344c054f50b5bbf9db300e1f98 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -51,7 +51,7 @@ public class Category_Fishing
 		}
 
 		[Patch("OnFishingRodCast", "OnFishingRodCast", "BaseFishingRod", "Server_RequestCast", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("44a525d2070e4a90996354ecf5f480e4")]
+		[Identifier("41ce0f7b318a4e8486f6450d45a3e4c5")]
 		[Dependencies(new string[] { "CanCastFishingRod" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseFishingRod", false)]
@@ -60,7 +60,7 @@ public class Category_Fishing
 		[Return(typeof(void), Discarded = true)]
 		[Category("Fishing")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Fishing_BaseFishingRod_44a525d2070e4a90996354ecf5f480e4 : Patch
+		public class Fishing_BaseFishingRod_41ce0f7b318a4e8486f6450d45a3e4c5 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -90,7 +90,7 @@ public class Category_Fishing
 		}
 
 		[Patch("OnFishCaught", "OnFishCaught", "BaseFishingRod", "CatchProcessBudgeted", new string[] { })]
-		[Identifier("19b677942e3547c6bd3fda575a934265")]
+		[Identifier("0deaf5ce42a14ada969a3a7ed1dae102")]
 		[Dependencies(new string[] { "OnFishCatch" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("currentFishTarget", "ItemDefinition", false)]
@@ -99,7 +99,7 @@ public class Category_Fishing
 		[Return(typeof(void), Discarded = true)]
 		[Category("Fishing")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Fishing_BaseFishingRod_19b677942e3547c6bd3fda575a934265 : Patch
+		public class Fishing_BaseFishingRod_0deaf5ce42a14ada969a3a7ed1dae102 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -130,11 +130,11 @@ public class Category_Fishing
 		}
 
 		[Patch("CanCastFishingRod", "CanCastFishingRod", "BaseFishingRod", "Server_RequestCast", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("7689d0c10cb14ec4a4366894ddfd9fd9")]
+		[Identifier("8f99b81da0724e0a9dd2f664de893ce5")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Fishing")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Fishing_BaseFishingRod_7689d0c10cb14ec4a4366894ddfd9fd9 : Patch
+		public class Fishing_BaseFishingRod_8f99b81da0724e0a9dd2f664de893ce5 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -193,11 +193,11 @@ public class Category_Fishing
 		}
 
 		[Patch("CanCatchFish", "CanCatchFish", "BaseFishingRod", "CatchProcessBudgeted", new string[] { })]
-		[Identifier("9726aa159f65407d8770101e3e6de65a")]
+		[Identifier("a5d458acad64408295050747285647c5")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Fishing")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Fishing_BaseFishingRod_9726aa159f65407d8770101e3e6de65a : Patch
+		public class Fishing_BaseFishingRod_a5d458acad64408295050747285647c5 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -251,12 +251,12 @@ public class Category_Fishing
 		}
 
 		[Patch("OnFishCatch", "OnFishCatch", "BaseFishingRod", "CatchProcessBudgeted", new string[] { })]
-		[Identifier("d8555a90f56f4855870b5ff8ed22533e")]
+		[Identifier("92e932746f3346b8a0c1a58fa21afd6b")]
 		[Dependencies(new string[] { "CanCatchFish" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Fishing")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Fishing_BaseFishingRod_d8555a90f56f4855870b5ff8ed22533e : Patch
+		public class Fishing_BaseFishingRod_92e932746f3346b8a0c1a58fa21afd6b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

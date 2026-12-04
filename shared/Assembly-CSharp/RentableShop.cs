@@ -864,7 +864,7 @@ public class RentableShop : BaseEntity
 		InvokeRepeating(DeductRent, 60f, 60f);
 		int num = Mathf.RoundToInt((float)InitialScrapFee * CurrentRentMultiplier);
 		int openScrapCost = num;
-		byPlayer.inventory.UseAmount(ItemManager.Items.Scrap, num);
+		byPlayer.inventory.Take(null, ItemManager.Items.Scrap.itemid, num);
 		int num2 = Mathf.RoundToInt((float)ScrapPerHourRent * 12f * CurrentRentMultiplier);
 		byPlayer.inventory.MoveItemsIntoContainer(ItemManager.Items.Scrap, num2, invisibleVendingMachine.inventory);
 		Facepunch.Rust.Analytics.Azure.OnShopOpened(this, openScrapCost, num2);
@@ -946,9 +946,9 @@ public class RentableShop : BaseEntity
 		}
 	}
 
+	[RPC_Server]
 	[RPC_Server.IsVisible(3f)]
 	[RPC_Server.CallsPerSecond(1uL)]
-	[RPC_Server]
 	private void Server_RetrieveAllStoredItems(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;
@@ -969,9 +969,9 @@ public class RentableShop : BaseEntity
 		SendNetworkUpdate();
 	}
 
-	[RPC_Server.CallsPerSecond(5uL)]
 	[RPC_Server]
 	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	private void Server_Shop(RPCMessage msg)
 	{
 		VendingMachine vendingMachine = SpawnedVendingMachineRef.Get(isServer);
@@ -981,8 +981,8 @@ public class RentableShop : BaseEntity
 		}
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	private void BreakIn(RPCMessage rpc)
 	{
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
@@ -1100,8 +1100,8 @@ public class RentableShop : BaseEntity
 		}
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	private void Server_CloseStore(RPCMessage rpc)
 	{
 		if (!((Object)(object)rpc.player == (Object)null) && (ulong)rpc.player.userID == ShopOwnerId)

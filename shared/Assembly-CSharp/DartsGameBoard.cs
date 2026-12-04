@@ -57,6 +57,7 @@ public class DartsGameBoard : BaseCombatEntity
 	[Header("Throwing Reticle Options")]
 	public AnimationCurve accuracyCurve = AnimationCurve.Constant(0f, 1f, 1f);
 
+	[NonSerialized]
 	public List<DartsGameLeaderboardEntry> Leaderboard;
 
 	public static readonly int[] ScoreSlices = new int[20]
@@ -588,9 +589,9 @@ public class DartsGameBoard : BaseCombatEntity
 		}
 	}
 
-	[RPC_Server.CallsPerSecond(1uL)]
 	[RPC_Server]
 	[RPC_Server.MaxDistance(3f)]
+	[RPC_Server.CallsPerSecond(1uL)]
 	public void RPC_StartMultiplayerGame(RPCMessage msg)
 	{
 		if (GameController == null)
@@ -607,9 +608,9 @@ public class DartsGameBoard : BaseCombatEntity
 		}
 	}
 
-	[RPC_Server.CallsPerSecond(1uL)]
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
+	[RPC_Server.CallsPerSecond(1uL)]
 	public void RPC_EndGame(RPCMessage msg)
 	{
 		if (CanEndGame(msg.player))
@@ -676,9 +677,9 @@ public class DartsGameBoard : BaseCombatEntity
 		}
 	}
 
+	[RPC_Server]
 	[RPC_Server.CallsPerSecond(1uL)]
 	[RPC_Server.InputValidation(new Type[] { typeof(float) })]
-	[RPC_Server]
 	public void RPC_UpdateThrowTimer(RPCMessage msg)
 	{
 		float timeTaken = Mathf.Clamp(msg.read.Float(), 0f, DartsGame.maxThrowTimer);

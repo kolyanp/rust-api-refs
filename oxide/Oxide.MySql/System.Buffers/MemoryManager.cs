@@ -26,7 +26,7 @@ internal abstract class MemoryManager<T> : IMemoryOwner<T>, IDisposable, IPinnab
 
 	protected internal virtual bool TryGetArray(out ArraySegment<T> segment)
 	{
-		segment = default(ArraySegment<T>);
+		segment = default;
 		return false;
 	}
 

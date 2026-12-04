@@ -15,6 +15,11 @@ namespace CompanionServer;
 
 public class NotificationList
 {
+	private class AcceptedResponse
+	{
+		public string Reason;
+	}
+
 	private readonly HashSet<ulong> _subscriptions = new HashSet<ulong>();
 
 	private double _lastSend;
@@ -110,7 +115,7 @@ public class NotificationList
 	public static async Task<NotificationSendResult> SendNotificationTo(ICollection<ulong> steamIds, NotificationChannel channel, string title, string body, Dictionary<string, string> data)
 	{
 		NotificationSendResult notificationSendResult = await SendNotificationImpl(steamIds, channel, title, body, data);
-		if (notificationSendResult == NotificationSendResult.NoTargetsFound)
+		if (notificationSendResult == NotificationSendResult.NoTargetsFound || notificationSendResult == NotificationSendResult.PhoneUnavailable)
 		{
 			notificationSendResult = NotificationSendResult.Sent;
 		}
@@ -163,6 +168,7 @@ public class NotificationList
 		}
 		NotificationSendResult? errorResult = null;
 		bool anySent = false;
+		bool anyPhoneUnavailable = false;
 		foreach (List<ulong> item in batches)
 		{
 			List<ulong> batchCopy = item;
@@ -180,9 +186,14 @@ public class NotificationList
 				}
 				break;
 			}
-			if (notificationSendResult == NotificationSendResult.Sent)
+			switch (notificationSendResult)
 			{
+			case NotificationSendResult.Sent:
 				anySent = true;
+				break;
+			case NotificationSendResult.PhoneUnavailable:
+				anyPhoneUnavailable = true;
+				break;
 			}
 		}
 		Pool.FreeUnmanaged<List<ulong>>(ref batches);
@@ -195,7 +206,11 @@ public class NotificationList
 		{
 			return errorResult.Value;
 		}
-		return anySent ? NotificationSendResult.Sent : NotificationSendResult.NoTargetsFound;
+		if (anySent)
+		{
+			return NotificationSendResult.Sent;
+		}
+		return anyPhoneUnavailable ? NotificationSendResult.PhoneUnavailable : NotificationSendResult.NoTargetsFound;
 	}
 
 	private static async Task<NotificationSendResult> SendNotificationBatchImpl(IEnumerable<ulong> steamIds, NotificationChannel channel, string title, string body, Dictionary<string, string> data)
@@ -206,6 +221,7 @@ public class NotificationList
 		pushRequest.Title = title;
 		pushRequest.Body = body;
 		pushRequest.Data = data;
+		pushRequest.ReportUnreachable = true;
 		pushRequest.SteamIds = Pool.Get<List<ulong>>();
 		foreach (ulong steamId in steamIds)
 		{
@@ -224,7 +240,7 @@ public class NotificationList
 			}
 			if (httpResponseMessage.StatusCode == HttpStatusCode.Accepted)
 			{
-				return NotificationSendResult.NoTargetsFound;
+				return GetAcceptedResult(await httpResponseMessage.Content.ReadAsStringAsync());
 			}
 			return NotificationSendResult.Sent;
 		}
@@ -233,5 +249,24 @@ public class NotificationList
 			DebugEx.LogWarning($"Exception thrown when sending notification: {arg}", (StackTraceLogType)0);
 			return NotificationSendResult.Failed;
 		}
+	}
+
+	private static NotificationSendResult GetAcceptedResult(string body)
+	{
+		if (string.IsNullOrEmpty(body))
+		{
+			return NotificationSendResult.NoTargetsFound;
+		}
+		try
+		{
+			if (!string.IsNullOrEmpty(JsonConvert.DeserializeObject<AcceptedResponse>(body)?.Reason))
+			{
+				return NotificationSendResult.PhoneUnavailable;
+			}
+		}
+		catch (JsonException)
+		{
+		}
+		return NotificationSendResult.NoTargetsFound;
 	}
 }

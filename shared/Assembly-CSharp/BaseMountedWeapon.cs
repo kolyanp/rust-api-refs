@@ -24,8 +24,8 @@ public abstract class BaseMountedWeapon : BaseMountedUseable
 		public GameObjectRef effectPrefab;
 	}
 
-	[SerializeField]
 	[Header("Loaded Gun")]
+	[SerializeField]
 	private bool syncAimDirOnFire = true;
 
 	[SerializeField]
@@ -561,20 +561,25 @@ public abstract class BaseMountedWeapon : BaseMountedUseable
 
 	protected Item GetAmmoFromPlayerInventory(BasePlayer player)
 	{
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		Item item = player.inventory.FindItemByItemID(magazine.ammoType.itemid);
+		return GetAmmoFrom(player.inventory);
+	}
+
+	private Item GetAmmoFrom(IAmmoContainer ammoSource)
+	{
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		Item item = ammoSource.FindItemByItemID(magazine.ammoType.itemid);
 		if (item == null && !magazine.allowAmmoSwitching)
 		{
 			return null;
 		}
 		if (item == null)
 		{
-			Item item2 = player.inventory.FindAmmo(magazine.definition.ammoTypes);
+			Item item2 = ammoSource.FindAmmo(magazine.definition.ammoTypes);
 			if (item2 == null)
 			{
 				return null;
 			}
-			item = player.inventory.FindItemByItemID(item2.info.itemid);
+			item = ammoSource.FindItemByItemID(item2.info.itemid);
 			if (item == null)
 			{
 				return null;
@@ -770,9 +775,9 @@ public abstract class BaseMountedWeapon : BaseMountedUseable
 		return false;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
 	[RPC_Server]
 	[RPC_Server.FromMounted]
+	[RPC_Server.CallsPerSecond(3uL)]
 	private void SERVER_ReloadStart(RPCMessage msg)
 	{
 		if (!ServerStartReload(msg.player))
@@ -785,9 +790,9 @@ public abstract class BaseMountedWeapon : BaseMountedUseable
 	{
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
-	[RPC_Server.FromMounted]
 	[RPC_Server]
+	[RPC_Server.FromMounted]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public void SERVER_CancelReload(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;

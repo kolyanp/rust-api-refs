@@ -84,7 +84,7 @@ public class ModelConditionTest_FoundationCornerRight : ModelConditionTest
 		{
 			return false;
 		}
-		for (int i = 0; i < entityLink.connections.Count; i++)
+		for (int i = 0; i < entityLink.connections.Length; i++)
 		{
 			BuildingBlock buildingBlock = entityLink.connections[i].owner as BuildingBlock;
 			if (!((Object)(object)buildingBlock == (Object)null) && (!(buildingBlock.blockDefinition.info.name.token != "foundation") || !(buildingBlock.blockDefinition.info.name.token != "foundation_triangle")))

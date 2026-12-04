@@ -15,8 +15,8 @@ public class VolumetricLightBeam : MonoBehaviour
 
 	public ColorMode colorMode;
 
-	[FormerlySerializedAs("colorValue")]
 	[ColorUsage(true, true)]
+	[FormerlySerializedAs("colorValue")]
 	public Color color = Consts.FlatColor;
 
 	public Gradient colorGradient;

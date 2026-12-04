@@ -236,8 +236,7 @@ public abstract class TypeModel
 			type = value.GetType();
 		}
 		ProtoTypeCode typeCode = Helpers.GetTypeCode(type);
-		int modelKey;
-		WireType wireType = GetWireType(typeCode, format, ref type, out modelKey);
+		WireType wireType = GetWireType(typeCode, format, ref type, out var modelKey);
 		if (modelKey >= 0)
 		{
 			if (Helpers.IsEnum(type))
@@ -768,8 +767,7 @@ public abstract class TypeModel
 
 	private bool TryDeserializeList(TypeModel model, ProtoReader reader, DataFormat format, int tag, Type listType, Type itemType, ref object value)
 	{
-		bool isList;
-		MethodInfo methodInfo = ResolveListAdd(model, listType, itemType, out isList);
+		MethodInfo methodInfo = ResolveListAdd(model, listType, itemType, out var isList);
 		if ((object)methodInfo == null)
 		{
 			throw new NotSupportedException("Unknown list variant: " + listType.FullName);
@@ -872,8 +870,7 @@ public abstract class TypeModel
 		}
 		Type type2 = null;
 		ProtoTypeCode typeCode = Helpers.GetTypeCode(type);
-		int modelKey;
-		WireType wireType = GetWireType(typeCode, format, ref type, out modelKey);
+		WireType wireType = GetWireType(typeCode, format, ref type, out var modelKey);
 		bool flag = false;
 		if (wireType == WireType.None)
 		{

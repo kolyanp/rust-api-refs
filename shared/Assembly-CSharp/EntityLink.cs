@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Facepunch;
 using UnityEngine;
@@ -8,13 +9,19 @@ public class EntityLink : IPooled
 
 	public Socket_Base socket;
 
-	public List<EntityLink> connections = new List<EntityLink>(8);
+	private static readonly ArrayPool<EntityLink> ConnectionArrays = new ArrayPool<EntityLink>(65536);
+
+	private EntityLink[] connectionArray;
+
+	private int connectionCount;
 
 	public int capacity = int.MaxValue;
 
 	public List<EdgeLink> edges = new List<EdgeLink>();
 
 	public string name => StringPool.Get(socket.socketID);
+
+	public ReadOnlySpan<EntityLink> connections => new ReadOnlySpan<EntityLink>(connectionArray, 0, connectionCount);
 
 	public void Setup(BaseEntity owner, Socket_Base socket)
 	{
@@ -31,6 +38,12 @@ public class EntityLink : IPooled
 		owner = null;
 		socket = null;
 		capacity = int.MaxValue;
+		if (connectionArray != null)
+		{
+			ReturnArray(connectionArray, connectionCount);
+			connectionArray = null;
+			connectionCount = 0;
+		}
 		edges.Clear();
 	}
 
@@ -38,30 +51,66 @@ public class EntityLink : IPooled
 	{
 	}
 
+	private static void ReturnArray(EntityLink[] array, int count)
+	{
+		Array.Clear(array, 0, count);
+		ConnectionArrays.Return(array);
+	}
+
 	public bool Contains(EntityLink entity)
 	{
-		return connections.Contains(entity);
+		return IndexOf(entity) >= 0;
+	}
+
+	private int IndexOf(EntityLink entity)
+	{
+		if (connectionCount <= 0)
+		{
+			return -1;
+		}
+		return Array.IndexOf(connectionArray, entity, 0, connectionCount);
 	}
 
 	public void Add(EntityLink entity)
 	{
-		connections.Add(entity);
+		if (connectionArray == null)
+		{
+			connectionArray = ConnectionArrays.Rent(1);
+		}
+		else if (connectionCount == connectionArray.Length)
+		{
+			EntityLink[] destinationArray = ConnectionArrays.Rent(connectionCount * 2);
+			Array.Copy(connectionArray, destinationArray, connectionCount);
+			ReturnArray(connectionArray, connectionCount);
+			connectionArray = destinationArray;
+		}
+		connectionArray[connectionCount++] = entity;
 		OnConnectionsChanged();
 	}
 
 	public void Remove(EntityLink entity)
 	{
-		connections.Remove(entity);
+		int num = IndexOf(entity);
+		if (num >= 0)
+		{
+			connectionCount--;
+			Array.Copy(connectionArray, num + 1, connectionArray, num, connectionCount - num);
+			connectionArray[connectionCount] = null;
+		}
 		OnConnectionsChanged();
 	}
 
 	public void Clear()
 	{
-		for (int i = 0; i < connections.Count; i++)
+		for (int i = 0; i < connectionCount; i++)
 		{
-			connections[i].Remove(this);
+			connectionArray[i].Remove(this);
 		}
-		connections.Clear();
+		if (connectionCount > 0)
+		{
+			Array.Clear(connectionArray, 0, connectionCount);
+		}
+		connectionCount = 0;
 		OnConnectionsChanged();
 	}
 
@@ -72,12 +121,12 @@ public class EntityLink : IPooled
 
 	public bool IsEmpty()
 	{
-		return connections.Count == 0;
+		return connectionCount == 0;
 	}
 
 	public bool IsOccupied()
 	{
-		return connections.Count >= capacity;
+		return connectionCount >= capacity;
 	}
 
 	public bool IsMale()

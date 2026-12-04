@@ -6,9 +6,10 @@ public class Trans_And : Trans_Composite
 	{
 		using (TimeWarning.New("Trans_And"))
 		{
-			foreach (FSMTransitionBase transition in transitions)
+			FSMTransitionBase[] array = TransitionArray;
+			for (int i = 0; i < array.Length; i++)
 			{
-				if (!transition.Evaluate(ref payload))
+				if (!array[i].Evaluate(ref payload))
 				{
 					return false;
 				}

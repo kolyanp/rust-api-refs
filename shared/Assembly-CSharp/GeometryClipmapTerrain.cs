@@ -35,8 +35,8 @@ public class GeometryClipmapTerrain : MonoBehaviour, IClientComponent
 	[Range(1f, 8f)]
 	public int minVertLOD = 3;
 
-	[HideInInspector]
 	[SerializeField]
+	[HideInInspector]
 	protected int lodGlobalScale = 2;
 
 	[SerializeField]
@@ -60,16 +60,16 @@ public class GeometryClipmapTerrain : MonoBehaviour, IClientComponent
 
 	public float cellSize;
 
-	[Range(0f, 4f)]
 	[SerializeField]
+	[Range(0f, 4f)]
 	protected int colliderVertexReduction;
 
-	[Range(0f, 4f)]
 	[SerializeField]
+	[Range(0f, 4f)]
 	protected int vertexDensity;
 
-	[Range(0f, 4f)]
 	[SerializeField]
+	[Range(0f, 4f)]
 	protected int vertexDensityReduction;
 
 	public bool debugCullingOn = true;

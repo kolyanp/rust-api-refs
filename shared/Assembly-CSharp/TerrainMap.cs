@@ -52,6 +52,24 @@ public abstract class TerrainMap : TerrainExtension
 		}
 	}
 
+	public void ApplyFilter(float normX, float normZ, float radius, float fade, int topologyNot, float topologyFade, Action<int, int, float> action)
+	{
+		TerrainTopologyMap topologymap = TerrainMeta.TopologyMap;
+		if (topologyNot == 0 || !Object.op_Implicit((Object)(object)topologymap) || !topologymap.HasTopology(normX, normZ, radius + topologyFade, topologyNot))
+		{
+			ApplyFilter(normX, normZ, radius, fade, action);
+			return;
+		}
+		ApplyFilter(normX, normZ, radius, fade, (int x, int z, float lerp) =>
+		{
+			if (lerp > 0f)
+			{
+				lerp *= topologymap.GetTopologyFade(Coordinate(x), Coordinate(z), topologyNot, topologyFade);
+			}
+			action(x, z, lerp);
+		});
+	}
+
 	public void ForEach(Vector3 worldPos, float radius, Action<int, int> action)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)

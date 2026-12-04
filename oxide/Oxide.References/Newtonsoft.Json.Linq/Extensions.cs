@@ -123,7 +123,7 @@ public static class Extensions
 	{
 		if (token == null)
 		{
-			return default(U);
+			return default;
 		}
 		if (token is U && (object)typeof(U) != typeof(IComparable) && (object)typeof(U) != typeof(IFormattable))
 		{
@@ -142,7 +142,7 @@ public static class Extensions
 		{
 			if (jValue.Value == null)
 			{
-				return default(U);
+				return default;
 			}
 			type = Nullable.GetUnderlyingType(type);
 		}

@@ -55,7 +55,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 			if (jsonContract.ContractType == JsonContractType.Array)
 			{
 				JsonArrayContract jsonArrayContract = (JsonArrayContract)jsonContract;
-				object list;
+				IList list;
 				if (!jsonArrayContract.ShouldCreateWrapper)
 				{
 					list = (IList)target;
@@ -65,7 +65,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 					IList list2 = jsonArrayContract.CreateWrapper(target);
 					list = list2;
 				}
-				PopulateList((IList)list, reader, jsonArrayContract, null, null);
+				PopulateList(list, reader, jsonArrayContract, null, null);
 				return;
 			}
 			throw JsonSerializationException.Create(reader, "Cannot populate JSON array onto type '{0}'.".FormatWith(CultureInfo.InvariantCulture, type));
@@ -83,7 +83,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 			if (jsonContract.ContractType == JsonContractType.Dictionary)
 			{
 				JsonDictionaryContract jsonDictionaryContract = (JsonDictionaryContract)jsonContract;
-				object dictionary;
+				IDictionary dictionary;
 				if (!jsonDictionaryContract.ShouldCreateWrapper)
 				{
 					dictionary = (IDictionary)target;
@@ -93,7 +93,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 					IDictionary dictionary2 = jsonDictionaryContract.CreateWrapper(target);
 					dictionary = dictionary2;
 				}
-				PopulateDictionary((IDictionary)dictionary, reader, jsonDictionaryContract, null, id);
+				PopulateDictionary(dictionary, reader, jsonDictionaryContract, null, id);
 			}
 			else
 			{
@@ -406,8 +406,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 			JsonDictionaryContract jsonDictionaryContract = (JsonDictionaryContract)contract;
 			if (existingValue == null)
 			{
-				bool createdFromNonDefaultCreator;
-				IDictionary dictionary = CreateNewDictionary(reader, jsonDictionaryContract, out createdFromNonDefaultCreator);
+				IDictionary dictionary = CreateNewDictionary(reader, jsonDictionaryContract, out var createdFromNonDefaultCreator);
 				if (createdFromNonDefaultCreator)
 				{
 					if (id != null)
@@ -438,7 +437,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 				}
 				return dictionary;
 			}
-			object dictionary2;
+			IDictionary dictionary2;
 			if (!jsonDictionaryContract.ShouldCreateWrapper)
 			{
 				dictionary2 = (IDictionary)existingValue;
@@ -448,7 +447,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 				IDictionary dictionary3 = jsonDictionaryContract.CreateWrapper(existingValue);
 				dictionary2 = dictionary3;
 			}
-			return PopulateDictionary((IDictionary)dictionary2, reader, jsonDictionaryContract, member, id);
+			return PopulateDictionary(dictionary2, reader, jsonDictionaryContract, member, id);
 		}
 		case JsonContractType.Serializable:
 		{
@@ -669,8 +668,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 		JsonArrayContract jsonArrayContract = EnsureArrayContract(reader, objectType, contract);
 		if (existingValue == null)
 		{
-			bool createdFromNonDefaultCreator;
-			IList list = CreateNewList(reader, jsonArrayContract, out createdFromNonDefaultCreator);
+			IList list = CreateNewList(reader, jsonArrayContract, out var createdFromNonDefaultCreator);
 			if (createdFromNonDefaultCreator)
 			{
 				if (id != null)
@@ -725,7 +723,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 		{
 			throw JsonSerializationException.Create(reader, "Cannot populate list type {0}.".FormatWith(CultureInfo.InvariantCulture, contract.CreatedType));
 		}
-		object list2;
+		IList list2;
 		if (!jsonArrayContract.ShouldCreateWrapper)
 		{
 			list2 = (IList)existingValue;
@@ -735,7 +733,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 			IList list3 = jsonArrayContract.CreateWrapper(existingValue);
 			list2 = list3;
 		}
-		return PopulateList((IList)list2, reader, jsonArrayContract, member, id);
+		return PopulateList(list2, reader, jsonArrayContract, member, id);
 	}
 
 	private bool HasNoDefinedType(JsonContract contract)
@@ -844,7 +842,7 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 			if (currentValue != null)
 			{
 				propertyContract = GetContractSafe(currentValue.GetType());
-				useExistingValue = !propertyContract.IsReadOnlyOrFixedSize && !propertyContract.UnderlyingType.IsValueType();
+				useExistingValue = !propertyContract.IsReadOnlyOrFixedSize && !TypeExtensions.IsValueType(propertyContract.UnderlyingType);
 			}
 		}
 		if (!property.Writable && !useExistingValue)
@@ -1462,30 +1460,30 @@ internal class JsonSerializerInternalReader : JsonSerializerInternalBase
 					object value5 = property2.ValueProvider.GetValue(obj);
 					if (value5 != null)
 					{
-						object obj2;
+						IDictionary dictionary;
 						if (!jsonDictionaryContract.ShouldCreateWrapper)
 						{
-							obj2 = (IDictionary)value5;
+							dictionary = (IDictionary)value5;
 						}
 						else
 						{
-							IDictionary dictionary = jsonDictionaryContract.CreateWrapper(value5);
-							obj2 = dictionary;
+							IDictionary dictionary2 = jsonDictionaryContract.CreateWrapper(value5);
+							dictionary = dictionary2;
 						}
-						IDictionary dictionary2 = (IDictionary)obj2;
-						object obj3;
+						IDictionary dictionary3 = dictionary;
+						IDictionary dictionary4;
 						if (!jsonDictionaryContract.ShouldCreateWrapper)
 						{
-							obj3 = (IDictionary)value3;
+							dictionary4 = (IDictionary)value3;
 						}
 						else
 						{
-							IDictionary dictionary = jsonDictionaryContract.CreateWrapper(value3);
-							obj3 = dictionary;
+							IDictionary dictionary2 = jsonDictionaryContract.CreateWrapper(value3);
+							dictionary4 = dictionary2;
 						}
-						foreach (DictionaryEntry item4 in (IDictionary)obj3)
+						foreach (DictionaryEntry item4 in dictionary4)
 						{
-							dictionary2.Add(item4.Key, item4.Value);
+							dictionary3.Add(item4.Key, item4.Value);
 						}
 					}
 				}

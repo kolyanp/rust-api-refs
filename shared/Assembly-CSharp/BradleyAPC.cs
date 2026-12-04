@@ -388,6 +388,7 @@ public class BradleyAPC : BaseCombatEntity, TriggerHurtNotChild.IHurtTriggerUser
 
 	public float recoilScale = 200f;
 
+	[NonSerialized]
 	public RustNavMeshPath navMeshPath;
 
 	public int navMeshPathIndex;

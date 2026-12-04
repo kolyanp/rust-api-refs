@@ -329,6 +329,11 @@ public class BoatBuildingBlock : BuildingBlock, IPlacementDirectionProvider
 		Debug.Assert(parentTriggers.Count == originalTriggerParents.Count);
 		for (int i = 0; i < parentTriggers.Count; i++)
 		{
+			if ((Object)(object)originalTriggerParents[i] == (Object)null)
+			{
+				GameManager.Destroy(((Component)parentTriggers[i]).gameObject);
+				continue;
+			}
 			((Component)parentTriggers[i]).transform.SetParent(originalTriggerParents[i]);
 			((Component)parentTriggers[i]).gameObject.SetActive(false);
 		}
@@ -357,8 +362,8 @@ public class BoatBuildingBlock : BuildingBlock, IPlacementDirectionProvider
 		damageTaken += Mathf.Abs(amount);
 	}
 
-	[RPC_Server.MaxDistance(5f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(5f)]
 	public void RPC_WantsPushParentBoat(RPCMessage msg)
 	{
 		if (!((Object)(object)msg.player == (Object)null))

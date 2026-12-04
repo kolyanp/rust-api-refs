@@ -385,7 +385,7 @@ public class JObject : JContainer, IDictionary<string, JToken>, ICollection<KeyV
 		{
 			throw new ArgumentException("arrayIndex is equal to or greater than the length of array.");
 		}
-		if (base.Count > array.Length - arrayIndex)
+		if (Count > array.Length - arrayIndex)
 		{
 			throw new ArgumentException("The number of elements in the source JObject is greater than the available space from arrayIndex to the end of the destination array.");
 		}
@@ -422,17 +422,17 @@ public class JObject : JContainer, IDictionary<string, JToken>, ICollection<KeyV
 
 	protected virtual void OnPropertyChanged(string propertyName)
 	{
-		if (this.PropertyChanged != null)
+		if (PropertyChanged != null)
 		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 		}
 	}
 
 	protected virtual void OnPropertyChanging(string propertyName)
 	{
-		if (this.PropertyChanging != null)
+		if (PropertyChanging != null)
 		{
-			this.PropertyChanging(this, new PropertyChangingEventArgs(propertyName));
+			PropertyChanging(this, new PropertyChangingEventArgs(propertyName));
 		}
 	}
 

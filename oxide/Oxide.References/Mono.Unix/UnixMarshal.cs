@@ -88,7 +88,14 @@ public sealed class UnixMarshal
 	{
 		Type type = encoding.GetType();
 		int num = -1;
-		num = ((typeof(UTF8Encoding).IsAssignableFrom(type) || typeof(UTF7Encoding).IsAssignableFrom(type) || typeof(UnixEncoding).IsAssignableFrom(type) || typeof(ASCIIEncoding).IsAssignableFrom(type)) ? checked((int)Stdlib.strlen(p)) : ((!typeof(UnicodeEncoding).IsAssignableFrom(type)) ? GetRandomBufferLength(p, encoding.GetMaxByteCount(1)) : GetInt16BufferLength(p)));
+		if (typeof(UTF8Encoding).IsAssignableFrom(type) || typeof(UTF7Encoding).IsAssignableFrom(type) || typeof(UnixEncoding).IsAssignableFrom(type) || typeof(ASCIIEncoding).IsAssignableFrom(type))
+		{
+			num = checked((int)Stdlib.strlen(p));
+		}
+		else
+		{
+			num = ((!typeof(UnicodeEncoding).IsAssignableFrom(type)) ? GetRandomBufferLength(p, encoding.GetMaxByteCount(1)) : GetInt16BufferLength(p));
+		}
 		if (num == -1)
 		{
 			throw new NotSupportedException("Unable to determine native string buffer length");

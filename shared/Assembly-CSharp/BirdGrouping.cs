@@ -69,8 +69,8 @@ public class BirdGrouping : IDisposable
 		[Tooltip("How much faster a bird can fly and turn at the height of a dart.")]
 		public float dartSpeedMultiplier;
 
-		[Tooltip("How far the birds spread while the flock is over an interest point, as a multiple of their usual spots.")]
 		[Header("Interested")]
+		[Tooltip("How far the birds spread while the flock is over an interest point, as a multiple of their usual spots.")]
 		public float interestedSpread;
 
 		[Tooltip("Seconds between one bird's darts while the flock is over an interest point, rolled each time.")]
@@ -103,8 +103,8 @@ public class BirdGrouping : IDisposable
 		[Tooltip("How hard a bird matches the entity's velocity, per metre per second it is off. Keeps the flock with an entity that flies off somewhere, rather than trailing or circling it.")]
 		public float anchorVelocityWeight;
 
-		[Tooltip("How much faster the birds can fly and turn while fleeing. Needs to keep up with the entity's flee speed.")]
 		[Header("Fleeing")]
+		[Tooltip("How much faster the birds can fly and turn while fleeing. Needs to keep up with the entity's flee speed.")]
 		public float fleeSpeedMultiplier;
 
 		[Tooltip("Gap between birds along each arm of the V the flock flees in, in metres.")]
@@ -116,8 +116,8 @@ public class BirdGrouping : IDisposable
 		[Tooltip("How far a fleeing bird can stray from its place in the V, in metres. Low holds a crisper shape.")]
 		public float fleeLeashRadius;
 
-		[Tooltip("Wing beat speed at the steepest climb, as a multiple of the material's level flight speed.")]
 		[Header("Wing Beat")]
+		[Tooltip("Wing beat speed at the steepest climb, as a multiple of the material's level flight speed.")]
 		public float flapRateClimbing;
 
 		[Tooltip("Wing beat speed at the steepest dive, as a multiple of the material's level flight speed. Low reads as a glide.")]
@@ -129,9 +129,9 @@ public class BirdGrouping : IDisposable
 		[Tooltip("How much one bird's wing beat speed differs from another's, as a fraction either side. Stops a flock drifting into flapping in step.")]
 		public float flapRateVariance;
 
+		[Header("Gliding")]
 		[Tooltip("Where the wings are held in a glide, from -1 fully down to 1 fully up.")]
 		[Range(-1f, 1f)]
-		[Header("Gliding")]
 		public float glideWingHeight;
 
 		[Tooltip("How steep a descent has a bird glide down it instead of flapping, from 0 for any descent to 1 for only the steepest dive.")]
@@ -147,8 +147,8 @@ public class BirdGrouping : IDisposable
 		[Tooltip("How hard a gliding bird sinks. The flapping after climbs it back up, so level flight swoops.")]
 		public float glideSink;
 
-		[Tooltip("How far ahead a bird looks for something to fly into, in metres.")]
 		[Header("Obstacles")]
+		[Tooltip("How far ahead a bird looks for something to fly into, in metres.")]
 		public float lookAheadDistance;
 
 		public float obstacleWeight;

@@ -20,10 +20,13 @@ public class DiggableEntityLoot : ScriptableObject
 
 		public ulong Skin;
 
+		[NonSerialized]
 		public float? Condition;
 
+		[NonSerialized]
 		public ItemOwnershipShare? Owner;
 
+		[NonSerialized]
 		public ulong? UID;
 	}
 

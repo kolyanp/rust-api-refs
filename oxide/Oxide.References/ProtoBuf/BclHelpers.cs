@@ -161,7 +161,14 @@ public static class BclHelpers
 		{
 		case WireType.String:
 		case WireType.StartGroup:
-			timeSpan = ((!(value == DateTime.MaxValue)) ? ((!(value == DateTime.MinValue)) ? (value - EpochOrigin) : TimeSpan.MinValue) : TimeSpan.MaxValue);
+			if (value == DateTime.MaxValue)
+			{
+				timeSpan = TimeSpan.MaxValue;
+			}
+			else
+			{
+				timeSpan = ((!(value == DateTime.MinValue)) ? (value - EpochOrigin) : TimeSpan.MinValue);
+			}
 			break;
 		default:
 			timeSpan = value - EpochOrigin;
@@ -472,8 +479,7 @@ public static class BclHelpers
 		bool flag3 = true;
 		if (flag2)
 		{
-			bool existing;
-			int value2 = dest.NetCache.AddObjectKey(value, out existing);
+			int value2 = dest.NetCache.AddObjectKey(value, out var existing);
 			ProtoWriter.WriteFieldHeader(existing ? 1 : 2, WireType.Variant, dest);
 			ProtoWriter.WriteInt32(value2, dest);
 			if (existing)
@@ -494,8 +500,7 @@ public static class BclHelpers
 						throw new InvalidOperationException("Dynamic type is not a contract-type: " + type.Name);
 					}
 				}
-				bool existing2;
-				int value3 = dest.NetCache.AddObjectKey(type, out existing2);
+				int value3 = dest.NetCache.AddObjectKey(type, out var existing2);
 				ProtoWriter.WriteFieldHeader(existing2 ? 3 : 4, WireType.Variant, dest);
 				ProtoWriter.WriteInt32(value3, dest);
 				if (!existing2)

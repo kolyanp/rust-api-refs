@@ -271,7 +271,7 @@ public abstract class JContainer : JToken, IList<JToken>, ICollection<JToken>, I
 		{
 			return item;
 		}
-		if (item.Parent != null || item == this || (item.HasValues && base.Root == item))
+		if (item.Parent != null || item == this || (item.HasValues && Root == item))
 		{
 			item = item.CloneToken();
 		}
@@ -498,10 +498,10 @@ public abstract class JContainer : JToken, IList<JToken>, ICollection<JToken>, I
 	{
 		if (IsMultiContent(content))
 		{
-			IEnumerable obj = (IEnumerable)content;
+			IEnumerable enumerable = (IEnumerable)content;
 			int num = index;
 			{
-				foreach (object item2 in obj)
+				foreach (object item2 in enumerable)
 				{
 					AddInternal(num, item2, skipParentCheck);
 					num++;

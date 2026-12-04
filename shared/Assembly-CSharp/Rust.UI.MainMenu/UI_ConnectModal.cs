@@ -38,13 +38,29 @@ public class UI_ConnectModal : UI_Window
 	private GameObject _connectToServerButton;
 
 	[SerializeField]
-	private GameObject _needsPremiumButton;
+	private GameObject _getVerifiedButton;
 
 	[SerializeField]
 	private GameObject _mapButton;
 
 	[SerializeField]
 	private UI_ServerMap _map;
+
+	[SerializeField]
+	private UI_ServerMap _mapPreview;
+
+	[Header("Character Slots")]
+	[SerializeField]
+	private UI_CharacterTile[] _characterSlots;
+
+	[SerializeField]
+	private UI_CharacterIconRenderer _characterIcons;
+
+	[SerializeField]
+	private RustText _characterHeading;
+
+	[SerializeField]
+	private GameObject _chooseCharacter;
 
 	[Header("References - System Config")]
 	[SerializeField]

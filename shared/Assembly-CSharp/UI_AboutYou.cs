@@ -10,4 +10,7 @@ public class UI_AboutYou : BaseMonoBehaviour
 	public Text subtitle;
 
 	public GameObject PremiumIcon;
+
+	[SerializeField]
+	private GameObject premiumFrame;
 }

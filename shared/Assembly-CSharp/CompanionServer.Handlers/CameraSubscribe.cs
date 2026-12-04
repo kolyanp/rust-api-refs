@@ -8,74 +8,89 @@ namespace CompanionServer.Handlers;
 
 public class CameraSubscribe : BasePlayerHandler<AppCameraSubscribe>
 {
-	public override ValueTask Execute()
+	public override async ValueTask Execute()
 	{
-		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
 		if (!CameraRenderer.enabled)
 		{
 			SendError("not_enabled");
-			return default;
+			return;
+		}
+		if (Proto.version < 1)
+		{
+			SendError("update_app");
+			return;
+		}
+		uint version = (uint)Mathf.Clamp(Mathf.Min((int)Proto.version, CameraRenderer.version), 1, 2);
+		if (version >= 2)
+		{
+			await PremiumSubscription.RefreshIfStale(UserId);
+			if (!PremiumSubscription.IsSubscribed(UserId))
+			{
+				version = 1u;
+			}
 		}
 		CameraRendererManager instance = SingletonComponent<CameraRendererManager>.Instance;
 		if ((Object)(object)instance == (Object)null)
 		{
 			SendError("server_error");
-			return default;
+			return;
 		}
 		if (string.IsNullOrEmpty(Proto.cameraId))
 		{
 			Client.EndViewing();
 			SendError("invalid_id");
-			return default;
+			return;
 		}
 		bool flag = CameraRenderer.developerPermissions && DeveloperList.Contains(UserId);
 		if (!Player.IsValid())
 		{
 			Client.EndViewing();
 			SendError("no_player");
-			return default;
+			return;
 		}
 		if (!flag && Player.IsConnected)
 		{
 			Client.EndViewing();
 			SendError("player_online");
-			return default;
+			return;
 		}
 		IRemoteControllable remoteControllable = RemoteControlEntity.FindByID(Proto.cameraId);
 		if (remoteControllable == null || !remoteControllable.CanControl(UserId))
 		{
 			Client.EndViewing();
 			SendError("not_found");
-			return default;
+			return;
 		}
 		if (!flag && remoteControllable is CCTV_RC cCTV_RC && cCTV_RC.IsStatic())
 		{
 			Client.EndViewing();
 			SendError("access_denied");
-			return default;
+			return;
 		}
 		BaseEntity ent = remoteControllable.GetEnt();
 		if (!ent.IsValid())
 		{
 			Client.EndViewing();
 			SendError("not_found");
-			return default;
+			return;
 		}
 		float num = Vector3.Distance(((Component)Player).transform.position, ((Component)ent).transform.position);
 		if (!flag && num >= remoteControllable.MaxRange)
 		{
 			Client.EndViewing();
 			SendError("not_found");
-			return default;
+			return;
 		}
 		if (!Client.BeginViewing(remoteControllable))
 		{
 			Client.EndViewing();
 			SendError("not_found");
-			return default;
+			return;
 		}
+		Client.CameraViewVersion = version;
+		Client.SkipCameraRays = Proto.skipRays;
 		instance.StartRendering(remoteControllable);
+		Client.TreeCells.Reset(Proto.knownTreeCells);
 		AppResponse val = Pool.Get<AppResponse>();
 		AppCameraInfo val2 = Pool.Get<AppCameraInfo>();
 		val2.width = CameraRenderer.width;
@@ -83,8 +98,8 @@ public class CameraSubscribe : BasePlayerHandler<AppCameraSubscribe>
 		val2.nearPlane = CameraRenderer.nearPlane;
 		val2.farPlane = CameraRenderer.farPlane;
 		val2.controlFlags = (int)(Client.IsControllingCamera ? remoteControllable.RequiredControls : RemoteControllableControls.None);
+		val2.version = Client.CameraViewVersion;
 		val.cameraSubscribeInfo = val2;
 		Send(val);
-		return default;
 	}
 }

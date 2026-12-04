@@ -35,49 +35,96 @@ public static class AccessToolsEx
 				name = name.Replace("[", "<").Replace("]", ">");
 			}
 			int num = name.IndexOf('<');
-			string text = name.Substring(0, num);
-			string text2 = name.Substring(num);
-			PooledList<string> val = Pool.Get<PooledList<string>>();
-			try
+			if (num >= 0)
 			{
-				((List<string>)(object)val).AddRange((IEnumerable<string>)text2.Replace("<", string.Empty).Replace(">", string.Empty).Split(','));
-				Type[] array = ((IEnumerable<string>)val).Select((string arg) => Type.GetType(arg, throwOnError: false) ?? AccessTools.TypeByName(arg)).ToArray();
-				if (array.Length != ((List<string>)(object)val).Count)
+				string text = name;
+				if (text[text.Length - 1] == '>')
 				{
-					Logger.Warn("AccessTools.TypeByName: Failed to resolve one or more generic arguments for " + name);
-					return null;
-				}
-				Type type2 = AccessTools.TypeByName(text);
-				if (type2 == null)
-				{
-					Logger.Warn("AccessTools.TypeByName: Could not find generic type definition " + text);
-					return null;
-				}
-				if (!type2.IsGenericTypeDefinition)
-				{
-					type2 = type2.GetGenericTypeDefinition();
-				}
-				try
-				{
-					return type2.MakeGenericType(array);
-				}
-				catch (Exception ex)
-				{
-					Logger.Error("AccessTools.TypeByName: Failed to MakeGenericType for " + name + " - " + ex.Message);
+					string text2 = name.Substring(0, num);
+					PooledList<string> val = Pool.Get<PooledList<string>>();
+					try
+					{
+						SplitGenericArguments(name.Substring(num + 1, name.Length - num - 2), (List<string>)(object)val);
+						Type[] array = ((IEnumerable<string>)val).Select(TypeByName).ToArray();
+						if (array.Any((Type x) => x == null))
+						{
+							Logger.Warn("AccessTools.TypeByName: Failed to resolve one or more generic arguments for " + name);
+							return null;
+						}
+						Type type2 = AccessTools.TypeByName(text2) ?? FindTypeByFullName(text2);
+						if (type2 == null)
+						{
+							Logger.Warn("AccessTools.TypeByName: Could not find generic type definition " + text2);
+							return null;
+						}
+						if (!type2.IsGenericTypeDefinition)
+						{
+							type2 = type2.GetGenericTypeDefinition();
+						}
+						try
+						{
+							return type2.MakeGenericType(array);
+						}
+						catch (Exception ex)
+						{
+							Logger.Error("AccessTools.TypeByName: Failed to MakeGenericType for " + name + " - " + ex.Message);
+						}
+					}
+					finally
+					{
+						((IDisposable)val)?.Dispose();
+					}
+					goto IL_01d9;
 				}
 			}
-			finally
-			{
-				((IDisposable)val)?.Dispose();
-			}
+			return FindTypeByFullName(name);
 		}
+		goto IL_01d9;
+		IL_01d9:
 		IEnumerable<Type> source = AccessTools.AllTypes();
 		type = source.FirstOrDefault((Type t) => t.FullName == name);
 		if (type != null)
 		{
 			return type;
 		}
-		return source.FirstOrDefault((Type t) => t.Name == name);
+		return source.FirstOrDefault((Type t) => t.Name == name) ?? FindTypeByFullName(name);
+	}
+
+	private static Type FindTypeByFullName(string name)
+	{
+		if (!name.Contains('/'))
+		{
+			return null;
+		}
+		string reflectionName = name.Replace('/', '+');
+		return AccessTools.TypeByName(reflectionName) ?? AccessTools.AllTypes().FirstOrDefault((Type t) => t.FullName == reflectionName);
+	}
+
+	private static void SplitGenericArguments(string value, List<string> output)
+	{
+		int num = 0;
+		int num2 = 0;
+		for (int i = 0; i < value.Length; i++)
+		{
+			switch (value[i])
+			{
+			case '<':
+				num++;
+				break;
+			case '>':
+				num--;
+				break;
+			case ',':
+				if (num == 0)
+				{
+					int num3 = num2;
+					output.Add(value.Substring(num3, i - num3).Trim());
+					num2 = i + 1;
+				}
+				break;
+			}
+		}
+		output.Add(value.Substring(num2).Trim());
 	}
 
 	public static IEnumerable<Type> AllTypes()

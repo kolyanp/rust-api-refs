@@ -49,18 +49,18 @@ public class MarchingCubesTesting : FacepunchBehaviour, IDisposable
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		Init();
 		set.CompleteDataJobs();
-		NativeList<float3> vertices = default;
+		NativeList<MarchVertex> vertices = default;
 		NativeList<int> indices = default;
 		sw?.Restart();
 		JobHandle inputDeps;
@@ -82,7 +82,7 @@ public class MarchingCubesTesting : FacepunchBehaviour, IDisposable
 		}
 		sw?.Stop();
 		MarchingCubesGenerator generator2 = _generator;
-		NativeList<float3> vertices2 = vertices;
+		NativeList<MarchVertex> vertices2 = vertices;
 		NativeList<int> indices2 = indices;
 		inputDeps = default;
 		inputDeps = generator2.ScheduleMeshWrite(vertices2, indices2, out var meshData, withNormals: true, inputDeps);

@@ -539,7 +539,7 @@ public class WebHeaderCollection : NameValueCollection, ISerializable
 	internal string ToStringMultiValue(bool response)
 	{
 		StringBuilder buff = new StringBuilder();
-		Count.Times(delegate(int i)
+		Count.Times((int i) =>
 		{
 			string key = GetKey(i);
 			if (IsMultiValue(key, response))
@@ -637,7 +637,7 @@ public class WebHeaderCollection : NameValueCollection, ISerializable
 		serializationInfo.AddValue("State", (int)_state);
 		int cnt = Count;
 		serializationInfo.AddValue("Count", cnt);
-		cnt.Times(delegate(int i)
+		cnt.Times((int i) =>
 		{
 			serializationInfo.AddValue(i.ToString(), GetKey(i));
 			serializationInfo.AddValue((cnt + i).ToString(), Get(i));
@@ -696,7 +696,7 @@ public class WebHeaderCollection : NameValueCollection, ISerializable
 	public override string ToString()
 	{
 		StringBuilder buff = new StringBuilder();
-		Count.Times(delegate(int i)
+		Count.Times((int i) =>
 		{
 			buff.AppendFormat("{0}: {1}\r\n", GetKey(i), Get(i));
 		});

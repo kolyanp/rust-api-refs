@@ -26,8 +26,8 @@ public class MonumentBlocker : StagedResourceEntity, LookatHealth.IHealthBarDisp
 		public int gibbableID;
 	}
 
-	[Tooltip("Gibs spawned on the client when we move into a destruction stage.")]
 	[Header("Monument Blocker")]
+	[Tooltip("Gibs spawned on the client when we move into a destruction stage.")]
 	public GibbableStageData[] gibbableStages = Array.Empty<GibbableStageData>();
 
 	[Tooltip("Gibs spawned on the client when the blocker is fully destroyed. Falls back to the default gibbing if empty.")]
@@ -104,17 +104,14 @@ public class MonumentBlocker : StagedResourceEntity, LookatHealth.IHealthBarDisp
 
 	private void RebuildNavigation()
 	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		if (!AI.useUnityNavmesh)
+		RustNavigation instance = RustNavigation.Instance;
+		if (!((Object)(object)instance == (Object)null))
 		{
-			RustNavigation instance = RustNavigation.Instance;
-			if (!((Object)(object)instance == (Object)null))
-			{
-				OBB val = WorldSpaceBounds();
-				instance.RebuildTilesInBounds(val.ToBounds());
-			}
+			OBB val = WorldSpaceBounds();
+			instance.RebuildTilesInBounds(val.ToBounds());
 		}
 	}
 

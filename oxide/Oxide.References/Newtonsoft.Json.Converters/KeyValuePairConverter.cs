@@ -75,7 +75,7 @@ public class KeyValuePairConverter : JsonConverter
 	public override bool CanConvert(Type objectType)
 	{
 		Type type = (ReflectionUtils.IsNullableType(objectType) ? Nullable.GetUnderlyingType(objectType) : objectType);
-		if (type.IsValueType() && type.IsGenericType())
+		if (TypeExtensions.IsValueType(type) && TypeExtensions.IsGenericType(type))
 		{
 			return (object)type.GetGenericTypeDefinition() == typeof(KeyValuePair<, >);
 		}

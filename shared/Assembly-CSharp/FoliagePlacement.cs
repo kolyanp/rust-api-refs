@@ -84,5 +84,6 @@ public class FoliagePlacement : ScriptableObject
 	[NonSerialized]
 	public int vertexOffset;
 
+	[NonSerialized]
 	public PlacementMeshInfo info;
 }

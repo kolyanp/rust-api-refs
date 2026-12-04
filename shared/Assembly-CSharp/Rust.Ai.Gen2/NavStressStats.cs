@@ -18,6 +18,8 @@ public static class NavStressStats
 
 	public static int replans;
 
+	public static int corridorStitches;
+
 	public static int cornerRefreshes;
 
 	public static int pathResets;
@@ -76,6 +78,12 @@ public static class NavStressStats
 	public static void CountReplan()
 	{
 		replans++;
+	}
+
+	[Conditional("DEBUG")]
+	public static void CountCorridorStitch()
+	{
+		corridorStitches++;
 	}
 
 	[Conditional("DEBUG")]
@@ -220,6 +228,7 @@ public static class NavStressStats
 		setDestinationFails = 0;
 		corridorInvalidations = 0;
 		replans = 0;
+		corridorStitches = 0;
 		cornerRefreshes = 0;
 		pathResets = 0;
 		destinationPatches = 0;
@@ -276,7 +285,7 @@ public static class NavStressStats
 		double num5 = list[count - 1];
 		double num6 = ((agentTicks > 0) ? (num * 1000.0 * (double)count / (double)agentTicks) : 0.0);
 		string text = (allocSupported ? $"{(double)allocBytes / (double)count:F0}B/frame" : "cannot measure");
-		return string.Format("[{0}] {1} agents, {2} frames: tick {3:F1}us + driver {4:F1}us p50 {5:F1}us p95 {6:F1}us max {7:F1}us, {8:F2}us/agent, alloc {9}, setDest {10} ({11} fail, {12} patched), corridorInvalid {13}, replans {14}, cornerPulls {15}, pathResets {16}, flushes {17} ({18} jobs), residency {19} joins {20} leaves", new object[21]
+		return string.Format("[{0}] {1} agents, {2} frames: tick {3:F1}us + driver {4:F1}us p50 {5:F1}us p95 {6:F1}us max {7:F1}us, {8:F2}us/agent, alloc {9}, setDest {10} ({11} fail, {12} patched), corridorInvalid {13}, replans {14}, stitches {15}, cornerPulls {16}, pathResets {17}, flushes {18} ({19} jobs), residency {20} joins {21} leaves", new object[22]
 		{
 			label,
 			agentCount,
@@ -293,6 +302,7 @@ public static class NavStressStats
 			destinationPatches,
 			corridorInvalidations,
 			replans,
+			corridorStitches,
 			cornerRefreshes,
 			pathResets,
 			transformFlushes,

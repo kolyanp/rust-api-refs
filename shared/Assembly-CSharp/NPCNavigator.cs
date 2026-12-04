@@ -19,10 +19,10 @@ public class NPCNavigator : BaseNavigator
 
 	public override void OnFailedToPlaceOnNavmesh()
 	{
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 		base.OnFailedToPlaceOnNavmesh();
-		if ((Object)(object)SingletonComponent<DynamicNavMesh>.Instance == (Object)null || SingletonComponent<DynamicNavMesh>.Instance.IsBuilding)
+		if (!Agent.IsNavMeshBuilt)
 		{
 			return;
 		}
@@ -77,44 +77,25 @@ public class NPCNavigator : BaseNavigator
 
 	private void UpdateRotation(Vector3 moveToPosition, float delta)
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		if (overrideFacingDirectionMode != OverrideFacingDirectionMode.None)
 		{
 			return;
 		}
-		if (traversingNavMeshLink)
+		Vector3 val = Agent.destinationWS - BaseEntity.ServerPosition;
+		if (val.sqrMagnitude > 1f)
 		{
-			Vector3 val = Agent.destinationWS - BaseEntity.ServerPosition;
-			if (val.sqrMagnitude > 1f)
-			{
-				val = currentNavMeshLinkEndPos - BaseEntity.ServerPosition;
-			}
-			_ = val.sqrMagnitude;
-			_ = 0.001f;
-			return;
-		}
-		Vector3 val2 = Agent.destinationWS - BaseEntity.ServerPosition;
-		if (val2.sqrMagnitude > 1f)
-		{
-			val2 = Agent.desiredVelocityWS;
-			Vector3 normalized = val2.normalized;
+			val = Agent.desiredVelocityWS;
+			Vector3 normalized = val.normalized;
 			if (normalized.sqrMagnitude > 0.001f)
 			{
 				BaseEntity.ServerRotation = Quaternion.LookRotation(normalized);

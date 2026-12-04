@@ -12,10 +12,10 @@ public sealed class UnixDirectoryInfo : UnixFileSystemInfo
 	{
 		get
 		{
-			string fileName = UnixPath.GetFileName(base.FullPath);
+			string fileName = UnixPath.GetFileName(FullPath);
 			if (fileName == null || fileName.Length == 0)
 			{
-				return base.FullPath;
+				return FullPath;
 			}
 			return fileName;
 		}
@@ -25,14 +25,14 @@ public sealed class UnixDirectoryInfo : UnixFileSystemInfo
 	{
 		get
 		{
-			if (base.FullPath == "/")
+			if (FullPath == "/")
 			{
 				return this;
 			}
-			string directoryName = UnixPath.GetDirectoryName(base.FullPath);
+			string directoryName = UnixPath.GetDirectoryName(FullPath);
 			if (directoryName == string.Empty)
 			{
-				throw new InvalidOperationException("Do not know parent directory for path `" + base.FullPath + "'");
+				throw new InvalidOperationException("Do not know parent directory for path `" + FullPath + "'");
 			}
 			return new UnixDirectoryInfo(directoryName);
 		}
@@ -42,7 +42,7 @@ public sealed class UnixDirectoryInfo : UnixFileSystemInfo
 	{
 		get
 		{
-			string pathRoot = UnixPath.GetPathRoot(base.FullPath);
+			string pathRoot = UnixPath.GetPathRoot(FullPath);
 			if (pathRoot == null)
 			{
 				return null;
@@ -64,7 +64,7 @@ public sealed class UnixDirectoryInfo : UnixFileSystemInfo
 	[CLSCompliant(false)]
 	public void Create(FilePermissions mode)
 	{
-		int retval = Syscall.mkdir(base.FullPath, mode);
+		int retval = Syscall.mkdir(FullPath, mode);
 		UnixMarshal.ThrowExceptionForLastErrorIf(retval);
 		Refresh();
 	}
@@ -102,14 +102,14 @@ public sealed class UnixDirectoryInfo : UnixFileSystemInfo
 				}
 			}
 		}
-		int retval = Syscall.rmdir(base.FullPath);
+		int retval = Syscall.rmdir(FullPath);
 		UnixMarshal.ThrowExceptionForLastErrorIf(retval);
 		Refresh();
 	}
 
 	public Dirent[] GetEntries()
 	{
-		IntPtr intPtr = Syscall.opendir(base.FullPath);
+		IntPtr intPtr = Syscall.opendir(FullPath);
 		if (intPtr == IntPtr.Zero)
 		{
 			UnixMarshal.ThrowExceptionForLastError();
@@ -155,7 +155,7 @@ public sealed class UnixDirectoryInfo : UnixFileSystemInfo
 
 	public Dirent[] GetEntries(Regex regex)
 	{
-		IntPtr intPtr = Syscall.opendir(base.FullPath);
+		IntPtr intPtr = Syscall.opendir(FullPath);
 		if (intPtr == IntPtr.Zero)
 		{
 			UnixMarshal.ThrowExceptionForLastError();
@@ -210,7 +210,7 @@ public sealed class UnixDirectoryInfo : UnixFileSystemInfo
 		UnixFileSystemInfo[] array = new UnixFileSystemInfo[dentries.Length];
 		for (int i = 0; i != array.Length; i++)
 		{
-			array[i] = UnixFileSystemInfo.GetFileSystemEntry(UnixPath.Combine(base.FullPath, dentries[i].d_name));
+			array[i] = UnixFileSystemInfo.GetFileSystemEntry(UnixPath.Combine(FullPath, dentries[i].d_name));
 		}
 		return array;
 	}

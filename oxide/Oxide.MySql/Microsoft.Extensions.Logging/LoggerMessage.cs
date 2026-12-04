@@ -429,7 +429,7 @@ internal static class LoggerMessage
 		{
 			return Log;
 		}
-		return delegate(ILogger logger, Exception exception)
+		return (ILogger logger, Exception exception) =>
 		{
 			if (logger.IsEnabled(logLevel))
 			{
@@ -454,7 +454,7 @@ internal static class LoggerMessage
 		{
 			return Log;
 		}
-		return delegate(ILogger logger, T1 arg1, Exception exception)
+		return (ILogger logger, T1 arg1, Exception exception) =>
 		{
 			if (logger.IsEnabled(logLevel))
 			{
@@ -479,7 +479,7 @@ internal static class LoggerMessage
 		{
 			return Log;
 		}
-		return delegate(ILogger logger, T1 arg1, T2 arg2, Exception exception)
+		return (ILogger logger, T1 arg1, T2 arg2, Exception exception) =>
 		{
 			if (logger.IsEnabled(logLevel))
 			{
@@ -504,7 +504,7 @@ internal static class LoggerMessage
 		{
 			return Log;
 		}
-		return delegate(ILogger logger, T1 arg1, T2 arg2, T3 arg3, Exception exception)
+		return (ILogger logger, T1 arg1, T2 arg2, T3 arg3, Exception exception) =>
 		{
 			if (logger.IsEnabled(logLevel))
 			{
@@ -529,7 +529,7 @@ internal static class LoggerMessage
 		{
 			return Log;
 		}
-		return delegate(ILogger logger, T1 arg1, T2 arg2, T3 arg3, T4 arg4, Exception exception)
+		return (ILogger logger, T1 arg1, T2 arg2, T3 arg3, T4 arg4, Exception exception) =>
 		{
 			if (logger.IsEnabled(logLevel))
 			{
@@ -554,7 +554,7 @@ internal static class LoggerMessage
 		{
 			return Log;
 		}
-		return delegate(ILogger logger, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5, Exception exception)
+		return (ILogger logger, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5, Exception exception) =>
 		{
 			if (logger.IsEnabled(logLevel))
 			{
@@ -579,7 +579,7 @@ internal static class LoggerMessage
 		{
 			return Log;
 		}
-		return delegate(ILogger logger, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5, T6 arg6, Exception exception)
+		return (ILogger logger, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5, T6 arg6, Exception exception) =>
 		{
 			if (logger.IsEnabled(logLevel))
 			{
@@ -598,7 +598,7 @@ internal static class LoggerMessage
 		int count = logValuesFormatter.ValueNames.Count;
 		if (count != expectedNamedParameterCount)
 		{
-			throw new ArgumentException(System.SR.Format(System.SR.UnexpectedNumberOfNamedParameters, formatString, expectedNamedParameterCount, count));
+			throw new ArgumentException(SR.Format(SR.UnexpectedNumberOfNamedParameters, formatString, expectedNamedParameterCount, count));
 		}
 		return logValuesFormatter;
 	}

@@ -51,6 +51,7 @@ public class WaterTreatmentWaterTank : IOEntity
 	[NonSerialized]
 	public float FlowRatePerMinute;
 
+	[NonSerialized]
 	public TimeSince timeSinceLastPressureIncrease;
 
 	private int latestFlowRate;

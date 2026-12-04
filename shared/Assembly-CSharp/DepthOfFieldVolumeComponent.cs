@@ -20,6 +20,9 @@ public class DepthOfFieldVolumeComponent : VolumeComponent, IPostProcessComponen
 	[Range(0f, 1f)]
 	public FloatParameter anamorphicBarrel = new FloatParameter(0f, false);
 
+	[Range(0f, 2f)]
+	public FloatParameter anamorphicSwirl = new FloatParameter(0f, false);
+
 	public FloatParameter maxBlurSize = new FloatParameter(2f, false);
 
 	public BoolParameter highResolution = new BoolParameter(true, false);
@@ -56,9 +59,11 @@ public class DepthOfFieldVolumeComponent : VolumeComponent, IPostProcessComponen
 		//IL_0055: Expected Obj, but got Unknown
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Expected Obj, but got Unknown
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Expected Obj, but got Unknown
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Expected Obj, but got Unknown
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Expected Obj, but got Unknown
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Expected Obj, but got Unknown
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Expected Obj, but got Unknown
 	}
 }

@@ -5,8 +5,8 @@ using System.Threading.Tasks;
 
 namespace MySqlConnector.Protocol.Serialization;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 internal static class ProtocolUtility
 {
 	public const int MaxPacketSize = 16777215;
@@ -480,7 +480,7 @@ internal static class ProtocolUtility
 		return 2;
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	public static async ValueTask<ArraySegment<byte>> ReadPayloadAsync(BufferedByteReader bufferedByteReader, IByteHandler byteHandler, Func<int> getNextSequenceNumber, ArraySegmentHolder<byte> previousPayloads, ProtocolErrorBehavior protocolErrorBehavior, IOBehavior ioBehavior)
 	{
 		previousPayloads.Clear();
@@ -494,7 +494,7 @@ internal static class ProtocolUtility
 				{
 					throw new MySqlEndOfStreamException(4, segment.Count);
 				}
-				return default(ArraySegment<byte>);
+				return default;
 			}
 			int payloadLength = (int)SerializationUtility.ReadUInt32(MemoryExtensions.AsSpan(segment).Slice(0, 3));
 			int packetSequenceNumber = MemoryExtensions.AsSpan(segment)[3];
@@ -504,7 +504,7 @@ internal static class ProtocolUtility
 			{
 				if (protocolErrorBehavior == ProtocolErrorBehavior.Ignore)
 				{
-					packet = default(Packet);
+					packet = default;
 				}
 				else
 				{
@@ -524,7 +524,7 @@ internal static class ProtocolUtility
 					{
 						throw new MySqlEndOfStreamException(payloadLength, arraySegment.Count);
 					}
-					packet2 = default(Packet);
+					packet2 = default;
 				}
 				else
 				{
@@ -552,7 +552,7 @@ internal static class ProtocolUtility
 		return previousPayloads.ArraySegment;
 	}
 
-	public static async ValueTask WritePayloadAsync(IByteHandler byteHandler, Func<int> getNextSequenceNumber, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)] ReadOnlyMemory<byte> payload, IOBehavior ioBehavior)
+	public static async ValueTask WritePayloadAsync(IByteHandler byteHandler, Func<int> getNextSequenceNumber, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)] ReadOnlyMemory<byte> payload, IOBehavior ioBehavior)
 	{
 		byte[] buffer = ArrayPool<byte>.Shared.Rent(Math.Min(16777215, payload.Length) + 4);
 		try

@@ -6,8 +6,8 @@ namespace MySqlConnector.Protocol.Payloads;
 
 internal static class ChangeUserPayload
 {
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	public static PayloadData Create([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] string user, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)] ReadOnlySpan<byte> authResponse, string schemaName, CharacterSet characterSet, byte[] connectionAttributes)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	public static PayloadData Create([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] string user, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)] ReadOnlySpan<byte> authResponse, string schemaName, CharacterSet characterSet, byte[] connectionAttributes)
 	{
 		ByteBufferWriter byteBufferWriter = new ByteBufferWriter();
 		byteBufferWriter.Write((byte)17);

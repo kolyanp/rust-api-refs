@@ -11,11 +11,11 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector.Core;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 internal sealed class Row
 {
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	private readonly struct OffsetLength(int offset, int length)
 	{
 		public int Offset { get; } = offset;
@@ -40,7 +40,7 @@ internal sealed class Row
 
 	private readonly ColumnReader[] m_columnReaders;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private ReadOnlyMemory<byte> m_data;
 
 	public object this[int ordinal] => GetValue(ordinal);
@@ -64,7 +64,7 @@ internal sealed class Row
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	public void SetData(ReadOnlyMemory<byte> data)
 	{
 		m_data = data;
@@ -146,11 +146,8 @@ internal sealed class Row
 		{
 			return DBNull.Value;
 		}
-		OffsetLength offsetLength = m_dataOffsetLengths[ordinal];
-		offsetLength.Deconstruct(out var offset, out var length);
-		int start = offset;
-		int length2 = length;
-		ReadOnlySpan<byte> span = m_data.Slice(start, length2).Span;
+		var (start, length) = m_dataOffsetLengths[ordinal];
+		ReadOnlySpan<byte> span = m_data.Slice(start, length).Span;
 		ColumnDefinitionPayload columnDefinition = ResultSet.ColumnDefinitions[ordinal];
 		return m_columnReaders[ordinal].ReadValue(span, columnDefinition);
 	}
@@ -299,7 +296,7 @@ internal sealed class Row
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public long GetBytes(int ordinal, long dataOffset, byte[] buffer, int bufferOffset, int length)
 	{
 		CheckBinaryColumn(ordinal);
@@ -327,7 +324,7 @@ internal sealed class Row
 		return text[0];
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public long GetChars(int ordinal, long dataOffset, char[] buffer, int bufferOffset, int length)
 	{
 		string text = GetString(ordinal);
@@ -427,16 +424,13 @@ internal sealed class Row
 		{
 			throw new InvalidCastException("Can't convert NULL to Int32");
 		}
-		OffsetLength offsetLength = m_dataOffsetLengths[ordinal];
-		offsetLength.Deconstruct(out var offset, out var length);
-		int start = offset;
-		int length2 = length;
-		ReadOnlySpan<byte> span = m_data.Slice(start, length2).Span;
+		var (start, length) = m_dataOffsetLengths[ordinal];
+		ReadOnlySpan<byte> span = m_data.Slice(start, length).Span;
 		ColumnDefinitionPayload columnDefinition = ResultSet.ColumnDefinitions[ordinal];
-		int? num = m_columnReaders[ordinal].TryReadInt32(span, columnDefinition);
-		if (num.HasValue)
+		int? num3 = m_columnReaders[ordinal].TryReadInt32(span, columnDefinition);
+		if (num3.HasValue)
 		{
-			return num.GetValueOrDefault();
+			return num3.GetValueOrDefault();
 		}
 		throw new InvalidCastException($"Can't convert {ResultSet.GetColumnType(ordinal)} to Int32");
 	}
@@ -559,9 +553,9 @@ internal sealed class Row
 										{
 											if (!(value is decimal num5))
 											{
-												if (value is bool flag)
+												if (value is bool result4)
 												{
-													return flag ? 1u : 0u;
+													return result4 ? 1u : 0u;
 												}
 												return (uint)value;
 											}
@@ -660,8 +654,7 @@ internal sealed class Row
 	public Stream GetStream(int ordinal)
 	{
 		CheckBinaryColumn(ordinal);
-		OffsetLength offsetLength = m_dataOffsetLengths[ordinal];
-		var (num3, count) = (OffsetLength)(ref offsetLength);
+		var (num3, count) = m_dataOffsetLengths[ordinal];
 		if (!MemoryMarshal.TryGetArray(m_data, out var segment))
 		{
 			throw new InvalidOperationException("Can't get underlying array.");
@@ -758,11 +751,8 @@ internal sealed class Row
 		{
 			return (MySqlDecimal)GetValue(ordinal);
 		}
-		OffsetLength offsetLength = m_dataOffsetLengths[ordinal];
-		offsetLength.Deconstruct(out var offset, out var length);
-		int start = offset;
-		int length2 = length;
-		ReadOnlySpan<byte> span = m_data.Slice(start, length2).Span;
+		var (start, length) = m_dataOffsetLengths[ordinal];
+		ReadOnlySpan<byte> span = m_data.Slice(start, length).Span;
 		ColumnType columnType = ResultSet.ColumnDefinitions[ordinal].ColumnType;
 		if ((columnType == ColumnType.Decimal || columnType == ColumnType.NewDecimal) ? true : false)
 		{
@@ -804,7 +794,7 @@ internal sealed class Row
 		}
 	}
 
-	private static void CheckBufferArguments<[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] T>(long dataOffset, T[] buffer, int bufferOffset, int length)
+	private static void CheckBufferArguments<[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] T>(long dataOffset, T[] buffer, int bufferOffset, int length)
 	{
 		if (dataOffset < 0)
 		{

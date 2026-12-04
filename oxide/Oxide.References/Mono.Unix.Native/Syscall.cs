@@ -435,8 +435,7 @@ public sealed class Syscall : Stdlib
 		entry.d_reclen = 0;
 		entry.d_type = 0;
 		entry.d_name = null;
-		_Dirent entry2;
-		int num = sys_readdir_r(dirp, out entry2, out result);
+		int num = sys_readdir_r(dirp, out var entry2, out result);
 		if (num == 0 && result != IntPtr.Zero)
 		{
 			CopyDirent(entry, ref entry2);
@@ -655,9 +654,7 @@ public sealed class Syscall : Stdlib
 	public static int getgrnam_r(string name, Group grbuf, out Group grbufp)
 	{
 		grbufp = null;
-		_Group grbuf2;
-		IntPtr grbufp2;
-		int num = sys_getgrnam_r(name, out grbuf2, out grbufp2);
+		int num = sys_getgrnam_r(name, out var grbuf2, out var grbufp2);
 		if (num == 0 && grbufp2 != IntPtr.Zero)
 		{
 			CopyGroup(grbuf, ref grbuf2);
@@ -672,9 +669,7 @@ public sealed class Syscall : Stdlib
 	public static int getgrgid_r(uint uid, Group grbuf, out Group grbufp)
 	{
 		grbufp = null;
-		_Group grbuf2;
-		IntPtr grbufp2;
-		int num = sys_getgrgid_r(uid, out grbuf2, out grbufp2);
+		int num = sys_getgrgid_r(uid, out var grbuf2, out var grbufp2);
 		if (num == 0 && grbufp2 != IntPtr.Zero)
 		{
 			CopyGroup(grbuf, ref grbuf2);
@@ -810,9 +805,7 @@ public sealed class Syscall : Stdlib
 	public static int getpwnam_r(string name, Passwd pwbuf, out Passwd pwbufp)
 	{
 		pwbufp = null;
-		_Passwd pwbuf2;
-		IntPtr pwbufp2;
-		int num = sys_getpwnam_r(name, out pwbuf2, out pwbufp2);
+		int num = sys_getpwnam_r(name, out var pwbuf2, out var pwbufp2);
 		if (num == 0 && pwbufp2 != IntPtr.Zero)
 		{
 			CopyPasswd(pwbuf, ref pwbuf2);
@@ -827,9 +820,7 @@ public sealed class Syscall : Stdlib
 	public static int getpwuid_r(uint uid, Passwd pwbuf, out Passwd pwbufp)
 	{
 		pwbufp = null;
-		_Passwd pwbuf2;
-		IntPtr pwbufp2;
-		int num = sys_getpwuid_r(uid, out pwbuf2, out pwbufp2);
+		int num = sys_getpwuid_r(uid, out var pwbuf2, out var pwbufp2);
 		if (num == 0 && pwbufp2 != IntPtr.Zero)
 		{
 			CopyPasswd(pwbuf, ref pwbuf2);
@@ -1210,8 +1201,7 @@ public sealed class Syscall : Stdlib
 
 	public static int uname(out Utsname buf)
 	{
-		_Utsname buf2;
-		int num = sys_uname(out buf2);
+		int num = sys_uname(out var buf2);
 		buf = new Utsname();
 		if (num == 0)
 		{
@@ -1414,9 +1404,7 @@ public sealed class Syscall : Stdlib
 		{
 			return -1;
 		}
-		int reading;
-		int writing;
-		int result = pipe(out reading, out writing);
+		int result = pipe(out var reading, out var writing);
 		filedes[0] = reading;
 		filedes[1] = writing;
 		return result;
@@ -1806,7 +1794,7 @@ public sealed class Syscall : Stdlib
 
 	public static int utime(string filename)
 	{
-		Utimbuf buf = default(Utimbuf);
+		Utimbuf buf = default;
 		return sys_utime(filename, ref buf, 0);
 	}
 }

@@ -45,7 +45,7 @@ public class TinCanAlarm : StorageContainer, IDetector
 	public Animator animator;
 
 	[Space]
-	public SoundDefinition alarmSoundDef;
+	public GameObjectRef alarmEffect;
 
 	public SoundDefinition armSoundDef;
 
@@ -349,7 +349,10 @@ public class TinCanAlarm : StorageContainer, IDetector
 
 	public void TriggerAlarm()
 	{
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		ClientRPC(RpcTarget.NetworkGroup("RPC_TriggerAlarm"));
+		Effect.server.Run(alarmEffect.resourcePath, this, 0u, Vector3.zero, Vector3.zero);
 		ThrowLoadedItem();
 	}
 

@@ -96,7 +96,7 @@ public sealed class SecurityDeclaration
 	{
 		if (!resolved && HasImage)
 		{
-			module.Read(this, delegate(SecurityDeclaration declaration, MetadataReader reader)
+			module.Read(this, (SecurityDeclaration declaration, MetadataReader reader) =>
 			{
 				reader.ReadSecurityDeclarationSignature(declaration);
 				return this;

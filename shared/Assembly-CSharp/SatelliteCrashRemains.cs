@@ -19,7 +19,7 @@ public class SatelliteCrashRemains : BaseCombatEntity
 	[Tooltip("Objects hidden once the wreck is fully harvested")]
 	public GameObject[] harvestedHideObjects;
 
-	[Tooltip("Objects hidden once the wreck has cooled off (flame effects etc.)")]
+	[Tooltip("Objects hidden once the wreck has cooled off or landed in water (flame effects etc.)")]
 	public GameObject[] cooledHideObjects;
 
 	public Collider harvestCollider;
@@ -27,6 +27,8 @@ public class SatelliteCrashRemains : BaseCombatEntity
 	public const Flags Flag_Harvested = Flags.Reserved1;
 
 	public const Flags Flag_Cooled = Flags.Reserved2;
+
+	public const Flags Flag_Doused = Flags.Reserved3;
 
 	private float despawnTime;
 
@@ -51,7 +53,7 @@ public class SatelliteCrashRemains : BaseCombatEntity
 	{
 		base.OnFlagsChanged(old, next);
 		SetVisible(harvestedHideObjects, (next & Flags.Reserved1) == 0);
-		SetVisible(cooledHideObjects, (next & Flags.Reserved2) == 0);
+		SetVisible(cooledHideObjects, (next & (Flags.Reserved2 | Flags.Reserved3)) == 0);
 	}
 
 	private static void SetVisible(GameObject[] objects, bool visible)
@@ -99,10 +101,16 @@ public class SatelliteCrashRemains : BaseCombatEntity
 
 	public override void ServerInit()
 	{
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		base.ServerInit();
 		if (!Application.isLoadingSave && lifetimeMinutes > 0f)
 		{
 			ScheduleDespawn(lifetimeMinutes * 60f);
+		}
+		if (!Application.isLoadingSave && CrashSpotSearch.IsInWater(((Component)this).transform.position))
+		{
+			using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
+			flagsUpdateScope.Set(Flags.Reserved3, b: true);
 		}
 		tooHotUntil = Time.time + tooHotSeconds;
 		Invoke(SetCooled, tooHotSeconds);

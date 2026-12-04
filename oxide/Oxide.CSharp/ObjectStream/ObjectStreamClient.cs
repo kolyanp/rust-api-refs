@@ -62,9 +62,9 @@ public class ObjectStreamClient<TRead, TWrite> where TRead : class where TWrite 
 
 	private void OnReceiveMessage(ObjectStreamConnection<TRead, TWrite> connection, TRead message)
 	{
-		if (this.Message != null)
+		if (Message != null)
 		{
-			this.Message(connection, message);
+			Message(connection, message);
 		}
 	}
 
@@ -75,9 +75,9 @@ public class ObjectStreamClient<TRead, TWrite> where TRead : class where TWrite 
 
 	private void OnError(Exception exception)
 	{
-		if (this.Error != null)
+		if (Error != null)
 		{
-			this.Error(exception);
+			Error(exception);
 		}
 	}
 }

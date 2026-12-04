@@ -18,7 +18,7 @@ internal static class SequenceMarshal
 	{
 		if (!sequence.IsSingleSegment)
 		{
-			memory = default(ReadOnlyMemory<T>);
+			memory = default;
 			return false;
 		}
 		memory = sequence.First;

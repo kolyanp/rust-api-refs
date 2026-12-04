@@ -27,17 +27,16 @@ public class NPCApartmentSecurity : NPCTalking
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		if (doPayment)
 		{
 			ItemDefinition itemDefinition = ItemManager.FindItemDefinition("scrap");
 			int num = 50;
-			if (player.inventory.GetAmount(itemDefinition) < num)
+			if (!player.inventory.TryTake(itemDefinition.itemid, num))
 			{
 				player.ChatMessage($"You need {num} scrap");
 				return;
 			}
-			player.inventory.Take(null, itemDefinition.itemid, num);
 		}
 		List<TimerSwitch> list = Pool.Get<List<TimerSwitch>>();
 		Vis.Entities(position, 10f, list, -1, (QueryTriggerInteraction)2);
@@ -65,14 +64,9 @@ public class NPCApartmentSecurity : NPCTalking
 		}
 		ItemDefinition itemDefinition = ItemManager.FindItemDefinition("scrap");
 		int masterkeyprice = ApartmentCommands.masterkeyprice;
-		if (player.inventory.GetAmount(itemDefinition) < masterkeyprice)
-		{
-			return;
-		}
 		ItemDefinition masterKey = ItemManager.Items.MasterKey;
-		if (!((Object)(object)masterKey == (Object)null))
+		if (!((Object)(object)masterKey == (Object)null) && player.inventory.TryTake(itemDefinition.itemid, masterkeyprice))
 		{
-			player.inventory.Take(null, itemDefinition.itemid, masterkeyprice);
 			Item item = ItemManager.Create(masterKey, 1, 0uL, isServerSide: true, 0uL);
 			if (item != null)
 			{

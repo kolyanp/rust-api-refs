@@ -198,7 +198,7 @@ public class NetRead : Stream, IPooled
 		return Encoding.UTF8.GetString(segment.Array, segment.Offset, segment.Count);
 	}
 
-	public bool TemporaryBytesWithSize(out byte[] buffer, out int size)
+	public bool TemporaryBytesWithSize(out byte[] buffer, out int size, int maxSize = int.MaxValue)
 	{
 		buffer = byteBuffer;
 		size = 0;
@@ -207,7 +207,7 @@ public class NetRead : Stream, IPooled
 		{
 			return false;
 		}
-		if (num > byteBuffer.Length)
+		if (num > byteBuffer.Length || num > maxSize)
 		{
 			return false;
 		}

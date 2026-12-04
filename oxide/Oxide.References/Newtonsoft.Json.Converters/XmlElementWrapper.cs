@@ -9,21 +9,19 @@ internal class XmlElementWrapper : XmlNodeWrapper, IXmlElement, IXmlNode
 	public bool IsEmpty => _element.IsEmpty;
 
 	public XmlElementWrapper(XmlElement element)
-		: base((XmlNode)(object)element)
+		: base(element)
 	{
 		_element = element;
 	}
 
 	public void SetAttributeNode(IXmlNode attribute)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Expected O, but got Unknown
 		XmlNodeWrapper xmlNodeWrapper = (XmlNodeWrapper)attribute;
 		_element.SetAttributeNode((XmlAttribute)xmlNodeWrapper.WrappedNode);
 	}
 
 	public string GetPrefixOfNamespace(string namespaceUri)
 	{
-		return ((XmlNode)_element).GetPrefixOfNamespace(namespaceUri);
+		return _element.GetPrefixOfNamespace(namespaceUri);
 	}
 }

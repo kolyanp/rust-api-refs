@@ -1,3 +1,4 @@
+using System;
 using Facepunch;
 using ProtoBuf;
 using Rust.UI;
@@ -20,8 +21,10 @@ public class GameModeCapturePoint : BaseEntity
 
 	private int capturingTeam = -1;
 
+	[NonSerialized]
 	public EntityRef capturingPlayer;
 
+	[NonSerialized]
 	public EntityRef capturedPlayer;
 
 	public const Flags Flag_Contested = Flags.Busy;

@@ -6,7 +6,7 @@ namespace MySqlConnector;
 
 public sealed class MySqlGeometry
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	private readonly byte[] m_bytes;
 
 	public int SRID => BinaryPrimitives.ReadInt32LittleEndian(m_bytes);
@@ -20,10 +20,10 @@ public sealed class MySqlGeometry
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	public byte[] Value
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 		get
 		{
 			return ValueSpan.ToArray();
@@ -32,7 +32,7 @@ public sealed class MySqlGeometry
 
 	internal ReadOnlySpan<byte> ValueSpan => m_bytes;
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	public static MySqlGeometry FromWkb(int srid, ReadOnlySpan<byte> wkb)
 	{
 		byte[] array = new byte[wkb.Length + 4];
@@ -42,13 +42,13 @@ public sealed class MySqlGeometry
 		return new MySqlGeometry(array);
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	public static MySqlGeometry FromMySql(ReadOnlySpan<byte> value)
 	{
 		return new MySqlGeometry(value.ToArray());
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	internal MySqlGeometry(byte[] bytes)
 	{
 		m_bytes = bytes;

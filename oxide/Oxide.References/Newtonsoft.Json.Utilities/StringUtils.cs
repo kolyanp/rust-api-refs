@@ -124,7 +124,7 @@ internal static class StringUtils
 		for (int i = 0; i < array.Length && (i != 1 || char.IsUpper(array[i])); i++)
 		{
 			bool flag = i + 1 < array.Length;
-			if (i > 0 && flag && !char.IsUpper(array[i + 1]))
+			if (((i > 0) & flag) && !char.IsUpper(array[i + 1]))
 			{
 				break;
 			}

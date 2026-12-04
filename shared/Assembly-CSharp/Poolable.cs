@@ -10,8 +10,8 @@ public class Poolable : MonoBehaviour, IClientComponent, IPrefabPostProcess, ISe
 {
 	public bool restoreHierarchy;
 
-	[HideInInspector]
 	[SerializeField]
+	[HideInInspector]
 	[FormerlySerializedAs("prefabID")]
 	private uint serializedPrefabID;
 
@@ -67,6 +67,8 @@ public class Poolable : MonoBehaviour, IClientComponent, IPrefabPostProcess, ISe
 			prefabIDValue.Set(value);
 		}
 	}
+
+	public string PrefabName => StringPool.Get(prefabID);
 
 	public int ClientCount
 	{
@@ -504,7 +506,7 @@ public class Poolable : MonoBehaviour, IClientComponent, IPrefabPostProcess, ISe
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError((object)("Pooling error: " + ((Object)this).name + " (" + ex.Message + ")"));
+			Debug.LogError((object)("Pooling error: " + PrefabName + " (" + ex.Message + ")"));
 		}
 	}
 
@@ -573,7 +575,7 @@ public class Poolable : MonoBehaviour, IClientComponent, IPrefabPostProcess, ISe
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError((object)("Pooling error: " + ((Object)this).name + " (" + ex.Message + ")"));
+			Debug.LogError((object)("Pooling error: " + PrefabName + " (" + ex.Message + ")"));
 		}
 	}
 }

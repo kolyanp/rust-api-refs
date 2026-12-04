@@ -18,7 +18,7 @@ public sealed class ArrayType : TypeSpecification
 				return dimensions;
 			}
 			dimensions = new Collection<ArrayDimension>();
-			dimensions.Add(default(ArrayDimension));
+			dimensions.Add(default);
 			return dimensions;
 		}
 	}
@@ -108,7 +108,7 @@ public sealed class ArrayType : TypeSpecification
 			dimensions = new Collection<ArrayDimension>(rank);
 			for (int i = 0; i < rank; i++)
 			{
-				dimensions.Add(default(ArrayDimension));
+				dimensions.Add(default);
 			}
 			etype = Mono.Cecil.Metadata.ElementType.Array;
 		}

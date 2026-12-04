@@ -80,7 +80,16 @@ public class CookieCollection : ICollection, IEnumerable
 	private static int compareCookieWithinSorted(Cookie x, Cookie y)
 	{
 		int num = 0;
-		return ((num = x.Version - y.Version) != 0) ? num : (((num = x.Name.CompareTo(y.Name)) != 0) ? num : (y.Path.Length - x.Path.Length));
+		int result;
+		if ((num = x.Version - y.Version) != 0)
+		{
+			result = num;
+		}
+		else
+		{
+			result = (((num = x.Name.CompareTo(y.Name)) != 0) ? num : (y.Path.Length - x.Path.Length));
+		}
+		return result;
 	}
 
 	private static CookieCollection parseRequest(string value)

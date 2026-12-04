@@ -67,9 +67,9 @@ public class UnixClientChannel : IChannelSender, IChannel
 	public IMessageSink CreateMessageSink(string url, object remoteChannelData, out string objectURI)
 	{
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Expected O, but got Unknown
+		//IL_0027: Expected Obj, but got Unknown
 		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Expected O, but got Unknown
+		//IL_007f: Expected Obj, but got Unknown
 		if (url != null && Parse(url, out objectURI) != null)
 		{
 			return (IMessageSink)_sinkProvider.CreateSink((IChannelSender)(object)this, url, remoteChannelData);

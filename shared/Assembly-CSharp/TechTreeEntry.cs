@@ -19,7 +19,11 @@ public class TechTreeEntry : TechTreeWidget
 
 	public GameObject ableToUnlockBorder;
 
+	public GameObject searchMatchBorder;
+
 	public GameObject animationParent;
+
+	public CanvasGroup canvasGroup;
 
 	public Image radialUnlock;
 

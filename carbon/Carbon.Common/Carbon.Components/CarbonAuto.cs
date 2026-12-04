@@ -60,6 +60,7 @@ public class CarbonAuto : API.Abstracts.CarbonAuto
 			{
 				fieldInfo.SetValue(fieldInfo.IsStatic ? null : core, Convert.ChangeType(value, GetVarType()));
 			}
+			core.RefreshAutoHooks();
 		}
 
 		public readonly bool IsChanged()
@@ -217,6 +218,7 @@ public class CarbonAuto : API.Abstracts.CarbonAuto
 			{
 				Logger.Error("Failed loading Carbon auto file", ex2);
 			}
+			Community.Runtime.Core.RefreshAutoHooks();
 		}
 	}
 }

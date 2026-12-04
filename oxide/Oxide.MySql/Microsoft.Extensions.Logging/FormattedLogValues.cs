@@ -65,7 +65,7 @@ internal readonly struct FormattedLogValues : IReadOnlyList<KeyValuePair<string,
 			}
 			else
 			{
-				_formatter = _formatters.GetOrAdd(format, delegate(string f)
+				_formatter = _formatters.GetOrAdd(format, (string f) =>
 				{
 					Interlocked.Increment(ref _count);
 					return new LogValuesFormatter(f);

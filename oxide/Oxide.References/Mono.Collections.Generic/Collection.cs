@@ -34,7 +34,7 @@ public class Collection<T> : IList<T>, ICollection<T>, IEnumerable<T>, IEnumerab
 
 		internal Enumerator(Collection<T> collection)
 		{
-			this = default(Enumerator);
+			this = default;
 			this.collection = collection;
 			version = collection.version;
 		}

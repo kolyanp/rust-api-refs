@@ -10,6 +10,15 @@ namespace CompanionServer.Handlers;
 
 public class MapMarkers : BasePlayerHandler<AppEmpty>
 {
+	private static readonly Dictionary<ulong, uint> _playerMarkerIds = new Dictionary<ulong, uint>();
+
+	private static uint _lastMarkerId;
+
+	public static uint NewMarkerId()
+	{
+		return ++_lastMarkerId;
+	}
+
 	public override ValueTask Execute()
 	{
 		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
@@ -55,14 +64,18 @@ public class MapMarkers : BasePlayerHandler<AppEmpty>
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 		AppMarker val = Pool.Get<AppMarker>();
 		Vector2 val2 = Util.WorldToMap(((Component)player).transform.position);
-		val.id = player.net.ID;
+		ulong key = player.userID;
+		if (!_playerMarkerIds.TryGetValue(key, out var value))
+		{
+			value = NewMarkerId();
+			_playerMarkerIds.Add(key, value);
+		}
+		val.id = value;
 		val.type = (AppMarkerType)1;
 		val.x = val2.x;
 		val.y = val2.y;

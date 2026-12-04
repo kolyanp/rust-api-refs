@@ -16,9 +16,11 @@ public class BlendedSoundLoops : MonoBehaviour, IClientComponent
 		[HideInInspector]
 		public Sound sound;
 
+		[NonSerialized]
 		[HideInInspector]
 		public SoundModulation.Modulator gainMod;
 
+		[NonSerialized]
 		[HideInInspector]
 		public SoundModulation.Modulator pitchMod;
 	}

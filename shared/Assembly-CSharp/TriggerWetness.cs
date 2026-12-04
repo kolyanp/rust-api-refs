@@ -8,23 +8,18 @@ public class TriggerWetness : TriggerBase
 
 	public Transform OriginTransform;
 
-	public bool ApplyLocalHeightCheck;
-
-	public float MinLocalHeight;
-
-	public float WorkoutWetness(Vector3 position)
+	public float WorkoutWetness(BaseEntity entity)
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		if (ApplyLocalHeightCheck && ((Component)this).transform.InverseTransformPoint(position).y < MinLocalHeight)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		float num = Vector3Ex.Distance2D(OriginTransform.position, entity.GetNetworkPosition()) / TargetCollider.radius;
+		num = Mathf.Clamp01(num);
+		num = 1f - num;
+		if (num <= 0f || !entity.IsVisible(OriginTransform.position))
 		{
 			return 0f;
 		}
-		float num = Vector3Ex.Distance2D(OriginTransform.position, position) / TargetCollider.radius;
-		num = Mathf.Clamp01(num);
-		num = 1f - num;
 		return Mathf.Lerp(0f, Wetness, num);
 	}
 

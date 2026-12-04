@@ -80,7 +80,11 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 
 	public PlayerLoot loot;
 
-	public static Phrase BackpackGroundedError = new Phrase("error.backpackGrounded", "You must be on a solid surface to equip a backpack");
+	public static readonly Phrase BackpackGroundedError = new Phrase("error.backpackGrounded", "You must be on a solid surface to equip a backpack");
+
+	public static readonly Phrase AmmoInBackpackError = new Phrase("error.ammoInBackpack", "Move ammo out of your backpack to reload");
+
+	public static readonly Phrase FuelInBackpackError = new Phrase("error.fuelInBackpack", "Move fuel out of your backpack to refuel");
 
 	public float inventoryRadioactivity;
 
@@ -452,7 +456,6 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		List<HeldEntity> list = Pool.Get<List<HeldEntity>>();
 		List<Item> list2 = Pool.Get<List<Item>>();
 		GetAllItems(list2);
-		AddBackpackContentsToList(list2);
 		foreach (Item item in list2)
 		{
 			if (item.info.isHoldable && !((Object)(object)item.GetHeldEntity() == (Object)null))
@@ -475,8 +478,9 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		}
 		bool flag = true;
 		bool flag2 = true;
-		bool flag3 = true;
-		bool flag4 = true;
+		BaseMountable mounted = baseEntity.GetMounted();
+		bool flag3 = (Object)(object)mounted == (Object)null || mounted.ShowHolsteredItemsOnBack();
+		bool flag4 = flag3;
 		foreach (HeldEntity item2 in list)
 		{
 			if (!((Object)(object)item2 == (Object)null) && item2.holsterInfo.displayWhenHolstered)
@@ -514,15 +518,6 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		}
 	}
 
-	public void AddBackpackContentsToList(List<Item> items)
-	{
-		Item backpackWithInventory = GetBackpackWithInventory();
-		if (backpackWithInventory != null && backpackWithInventory.contents != null)
-		{
-			items.AddRange(backpackWithInventory.contents.itemList);
-		}
-	}
-
 	public void OnContentsDirty()
 	{
 		if ((Object)(object)baseEntity != (Object)null)
@@ -557,8 +552,8 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		return CanMoveFromResponse.Success();
 	}
 
-	[BaseEntity.RPC_Server.FromOwner]
 	[BaseEntity.RPC_Server]
+	[BaseEntity.RPC_Server.FromOwner]
 	private void ItemCmd(BaseEntity.RPCMessage msg)
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
@@ -566,18 +561,18 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0203: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0212: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
 		if (((Object)(object)msg.player != (Object)null && msg.player.IsWounded()) || baseEntity.IsTransferring())
 		{
 			return;
@@ -601,7 +596,7 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 			{
 				num = msg.read.Int32();
 			}
-			if (!msg.player.isMounted && !msg.player.HasParent() && !GamePhysics.LineOfSight(((Component)msg.player).transform.position, msg.player.eyes.position, 1218519041))
+			if (!msg.player.isMounted && !msg.player.HasParent() && !GamePhysics.LineOfSight(((Component)msg.player).transform.position, msg.player.eyes.position, 1218519041, 0.1f, 0f))
 			{
 				return;
 			}
@@ -666,7 +661,7 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 			return;
 		}
 		Item item = FindItemByUID(id);
-		if (item != null && item.info.supportsAccessories)
+		if (item != null && CanMoveItemsFrom(item.GetEntityOwner(), item).allowed && item.info.supportsAccessories)
 		{
 			item.attachment = (ulong)num;
 			item.MarkDirty();
@@ -840,6 +835,16 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 				ConstructionErrors.Log(msg.player, ((object)val/*cast due to constrained. prefix*/).ToString());
 				return;
 			}
+			Item parent2 = itemContainer.parent;
+			if (parent2?.parent != null)
+			{
+				CanMoveFromResponse canMoveFromResponse2 = CanMoveItemsFrom(parent2.GetEntityOwner(), parent2);
+				if (!canMoveFromResponse2.allowed)
+				{
+					msg.player.ShowToast(GameTip.Styles.Error, canMoveFromResponse2.reasonForFailure ?? PlayerInventoryErrors.CannotMoveItem, canMoveFromResponse2.reasonForFailure != null);
+					return;
+				}
+			}
 			if (itemContainer.IsLocked())
 			{
 				msg.player.ShowToast(GameTip.Styles.Error, PlayerInventoryErrors.ContainerLocked, false);
@@ -865,10 +870,10 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 						msg.player.ShowToast(GameTip.Styles.Error, PlayerInventoryErrors.CannotMoveItem, false);
 						return;
 					}
-					CanMoveFromResponse canMoveFromResponse2 = CanSwapItemsFrom(slot.GetEntityOwner(), slot, item);
-					if (!canMoveFromResponse2.allowed)
+					CanMoveFromResponse canMoveFromResponse3 = CanSwapItemsFrom(slot.GetEntityOwner(), slot, item);
+					if (!canMoveFromResponse3.allowed)
 					{
-						msg.player.ShowToast(GameTip.Styles.Error, canMoveFromResponse2.reasonForFailure ?? PlayerInventoryErrors.CannotMoveItem, canMoveFromResponse2.reasonForFailure != null);
+						msg.player.ShowToast(GameTip.Styles.Error, canMoveFromResponse3.reasonForFailure ?? PlayerInventoryErrors.CannotMoveItem, canMoveFromResponse3.reasonForFailure != null);
 						return;
 					}
 				}
@@ -906,8 +911,8 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		}
 	}
 
-	[BaseEntity.RPC_Server.FromOwner]
 	[BaseEntity.RPC_Server]
+	[BaseEntity.RPC_Server.FromOwner]
 	public void SwapHotbar(BaseEntity.RPCMessage msg)
 	{
 		if (msg.player.IsAdmin || msg.player.IsDeveloper)
@@ -958,14 +963,22 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		ServerUpdate(0f);
 	}
 
-	private void OnClothingItemContentsChanged(Item item, bool bAdded, BasePlayer sourcePlayer)
+	private void OnClothingItemContentsChanged(Item item, ItemContainer container, bool bAdded, BasePlayer sourcePlayer)
 	{
-		OnClothingChanged(item, bAdded, sourcePlayer);
+		if (container.HasFlag(ItemContainer.Flag.IsArmor))
+		{
+			baseEntity.SV_UpdateStatsFromClothing();
+		}
+		ItemContainer container2 = GetContainer(Type.BackpackContents);
+		if (bAdded && container2 != null && container == container2)
+		{
+			baseEntity.ProcessMissionEvent(BaseMission.MissionEventType.ACQUIRE_ITEM, item.info.itemid, item.amount);
+		}
 	}
 
 	private void OnClothingChanged(Item item, bool bAdded, BasePlayer sourcePlayer)
 	{
-		baseEntity.SV_ClothingChanged();
+		baseEntity.SV_UpdateStatsFromClothing();
 		if (ItemManager.EnablePooling)
 		{
 			if (!baseEntity.IsInvoking(DeferredServerUpdateAction))
@@ -1228,11 +1241,16 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		}
 	}
 
-	public void MoveItemsIntoContainer(ItemDefinition itemToMove, int amount, ItemContainer targetContainer)
+	public void MoveItemsIntoContainer(ItemDefinition itemToMove, int amount, ItemContainer targetContainer, bool includeBackpack = true)
 	{
 		MoveFromContainer(containerMain);
 		MoveFromContainer(containerBelt);
 		MoveFromContainer(containerWear);
+		ItemContainer itemContainer = (includeBackpack ? GetContainer(Type.BackpackContents) : null);
+		if (itemContainer != null)
+		{
+			MoveFromContainer(itemContainer);
+		}
 		void MoveFromContainer(ItemContainer container)
 		{
 			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
@@ -1467,19 +1485,19 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		return loot.FindItem(id);
 	}
 
-	public Item FindItemByItemID(string itemName)
+	public Item FindItemByItemID(string itemName, bool includeBackpack = true)
 	{
 		ItemDefinition itemDefinition = ItemManager.FindItemDefinition(itemName);
 		if ((Object)(object)itemDefinition == (Object)null)
 		{
 			return null;
 		}
-		return FindItemByItemID(itemDefinition.itemid);
+		return FindItemByItemID(itemDefinition.itemid, includeBackpack);
 	}
 
-	public Item FindItemByItemID(int id)
+	public Item FindItemByItemID(int id, bool includeBackpack = true)
 	{
-		object obj = Interface.CallHook("OnInventoryItemFind", this, id);
+		object obj = Interface.CallHook("OnInventoryItemFind", this, id, includeBackpack);
 		if (obj is Item)
 		{
 			return (Item)obj;
@@ -1508,10 +1526,19 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 				return item3;
 			}
 		}
+		ItemContainer itemContainer = (includeBackpack ? GetContainer(Type.BackpackContents) : null);
+		if (itemContainer != null)
+		{
+			Item item4 = itemContainer.FindItemByItemID(id);
+			if (item4 != null && item4.IsValid())
+			{
+				return item4;
+			}
+		}
 		return null;
 	}
 
-	public Item FindItemByItemName(string name)
+	public Item FindItemByItemName(string name, bool includeBackpack = true)
 	{
 		if (containerMain != null)
 		{
@@ -1535,6 +1562,15 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 			if (item3 != null && item3.IsValid())
 			{
 				return item3;
+			}
+		}
+		ItemContainer itemContainer = (includeBackpack ? GetContainer(Type.BackpackContents) : null);
+		if (itemContainer != null)
+		{
+			Item item4 = itemContainer.FindItemByItemName(name);
+			if (item4 != null && item4.IsValid())
+			{
+				return item4;
 			}
 		}
 		return null;
@@ -1573,7 +1609,7 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 	}
 
 	[PoolAnalyzerNonCaching]
-	public void FindItemsByItemID(List<Item> list, int id)
+	public void FindItemsByItemID(List<Item> list, int id, bool includeBackpack = true)
 	{
 		if (Interface.CallHook("OnInventoryItemsFind", this, id, list) == null)
 		{
@@ -1589,7 +1625,23 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 			{
 				containerWear.FindItemsByItemID(list, id);
 			}
+			(includeBackpack ? GetContainer(Type.BackpackContents) : null)?.FindItemsByItemID(list, id);
 		}
+	}
+
+	Item IAmmoContainer.FindItemByItemID(int id)
+	{
+		return FindItemByItemID(id, includeBackpack: false);
+	}
+
+	void IAmmoContainer.FindItemsByItemID(List<Item> list, int id)
+	{
+		FindItemsByItemID(list, id, includeBackpack: false);
+	}
+
+	Item IAmmoContainer.FindItemByItemName(string name)
+	{
+		return FindItemByItemName(name, includeBackpack: false);
 	}
 
 	public ItemContainer FindContainer(ItemContainerId id)
@@ -1986,9 +2038,9 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 	}
 
 	[PoolAnalyzerNonCaching]
-	public int Take(List<Item> collect, int itemid, int amount)
+	public int Take(List<Item> collect, int itemid, int amount, bool includeBackpack = true)
 	{
-		object obj = Interface.CallHook("OnInventoryItemsTake", this, collect, itemid, amount);
+		object obj = Interface.CallHook("OnInventoryItemsTake", this, collect, itemid, amount, includeBackpack);
 		if (obj is int)
 		{
 			return (int)obj;
@@ -2020,14 +2072,31 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 			num += num4;
 			amount -= num4;
 		}
+		if (amount <= 0)
+		{
+			return num;
+		}
+		if (includeBackpack)
+		{
+			ItemContainer container = GetContainer(Type.BackpackContents);
+			if (container != null)
+			{
+				int num5 = container.Take(collect, itemid, amount);
+				num += num5;
+			}
+		}
 		return num;
 	}
 
-	public void UseAmount(ItemDefinition definition, int amount)
+	[PoolAnalyzerNonCaching]
+	public bool TryTake(int itemid, int amount, List<Item> collect = null, bool includeBackpack = true)
 	{
-		containerMain?.UseAmount(definition, ref amount);
-		containerBelt?.UseAmount(definition, ref amount);
-		containerWear?.UseAmount(definition, ref amount);
+		if (GetAmount(itemid, includeBackpack) < amount)
+		{
+			return false;
+		}
+		Take(collect, itemid, amount, includeBackpack);
+		return true;
 	}
 
 	public bool HasEmptySlotInBeltOrMain()
@@ -2057,16 +2126,16 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		return num >= requiredSlots;
 	}
 
-	public int GetAmount(ItemDefinition definition)
+	public int GetAmount(ItemDefinition definition, bool includeBackpack = true)
 	{
 		if (!((Object)(object)definition != (Object)null))
 		{
 			return 0;
 		}
-		return GetAmount(definition.itemid);
+		return GetAmount(definition.itemid, includeBackpack);
 	}
 
-	public int GetAmount(int itemid, bool includeBackpack = false, bool redirectAllowed = false)
+	public int GetAmount(int itemid, bool includeBackpack = true, bool redirectAllowed = false)
 	{
 		if (itemid == 0)
 		{
@@ -2090,18 +2159,15 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		{
 			num += containerWear.GetAmount(itemid, onlyUsableAmounts: true, redirectAllowed);
 		}
-		if (includeBackpack)
+		ItemContainer itemContainer = (includeBackpack ? GetContainer(Type.BackpackContents) : null);
+		if (itemContainer != null)
 		{
-			Item backpackWithInventory = GetBackpackWithInventory();
-			if (backpackWithInventory != null && backpackWithInventory.contents != null)
-			{
-				num += backpackWithInventory.contents.GetAmount(itemid, onlyUsableAmounts: true, redirectAllowed);
-			}
+			num += itemContainer.GetAmount(itemid, onlyUsableAmounts: true, redirectAllowed);
 		}
 		return num;
 	}
 
-	public int GetOkConditionAmount(int itemid, bool redirectAllowed = false)
+	public int GetOkConditionAmount(int itemid, bool includeBackpack = true, bool redirectAllowed = false)
 	{
 		if (itemid == 0)
 		{
@@ -2119,6 +2185,11 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		if (containerWear != null)
 		{
 			num += containerWear.GetOkConditionAmount(itemid, onlyUsableAmounts: true, redirectAllowed);
+		}
+		ItemContainer itemContainer = (includeBackpack ? GetContainer(Type.BackpackContents) : null);
+		if (itemContainer != null)
+		{
+			num += itemContainer.GetOkConditionAmount(itemid, onlyUsableAmounts: true, redirectAllowed);
 		}
 		return num;
 	}
@@ -2138,7 +2209,7 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 	}
 
 	[PoolAnalyzerNonCaching]
-	public int GetAllItems(List<Item> items)
+	public int GetAllItems(List<Item> items, bool includeBackpack = true)
 	{
 		items.Clear();
 		if (containerMain != null)
@@ -2152,6 +2223,11 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		if (containerWear != null)
 		{
 			items.AddRange(containerWear.itemList);
+		}
+		ItemContainer itemContainer = (includeBackpack ? GetContainer(Type.BackpackContents) : null);
+		if (itemContainer != null)
+		{
+			items.AddRange(itemContainer.itemList);
 		}
 		return items.Count;
 	}
@@ -2235,5 +2311,9 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0014: Expected Obj, but got Unknown
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Expected Obj, but got Unknown
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Expected Obj, but got Unknown
 	}
 }

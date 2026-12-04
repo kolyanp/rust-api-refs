@@ -146,29 +146,29 @@ public class BuildingProximity : PrefabAttribute
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
 		ProximityInfo result = new ProximityInfo
 		{
 			hit = false,
@@ -185,11 +185,14 @@ public class BuildingProximity : PrefabAttribute
 			}
 			for (int j = 0; j < construction2.allSockets.Length; j++)
 			{
-				Socket_Base socket = construction2.allSockets[j];
-				if (constructionSocket.CanConnect(position1, rotation1, socket, position2, rotation2))
+				Socket_Base socket_Base = construction2.allSockets[j];
+				if (constructionSocket.CanConnect(position1, rotation1, socket_Base, position2, rotation2))
 				{
 					result.connection = true;
-					return result;
+					if (DoConnectedSocketsSkipProximityCheck(constructionSocket, socket_Base))
+					{
+						return result;
+					}
 				}
 			}
 		}
@@ -197,23 +200,26 @@ public class BuildingProximity : PrefabAttribute
 		{
 			for (int k = 0; k < construction1.allSockets.Length; k++)
 			{
-				Socket_Base socket_Base = construction1.allSockets[k];
-				if (!(socket_Base is NeighbourSocket) && !(socket_Base is StabilitySocket))
+				Socket_Base socket_Base2 = construction1.allSockets[k];
+				if (!(socket_Base2 is NeighbourSocket) && !(socket_Base2 is StabilitySocket))
 				{
 					continue;
 				}
 				for (int l = 0; l < construction2.allSockets.Length; l++)
 				{
-					Socket_Base socket2 = construction2.allSockets[l];
-					if (socket_Base.CanConnect(position1, rotation1, socket2, position2, rotation2))
+					Socket_Base socket_Base3 = construction2.allSockets[l];
+					if (socket_Base2.CanConnect(position1, rotation1, socket_Base3, position2, rotation2))
 					{
 						result.connection = true;
-						return result;
+						if (DoConnectedSocketsSkipProximityCheck(socket_Base2, socket_Base3))
+						{
+							return result;
+						}
 					}
 				}
 			}
 		}
-		if (!result.connection && construction1.allProximities.Length != 0)
+		if (construction1.allProximities.Length != 0)
 		{
 			for (int m = 0; m < construction1.allSockets.Length; m++)
 			{
@@ -239,6 +245,15 @@ public class BuildingProximity : PrefabAttribute
 			}
 		}
 		return result;
+	}
+
+	private static bool DoConnectedSocketsSkipProximityCheck(Socket_Base socket1, Socket_Base socket2)
+	{
+		if (!socket1.checkClippingWhenConnected)
+		{
+			return !socket2.checkClippingWhenConnected;
+		}
+		return false;
 	}
 
 	public Vector3 GetSelectPivot(Vector3 position, Quaternion rotation)

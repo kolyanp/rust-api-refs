@@ -42,6 +42,9 @@ public class WeatherPreset : ScriptableObject
 
 	public float Wind;
 
+	[Tooltip("How much foliage flutters and sways around on top of the steady lean from Wind")]
+	public float WindTurbulence = 0.2f;
+
 	public float Rain;
 
 	public float Thunder;
@@ -147,11 +150,12 @@ public class WeatherPreset : ScriptableObject
 
 	public void Reset()
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Expected Obj, but got Unknown
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Expected Obj, but got Unknown
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Expected Obj, but got Unknown
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Expected Obj, but got Unknown
 		Wind = -1f;
+		WindTurbulence = -1f;
 		Rain = -1f;
 		Thunder = -1f;
 		Rainbow = -1f;
@@ -201,6 +205,7 @@ public class WeatherPreset : ScriptableObject
 	public void Set(WeatherPreset other)
 	{
 		Wind = other.Wind;
+		WindTurbulence = other.WindTurbulence;
 		Rain = other.Rain;
 		Thunder = other.Thunder;
 		Rainbow = other.Rainbow;
@@ -271,6 +276,7 @@ public class WeatherPreset : ScriptableObject
 	{
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.AppendLine($"Wind {Wind}");
+		stringBuilder.AppendLine($"WindTurbulence {WindTurbulence}");
 		stringBuilder.AppendLine($"Rain {Rain}");
 		stringBuilder.AppendLine($"Thunder {Thunder}");
 		stringBuilder.AppendLine($"Rainbow {Rainbow}");
@@ -309,6 +315,7 @@ public class WeatherPreset : ScriptableObject
 	public void Fade(WeatherPreset a, WeatherPreset b, float t)
 	{
 		Fade(ref Wind, a.Wind, b.Wind, t);
+		Fade(ref WindTurbulence, a.WindTurbulence, b.WindTurbulence, t);
 		Fade(ref Rain, a.Rain, b.Rain, t);
 		Fade(ref Thunder, a.Thunder, b.Thunder, t);
 		Fade(ref Rainbow, a.Rainbow, b.Rainbow, t);
@@ -355,6 +362,7 @@ public class WeatherPreset : ScriptableObject
 	public void Override(WeatherPreset other)
 	{
 		Override(ref Wind, other.Wind);
+		Override(ref WindTurbulence, other.WindTurbulence);
 		Override(ref Rain, other.Rain);
 		Override(ref Thunder, other.Thunder);
 		Override(ref Rainbow, other.Rainbow);
@@ -402,6 +410,7 @@ public class WeatherPreset : ScriptableObject
 	public void Max(WeatherPreset other)
 	{
 		Max(ref Wind, other.Wind);
+		Max(ref WindTurbulence, other.WindTurbulence);
 		Max(ref Rain, other.Rain);
 		Max(ref Thunder, other.Thunder);
 		Max(ref Rainbow, other.Rainbow);
@@ -448,6 +457,7 @@ public class WeatherPreset : ScriptableObject
 	public void Min(WeatherPreset other)
 	{
 		Min(ref Wind, other.Wind);
+		Min(ref WindTurbulence, other.WindTurbulence);
 		Min(ref Rain, other.Rain);
 		Min(ref Thunder, other.Thunder);
 		Min(ref Rainbow, other.Rainbow);

@@ -61,7 +61,7 @@ public abstract class Extensible : IExtensible
 
 	public static bool TryGetValue<TValue>(IExtensible instance, int tag, DataFormat format, bool allowDefinedTag, out TValue value)
 	{
-		value = default(TValue);
+		value = default;
 		bool result = false;
 		foreach (TValue extendedValue in ExtensibleUtil.GetExtendedValues<TValue>(instance, tag, format, singleton: true, allowDefinedTag))
 		{

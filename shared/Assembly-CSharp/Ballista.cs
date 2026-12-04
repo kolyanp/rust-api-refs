@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Ballista : BaseSiegeWeapon
@@ -5,6 +6,7 @@ public class Ballista : BaseSiegeWeapon
 	[Header("Ballista")]
 	public GameObjectRef ballistaGunPrefab;
 
+	[NonSerialized]
 	public EntityRef<BallistaGun> ballistaGunRef;
 
 	public Transform dismountPositionsParent;

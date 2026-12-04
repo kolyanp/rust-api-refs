@@ -6,7 +6,7 @@ internal class XmlDocumentTypeWrapper : XmlNodeWrapper, IXmlDocumentType, IXmlNo
 {
 	private readonly XmlDocumentType _documentType;
 
-	public string Name => ((XmlNode)_documentType).Name;
+	public string Name => _documentType.Name;
 
 	public string System => _documentType.SystemId;
 
@@ -17,7 +17,7 @@ internal class XmlDocumentTypeWrapper : XmlNodeWrapper, IXmlDocumentType, IXmlNo
 	public override string LocalName => "DOCTYPE";
 
 	public XmlDocumentTypeWrapper(XmlDocumentType documentType)
-		: base((XmlNode)(object)documentType)
+		: base(documentType)
 	{
 		_documentType = documentType;
 	}

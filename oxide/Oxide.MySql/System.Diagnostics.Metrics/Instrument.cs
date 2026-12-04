@@ -5,14 +5,14 @@ using System.Security;
 
 namespace System.Diagnostics.Metrics;
 
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 [SecuritySafeCritical]
 internal abstract class Instrument
 {
 	internal readonly DiagLinkedList<ListenerSubscription> _subscriptions = new DiagLinkedList<ListenerSubscription>();
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })]
 	internal static KeyValuePair<string, object>[] EmptyTags => Array.Empty<KeyValuePair<string, object>>();
 
 	internal static object SyncObject { get; } = new object();
@@ -21,17 +21,17 @@ internal abstract class Instrument
 
 	public string Name { get; }
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string Description
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get;
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string Unit
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get;
 	}
 
@@ -39,7 +39,7 @@ internal abstract class Instrument
 
 	public virtual bool IsObservable => false;
 
-	protected Instrument(Meter meter, string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string unit, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string description)
+	protected Instrument(Meter meter, string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string unit, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string description)
 	{
 		Meter = meter ?? throw new ArgumentNullException("meter");
 		Name = name ?? throw new ArgumentNullException("name");
@@ -82,7 +82,7 @@ internal abstract class Instrument
 		Type typeFromHandle = typeof(T);
 		if (typeFromHandle != typeof(byte) && typeFromHandle != typeof(short) && typeFromHandle != typeof(int) && typeFromHandle != typeof(long) && typeFromHandle != typeof(double) && typeFromHandle != typeof(float) && typeFromHandle != typeof(decimal))
 		{
-			throw new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.Format(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.UnsupportedType, typeFromHandle));
+			throw new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.Format(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.UnsupportedType, typeFromHandle));
 		}
 	}
 
@@ -129,8 +129,8 @@ internal abstract class Instrument<T> : Instrument where T : struct
 
 	private const int MaxTagsCount = 8;
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	protected Instrument(Meter meter, string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string unit, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string description)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	protected Instrument(Meter meter, string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string unit, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string description)
 		: base(meter, name, unit, description)
 	{
 		Instrument.ValidateTypeParameter<T>();
@@ -141,7 +141,7 @@ internal abstract class Instrument<T> : Instrument where T : struct
 		RecordMeasurement(measurement, MemoryExtensions.AsSpan(Instrument.EmptyTags));
 	}
 
-	protected void RecordMeasurement(T measurement, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 0, 1, 2 })] ReadOnlySpan<KeyValuePair<string, object>> tags)
+	protected void RecordMeasurement(T measurement, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 0, 1, 2 })] ReadOnlySpan<KeyValuePair<string, object>> tags)
 	{
 		for (DiagNode<ListenerSubscription> diagNode = _subscriptions.First; diagNode != null; diagNode = diagNode.Next)
 		{
@@ -149,7 +149,7 @@ internal abstract class Instrument<T> : Instrument where T : struct
 		}
 	}
 
-	protected void RecordMeasurement(T measurement, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag)
+	protected void RecordMeasurement(T measurement, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag)
 	{
 		KeyValuePair<string, object>[] array = ts_tags ?? new KeyValuePair<string, object>[8];
 		ts_tags = null;
@@ -158,7 +158,7 @@ internal abstract class Instrument<T> : Instrument where T : struct
 		ts_tags = array;
 	}
 
-	protected void RecordMeasurement(T measurement, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag1, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag2)
+	protected void RecordMeasurement(T measurement, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag1, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag2)
 	{
 		KeyValuePair<string, object>[] array = ts_tags ?? new KeyValuePair<string, object>[8];
 		ts_tags = null;
@@ -168,7 +168,7 @@ internal abstract class Instrument<T> : Instrument where T : struct
 		ts_tags = array;
 	}
 
-	protected void RecordMeasurement(T measurement, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag1, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag2, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag3)
+	protected void RecordMeasurement(T measurement, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag1, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag2, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag3)
 	{
 		KeyValuePair<string, object>[] array = ts_tags ?? new KeyValuePair<string, object>[8];
 		ts_tags = null;
@@ -179,7 +179,7 @@ internal abstract class Instrument<T> : Instrument where T : struct
 		ts_tags = array;
 	}
 
-	protected void RecordMeasurement(T measurement, [In][_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly] ref TagList tagList)
+	protected void RecordMeasurement(T measurement, [In][_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly] ref TagList tagList)
 	{
 		KeyValuePair<string, object>[] tags = tagList.Tags;
 		if (tags != null)

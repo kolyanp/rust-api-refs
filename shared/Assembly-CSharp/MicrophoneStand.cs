@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Audio;
 
-public class MicrophoneStand : BaseMountable
+public class MicrophoneStand : BaseMountable, IChildIOEntityProvider
 {
 	public enum SpeechMode
 	{
@@ -58,7 +58,12 @@ public class MicrophoneStand : BaseMountable
 
 	public bool IsStatic;
 
+	[NonSerialized]
 	public EntityRef<IOEntity> ioEntity;
+
+	GameObjectRef IChildIOEntityProvider.ChildIOEntityPrefab => IOSubEntity;
+
+	Transform IChildIOEntityProvider.ChildIOEntityAnchor => IOSubEntitySpawnPos;
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{

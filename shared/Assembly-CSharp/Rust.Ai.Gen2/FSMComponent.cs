@@ -22,24 +22,31 @@ public class FSMComponent : EntityComponent<BaseEntity>
 	{
 		protected override void RunJob(FSMComponent component)
 		{
-			if (((PersistentObjectWorkQueue<FSMComponent>)this).ShouldAdd(component) && component.isRunning)
+			if (((PersistentObjectWorkQueue<FSMComponent>)this).ShouldAdd(component))
 			{
-				component.Senses.Tick();
-				NPCEncounterTimer nPCEncounterTimer = default;
-				if (((Component)component).TryGetComponent<NPCEncounterTimer>(ref nPCEncounterTimer))
+				TakeTurn(component);
+			}
+		}
+
+		internal static void TakeTurn(FSMComponent component)
+		{
+			if (component.isRunning)
+			{
+				if (!component.turnComponentsFound)
 				{
-					nPCEncounterTimer.Tick();
+					component.turnComponentsFound = true;
+					((Component)component).TryGetComponent<NPCEncounterTimer>(ref component.turnEncounterTimer);
+					((Component)component).TryGetComponent<NPCNetworking>(ref component.turnNetworking);
+				}
+				component.Senses.Tick();
+				if (component.turnEncounterTimer != null)
+				{
+					component.turnEncounterTimer.Tick();
 				}
 				component.Tick();
-				NpcBarkComponent npcBarkComponent = default;
-				if (((Component)component).TryGetComponent<NpcBarkComponent>(ref npcBarkComponent))
+				if (component.turnNetworking != null)
 				{
-					npcBarkComponent.Tick();
-				}
-				NPCNetworking nPCNetworking = default;
-				if (((Component)component).TryGetComponent<NPCNetworking>(ref nPCNetworking))
-				{
-					nPCNetworking.Tick();
+					component.turnNetworking.Tick();
 				}
 			}
 		}
@@ -89,6 +96,12 @@ public class FSMComponent : EntityComponent<BaseEntity>
 
 	private SenseComponent _senses;
 
+	private NPCEncounterTimer turnEncounterTimer;
+
+	private NPCNetworking turnNetworking;
+
+	private bool turnComponentsFound;
+
 	public const float minRefreshIntervalSeconds = 0f;
 
 	public const float maxRefreshIntervalSeconds = 0.5f;
@@ -121,6 +134,10 @@ public class FSMComponent : EntityComponent<BaseEntity>
 	{
 		Name = "FSM.Livestock"
 	};
+
+	private static readonly ListHashSet<FSMComponent> promisedTurns = new ListHashSet<FSMComponent>();
+
+	private float mostSecondsBetweenTurns;
 
 	[NonSerialized]
 	private State_DebugMoveToPosition debugMoveTo;
@@ -364,6 +381,7 @@ public class FSMComponent : EntityComponent<BaseEntity>
 			else
 			{
 				((PersistentObjectWorkQueue<FSMComponent>)workQueue).Remove(this);
+				TakeATurnAtLeastEvery(0f);
 			}
 		}
 	}
@@ -440,25 +458,19 @@ public class FSMComponent : EntityComponent<BaseEntity>
 				FSMPayload payload = default;
 				using (TimeWarning.New("NormalTransitions"))
 				{
-					PooledList<FSMStateBase> val = Pool.Get<PooledList<FSMStateBase>>();
-					try
+					FSMStateBase[] ancestry = CurrentState.Ancestry;
+					foreach (FSMStateBase fSMStateBase in ancestry)
 					{
-						CurrentState.FindAncestry((List<FSMStateBase>)(object)val);
-						foreach (FSMStateBase item in (List<FSMStateBase>)(object)val)
+						(FSMTransitionBase, FSMStateBase)[] tickTransitions = fSMStateBase.TickTransitions;
+						for (int j = 0; j < tickTransitions.Length; j++)
 						{
-							foreach (var (fSMTransitionBase, dstState) in item.transitions)
+							var (fSMTransitionBase, dstState) = tickTransitions[j];
+							if (fSMTransitionBase.Evaluate(ref payload) && !IsInheritedSelfTransition(fSMStateBase, dstState))
 							{
-								if (fSMTransitionBase.Evaluate(ref payload) && !IsInheritedSelfTransition(item, dstState))
-								{
-									TakeTransition(fSMTransitionBase, dstState, payload);
-									return;
-								}
+								TakeTransition(fSMTransitionBase, dstState, payload);
+								return;
 							}
 						}
-					}
-					finally
-					{
-						((IDisposable)val)?.Dispose();
 					}
 				}
 				EFSMStateStatus currentStateStatus = EFSMStateStatus.None;
@@ -483,34 +495,28 @@ public class FSMComponent : EntityComponent<BaseEntity>
 				return;
 			}
 			FSMPayload payload = default;
-			PooledList<FSMStateBase> val = Pool.Get<PooledList<FSMStateBase>>();
-			try
+			FSMStateBase[] ancestry = CurrentState.Ancestry;
+			foreach (FSMStateBase fSMStateBase in ancestry)
 			{
-				CurrentState.FindAncestry((List<FSMStateBase>)(object)val);
-				foreach (FSMStateBase item in (List<FSMStateBase>)(object)val)
+				(FSMTransitionBase, FSMStateBase, EFSMStateStatus)[] endTransitions = fSMStateBase.EndTransitions;
+				for (int j = 0; j < endTransitions.Length; j++)
 				{
-					foreach (var (fSMTransitionBase, dstState, eFSMStateStatus) in item.endTransitions)
+					var (fSMTransitionBase, dstState, eFSMStateStatus) = endTransitions[j];
+					if (eFSMStateStatus == (EFSMStateStatus.Success | EFSMStateStatus.Failure) || eFSMStateStatus == currentStateStatus)
 					{
-						if (eFSMStateStatus == (EFSMStateStatus.Success | EFSMStateStatus.Failure) || eFSMStateStatus == currentStateStatus)
+						bool flag = true;
+						if (fSMTransitionBase != null)
 						{
-							bool flag = true;
-							if (fSMTransitionBase != null)
-							{
-								flag = fSMTransitionBase.Evaluate(ref payload);
-							}
-							if (flag && !IsInheritedSelfTransition(item, dstState))
-							{
-								TakeTransition(fSMTransitionBase, dstState, payload);
-								ForceTickOnTheNextUpdate();
-								return;
-							}
+							flag = fSMTransitionBase.Evaluate(ref payload);
+						}
+						if (flag && !IsInheritedSelfTransition(fSMStateBase, dstState))
+						{
+							TakeTransition(fSMTransitionBase, dstState, payload);
+							ForceTickOnTheNextUpdate();
+							return;
 						}
 					}
 				}
-			}
-			finally
-			{
-				((IDisposable)val)?.Dispose();
 			}
 		}
 	}
@@ -606,25 +612,17 @@ public class FSMComponent : EntityComponent<BaseEntity>
 			{
 				using (TimeWarning.New("Transitions OnStateExit"))
 				{
-					PooledList<FSMStateBase> val = Pool.Get<PooledList<FSMStateBase>>();
-					try
+					FSMStateBase[] ancestry = CurrentState.Ancestry;
+					foreach (FSMStateBase fSMStateBase in ancestry)
 					{
-						CurrentState.FindAncestry((List<FSMStateBase>)(object)val);
-						foreach (FSMStateBase item2 in (List<FSMStateBase>)(object)val)
+						for (int j = 0; j < fSMStateBase.EndTransitions.Length; j++)
 						{
-							foreach (var endTransition in item2.endTransitions)
-							{
-								endTransition.transition?.OnStateExit();
-							}
-							foreach (var transition in item2.transitions)
-							{
-								transition.transition.OnStateExit();
-							}
+							fSMStateBase.EndTransitions[j].transition?.OnStateExit();
 						}
-					}
-					finally
-					{
-						((IDisposable)val)?.Dispose();
+						for (int k = 0; k < fSMStateBase.TickTransitions.Length; k++)
+						{
+							fSMStateBase.TickTransitions[k].transition.OnStateExit();
+						}
 					}
 				}
 				using (TimeWarning.New("OnStateExit"))
@@ -638,25 +636,17 @@ public class FSMComponent : EntityComponent<BaseEntity>
 			CurrentState = newState;
 			using (TimeWarning.New("Transitions OnStateEnter"))
 			{
-				PooledList<FSMStateBase> val2 = Pool.Get<PooledList<FSMStateBase>>();
-				try
+				FSMStateBase[] ancestry2 = CurrentState.Ancestry;
+				foreach (FSMStateBase fSMStateBase2 in ancestry2)
 				{
-					CurrentState.FindAncestry((List<FSMStateBase>)(object)val2);
-					foreach (FSMStateBase item3 in (List<FSMStateBase>)(object)val2)
+					for (int m = 0; m < fSMStateBase2.EndTransitions.Length; m++)
 					{
-						foreach (var endTransition2 in item3.endTransitions)
-						{
-							endTransition2.transition?.OnStateEnter();
-						}
-						foreach (var transition2 in item3.transitions)
-						{
-							transition2.transition.OnStateEnter();
-						}
+						fSMStateBase2.EndTransitions[m].transition?.OnStateEnter();
 					}
-				}
-				finally
-				{
-					((IDisposable)val2)?.Dispose();
+					for (int n = 0; n < fSMStateBase2.TickTransitions.Length; n++)
+					{
+						fSMStateBase2.TickTransitions[n].transition.OnStateEnter();
+					}
 				}
 			}
 			using (TimeWarning.New("OnStateEnter"))
@@ -680,6 +670,76 @@ public class FSMComponent : EntityComponent<BaseEntity>
 		double num = RunReturningUnusedMs(scientistWorkQueue, scientistBudgetMs);
 		num = RunReturningUnusedMs(animalWorkQueue, (double)animalBudgetMs + num);
 		RunReturningUnusedMs(livestockWorkQueue, (double)livestockBudgetMs + num);
+		TakeOverdueTurns();
+	}
+
+	public void TakeATurnAtLeastEvery(float seconds)
+	{
+		mostSecondsBetweenTurns = seconds;
+		if (seconds <= 0f)
+		{
+			promisedTurns.Remove(this);
+		}
+		else if (!promisedTurns.Contains(this))
+		{
+			promisedTurns.Add(this);
+		}
+	}
+
+	private static void TakeOverdueTurns()
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		if (promisedTurns.Count == 0)
+		{
+			return;
+		}
+		PooledList<FSMComponent> val = Pool.Get<PooledList<FSMComponent>>();
+		try
+		{
+			PooledList<FSMComponent> val2 = Pool.Get<PooledList<FSMComponent>>();
+			try
+			{
+				double timeAsDouble = Time.timeAsDouble;
+				Enumerator<FSMComponent> enumerator = promisedTurns.GetEnumerator();
+				try
+				{
+					while (enumerator.MoveNext())
+					{
+						FSMComponent current = enumerator.Current;
+						if ((Object)(object)current == (Object)null || !current.isRunning || !current.baseEntity.IsValid())
+						{
+							((List<FSMComponent>)(object)val2).Add(current);
+						}
+						else if (timeAsDouble - current.LastTickTime >= (double)current.mostSecondsBetweenTurns)
+						{
+							((List<FSMComponent>)(object)val).Add(current);
+						}
+					}
+				}
+				finally
+				{
+					((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+				}
+				for (int i = 0; i < ((List<FSMComponent>)(object)val2).Count; i++)
+				{
+					promisedTurns.Remove(((List<FSMComponent>)(object)val2)[i]);
+				}
+				for (int j = 0; j < ((List<FSMComponent>)(object)val).Count; j++)
+				{
+					((List<FSMComponent>)(object)val)[j].nextRefreshTime = 0.0;
+					TickFSMWorkQueue.TakeTurn(((List<FSMComponent>)(object)val)[j]);
+				}
+			}
+			finally
+			{
+				((IDisposable)val2)?.Dispose();
+			}
+		}
+		finally
+		{
+			((IDisposable)val)?.Dispose();
+		}
 	}
 
 	private static double RunReturningUnusedMs(TickFSMWorkQueue queue, double budgetMs)

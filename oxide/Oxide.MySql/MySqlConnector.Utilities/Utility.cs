@@ -14,8 +14,8 @@ namespace MySqlConnector.Utilities;
 
 internal static class Utility
 {
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	public static void Dispose<T>([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ref T disposable) where T : class, IDisposable
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	public static void Dispose<T>([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ref T disposable) where T : class, IDisposable
 	{
 		if (disposable != null)
 		{
@@ -24,8 +24,8 @@ internal static class Utility
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	public unsafe static string GetString(this Encoding encoding, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)] ReadOnlySpan<byte> span)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	public unsafe static string GetString(this Encoding encoding, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)] ReadOnlySpan<byte> span)
 	{
 		if (span.Length == 0)
 		{
@@ -37,7 +37,7 @@ internal static class Utility
 		}
 	}
 
-	public unsafe static int GetByteCount([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] this Encoding encoding, ReadOnlySpan<char> chars)
+	public unsafe static int GetByteCount([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] this Encoding encoding, ReadOnlySpan<char> chars)
 	{
 		if (chars.Length == 0)
 		{
@@ -49,7 +49,7 @@ internal static class Utility
 		}
 	}
 
-	public unsafe static int GetBytes([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] this Encoding encoding, ReadOnlySpan<char> chars, Span<byte> bytes)
+	public unsafe static int GetBytes([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] this Encoding encoding, ReadOnlySpan<char> chars, Span<byte> bytes)
 	{
 		fixed (char* reference = &MemoryMarshal.GetReference(chars))
 		{
@@ -60,7 +60,7 @@ internal static class Utility
 		}
 	}
 
-	public unsafe static void Convert([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] this Encoder encoder, ReadOnlySpan<char> chars, Span<byte> bytes, bool flush, out int charsUsed, out int bytesUsed, out bool completed)
+	public unsafe static void Convert([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] this Encoder encoder, ReadOnlySpan<char> chars, Span<byte> bytes, bool flush, out int charsUsed, out int bytesUsed, out bool completed)
 	{
 		fixed (char* reference = &MemoryMarshal.GetReference(chars))
 		{
@@ -71,7 +71,7 @@ internal static class Utility
 		}
 	}
 
-	public unsafe static int GetByteCount([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] this Encoder encoder, ReadOnlySpan<char> chars, bool flush)
+	public unsafe static int GetByteCount([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] this Encoder encoder, ReadOnlySpan<char> chars, bool flush)
 	{
 		fixed (char* reference = &MemoryMarshal.GetReference(chars))
 		{
@@ -79,7 +79,7 @@ internal static class Utility
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public static RSAParameters GetRsaParameters(string key)
 	{
 		string text;
@@ -265,21 +265,21 @@ internal static class Utility
 		};
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
-	public static ArraySegment<T> Slice<T>([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })] this ArraySegment<T> arraySegment, int index)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
+	public static ArraySegment<T> Slice<T>([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })] this ArraySegment<T> arraySegment, int index)
 	{
 		return new ArraySegment<T>(arraySegment.Array, arraySegment.Offset + index, arraySegment.Count - index);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
-	public static ArraySegment<T> Slice<T>([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })] this ArraySegment<T> arraySegment, int index, int length)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
+	public static ArraySegment<T> Slice<T>([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })] this ArraySegment<T> arraySegment, int index, int length)
 	{
 		return new ArraySegment<T>(arraySegment.Array, arraySegment.Offset + index, length);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public static byte[] ArraySlice(byte[] input, int offset, int length)
 	{
 		if (offset == 0 && length == input.Length)
@@ -301,8 +301,8 @@ internal static class Utility
 		return -1;
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	public static void Resize<T>([_003C0fcba684_002Db16b_002D492b_002Db6ee_002D61db96fb7cb1_003ENotNull][_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })] ref ResizableArray<T> resizableArray, int newLength)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	public static void Resize<T>([_003C036e3e98_002Da9d5_002D44b5_002D9e79_002Dd1c21d919ae1_003ENotNull][_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })] ref ResizableArray<T> resizableArray, int newLength)
 	{
 		if (resizableArray == null)
 		{
@@ -311,7 +311,7 @@ internal static class Utility
 		resizableArray.DoResize(newLength);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public static bool TryParseRedirectionHeader(string header, out string host, out int port, out string user)
 	{
 		host = "";
@@ -371,7 +371,15 @@ internal static class Utility
 		num7 += (flag ? 7 : 6);
 		int num8 = header.IndexOf('&', num7);
 		int num9 = header.IndexOf('\n', num7);
-		int num10 = ((num8 != -1) ? ((num9 == -1) ? num8 : Math.Min(num8, num9)) : ((num9 == -1) ? header.Length : num9));
+		int num10;
+		if (num8 != -1)
+		{
+			num10 = ((num9 == -1) ? num8 : Math.Min(num8, num9));
+		}
+		else
+		{
+			num10 = ((num9 == -1) ? header.Length : num9);
+		}
 		num3 = num7;
 		user = header.Substring(num3, num10 - num3);
 		return user.Length != 0;
@@ -434,7 +442,7 @@ internal static class Utility
 		return new TimeSpan(0, value2, value3, value4, value5 / 1000) + TimeSpan.FromTicks(value5 % 1000 * 10);
 	}
 
-	public static bool TryComputeHash([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] this HashAlgorithm hashAlgorithm, ReadOnlySpan<byte> source, Span<byte> destination, out int bytesWritten)
+	public static bool TryComputeHash([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] this HashAlgorithm hashAlgorithm, ReadOnlySpan<byte> source, Span<byte> destination, out int bytesWritten)
 	{
 		byte[] array = hashAlgorithm.ComputeHash(source.ToArray());
 		MemoryExtensions.AsSpan(array).CopyTo(destination);
@@ -442,7 +450,7 @@ internal static class Utility
 		return true;
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public static byte[] TrimZeroByte(byte[] value)
 	{
 		if (value != null)
@@ -466,33 +474,33 @@ internal static class Utility
 		return value.Slice(0, value.Length - 1);
 	}
 
-	public static int Read([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] this Stream stream, Memory<byte> buffer)
+	public static int Read([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] this Stream stream, Memory<byte> buffer)
 	{
 		MemoryMarshal.TryGetArray((ReadOnlyMemory<byte>)buffer, out ArraySegment<byte> segment);
 		return stream.Read(segment.Array, segment.Offset, segment.Count);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	public static Task<int> ReadAsync(this Stream stream, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)] Memory<byte> buffer)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	public static Task<int> ReadAsync(this Stream stream, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)] Memory<byte> buffer)
 	{
 		MemoryMarshal.TryGetArray((ReadOnlyMemory<byte>)buffer, out ArraySegment<byte> segment);
 		return stream.ReadAsync(segment.Array, segment.Offset, segment.Count);
 	}
 
-	public static void Write([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] this Stream stream, ReadOnlyMemory<byte> data)
+	public static void Write([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] this Stream stream, ReadOnlyMemory<byte> data)
 	{
 		MemoryMarshal.TryGetArray(data, out var segment);
 		stream.Write(segment.Array, segment.Offset, segment.Count);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	public static Task WriteAsync(this Stream stream, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)] ReadOnlyMemory<byte> data)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	public static Task WriteAsync(this Stream stream, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)] ReadOnlyMemory<byte> data)
 	{
 		MemoryMarshal.TryGetArray(data, out var segment);
 		return stream.WriteAsync(segment.Array, segment.Offset, segment.Count);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public static bool StartsWith(this string str, char value)
 	{
 		if (!string.IsNullOrEmpty(str))
@@ -525,10 +533,24 @@ internal static class Utility
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	public static void GetOSDetails([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] out string os, out string osDescription, out string architecture)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	public static void GetOSDetails([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] out string os, out string osDescription, out string architecture)
 	{
-		os = (RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "Windows" : (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? "Linux" : (RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? "macOS" : null)));
+		ref string reference = ref os;
+		object obj;
+		if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+		{
+			obj = "Windows";
+		}
+		else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+		{
+			obj = "Linux";
+		}
+		else
+		{
+			obj = (RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? "macOS" : null);
+		}
+		reference = (string)obj;
 		osDescription = RuntimeInformation.OSDescription;
 		architecture = RuntimeInformation.ProcessArchitecture.ToString();
 	}
@@ -578,7 +600,7 @@ internal static class Utility
 	{
 		if (data.Length < 1 || data[0] != 2)
 		{
-			number = default(ReadOnlySpan<byte>);
+			number = default;
 			bytesConsumed = 0;
 			return false;
 		}
@@ -586,7 +608,7 @@ internal static class Utility
 		data = reference.Slice(1, reference.Length - 1);
 		if (!TryReadAsnLength(data, out var length, out var bytesConsumed2))
 		{
-			number = default(ReadOnlySpan<byte>);
+			number = default;
 			bytesConsumed = 0;
 			return false;
 		}

@@ -17,8 +17,10 @@ public struct NotificationData
 
 	public Phrase Phrase;
 
+	[NonSerialized]
 	public int? Id;
 
+	[NonSerialized]
 	public object[] PhraseArguments;
 
 	public string SeenKey;

@@ -12,6 +12,8 @@ public class TokenisedPhrase : Phrase
 
 	public static readonly Phrase MiddleMouse = new Phrase("button.mouse.middle", "Middle Mouse");
 
+	public const string UnsetBindButton = "UNSET";
+
 	public override string translated => ReplaceTokens(((Phrase)this).translated);
 
 	public static string ReplaceTokens(string str)

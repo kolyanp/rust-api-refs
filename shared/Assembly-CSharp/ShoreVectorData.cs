@@ -12,8 +12,8 @@ public class ShoreVectorData : BaseScriptableObject
 	[ReadOnly]
 	public Vector4[] Vectors;
 
-	[ReadOnly]
 	[Header("Slope Data")]
+	[ReadOnly]
 	public Vector2[] SlopeData;
 
 	[Header("WaterHeight")]

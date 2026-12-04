@@ -22,8 +22,6 @@ public class EventRecord : IPooled
 
 	public int TimesSubmitted;
 
-	public static readonly Guid SessionId = Guid.NewGuid();
-
 	public string EventType { get; private set; }
 
 	public EventRecord AddField(byte value)

@@ -16,6 +16,9 @@ public class UI_StoreItemTile : BaseMonoBehaviour
 	[SerializeField]
 	private RustText itemTypeText;
 
+	[SerializeField]
+	private bool removeTypeFromName;
+
 	[Space]
 	[SerializeField]
 	private CanvasGroup imageGroup;
@@ -43,8 +46,8 @@ public class UI_StoreItemTile : BaseMonoBehaviour
 	[SerializeField]
 	private UI_StoreAddCartButton cartButton;
 
-	[SerializeField]
 	[Space]
+	[SerializeField]
 	private GameObject ownedOverlay;
 
 	[SerializeField]

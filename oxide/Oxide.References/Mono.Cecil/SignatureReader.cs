@@ -169,11 +169,11 @@ internal sealed class SignatureReader : ByteBuffer
 			return GetGenericParameter(GenericParameterType.Method, ReadCompressedUInt32());
 		case ElementType.GenericInst:
 		{
-			bool num = ReadByte() == 17;
+			bool flag = ReadByte() == 17;
 			TypeReference typeDefOrRef = GetTypeDefOrRef(ReadTypeTokenSignature());
 			GenericInstanceType genericInstanceType = new GenericInstanceType(typeDefOrRef);
 			ReadGenericInstanceSignature(typeDefOrRef, genericInstanceType);
-			if (num)
+			if (flag)
 			{
 				genericInstanceType.IsValueType = true;
 				typeDefOrRef.GetElementType().IsValueType = true;
@@ -344,7 +344,7 @@ internal sealed class SignatureReader : ByteBuffer
 	{
 		return type switch
 		{
-			ElementType.Boolean => ReadByte() == 1, 
+			ElementType.Boolean => (object)(ReadByte() == 1), 
 			ElementType.I1 => (sbyte)ReadByte(), 
 			ElementType.U1 => ReadByte(), 
 			ElementType.Char => (char)ReadUInt16(), 

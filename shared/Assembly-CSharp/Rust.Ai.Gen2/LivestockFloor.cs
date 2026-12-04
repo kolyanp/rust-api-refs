@@ -399,14 +399,18 @@ public class LivestockFloor : IPooled
 		{
 			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 			int num = 0;
 			RaycastHit val;
 			for (int i = 0; i < Probes; i++)
 			{
 				val = Hits[i];
-				if (val.colliderInstanceID == 0)
+				if (val.colliderEntityId == EntityId.None)
 				{
 					num++;
 				}
@@ -423,7 +427,7 @@ public class LivestockFloor : IPooled
 						break;
 					}
 					val = Hits[num2 + k];
-					flag = val.colliderInstanceID == 0;
+					flag = val.colliderEntityId == EntityId.None;
 				}
 				SunLit[j] = flag;
 			}

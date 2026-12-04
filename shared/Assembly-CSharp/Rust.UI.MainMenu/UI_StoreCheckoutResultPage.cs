@@ -1,3 +1,4 @@
+using Coffee.UIEffects;
 using Facepunch.Flexbox;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +23,9 @@ public class UI_StoreCheckoutResultPage : UI_Window
 	[SerializeField]
 	private RustText itemSubtitleText;
 
+	[SerializeField]
+	private GameObject itemSubtitleBox;
+
 	[Space]
 	[SerializeField]
 	private UI_StoreCheckoutResultButton carrouselButtonPrefab;
@@ -29,8 +33,8 @@ public class UI_StoreCheckoutResultPage : UI_Window
 	[SerializeField]
 	private RectTransform buttonsParent;
 
-	[SerializeField]
 	[Space]
+	[SerializeField]
 	private GraphicRaycaster footerGraphicRaycaster;
 
 	[SerializeField]
@@ -57,9 +61,9 @@ public class UI_StoreCheckoutResultPage : UI_Window
 	[SerializeField]
 	private UI_StoreTakeover localTakeovers;
 
+	[Space]
 	[Header("Skin Viewer")]
 	[SerializeField]
-	[Space]
 	private CoverImage skinViewerImage;
 
 	[SerializeField]
@@ -73,6 +77,13 @@ public class UI_StoreCheckoutResultPage : UI_Window
 
 	[SerializeField]
 	protected HttpImage iconImage;
+
+	[Header("Premium")]
+	[SerializeField]
+	private UI_PremiumGodRays godRays;
+
+	[SerializeField]
+	private UIGradient backgroundAccent;
 
 	[Header("Intro Sequence")]
 	[SerializeField]

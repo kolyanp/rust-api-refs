@@ -21,9 +21,9 @@ public class UI_ApartmentTerminal : UI_Window
 	[SerializeField]
 	private RustText occupiedText;
 
-	[SerializeField]
-	[Header("Opening")]
 	[Space]
+	[Header("Opening")]
+	[SerializeField]
 	private RectTransform crtScreen;
 
 	[SerializeField]
@@ -38,9 +38,9 @@ public class UI_ApartmentTerminal : UI_Window
 	[SerializeField]
 	private RustText subtitleText;
 
-	[SerializeField]
-	[Header("CCTV")]
 	[Space]
+	[Header("CCTV")]
+	[SerializeField]
 	private RawImage feedImage;
 
 	[SerializeField]
@@ -50,16 +50,16 @@ public class UI_ApartmentTerminal : UI_Window
 	private GameObject feedNoSignal;
 
 	[Space]
-	[SerializeField]
 	[Header("Tabs")]
+	[SerializeField]
 	private GameObject apartmentsPanel;
 
 	[SerializeField]
 	private GameObject shopsPanel;
 
-	[SerializeField]
-	[Header("Shops")]
 	[Space]
+	[Header("Shops")]
+	[SerializeField]
 	private RectTransform shopList;
 
 	[SerializeField]

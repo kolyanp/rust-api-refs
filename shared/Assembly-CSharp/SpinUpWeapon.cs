@@ -219,6 +219,12 @@ public class SpinUpWeapon : BaseProjectile, ITurretNotify
 		flagsUpdateScope.Set(Flags.Reserved12, b: false);
 	}
 
+	internal override void DoServerDestroy()
+	{
+		base.DoServerDestroy();
+		CancelFakeBullets();
+	}
+
 	public override void DidAttackServerside()
 	{
 		base.DidAttackServerside();
@@ -233,9 +239,9 @@ public class SpinUpWeapon : BaseProjectile, ITurretNotify
 		}
 	}
 
-	[RPC_Server.IsActiveItem]
-	[RPC_Server.CallsPerSecond(8uL)]
 	[RPC_Server]
+	[RPC_Server.CallsPerSecond(8uL)]
+	[RPC_Server.IsActiveItem]
 	private void Server_SetSpinButton(RPCMessage msg)
 	{
 		bool flag = msg.read.Bit();

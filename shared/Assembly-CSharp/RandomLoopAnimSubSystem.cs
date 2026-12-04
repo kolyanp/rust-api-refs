@@ -3,7 +3,7 @@ using UnityEngine;
 public class RandomLoopAnimSubSystem : AnimationSubSystem
 {
 	[SerializeField]
-	private AnimationClip[] IdleClips;
+	protected AnimationClip[] IdleClips;
 
 	[SerializeField]
 	private float TransitionTime = 0.25f;

@@ -4,8 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SSAOPreset", menuName = "Rendering/SSAOPreset")]
 public class SSAOPreset : ScriptableObject
 {
-	[Tooltip("How the occlusion result is composited into the frame.")]
 	[Header("Ambient Occlusion")]
+	[Tooltip("How the occlusion result is composited into the frame.")]
 	public ApplicationMethod ApplyMethod;
 
 	[Tooltip("Number of samples per occlusion pass.")]
@@ -25,23 +25,23 @@ public class SSAOPreset : ScriptableObject
 	[Range(0f, 32f)]
 	public float Radius = 2f;
 
-	[Range(0f, 16f)]
 	[Tooltip("Power exponent attenuation of the occlusion.")]
+	[Range(0f, 16f)]
 	public float PowerExponent = 1.8f;
 
-	[Range(0f, 0.99f)]
 	[Tooltip("Initial occlusion contribution offset (reduces self-occlusion / acne).")]
+	[Range(0f, 0.99f)]
 	public float Bias = 0.05f;
 
-	[Range(0f, 1f)]
 	[Tooltip("Controls thickness-based occlusion contribution.")]
+	[Range(0f, 1f)]
 	public float Thickness = 1f;
 
 	[Tooltip("Compute occlusion and blur at half resolution.")]
 	public bool Downsample = true;
 
-	[Tooltip("Fade the effect out at a distance.")]
 	[Header("Distance Fade")]
+	[Tooltip("Fade the effect out at a distance.")]
 	public bool FadeEnabled;
 
 	[Tooltip("Distance (Unity units) where fading begins.")]
@@ -67,8 +67,8 @@ public class SSAOPreset : ScriptableObject
 	[Header("Bilateral Blur")]
 	public bool BlurEnabled = true;
 
-	[Range(1f, 4f)]
 	[Tooltip("Blur kernel radius in screen pixels (1–4).")]
+	[Range(1f, 4f)]
 	public int BlurRadius = 3;
 
 	[Tooltip("Number of blur passes.")]

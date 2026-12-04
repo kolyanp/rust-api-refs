@@ -105,14 +105,14 @@ internal static class JsonTypeReflector
 			{
 				return attribute;
 			}
-			type2 = type2.BaseType();
+			type2 = Newtonsoft.Json.Utilities.TypeExtensions.BaseType(type2);
 		}
 		return null;
 	}
 
 	public static DataMemberAttribute GetDataMemberAttribute(MemberInfo memberInfo)
 	{
-		if (memberInfo.MemberType() == MemberTypes.Field)
+		if (Newtonsoft.Json.Utilities.TypeExtensions.MemberType(memberInfo) == MemberTypes.Field)
 		{
 			return CachedAttributeGetter<DataMemberAttribute>.GetAttribute(memberInfo);
 		}
@@ -128,7 +128,7 @@ internal static class JsonTypeReflector
 				{
 					attribute = CachedAttributeGetter<DataMemberAttribute>.GetAttribute(propertyInfo2);
 				}
-				type = type.BaseType();
+				type = Newtonsoft.Json.Utilities.TypeExtensions.BaseType(type);
 			}
 		}
 		return attribute;
@@ -174,7 +174,7 @@ internal static class JsonTypeReflector
 	private static Func<object[], JsonConverter> GetJsonConverterCreator(Type converterType)
 	{
 		Func<object> defaultConstructor = (ReflectionUtils.HasDefaultConstructor(converterType, nonPublic: false) ? ReflectionDelegateFactory.CreateDefaultConstructor<object>(converterType) : null);
-		return delegate(object[] parameters)
+		return (object[] parameters) =>
 		{
 			try
 			{

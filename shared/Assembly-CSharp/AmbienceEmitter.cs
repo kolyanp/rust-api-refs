@@ -19,10 +19,12 @@ public class AmbienceEmitter : MonoBehaviour, IClientComponent, IComparable<Ambi
 
 	public float cameraDistanceSq = float.PositiveInfinity;
 
+	[NonSerialized]
 	public BoundingSphere boundingSphere;
 
 	public float crossfadeTime = 2f;
 
+	[NonSerialized]
 	public Dictionary<AmbienceDefinition, float> nextStingTime = new Dictionary<AmbienceDefinition, float>();
 
 	public float deactivateTime = float.PositiveInfinity;

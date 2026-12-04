@@ -47,16 +47,16 @@ public class ObjectStreamConnection<TRead, TWrite> where TRead : class where TWr
 
 	private void CloseImpl()
 	{
-		this.Error = null;
+		Error = null;
 		_streamWrapper.Close();
 		_writeSignal.Set();
 	}
 
 	private void OnError(Exception exception)
 	{
-		if (this.Error != null)
+		if (Error != null)
 		{
-			this.Error(this, exception);
+			Error(this, exception);
 		}
 	}
 
@@ -65,7 +65,7 @@ public class ObjectStreamConnection<TRead, TWrite> where TRead : class where TWr
 		while (_streamWrapper.CanRead)
 		{
 			TRead val = _streamWrapper.ReadObject();
-			this.ReceiveMessage?.Invoke(this, val);
+			ReceiveMessage?.Invoke(this, val);
 			if (val == null)
 			{
 				CloseImpl();

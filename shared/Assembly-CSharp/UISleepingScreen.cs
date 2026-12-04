@@ -8,11 +8,25 @@ public class UISleepingScreen : SingletonComponent<UISleepingScreen>, IUIScreen
 
 	private bool visible;
 
+	private void AwakeUGui()
+	{
+		canvasGroup = ((Component)this).GetComponent<CanvasGroup>();
+		canvas = ((Component)this).GetComponent<Canvas>();
+	}
+
+	private void SetVisibleUGui(bool b)
+	{
+		if ((Object)(object)canvas != (Object)null)
+		{
+			((Behaviour)canvas).enabled = b;
+		}
+		canvasGroup.alpha = (visible ? 1f : 0f);
+	}
+
 	protected override void Awake()
 	{
 		base.Awake();
-		canvasGroup = ((Component)this).GetComponent<CanvasGroup>();
-		canvas = ((Component)this).GetComponent<Canvas>();
+		AwakeUGui();
 		visible = true;
 	}
 
@@ -21,11 +35,7 @@ public class UISleepingScreen : SingletonComponent<UISleepingScreen>, IUIScreen
 		if (visible != b)
 		{
 			visible = b;
-			if ((Object)(object)canvas != (Object)null)
-			{
-				((Behaviour)canvas).enabled = b;
-			}
-			canvasGroup.alpha = (visible ? 1f : 0f);
+			SetVisibleUGui(b);
 		}
 	}
 }

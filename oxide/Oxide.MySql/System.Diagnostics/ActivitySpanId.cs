@@ -6,7 +6,7 @@ using System.Security;
 
 namespace System.Diagnostics;
 
-[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 [SecuritySafeCritical]
 internal struct ActivitySpanId : IEquatable<ActivitySpanId>
 {
@@ -19,9 +19,9 @@ internal struct ActivitySpanId : IEquatable<ActivitySpanId>
 
 	public unsafe static ActivitySpanId CreateRandom()
 	{
-		ulong num = default(ulong);
+		ulong num = default;
 		ActivityTraceId.SetToRandomBytes(new Span<byte>(&num, 8));
-		return new ActivitySpanId(System.HexConverter.ToString(new ReadOnlySpan<byte>(&num, 8), System.HexConverter.Casing.Lower));
+		return new ActivitySpanId(HexConverter.ToString(new ReadOnlySpan<byte>(&num, 8), HexConverter.Casing.Lower));
 	}
 
 	public static ActivitySpanId CreateFromBytes(ReadOnlySpan<byte> idData)
@@ -30,7 +30,7 @@ internal struct ActivitySpanId : IEquatable<ActivitySpanId>
 		{
 			throw new ArgumentOutOfRangeException("idData");
 		}
-		return new ActivitySpanId(System.HexConverter.ToString(idData, System.HexConverter.Casing.Lower));
+		return new ActivitySpanId(HexConverter.ToString(idData, HexConverter.Casing.Lower));
 	}
 
 	public static ActivitySpanId CreateFromUtf8String(ReadOnlySpan<byte> idData)
@@ -47,13 +47,13 @@ internal struct ActivitySpanId : IEquatable<ActivitySpanId>
 		return new ActivitySpanId(idData.ToString());
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 	public string ToHexString()
 	{
 		return _hexString ?? "0000000000000000";
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 	public override string ToString()
 	{
 		return ToHexString();
@@ -74,8 +74,8 @@ internal struct ActivitySpanId : IEquatable<ActivitySpanId>
 		return _hexString == spanId._hexString;
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
-	public override bool Equals([_003C8138f099_002Ddb66_002D4e8d_002Da0f5_002D5476a41f5864_003ENotNullWhen(true)] object obj)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
+	public override bool Equals([_003Ccb97a7da_002D6682_002D4442_002D91b9_002Dcbc5e4154fce_003ENotNullWhen(true)] object obj)
 	{
 		if (obj is ActivitySpanId activitySpanId)
 		{
@@ -104,11 +104,11 @@ internal struct ActivitySpanId : IEquatable<ActivitySpanId>
 		{
 			value = BinaryPrimitives.ReverseEndianness(value);
 		}
-		_hexString = System.HexConverter.ToString(new ReadOnlySpan<byte>(&value, 8), System.HexConverter.Casing.Lower);
+		_hexString = HexConverter.ToString(new ReadOnlySpan<byte>(&value, 8), HexConverter.Casing.Lower);
 	}
 
 	public void CopyTo(Span<byte> destination)
 	{
-		ActivityTraceId.SetSpanFromHexChars(MemoryExtensions.AsSpan(ToHexString()), destination);
+		ActivityTraceId.SetSpanFromHexChars(ToHexString(), destination);
 	}
 }

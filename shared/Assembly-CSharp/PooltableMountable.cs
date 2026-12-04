@@ -9,21 +9,21 @@ public class PooltableMountable : BaseMountable
 	[HideInInspector]
 	public float SplineDistance;
 
-	[SerializeField]
 	[Space]
+	[SerializeField]
 	private ViewModel poolCueViewmodel;
 
 	[Header("3p Cue")]
-	[SerializeField]
 	[Tooltip("World-space 3p cue prop, locked to the right-hand prop bone each frame (like darts' held prop).")]
+	[SerializeField]
 	private Transform cueHeldProp;
 
 	[Tooltip("Grip offset in prop bone space. Mostly z: how far up the shaft the hand holds the cue, which is what the stroke rotates around.")]
 	[SerializeField]
 	private Vector3 cueHeldPropPositionOffset;
 
-	[SerializeField]
 	[Tooltip("Cue tilt relative to the prop bone.")]
+	[SerializeField]
 	private Vector3 cueHeldPropEulerOffset;
 
 	[Tooltip("One 3p cue per seat, all parented to cueHeldProp. Only the mounted player's own cue is left active.")]
@@ -210,9 +210,9 @@ public class PooltableMountable : BaseMountable
 		}
 	}
 
-	[RPC_Server.CallsPerSecond(30uL)]
-	[RPC_Server.FromMounted]
 	[RPC_Server]
+	[RPC_Server.FromMounted]
+	[RPC_Server.CallsPerSecond(30uL)]
 	public void RPC_UpdateSplineDistance(RPCMessage msg)
 	{
 		if (!((Object)(object)poolTable == (Object)null) && !((Object)(object)msg.player == (Object)null) && poolTable.CanPlayerMove(msg.player.userID))

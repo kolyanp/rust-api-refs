@@ -9,6 +9,8 @@ public class BaseVehicleSeat : BaseVehicleMountPoint
 
 	public bool giveCrosshair;
 
+	public bool giveGunCrosshair;
+
 	public bool canTeamInteract = true;
 
 	public override void ScaleDamageForPlayer(BasePlayer player, HitInfo info)

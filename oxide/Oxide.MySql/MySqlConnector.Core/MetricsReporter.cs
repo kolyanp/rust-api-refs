@@ -6,8 +6,8 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector.Core;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 internal static class MetricsReporter
 {
 	private static readonly UpDownCounter<int> s_connectionsUsageCounter;
@@ -42,7 +42,7 @@ internal static class MetricsReporter
 		s_connectionsUsageCounter.Add(-1, pool.UsedStateTagList);
 	}
 
-	public static void AddTimeout([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ConnectionPool pool, ConnectionSettings connectionSettings)
+	public static void AddTimeout([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ConnectionPool pool, ConnectionSettings connectionSettings)
 	{
 		s_connectionTimeouts.Add(1, new KeyValuePair<string, object>("pool.name", pool?.Name ?? connectionSettings.ApplicationName ?? connectionSettings.ConnectionStringBuilder.GetConnectionString(includePassword: false)));
 	}
@@ -62,7 +62,7 @@ internal static class MetricsReporter
 		s_waitTimeHistory.Record(seconds, pool.PoolNameTagList);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public static void AddPendingRequest(ConnectionPool pool)
 	{
 		if (pool != null)
@@ -71,7 +71,7 @@ internal static class MetricsReporter
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public static void RemovePendingRequest(ConnectionPool pool)
 	{
 		if (pool != null)
@@ -91,13 +91,13 @@ internal static class MetricsReporter
 		ActivitySourceHelper.Meter.CreateObservableUpDownCounter("db.client.connections.idle.max", GetMaximumConnections, "{connection}", "The maximum number of idle open connections allowed; this corresponds to MaximumPoolSize in the connection string.");
 		ActivitySourceHelper.Meter.CreateObservableUpDownCounter("db.client.connections.idle.min", GetMinimumConnections, "{connection}", "The minimum number of idle open connections allowed; this corresponds to MinimumPoolSize in the connection string.");
 		ActivitySourceHelper.Meter.CreateObservableUpDownCounter("db.client.connections.max", GetMaximumConnections, "{connection}", "The maximum number of open connections allowed; this corresponds to MaximumPoolSize in the connection string.");
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0 })]
 		static IEnumerable<Measurement<int>> GetMaximumConnections()
 		{
 			return from x in ConnectionPool.GetAllPools()
 				select new Measurement<int>(x.ConnectionSettings.MaximumPoolSize, x.PoolNameTagList);
 		}
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0 })]
 		static IEnumerable<Measurement<int>> GetMinimumConnections()
 		{
 			return from x in ConnectionPool.GetAllPools()

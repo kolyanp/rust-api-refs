@@ -83,6 +83,18 @@ public class CustomDoorManipulator : DoorManipulator
 		entityRef.Set(newTargetDoor);
 	}
 
+	public override void OnParentReskinned(NetworkableId oldParentID, BaseEntity newParent)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		base.OnParentReskinned(oldParentID, newParent);
+		if (entityRef.uid == oldParentID)
+		{
+			SetTargetDoor(newParent as Door);
+		}
+	}
+
 	public override void DoAction(DoorEffect action)
 	{
 		if (!IsPaired())
@@ -126,8 +138,8 @@ public class CustomDoorManipulator : DoorManipulator
 		return null;
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	public void RPC_DoPair(RPCMessage msg)
 	{
 		Door door = targetDoor;

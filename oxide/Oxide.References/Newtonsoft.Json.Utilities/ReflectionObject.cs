@@ -62,7 +62,7 @@ internal class ReflectionObject
 			}
 			MemberInfo memberInfo = member.Single();
 			ReflectionMember reflectionMember = new ReflectionMember();
-			switch (memberInfo.MemberType())
+			switch (TypeExtensions.MemberType(memberInfo))
 			{
 			case MemberTypes.Field:
 			case MemberTypes.Property:
@@ -91,7 +91,7 @@ internal class ReflectionObject
 				else if (parameters.Length == 1 && (object)methodInfo.ReturnType == typeof(void))
 				{
 					MethodCall<object, object> call2 = reflectionDelegateFactory.CreateMethodCall<object>(methodInfo);
-					reflectionMember.Setter = delegate(object target, object arg)
+					reflectionMember.Setter = (object target, object arg) =>
 					{
 						call2(target, arg);
 					};
@@ -99,7 +99,7 @@ internal class ReflectionObject
 				break;
 			}
 			default:
-				throw new ArgumentException("Unexpected member type '{0}' for member '{1}'.".FormatWith(CultureInfo.InvariantCulture, memberInfo.MemberType(), memberInfo.Name));
+				throw new ArgumentException("Unexpected member type '{0}' for member '{1}'.".FormatWith(CultureInfo.InvariantCulture, TypeExtensions.MemberType(memberInfo), memberInfo.Name));
 			}
 			if (ReflectionUtils.CanReadMemberValue(memberInfo, nonPublic: false))
 			{

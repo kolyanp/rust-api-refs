@@ -166,9 +166,9 @@ public class Planner : HeldEntity
 		}
 	}
 
-	[RPC_Server.CallsPerSecond(10uL)]
 	[RPC_Server]
 	[RPC_Server.IsActiveItem]
+	[RPC_Server.CallsPerSecond(10uL)]
 	private void StartDurationPlace(RPCMessage msg)
 	{
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
@@ -375,13 +375,9 @@ public class Planner : HeldEntity
 		{
 			decayEntity.timePlaced = GetNetworkTime();
 		}
-		if ((Object)(object)baseEntity2 != (Object)null && baseEntity2 is BuildingBlock buildingBlock && ownerPlayer.IsInCreativeMode && Creative.freeBuild)
+		if (baseEntity2 is BuildingBlock buildingBlock)
 		{
-			ConstructionGrade constructionGrade = construction.grades[msg.setToGrade];
-			if (buildingBlock.currentGrade != constructionGrade)
-			{
-				buildingBlock.ChangeGradeAndSkin(constructionGrade.gradeBase.type, constructionGrade.gradeBase.skin);
-			}
+			buildingBlock.UpgradeToStartingGrade(ownerPlayer);
 		}
 	}
 

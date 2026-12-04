@@ -11,7 +11,7 @@ internal sealed class CompressedPayloadHandler : IPayloadHandler, IDisposable
 {
 	private sealed class CompressedByteHandler : IByteHandler, IDisposable
 	{
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 		private readonly CompressedPayloadHandler m_compressedPayloadHandler;
 
 		private readonly ProtocolErrorBehavior m_protocolErrorBehavior;
@@ -28,7 +28,7 @@ internal sealed class CompressedPayloadHandler : IPayloadHandler, IDisposable
 			}
 		}
 
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 		public CompressedByteHandler(CompressedPayloadHandler compressedPayloadHandler, ProtocolErrorBehavior protocolErrorBehavior)
 		{
 			m_compressedPayloadHandler = compressedPayloadHandler;
@@ -50,19 +50,19 @@ internal sealed class CompressedPayloadHandler : IPayloadHandler, IDisposable
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	private readonly BufferedByteReader m_bufferedByteReader;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	private readonly BufferedByteReader m_compressedBufferedByteReader;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private MemoryStream m_uncompressedStream;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private IByteHandler m_uncompressedStreamByteHandler;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private IByteHandler m_byteHandler;
 
 	private byte m_compressedSequenceNumber;
@@ -73,22 +73,22 @@ internal sealed class CompressedPayloadHandler : IPayloadHandler, IDisposable
 
 	private bool m_isContinuationPacket;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	public IByteHandler ByteHandler
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 		get
 		{
 			return m_byteHandler;
 		}
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 		set
 		{
 			throw new NotSupportedException();
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public CompressedPayloadHandler(IByteHandler byteHandler)
 	{
 		m_uncompressedStream = new MemoryStream();
@@ -115,7 +115,7 @@ internal sealed class CompressedPayloadHandler : IPayloadHandler, IDisposable
 		throw new NotSupportedException();
 	}
 
-	public ValueTask<ArraySegment<byte>> ReadPayloadAsync([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] ArraySegmentHolder<byte> cache, ProtocolErrorBehavior protocolErrorBehavior, IOBehavior ioBehavior)
+	public ValueTask<ArraySegment<byte>> ReadPayloadAsync([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] ArraySegmentHolder<byte> cache, ProtocolErrorBehavior protocolErrorBehavior, IOBehavior ioBehavior)
 	{
 		using CompressedByteHandler byteHandler = new CompressedByteHandler(this, protocolErrorBehavior);
 		return ProtocolUtility.ReadPayloadAsync(m_bufferedByteReader, byteHandler, () => -1, cache, protocolErrorBehavior, ioBehavior);
@@ -242,7 +242,7 @@ internal sealed class CompressedPayloadHandler : IPayloadHandler, IDisposable
 	private async ValueTask CompressAndWrite(ArraySegment<byte> remainingUncompressedData, IOBehavior ioBehavior)
 	{
 		int num = Math.Min(remainingUncompressedData.Count, 16777215);
-		ArraySegment<byte> buffer = default(ArraySegment<byte>);
+		ArraySegment<byte> buffer = default;
 		if (num > 80)
 		{
 			using MemoryStream memoryStream = new MemoryStream();

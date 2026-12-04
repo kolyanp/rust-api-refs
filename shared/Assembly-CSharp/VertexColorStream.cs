@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [ExecuteInEditMode]
@@ -21,6 +22,7 @@ public class VertexColorStream : MonoBehaviour
 	[HideInInspector]
 	public int[] _triangles;
 
+	[NonSerialized]
 	[HideInInspector]
 	public int[][] _Subtriangles;
 

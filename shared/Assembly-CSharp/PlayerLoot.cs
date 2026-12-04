@@ -11,8 +11,10 @@ public class PlayerLoot : EntityComponent<BasePlayer>
 {
 	public BaseEntity entitySource;
 
+	[NonSerialized]
 	public Item itemSource;
 
+	[NonSerialized]
 	public List<ItemContainer> containers = new List<ItemContainer>();
 
 	public bool PositionChecks = true;

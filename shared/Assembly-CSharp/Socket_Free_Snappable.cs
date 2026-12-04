@@ -45,21 +45,21 @@ public class Socket_Free_Snappable : Socket_Free
 	public static bool DebugSnapping = false;
 
 	[Header("Snapping - General")]
-	[Range(-1f, 1f)]
 	[SerializeField]
+	[Range(-1f, 1f)]
 	private float generalPadding;
 
 	[Header("Snapping - Walls")]
-	[Range(-1f, 1f)]
 	[SerializeField]
+	[Range(-1f, 1f)]
 	private float snappingPadding;
 
-	[SerializeField]
 	[Header("Snapping - Corners")]
+	[SerializeField]
 	private bool allowSnappingToCorners = true;
 
-	[Range(-1f, 1f)]
 	[SerializeField]
+	[Range(-1f, 1f)]
 	private float cornerPadding = -0.01f;
 
 	[Header("Snapping - Same Deployable")]
@@ -99,7 +99,7 @@ public class Socket_Free_Snappable : Socket_Free
 			}
 		},
 		{
-			"assets/prefabs/building core/wall/wall.twig.prefab",
+			"assets/prefabs/building core/wall/wall.twig.full.prefab",
 			new BuildingBlockPadding
 			{
 				YPadding = 0f,
@@ -200,23 +200,23 @@ public class Socket_Free_Snappable : Socket_Free
 		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0293: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029f: Unknown result type (might be due to invalid IL or missing references)
 		if (target.snappingMode == 0)
 		{
 			return base.DoPlacement(target);
@@ -249,7 +249,7 @@ public class Socket_Free_Snappable : Socket_Free
 							float num = staticEntity.bounds.extents.y - staticEntity.bounds.center.y;
 							Vector3 val4 = up * num;
 							target.position = current.point + val4;
-							float buildingBlockPadding = GetBuildingBlockPadding(((Object)current.collider).name, yPadding: true, ((Component)current.collider).transform, current.normal);
+							float buildingBlockPadding = GetBuildingBlockPadding(current, yPadding: true);
 							ref Vector3 reference = ref target.position;
 							reference += up * buildingBlockPadding;
 						}
@@ -307,16 +307,21 @@ public class Socket_Free_Snappable : Socket_Free
 		return 2.5f;
 	}
 
-	private float GetBuildingBlockPadding(string name, bool yPadding, Transform buildingBlockTransform, Vector3 rayNormal)
+	private float GetBuildingBlockPadding(RaycastHit hit, bool yPadding)
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		if (_buildingBlockPaddingDatabase.TryGetValue(name, out var value))
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		string text = null;
+		if (isServer)
+		{
+			text = ((Object)hit.collider).name;
+		}
+		if (text != null && _buildingBlockPaddingDatabase.TryGetValue(text, out var value))
 		{
 			if (yPadding)
 			{
 				return value.YPadding;
 			}
-			if (ShouldAddPadding(buildingBlockTransform, rayNormal, value.PaddingMode))
+			if (ShouldAddPadding(((Component)hit.collider).transform, hit.normal, value.PaddingMode))
 			{
 				return value.NormalPadding;
 			}
@@ -597,22 +602,22 @@ public class Socket_Free_Snappable : Socket_Free
 		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 up = GetUp(target);
 		Vector3 normal = bestHit.normal;
 		Matrix4x4 val = Matrix4x4.TRS(target.position, targetRotation, ((Component)staticEntity).transform.lossyScale);
@@ -626,7 +631,7 @@ public class Socket_Free_Snappable : Socket_Free
 		val5 += normal * generalPadding;
 		if ((Object)(object)bestHit.collider != (Object)null)
 		{
-			float buildingBlockPadding = GetBuildingBlockPadding(((Object)bestHit.collider).name, yPadding: false, ((Component)bestHit.collider).transform, bestHit.normal);
+			float buildingBlockPadding = GetBuildingBlockPadding(bestHit, yPadding: false);
 			val5 += normal * buildingBlockPadding;
 		}
 		float num2 = Vector3.Dot(target.position, up);
@@ -919,23 +924,25 @@ public class Socket_Free_Snappable : Socket_Free
 		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 normal = hitA.normal;
 		Vector3 normal2 = hitB.normal;
 		Vector3 up = GetUp(target);
@@ -954,15 +961,15 @@ public class Socket_Free_Snappable : Socket_Free
 		inverse = val4.inverse;
 		Vector3 val6 = Vector3.Scale(inverse.MultiplyVector(normal2), staticEntity.bounds.extents);
 		Vector3 val7 = val4.MultiplyVector(val5 + val6);
-		Vector3 val8 = val + val7 + normalized * cornerPadding + normalized * generalPadding;
+		Vector3 val8 = val + val7 - val3 + normalized * cornerPadding + normalized * generalPadding;
 		float num3 = 0f;
 		if ((Object)(object)hitA.collider != (Object)null)
 		{
-			num3 = Mathf.Max(num3, GetBuildingBlockPadding(((Object)hitA.collider).name, yPadding: false, ((Component)hitA.collider).transform, hitA.normal));
+			num3 = Mathf.Max(num3, GetBuildingBlockPadding(hitA, yPadding: false));
 		}
 		if ((Object)(object)hitB.collider != (Object)null)
 		{
-			num3 = Mathf.Max(num3, GetBuildingBlockPadding(((Object)hitB.collider).name, yPadding: false, ((Component)hitB.collider).transform, hitB.normal));
+			num3 = Mathf.Max(num3, GetBuildingBlockPadding(hitB, yPadding: false));
 		}
 		Vector3 val9 = val8 + normalized * num3;
 		float num4 = Vector3.Dot(target.position, up);

@@ -42,11 +42,26 @@ public static class RecastWrapper
 
 	private static bool wallsAroundMissing;
 
+	private static bool wallsAroundAsked;
+
 	private static bool saveNavMeshExMissing;
 
 	private static bool appendDeltaMissing;
 
-	public static bool WallsAroundAvailable => !wallsAroundMissing;
+	public unsafe static bool WallsAroundAvailable
+	{
+		get
+		{
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			if (!wallsAroundAsked)
+			{
+				wallsAroundAsked = true;
+				GetWallsAround(IntPtr.Zero, 0uL, Vector3.zero, 0f, null, 0, null, 0, out var _, out var _, 0);
+			}
+			return !wallsAroundMissing;
+		}
+	}
 
 	public static bool HasAppendNavMeshDelta => !appendDeltaMissing;
 
@@ -169,14 +184,12 @@ public static class RecastWrapper
 		}
 	}
 
-	public unsafe static bool TileStampsUnchangedSince(IntPtr navMesh, uint* tiles, int count, uint lastStamp)
-	{
-		return TileStampsUnchangedSinceInternal(navMesh, tiles, count, lastStamp);
-	}
-
 	[DllImport("RustNative", EntryPoint = "TileStampsUnchangedSince")]
 	[return: MarshalAs(UnmanagedType.U1)]
 	private unsafe static extern bool TileStampsUnchangedSinceInternal(IntPtr navMesh, uint* tiles, int count, uint lastStamp);
+
+	[DllImport("RustNative", EntryPoint = "TileStampsUnchangedSince")]
+	public unsafe static extern byte TileStampsUnchangedSinceInJob(IntPtr navMesh, uint* tiles, int count, uint lastStamp);
 
 	public unsafe static int GetWallsAround(IntPtr navMesh, ulong startRef, in Vector3 centerPos, float radius, float* segments, int maxSegments, uint* tiles, int maxTiles, out int tileCount, out uint stamp, int allowNpcDoors)
 	{
@@ -200,6 +213,9 @@ public static class RecastWrapper
 
 	[DllImport("RustNative", EntryPoint = "GetWallsAround")]
 	private unsafe static extern int GetWallsAroundInternal(IntPtr navMesh, ulong startRef, in Vector3 centerPos, float radius, float* segments, int maxSegments, uint* tiles, int maxTiles, out int tileCount, out uint stamp, int allowNpcDoors);
+
+	[DllImport("RustNative", EntryPoint = "GetWallsAround")]
+	public unsafe static extern int GetWallsAroundInJob(IntPtr navMesh, ulong startRef, Vector3* centerPos, float radius, float* segments, int maxSegments, uint* tiles, int maxTiles, int* tileCount, uint* stamp, int allowNpcDoors);
 
 	public unsafe static int GetFloorBoundary(IntPtr navMesh, ulong[] refs, int count, Vector3[] segments, int allowNpcDoors)
 	{
@@ -278,12 +294,22 @@ public static class RecastWrapper
 	[DllImport("RustNative", EntryPoint = "CorridorFindCorners")]
 	private unsafe static extern int CorridorFindCornersInternal(IntPtr navMesh, IntPtr corridor, Vector3* cornerVerts, int maxCorners, [MarshalAs(UnmanagedType.U1)] out bool endReached);
 
+	[DllImport("RustNative", EntryPoint = "CorridorFindCorners")]
+	public unsafe static extern int CorridorFindCornersInJob(IntPtr navMesh, IntPtr corridor, Vector3* cornerVerts, int maxCorners, byte* endReached);
+
 	[DllImport("RustNative")]
 	[return: MarshalAs(UnmanagedType.U1)]
 	public static extern bool CorridorIsValid(IntPtr navMesh, IntPtr corridor, int maxLookAhead, int allowNpcDoors, uint lastCheckedStamp, out uint currentStamp);
 
+	[DllImport("RustNative", EntryPoint = "CorridorIsValid")]
+	public unsafe static extern byte CorridorIsValidInJob(IntPtr navMesh, IntPtr corridor, int maxLookAhead, int allowNpcDoors, uint lastCheckedStamp, uint* currentStamp);
+
 	[DllImport("RustNative")]
 	public static extern void CorridorOptimizeVisibility(IntPtr navMesh, IntPtr corridor, in Vector3 next, float optimizationRange, int allowNpcDoors);
+
+	[DllImport("RustNative")]
+	[return: MarshalAs(UnmanagedType.U1)]
+	public static extern bool CorridorOptimizeTopology(IntPtr navMesh, IntPtr corridor, int allowNpcDoors);
 
 	[DllImport("RustNative")]
 	public static extern ulong CorridorGetFirstPoly(IntPtr corridor);
@@ -424,11 +450,11 @@ public static class RecastWrapper
 
 	[DllImport("RustNative")]
 	[return: MarshalAs(UnmanagedType.U1)]
-	public static extern bool SaveNavMesh(string path, IntPtr navWrapper, in NavMeshBuildParams buildParams, in Vector3 bmin, in Vector3 bmax, IntPtr managedBlob, int managedBlobSize, int flags, int threadCount);
+	public static extern bool SaveNavMesh([MarshalAs(UnmanagedType.LPUTF8Str)] string path, IntPtr navWrapper, in NavMeshBuildParams buildParams, in Vector3 bmin, in Vector3 bmax, IntPtr managedBlob, int managedBlobSize, int flags, int threadCount);
 
 	[DllImport("RustNative")]
 	[return: MarshalAs(UnmanagedType.U1)]
-	private static extern bool SaveNavMeshEx(string path, IntPtr navWrapper, in NavMeshBuildParams buildParams, in Vector3 bmin, in Vector3 bmax, IntPtr managedBlob, int managedBlobSize, int flags, int threadCount, out NavMeshSavePhases phases);
+	private static extern bool SaveNavMeshEx([MarshalAs(UnmanagedType.LPUTF8Str)] string path, IntPtr navWrapper, in NavMeshBuildParams buildParams, in Vector3 bmin, in Vector3 bmax, IntPtr managedBlob, int managedBlobSize, int flags, int threadCount, out NavMeshSavePhases phases);
 
 	public static bool SaveNavMeshWithPhases(string path, IntPtr navWrapper, in NavMeshBuildParams buildParams, in Vector3 bmin, in Vector3 bmax, IntPtr managedBlob, int managedBlobSize, int flags, int threadCount, out NavMeshSavePhases phases, out bool phasesValid)
 	{
@@ -453,7 +479,7 @@ public static class RecastWrapper
 
 	[DllImport("RustNative")]
 	[return: MarshalAs(UnmanagedType.U1)]
-	private static extern bool AppendNavMeshDelta(string path, long expectedLength, IntPtr navWrapper, IntPtr dirtyCoords, int dirtyCount, IntPtr managedBlob, int managedBlobSize, int flags, int threadCount, out NavMeshSavePhases phases);
+	private static extern bool AppendNavMeshDelta([MarshalAs(UnmanagedType.LPUTF8Str)] string path, long expectedLength, IntPtr navWrapper, IntPtr dirtyCoords, int dirtyCount, IntPtr managedBlob, int managedBlobSize, int flags, int threadCount, out NavMeshSavePhases phases);
 
 	public static bool TryAppendNavMeshDelta(string path, long expectedLength, IntPtr navWrapper, IntPtr dirtyCoords, int dirtyCount, IntPtr managedBlob, int managedBlobSize, int flags, int threadCount, out NavMeshSavePhases phases)
 	{
@@ -476,7 +502,7 @@ public static class RecastWrapper
 	}
 
 	[DllImport("RustNative")]
-	public static extern IntPtr LoadNavMesh(string path, out IntPtr managedBlob, out int managedBlobSize, int threadCount);
+	public static extern IntPtr LoadNavMesh([MarshalAs(UnmanagedType.LPUTF8Str)] string path, out IntPtr managedBlob, out int managedBlobSize, int threadCount);
 
 	[DllImport("RustNative")]
 	public static extern void FreeManagedBlob(IntPtr blob);

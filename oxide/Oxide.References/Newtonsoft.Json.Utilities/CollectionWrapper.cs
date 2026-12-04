@@ -170,12 +170,12 @@ internal class CollectionWrapper<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
 		{
 			return _genericCollection.Remove(item);
 		}
-		bool num = _list.Contains(item);
-		if (num)
+		bool flag = _list.Contains(item);
+		if (flag)
 		{
 			_list.Remove(item);
 		}
-		return num;
+		return flag;
 	}
 
 	public virtual IEnumerator<T> GetEnumerator()
@@ -267,7 +267,7 @@ internal class CollectionWrapper<T> : ICollection<T>, IEnumerable<T>, IEnumerabl
 
 	private static bool IsCompatibleObject(object value)
 	{
-		if (!(value is T) && (value != null || (typeof(T).IsValueType() && !ReflectionUtils.IsNullableType(typeof(T)))))
+		if (!(value is T) && (value != null || (TypeExtensions.IsValueType(typeof(T)) && !ReflectionUtils.IsNullableType(typeof(T)))))
 		{
 			return false;
 		}

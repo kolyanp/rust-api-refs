@@ -4,7 +4,7 @@ using System.Text;
 
 namespace System;
 
-[_003C439493f3_002Da3f7_002D4dc9_002Db609_002D17ad8331cd81_003EIsByRefLike]
+[_003Ca3a08a36_002Da24e_002D4c1b_002Db4ff_002D2bdf11e79d7d_003EIsByRefLike]
 internal struct NumberBuffer
 {
 	public int Scale;
@@ -119,7 +119,7 @@ internal struct NumberBuffer
 
 	public unsafe byte* UnsafeDigits => (byte*)Unsafe.AsPointer(ref _b0);
 
-	public int NumDigits => Digits.IndexOf((byte)0);
+	public int NumDigits => Digits.IndexOf<byte>(0);
 
 	[Conditional("DEBUG")]
 	public void CheckConsistency()

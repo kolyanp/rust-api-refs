@@ -254,10 +254,10 @@ internal class BsonBinaryWriter
 			return 8;
 		case BsonType.Binary:
 		{
-			BsonBinary obj = (BsonBinary)t;
-			byte[] array = (byte[])obj.Value;
-			obj.CalculatedSize = 5 + array.Length;
-			return obj.CalculatedSize;
+			BsonBinary bsonBinary = (BsonBinary)t;
+			byte[] array = (byte[])bsonBinary.Value;
+			bsonBinary.CalculatedSize = 5 + array.Length;
+			return bsonBinary.CalculatedSize;
 		}
 		case BsonType.Oid:
 			return 12;

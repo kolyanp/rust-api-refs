@@ -163,7 +163,7 @@ internal static class Base64
 				bytesWritten = num3;
 				return OperationStatus.InvalidData;
 				IL_0205:
-				if (!(num != utf8.Length && isFinalBlock))
+				if (!((num != utf8.Length) & isFinalBlock))
 				{
 					bytesConsumed = num2;
 					bytesWritten = num3;
@@ -182,7 +182,7 @@ internal static class Base64
 	{
 		if (length < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.length);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.length);
 		}
 		return (length >> 2) * 3;
 	}
@@ -345,7 +345,7 @@ internal static class Base64
 	{
 		if ((uint)length > 1610612733u)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.length);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.length);
 		}
 		return (length + 2) / 3 * 4;
 	}

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ConVar;
 using Rust;
@@ -5,6 +6,7 @@ using UnityEngine;
 
 public abstract class BaseModifiers<T> : EntityComponent<T> where T : BaseCombatEntity
 {
+	[NonSerialized]
 	public List<Modifier> All = new List<Modifier>();
 
 	protected Dictionary<Modifier.ModifierType, float> totalValues = new Dictionary<Modifier.ModifierType, float>();

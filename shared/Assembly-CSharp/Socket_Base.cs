@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Socket_Base : PrefabAttribute, IFlattenKeepsDescendants
 {
@@ -22,6 +23,10 @@ public class Socket_Base : PrefabAttribute, IFlattenKeepsDescendants
 	public bool femaleNoStability;
 
 	public bool monogamous;
+
+	[Tooltip("Set true to allow the socket to connect without allowing the blocks to clip into eachother")]
+	[FormerlySerializedAs("keepsProximityCheck")]
+	public bool checkClippingWhenConnected;
 
 	[NonSerialized]
 	public Vector3 position;

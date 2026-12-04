@@ -10,6 +10,7 @@ public class VendingMachineMapMarker : MapMarker
 
 	public VendingMachine server_vendingMachine;
 
+	[NonSerialized]
 	public VendingMachine client_vendingMachine;
 
 	[NonSerialized]
@@ -66,13 +67,7 @@ public class VendingMachineMapMarker : MapMarker
 			info.msg.vendingMachine.networkID = server_vendingMachine.net.ID;
 			info.msg.vendingMachine.droneAccessible = server_vendingMachine.IsDroneAccessible();
 			info.msg.vendingMachine.sellOrderContainer = server_vendingMachine.sellOrders.Copy();
-			info.msg.vendingMachine.sellOrderContainer.sellOrders.RemoveAll((SellOrder x) =>
-			{
-				//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-				ItemDefinition itemDefinition = ItemManager.FindItemDefinition(x.itemToSellID);
-				return !ItemManager.FindItemDefinition(x.currencyID).IsAllowed(server_vendingMachine.CurrentEraRestriction) || !itemDefinition.IsAllowed(server_vendingMachine.CurrentEraRestriction);
-			});
+			info.msg.vendingMachine.sellOrderContainer.sellOrders.RemoveAll((SellOrder x) => !server_vendingMachine.CanSellOrBuyItem(x.itemToSellID, x.currencyID));
 		}
 	}
 

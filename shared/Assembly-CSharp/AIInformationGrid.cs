@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class AIInformationGrid : MonoBehaviour
@@ -6,6 +7,7 @@ public class AIInformationGrid : MonoBehaviour
 
 	public Bounds BoundingBox;
 
+	[NonSerialized]
 	public AIInformationCell[] Cells;
 
 	private Vector3 origin;

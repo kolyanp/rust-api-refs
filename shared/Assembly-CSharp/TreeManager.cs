@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using CompanionServer.Cameras;
 using ConVar;
 using Facepunch;
 using Network;
@@ -92,6 +93,8 @@ public class TreeManager : BaseEntity
 	public List<TreeCell> treesGrid;
 
 	private static readonly MemoryStream snapshotStream = new MemoryStream();
+
+	public int GridSize => gridSize;
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{
@@ -299,6 +302,7 @@ public class TreeManager : BaseEntity
 		{
 			WriteTrees(item2.TreeList.trees, item2.SerializedCell);
 		}
+		CameraTrees.Reset();
 	}
 
 	public override void PostServerLoad()
@@ -542,7 +546,7 @@ public class TreeManager : BaseEntity
 		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
 		entities.Remove(billboardEntity);
 		deepSeaEntities.Remove(billboardEntity);
 		if (Application.isLoading || Application.isQuitting)
@@ -561,6 +565,7 @@ public class TreeManager : BaseEntity
 				{
 					trees[i].Dispose();
 					trees.RemoveAt(i);
+					CameraTrees.OnCellChanged(index);
 					if (UseLazySerialization)
 					{
 						value.IsDirty = true;
@@ -608,6 +613,7 @@ public class TreeManager : BaseEntity
 			ExtractTreeNetworkData(billboardEntity, val2);
 			TreeCell value = server.treesGrid[index];
 			value.TreeList.trees.Add(val2);
+			CameraTrees.OnCellChanged(index);
 			if (UseLazySerialization)
 			{
 				value.IsDirty = true;

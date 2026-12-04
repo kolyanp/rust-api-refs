@@ -106,7 +106,7 @@ internal static class Utf8Formatter
 
 	public static bool TryFormat(bool value, Span<byte> destination, out int bytesWritten, StandardFormat format = default(StandardFormat))
 	{
-		char symbolOrDefault = System.Buffers.Text.FormattingHelpers.GetSymbolOrDefault(ref format, 'G');
+		char symbolOrDefault = FormattingHelpers.GetSymbolOrDefault(ref format, 'G');
 		if (value)
 		{
 			if (symbolOrDefault == 'G')
@@ -155,7 +155,7 @@ internal static class Utf8Formatter
 		bytesWritten = 5;
 		return true;
 		IL_0083:
-		return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
+		return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
 		IL_0033:
 		bytesWritten = 4;
 		return true;
@@ -176,19 +176,19 @@ internal static class Utf8Formatter
 			'l' => TryFormatDateTimeL(value.UtcDateTime, destination, out bytesWritten), 
 			'O' => TryFormatDateTimeO(value.DateTime, value.Offset, destination, out bytesWritten), 
 			'G' => TryFormatDateTimeG(value.DateTime, offset, destination, out bytesWritten), 
-			_ => _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten), 
+			_ => _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten), 
 		};
 	}
 
 	public static bool TryFormat(DateTime value, Span<byte> destination, out int bytesWritten, StandardFormat format = default(StandardFormat))
 	{
-		return System.Buffers.Text.FormattingHelpers.GetSymbolOrDefault(ref format, 'G') switch
+		return FormattingHelpers.GetSymbolOrDefault(ref format, 'G') switch
 		{
 			'R' => TryFormatDateTimeR(value, destination, out bytesWritten), 
 			'l' => TryFormatDateTimeL(value, destination, out bytesWritten), 
 			'O' => TryFormatDateTimeO(value, Utf8Constants.s_nullUtcOffset, destination, out bytesWritten), 
 			'G' => TryFormatDateTimeG(value, Utf8Constants.s_nullUtcOffset, destination, out bytesWritten), 
-			_ => _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten), 
+			_ => _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten), 
 		};
 	}
 
@@ -206,17 +206,17 @@ internal static class Utf8Formatter
 		}
 		bytesWritten = num;
 		byte b = destination[18];
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Month, destination);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Month, destination);
 		destination[2] = 47;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Day, destination, 3);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Day, destination, 3);
 		destination[5] = 47;
-		System.Buffers.Text.FormattingHelpers.WriteFourDecimalDigits((uint)value.Year, destination, 6);
+		FormattingHelpers.WriteFourDecimalDigits((uint)value.Year, destination, 6);
 		destination[10] = 32;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Hour, destination, 11);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Hour, destination, 11);
 		destination[13] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Minute, destination, 14);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Minute, destination, 14);
 		destination[16] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Second, destination, 17);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Second, destination, 17);
 		if (offset != Utf8Constants.s_nullUtcOffset)
 		{
 			byte b2;
@@ -229,9 +229,9 @@ internal static class Utf8Formatter
 			{
 				b2 = 43;
 			}
-			System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)offset.Minutes, destination, 24);
+			FormattingHelpers.WriteTwoDecimalDigits((uint)offset.Minutes, destination, 24);
 			destination[23] = 58;
-			System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)offset.Hours, destination, 21);
+			FormattingHelpers.WriteTwoDecimalDigits((uint)offset.Hours, destination, 21);
 			destination[20] = b2;
 			destination[19] = 32;
 		}
@@ -267,19 +267,19 @@ internal static class Utf8Formatter
 		}
 		bytesWritten = num;
 		byte b = destination[26];
-		System.Buffers.Text.FormattingHelpers.WriteFourDecimalDigits((uint)value.Year, destination);
+		FormattingHelpers.WriteFourDecimalDigits((uint)value.Year, destination);
 		destination[4] = 45;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Month, destination, 5);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Month, destination, 5);
 		destination[7] = 45;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Day, destination, 8);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Day, destination, 8);
 		destination[10] = 84;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Hour, destination, 11);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Hour, destination, 11);
 		destination[13] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Minute, destination, 14);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Minute, destination, 14);
 		destination[16] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Second, destination, 17);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Second, destination, 17);
 		destination[19] = 46;
-		System.Buffers.Text.FormattingHelpers.WriteDigits((uint)((ulong)value.Ticks % 10000000uL), destination.Slice(20, 7));
+		FormattingHelpers.WriteDigits((uint)((ulong)value.Ticks % 10000000uL), destination.Slice(20, 7));
 		switch (dateTimeKind)
 		{
 		case DateTimeKind.Local:
@@ -294,9 +294,9 @@ internal static class Utf8Formatter
 			{
 				b2 = 43;
 			}
-			System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)offset.Minutes, destination, 31);
+			FormattingHelpers.WriteTwoDecimalDigits((uint)offset.Minutes, destination, 31);
 			destination[30] = 58;
-			System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)offset.Hours, destination, 28);
+			FormattingHelpers.WriteTwoDecimalDigits((uint)offset.Hours, destination, 28);
 			destination[27] = b2;
 			break;
 		}
@@ -322,7 +322,7 @@ internal static class Utf8Formatter
 		destination[2] = (byte)num;
 		destination[3] = 44;
 		destination[4] = 32;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Day, destination, 5);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Day, destination, 5);
 		destination[7] = 32;
 		uint num2 = MonthAbbreviations[value.Month - 1];
 		destination[8] = (byte)num2;
@@ -331,13 +331,13 @@ internal static class Utf8Formatter
 		num2 >>= 8;
 		destination[10] = (byte)num2;
 		destination[11] = 32;
-		System.Buffers.Text.FormattingHelpers.WriteFourDecimalDigits((uint)value.Year, destination, 12);
+		FormattingHelpers.WriteFourDecimalDigits((uint)value.Year, destination, 12);
 		destination[16] = 32;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Hour, destination, 17);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Hour, destination, 17);
 		destination[19] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Minute, destination, 20);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Minute, destination, 20);
 		destination[22] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Second, destination, 23);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Second, destination, 23);
 		destination[25] = 32;
 		destination[26] = 71;
 		destination[27] = 77;
@@ -361,7 +361,7 @@ internal static class Utf8Formatter
 		destination[2] = (byte)num;
 		destination[3] = 44;
 		destination[4] = 32;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Day, destination, 5);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Day, destination, 5);
 		destination[7] = 32;
 		uint num2 = MonthAbbreviationsLowercase[value.Month - 1];
 		destination[8] = (byte)num2;
@@ -370,13 +370,13 @@ internal static class Utf8Formatter
 		num2 >>= 8;
 		destination[10] = (byte)num2;
 		destination[11] = 32;
-		System.Buffers.Text.FormattingHelpers.WriteFourDecimalDigits((uint)value.Year, destination, 12);
+		FormattingHelpers.WriteFourDecimalDigits((uint)value.Year, destination, 12);
 		destination[16] = 32;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Hour, destination, 17);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Hour, destination, 17);
 		destination[19] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Minute, destination, 20);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Minute, destination, 20);
 		destination[22] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteTwoDecimalDigits((uint)value.Second, destination, 23);
+		FormattingHelpers.WriteTwoDecimalDigits((uint)value.Second, destination, 23);
 		destination[25] = 32;
 		destination[26] = 103;
 		destination[27] = 109;
@@ -398,10 +398,10 @@ internal static class Utf8Formatter
 		{
 			if (format.Precision != byte.MaxValue)
 			{
-				throw new NotSupportedException(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.Argument_GWithPrecisionNotSupported);
+				throw new NotSupportedException(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.Argument_GWithPrecisionNotSupported);
 			}
-			NumberBuffer number3 = default(NumberBuffer);
-			System.Number.DecimalToNumber(value, ref number3);
+			NumberBuffer number3 = default;
+			Number.DecimalToNumber(value, ref number3);
 			if (number3.Digits[0] == 0)
 			{
 				number3.IsNegative = false;
@@ -411,23 +411,23 @@ internal static class Utf8Formatter
 		case 'F':
 		case 'f':
 		{
-			NumberBuffer number2 = default(NumberBuffer);
-			System.Number.DecimalToNumber(value, ref number2);
+			NumberBuffer number2 = default;
+			Number.DecimalToNumber(value, ref number2);
 			byte b2 = (byte)((format.Precision == byte.MaxValue) ? 2 : format.Precision);
-			System.Number.RoundNumber(ref number2, number2.Scale + b2);
+			Number.RoundNumber(ref number2, number2.Scale + b2);
 			return TryFormatDecimalF(ref number2, destination, out bytesWritten, b2);
 		}
 		case 'E':
 		case 'e':
 		{
-			NumberBuffer number = default(NumberBuffer);
-			System.Number.DecimalToNumber(value, ref number);
+			NumberBuffer number = default;
+			Number.DecimalToNumber(value, ref number);
 			byte b = (byte)((format.Precision == byte.MaxValue) ? 6 : format.Precision);
-			System.Number.RoundNumber(ref number, b + 1);
+			Number.RoundNumber(ref number, b + 1);
 			return TryFormatDecimalE(ref number, destination, out bytesWritten, b, (byte)format.Symbol);
 		}
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
 		}
 	}
 
@@ -662,11 +662,11 @@ internal static class Utf8Formatter
 		case 'g':
 			if (format.Precision != byte.MaxValue)
 			{
-				throw new NotSupportedException(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.Argument_GWithPrecisionNotSupported);
+				throw new NotSupportedException(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.Argument_GWithPrecisionNotSupported);
 			}
 			break;
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
 		case 'E':
 		case 'F':
 		case 'e':
@@ -692,7 +692,7 @@ internal static class Utf8Formatter
 	public static bool TryFormat(Guid value, Span<byte> destination, out int bytesWritten, StandardFormat format = default(StandardFormat))
 	{
 		int num;
-		switch (System.Buffers.Text.FormattingHelpers.GetSymbolOrDefault(ref format, 'D'))
+		switch (FormattingHelpers.GetSymbolOrDefault(ref format, 'D'))
 		{
 		case 'D':
 			num = -2147483612;
@@ -707,7 +707,7 @@ internal static class Utf8Formatter
 			num = 32;
 			break;
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
 		}
 		if ((byte)num > destination.Length)
 		{
@@ -727,10 +727,10 @@ internal static class Utf8Formatter
 			Guid = value
 		};
 		byte b = destination[8];
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte03, destination, 0, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte02, destination, 2, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte01, destination, 4, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte00, destination, 6, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte03, destination, 0, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte02, destination, 2, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte01, destination, 4, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte00, destination, 6, FormattingHelpers.HexCasing.Lowercase);
 		if (num < 0)
 		{
 			destination[8] = 45;
@@ -741,8 +741,8 @@ internal static class Utf8Formatter
 			destination = destination.Slice(8);
 		}
 		byte b2 = destination[4];
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte05, destination, 0, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte04, destination, 2, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte05, destination, 0, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte04, destination, 2, FormattingHelpers.HexCasing.Lowercase);
 		if (num < 0)
 		{
 			destination[4] = 45;
@@ -753,8 +753,8 @@ internal static class Utf8Formatter
 			destination = destination.Slice(4);
 		}
 		byte b3 = destination[4];
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte07, destination, 0, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte06, destination, 2, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte07, destination, 0, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte06, destination, 2, FormattingHelpers.HexCasing.Lowercase);
 		if (num < 0)
 		{
 			destination[4] = 45;
@@ -765,8 +765,8 @@ internal static class Utf8Formatter
 			destination = destination.Slice(4);
 		}
 		byte b4 = destination[4];
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte08, destination, 0, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte09, destination, 2, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte08, destination, 0, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte09, destination, 2, FormattingHelpers.HexCasing.Lowercase);
 		if (num < 0)
 		{
 			destination[4] = 45;
@@ -777,12 +777,12 @@ internal static class Utf8Formatter
 			destination = destination.Slice(4);
 		}
 		byte b5 = destination[11];
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte10, destination, 0, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte11, destination, 2, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte12, destination, 4, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte13, destination, 6, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte14, destination, 8, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
-		System.Buffers.Text.FormattingHelpers.WriteHexByte(decomposedGuid.Byte15, destination, 10, System.Buffers.Text.FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte10, destination, 0, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte11, destination, 2, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte12, destination, 4, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte13, destination, 6, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte14, destination, 8, FormattingHelpers.HexCasing.Lowercase);
+		FormattingHelpers.WriteHexByte(decomposedGuid.Byte15, destination, 10, FormattingHelpers.HexCasing.Lowercase);
 		if ((byte)num != 0)
 		{
 			destination[12] = (byte)num;
@@ -847,7 +847,7 @@ internal static class Utf8Formatter
 		case 'g':
 			if (format.HasPrecision)
 			{
-				throw new NotSupportedException(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.Argument_GWithPrecisionNotSupported);
+				throw new NotSupportedException(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.Argument_GWithPrecisionNotSupported);
 			}
 			return TryFormatInt64D(value, format.Precision, destination, out bytesWritten);
 		case 'D':
@@ -861,7 +861,7 @@ internal static class Utf8Formatter
 		case 'X':
 			return TryFormatUInt64X((ulong)value & mask, format.Precision, useLower: false, destination, out bytesWritten);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
 		}
 	}
 
@@ -923,7 +923,7 @@ internal static class Utf8Formatter
 		if (value < 0)
 		{
 			value = -value;
-			int num = System.Buffers.Text.FormattingHelpers.CountDigits((uint)value);
+			int num = FormattingHelpers.CountDigits((uint)value);
 			if (num >= destination.Length)
 			{
 				bytesWritten = 0;
@@ -931,7 +931,7 @@ internal static class Utf8Formatter
 			}
 			destination[0] = 45;
 			bytesWritten = num + 1;
-			System.Buffers.Text.FormattingHelpers.WriteDigits((uint)value, destination.Slice(1, num));
+			FormattingHelpers.WriteDigits((uint)value, destination.Slice(1, num));
 			return true;
 		}
 		return TryFormatUInt32MultipleDigits((uint)value, destination, out bytesWritten);
@@ -943,7 +943,7 @@ internal static class Utf8Formatter
 		if (value < 0)
 		{
 			value = -value;
-			int num = System.Buffers.Text.FormattingHelpers.CountDigits((ulong)value);
+			int num = FormattingHelpers.CountDigits((ulong)value);
 			if (num >= destination.Length)
 			{
 				bytesWritten = 0;
@@ -951,7 +951,7 @@ internal static class Utf8Formatter
 			}
 			destination[0] = 45;
 			bytesWritten = num + 1;
-			System.Buffers.Text.FormattingHelpers.WriteDigits((ulong)value, destination.Slice(1, num));
+			FormattingHelpers.WriteDigits((ulong)value, destination.Slice(1, num));
 			return true;
 		}
 		return TryFormatUInt64MultipleDigits((ulong)value, destination, out bytesWritten);
@@ -961,7 +961,7 @@ internal static class Utf8Formatter
 	{
 		uint num = (uint)(value / 1000000000);
 		uint value2 = (uint)(value - num * 1000000000);
-		int num2 = System.Buffers.Text.FormattingHelpers.CountDigits(num);
+		int num2 = FormattingHelpers.CountDigits(num);
 		int num3 = num2 + 9;
 		if (num3 >= destination.Length)
 		{
@@ -970,8 +970,8 @@ internal static class Utf8Formatter
 		}
 		destination[0] = 45;
 		bytesWritten = num3 + 1;
-		System.Buffers.Text.FormattingHelpers.WriteDigits(num, destination.Slice(1, num2));
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value2, destination.Slice(num2 + 1, 9));
+		FormattingHelpers.WriteDigits(num, destination.Slice(1, num2));
+		FormattingHelpers.WriteDigits(value2, destination.Slice(num2 + 1, 9));
 		return true;
 	}
 
@@ -981,7 +981,7 @@ internal static class Utf8Formatter
 		uint value2 = (uint)((ulong)value - num * 1000000000);
 		uint num2 = (uint)(num / 1000000000);
 		uint value3 = (uint)(num - num2 * 1000000000);
-		int num3 = System.Buffers.Text.FormattingHelpers.CountDigits(num2);
+		int num3 = FormattingHelpers.CountDigits(num2);
 		int num4 = num3 + 18;
 		if (num4 >= destination.Length)
 		{
@@ -990,9 +990,9 @@ internal static class Utf8Formatter
 		}
 		destination[0] = 45;
 		bytesWritten = num4 + 1;
-		System.Buffers.Text.FormattingHelpers.WriteDigits(num2, destination.Slice(1, num3));
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value3, destination.Slice(num3 + 1, 9));
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value2, destination.Slice(num3 + 1 + 9, 9));
+		FormattingHelpers.WriteDigits(num2, destination.Slice(1, num3));
+		FormattingHelpers.WriteDigits(value3, destination.Slice(num3 + 1, 9));
+		FormattingHelpers.WriteDigits(value2, destination.Slice(num3 + 1 + 9, 9));
 		return true;
 	}
 
@@ -1021,7 +1021,7 @@ internal static class Utf8Formatter
 		case 'g':
 			if (format.HasPrecision)
 			{
-				throw new NotSupportedException(_003Cc1e4ce84_002Db725_002D4d32_002D90ca_002Da752f1fa7530_003ESR.Argument_GWithPrecisionNotSupported);
+				throw new NotSupportedException(_003C9d322c40_002D5563_002D4149_002Dbb5e_002Db3e847a899c3_003ESR.Argument_GWithPrecisionNotSupported);
 			}
 			return TryFormatUInt64D(value, format.Precision, destination, insertNegationSign: false, out bytesWritten);
 		case 'D':
@@ -1035,13 +1035,13 @@ internal static class Utf8Formatter
 		case 'X':
 			return TryFormatUInt64X(value, format.Precision, useLower: false, destination, out bytesWritten);
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
 		}
 	}
 
 	private static bool TryFormatUInt64D(ulong value, byte precision, Span<byte> destination, bool insertNegationSign, out int bytesWritten)
 	{
-		int num = System.Buffers.Text.FormattingHelpers.CountDigits(value);
+		int num = FormattingHelpers.CountDigits(value);
 		int num2 = ((precision != byte.MaxValue) ? precision : 0) - num;
 		if (num2 < 0)
 		{
@@ -1065,9 +1065,9 @@ internal static class Utf8Formatter
 		}
 		if (num2 > 0)
 		{
-			System.Buffers.Text.FormattingHelpers.FillWithAsciiZeros(destination.Slice(0, num2));
+			FormattingHelpers.FillWithAsciiZeros(destination.Slice(0, num2));
 		}
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value, destination.Slice(num2, num));
+		FormattingHelpers.WriteDigits(value, destination.Slice(num2, num));
 		return true;
 	}
 
@@ -1119,14 +1119,14 @@ internal static class Utf8Formatter
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static bool TryFormatUInt32MultipleDigits(uint value, Span<byte> destination, out int bytesWritten)
 	{
-		int num = System.Buffers.Text.FormattingHelpers.CountDigits(value);
+		int num = FormattingHelpers.CountDigits(value);
 		if (num > destination.Length)
 		{
 			bytesWritten = 0;
 			return false;
 		}
 		bytesWritten = num;
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value, destination.Slice(0, num));
+		FormattingHelpers.WriteDigits(value, destination.Slice(0, num));
 		return true;
 	}
 
@@ -1146,14 +1146,14 @@ internal static class Utf8Formatter
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static bool TryFormatUInt64MultipleDigits(ulong value, Span<byte> destination, out int bytesWritten)
 	{
-		int num = System.Buffers.Text.FormattingHelpers.CountDigits(value);
+		int num = FormattingHelpers.CountDigits(value);
 		if (num > destination.Length)
 		{
 			bytesWritten = 0;
 			return false;
 		}
 		bytesWritten = num;
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value, destination.Slice(0, num));
+		FormattingHelpers.WriteDigits(value, destination.Slice(0, num));
 		return true;
 	}
 
@@ -1161,7 +1161,7 @@ internal static class Utf8Formatter
 	{
 		uint num = (uint)(value / 1000000000);
 		uint value2 = (uint)(value - num * 1000000000);
-		int num2 = System.Buffers.Text.FormattingHelpers.CountDigits(num);
+		int num2 = FormattingHelpers.CountDigits(num);
 		int num3 = num2 + 9;
 		if (num3 > destination.Length)
 		{
@@ -1169,8 +1169,8 @@ internal static class Utf8Formatter
 			return false;
 		}
 		bytesWritten = num3;
-		System.Buffers.Text.FormattingHelpers.WriteDigits(num, destination.Slice(0, num2));
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value2, destination.Slice(num2, 9));
+		FormattingHelpers.WriteDigits(num, destination.Slice(0, num2));
+		FormattingHelpers.WriteDigits(value2, destination.Slice(num2, 9));
 		return true;
 	}
 
@@ -1180,7 +1180,7 @@ internal static class Utf8Formatter
 		uint value2 = (uint)(value - num * 1000000000);
 		uint num2 = (uint)(num / 1000000000);
 		uint value3 = (uint)(num - num2 * 1000000000);
-		int num3 = System.Buffers.Text.FormattingHelpers.CountDigits(num2);
+		int num3 = FormattingHelpers.CountDigits(num2);
 		int num4 = num3 + 18;
 		if (num4 > destination.Length)
 		{
@@ -1188,15 +1188,15 @@ internal static class Utf8Formatter
 			return false;
 		}
 		bytesWritten = num4;
-		System.Buffers.Text.FormattingHelpers.WriteDigits(num2, destination.Slice(0, num3));
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value3, destination.Slice(num3, 9));
-		System.Buffers.Text.FormattingHelpers.WriteDigits(value2, destination.Slice(num3 + 9, 9));
+		FormattingHelpers.WriteDigits(num2, destination.Slice(0, num3));
+		FormattingHelpers.WriteDigits(value3, destination.Slice(num3, 9));
+		FormattingHelpers.WriteDigits(value2, destination.Slice(num3 + 9, 9));
 		return true;
 	}
 
 	private static bool TryFormatUInt64N(ulong value, byte precision, Span<byte> destination, bool insertNegationSign, out int bytesWritten)
 	{
-		int num = System.Buffers.Text.FormattingHelpers.CountDigits(value);
+		int num = FormattingHelpers.CountDigits(value);
 		int num2 = (num - 1) / 3;
 		int num3 = ((precision == byte.MaxValue) ? 2 : precision);
 		int num4 = num + num2;
@@ -1219,18 +1219,18 @@ internal static class Utf8Formatter
 			destination[0] = 45;
 			destination = destination.Slice(1);
 		}
-		System.Buffers.Text.FormattingHelpers.WriteDigitsWithGroupSeparator(value, destination.Slice(0, num + num2));
+		FormattingHelpers.WriteDigitsWithGroupSeparator(value, destination.Slice(0, num + num2));
 		if (num3 > 0)
 		{
 			destination[num + num2] = 46;
-			System.Buffers.Text.FormattingHelpers.FillWithAsciiZeros(destination.Slice(num + num2 + 1, num3));
+			FormattingHelpers.FillWithAsciiZeros(destination.Slice(num + num2 + 1, num3));
 		}
 		return true;
 	}
 
 	private static bool TryFormatUInt64X(ulong value, byte precision, bool useLower, Span<byte> destination, out int bytesWritten)
 	{
-		int num = System.Buffers.Text.FormattingHelpers.CountHexDigits(value);
+		int num = FormattingHelpers.CountHexDigits(value);
 		int num2 = ((precision == byte.MaxValue) ? num : Math.Max(precision, num));
 		if (destination.Length < num2)
 		{
@@ -1249,7 +1249,7 @@ internal static class Utf8Formatter
 
 	public static bool TryFormat(TimeSpan value, Span<byte> destination, out int bytesWritten, StandardFormat format = default(StandardFormat))
 	{
-		char c = System.Buffers.Text.FormattingHelpers.GetSymbolOrDefault(ref format, 'c');
+		char c = FormattingHelpers.GetSymbolOrDefault(ref format, 'c');
 		switch (c)
 		{
 		case 'T':
@@ -1257,7 +1257,7 @@ internal static class Utf8Formatter
 			c = 'c';
 			break;
 		default:
-			return _003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
+			return _003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.TryFormatThrowFormatException(out bytesWritten);
 		case 'G':
 		case 'c':
 		case 'g':
@@ -1277,7 +1277,7 @@ internal static class Utf8Formatter
 				goto IL_0082;
 			}
 		}
-		num2 = System.Buffers.Text.FormattingHelpers.DivMod((ulong)Math.Abs(value.Ticks), 10000000uL, out var modulo);
+		num2 = FormattingHelpers.DivMod((ulong)Math.Abs(value.Ticks), 10000000uL, out var modulo);
 		valueWithoutTrailingZeros = (uint)modulo;
 		goto IL_0082;
 		IL_0082:
@@ -1296,7 +1296,7 @@ internal static class Utf8Formatter
 		default:
 			if (valueWithoutTrailingZeros != 0)
 			{
-				num3 = 7 - System.Buffers.Text.FormattingHelpers.CountDecimalTrailingZeros(valueWithoutTrailingZeros, out valueWithoutTrailingZeros);
+				num3 = 7 - FormattingHelpers.CountDecimalTrailingZeros(valueWithoutTrailingZeros, out valueWithoutTrailingZeros);
 			}
 			break;
 		}
@@ -1308,19 +1308,19 @@ internal static class Utf8Formatter
 		ulong modulo2 = 0uL;
 		if (num2 != 0)
 		{
-			num4 = System.Buffers.Text.FormattingHelpers.DivMod(num2, 60uL, out modulo2);
+			num4 = FormattingHelpers.DivMod(num2, 60uL, out modulo2);
 		}
 		ulong num5 = 0uL;
 		ulong modulo3 = 0uL;
 		if (num4 != 0)
 		{
-			num5 = System.Buffers.Text.FormattingHelpers.DivMod(num4, 60uL, out modulo3);
+			num5 = FormattingHelpers.DivMod(num4, 60uL, out modulo3);
 		}
 		uint num6 = 0u;
 		uint modulo4 = 0u;
 		if (num5 != 0)
 		{
-			num6 = System.Buffers.Text.FormattingHelpers.DivMod((uint)num5, 24u, out modulo4);
+			num6 = FormattingHelpers.DivMod((uint)num5, 24u, out modulo4);
 		}
 		int num7 = 2;
 		if (modulo4 < 10 && c == 'g')
@@ -1339,7 +1339,7 @@ internal static class Utf8Formatter
 		}
 		else
 		{
-			num8 = System.Buffers.Text.FormattingHelpers.CountDigits(num6);
+			num8 = FormattingHelpers.CountDigits(num6);
 			num += num8 + 1;
 		}
 		if (value.Ticks < 0)
@@ -1359,22 +1359,22 @@ internal static class Utf8Formatter
 		}
 		if (num8 > 0)
 		{
-			System.Buffers.Text.FormattingHelpers.WriteDigits(num6, destination.Slice(num9, num8));
+			FormattingHelpers.WriteDigits(num6, destination.Slice(num9, num8));
 			num9 += num8;
 			destination[num9++] = (byte)((c == 'c') ? 46 : 58);
 		}
-		System.Buffers.Text.FormattingHelpers.WriteDigits(modulo4, destination.Slice(num9, num7));
+		FormattingHelpers.WriteDigits(modulo4, destination.Slice(num9, num7));
 		num9 += num7;
 		destination[num9++] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteDigits((uint)modulo3, destination.Slice(num9, 2));
+		FormattingHelpers.WriteDigits((uint)modulo3, destination.Slice(num9, 2));
 		num9 += 2;
 		destination[num9++] = 58;
-		System.Buffers.Text.FormattingHelpers.WriteDigits((uint)modulo2, destination.Slice(num9, 2));
+		FormattingHelpers.WriteDigits((uint)modulo2, destination.Slice(num9, 2));
 		num9 += 2;
 		if (num3 > 0)
 		{
 			destination[num9++] = 46;
-			System.Buffers.Text.FormattingHelpers.WriteDigits(valueWithoutTrailingZeros, destination.Slice(num9, num3));
+			FormattingHelpers.WriteDigits(valueWithoutTrailingZeros, destination.Slice(num9, num3));
 			num9 += num3;
 		}
 		return true;

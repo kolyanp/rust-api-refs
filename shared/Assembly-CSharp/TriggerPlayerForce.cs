@@ -106,11 +106,14 @@ public class TriggerPlayerForce : TriggerBase, IServerComponent
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 position = obj.transform.position;
 		Vector3 val = Vector3.zero;
 		if (pushDown)
@@ -121,11 +124,24 @@ public class TriggerPlayerForce : TriggerBase, IServerComponent
 		{
 			Bounds bounds = triggerCollider.bounds;
 			val = position - bounds.center;
+			if (IsStraightAboveOrBelow(val))
+			{
+				val = ((Component)triggerCollider).transform.right;
+			}
 			val.Normalize();
 			val.y = 0.2f;
 			val.Normalize();
 		}
 		return val * pushVelocity;
+	}
+
+	private static bool IsStraightAboveOrBelow(Vector3 offset)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		return offset.x * offset.x + offset.z * offset.z < 1E-06f;
 	}
 
 	private bool IsInterested(BaseEntity entity)

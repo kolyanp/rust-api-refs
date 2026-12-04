@@ -11,9 +11,9 @@ public class Vis : ConsoleSystem
 	[Help("Turns on debug display of damages")]
 	public static bool damage;
 
-	[Help("Turns on debug display of attacks")]
 	[ServerVar]
 	[ClientVar]
+	[Help("Turns on debug display of attacks")]
 	public static bool attack;
 
 	[ServerVar]
@@ -21,23 +21,23 @@ public class Vis : ConsoleSystem
 	[Help("Turns on debug display of protection")]
 	public static bool protection;
 
-	[Help("Turns on debug display of weakspots")]
 	[ServerVar]
+	[Help("Turns on debug display of weakspots")]
 	public static bool weakspots;
 
-	[Help("Show trigger entries")]
 	[ServerVar]
+	[Help("Show trigger entries")]
 	public static bool triggers;
 
-	[Help("Turns on debug display of hitboxes")]
 	[ServerVar]
+	[Help("Turns on debug display of hitboxes")]
 	public static bool hitboxes;
 
 	[ServerVar]
 	[Help("Turns on debug display of line of sight checks")]
 	public static bool lineofsight;
 
-	[Help("Turns on debug display of senses, which are received by Ai")]
 	[ServerVar]
+	[Help("Turns on debug display of senses, which are received by Ai")]
 	public static bool sense;
 }

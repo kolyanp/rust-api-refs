@@ -1,84 +1,24 @@
 using System;
-using System.Collections.Generic;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using ConVar;
 using Development.Attributes;
-using Facepunch;
 using Facepunch.Rust;
 using Network;
-using Newtonsoft.Json;
-using UnityEngine;
 
 [ConsoleSystem.Factory("moderation")]
 [ResetStaticFields]
 public static class UGCModeration
 {
-	private class Description
-	{
-		public DateTime Timestamp;
+	private static UgcUploadQueue uploadQueue = new UgcUploadQueue();
 
-		public string ServerId;
-
-		public string ServerIp;
-
-		public int ServerPort;
-
-		public string SteamId;
-
-		public string PlayerName;
-
-		public ulong EntityId;
-
-		public string EntityPrefab;
-
-		public string ContentType;
-
-		public int Frame;
-	}
-
-	private class PendingUpload
-	{
-		public Description Description;
-
-		public uint Crc;
-
-		public FileStorage.Type FileType;
-
-		public RealTimeUntil UntilUpload;
-
-		public int Attempts;
-
-		public Task<bool> UploadTask;
-
-		public bool IsSameContent(PendingUpload other)
-		{
-			if (Description.EntityId == other.Description.EntityId)
-			{
-				return Description.Frame == other.Description.Frame;
-			}
-			return false;
-		}
-	}
-
-	private static readonly MediaTypeHeaderValue BinaryContentType = new MediaTypeHeaderValue("application/octet-stream");
-
-	private static readonly TimeSpan UploadTimeout = TimeSpan.FromSeconds(10.0);
-
-	private static readonly List<PendingUpload> queue = new List<PendingUpload>();
-
-	private static PendingUpload uploading;
+	private static UgcResultPoller resultPoller = new UgcResultPoller();
 
 	private static RealTimeUntil untilNextUpdate;
 
 	[RconVar(Name = "ugc_upload_url")]
 	public static string UploadUrl { get; set; } = "https://api.facepunch.com/ugc/rust/upload";
 
-	[RconVar(Name = "ugc_upload", Saved = true, Help = "Toggle whether player created content (signs, photos, paintings...) are uploaded for moderation")]
-	public static bool UploadEnabled { get; set; }
+	[RconVar(Name = "ugc_upload_enabled", Saved = true, Help = "Toggle whether player created content (signs, photos, paintings...) are uploaded for moderation")]
+	public static bool UploadEnabled { get; set; } = true;
 
 	[ServerVar(Name = "ugc_upload_debounce", Help = "Seconds content waits before it is uploaded for moderation, saving the same content again restarts the wait")]
 	public static float UploadDebounce { get; set; } = 120f;
@@ -95,7 +35,13 @@ public static class UGCModeration
 	[ServerVar(Name = "ugc_upload_max_queue", Help = "Maximum content waiting to be uploaded for moderation, the oldest is dropped when full")]
 	public static int MaxQueueSize { get; set; } = 1000;
 
-	private static bool Enabled
+	[RconVar(Name = "ugc_results_url")]
+	public static string ResultsUrl { get; set; } = "https://api.facepunch.com/ugc/rust/results";
+
+	[RconVar(Name = "ugc_results_enabled", Saved = true, Help = "Toggle whether moderation results of uploaded player created content are received, content found offensive is flagged so clients can blur it")]
+	public static bool ResultsEnabled { get; set; } = true;
+
+	public static bool Enabled
 	{
 		get
 		{
@@ -107,39 +53,40 @@ public static class UGCModeration
 		}
 	}
 
-	public static void Send(BasePlayer player, BaseNetworkable entity, string contentType, uint crc, FileStorage.Type fileType, int frame = 0)
+	public static void Send(BasePlayer player, BaseNetworkable entity, string contentType, uint crc, FileStorage.Type fileType, int frame = 0, bool debounce = true)
 	{
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		if (Enabled && crc != 0)
 		{
-			PendingUpload pending = new PendingUpload
+			UgcApi.UploadDescription description = new UgcApi.UploadDescription
 			{
-				Description = new Description
-				{
-					Timestamp = DateTime.UtcNow,
-					ServerId = ConVar.Server.server_id,
-					ServerIp = Net.sv.ip,
-					ServerPort = Net.sv.port,
-					SteamId = player.UserIDString,
-					PlayerName = player.displayName,
-					EntityId = entity.net.ID.Value,
-					EntityPrefab = entity.ShortPrefabName,
-					ContentType = contentType,
-					Frame = frame
-				},
-				Crc = crc,
-				FileType = fileType,
-				UntilUpload = RealTimeUntil.op_Implicit(UploadDebounce)
+				Timestamp = DateTime.UtcNow,
+				ServerId = ConVar.Server.server_id,
+				ServerIp = Net.sv.ip,
+				ServerPort = Net.sv.port,
+				SteamId = player.UserIDString,
+				PlayerName = player.displayName,
+				EntityId = entity.net.ID.Value,
+				EntityPrefab = entity.ShortPrefabName,
+				ContentType = contentType,
+				Frame = frame
 			};
-			queue.RemoveAll((PendingUpload upload) => upload.IsSameContent(pending));
-			queue.Add(pending);
-			int num = Mathf.Max(MaxQueueSize, 0);
-			if (queue.Count > num)
-			{
-				queue.RemoveRange(0, queue.Count - num);
-			}
+			uploadQueue.Add(description, crc, fileType, debounce ? UploadDebounce : 0f);
 		}
+	}
+
+	public static void OnFilesChanged(NetworkableId entityId)
+	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		resultPoller.RefreshFlag(entityId);
+	}
+
+	public static bool IsAwaitingModeration(uint crc)
+	{
+		if (!uploadQueue.Contains(crc))
+		{
+			return resultPoller.IsAwaitingResult(crc);
+		}
+		return true;
 	}
 
 	public static void Update()
@@ -147,128 +94,16 @@ public static class UGCModeration
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		if (RealTimeUntil.op_Implicit(untilNextUpdate) > 0f)
+		if (!(RealTimeUntil.op_Implicit(untilNextUpdate) > 0f))
 		{
-			return;
-		}
-		untilNextUpdate = RealTimeUntil.op_Implicit(UpdateInterval);
-		if (uploading != null)
-		{
-			if (!uploading.UploadTask.IsCompleted)
-			{
-				return;
-			}
-			FinishUpload();
-		}
-		if (queue.Count == 0)
-		{
-			return;
-		}
-		if (!Enabled)
-		{
-			queue.Clear();
-			return;
-		}
-		for (int i = 0; i < queue.Count; i++)
-		{
-			PendingUpload upload = queue[i];
-			if (RealTimeUntil.op_Implicit(upload.UntilUpload) > 0f)
-			{
-				continue;
-			}
-			try
-			{
-				byte[] content = FileStorage.server.GetByCrc(upload.Crc, upload.FileType);
-				if (content == null)
-				{
-					queue.RemoveAt(i);
-					i--;
-					continue;
-				}
-				upload.UploadTask = Task.Run(() => TryUpload(upload.Description, content));
-				uploading = upload;
-				break;
-			}
-			catch (Exception ex)
-			{
-				Debug.LogException(ex);
-				queue.RemoveAt(i);
-				i--;
-			}
+			untilNextUpdate = RealTimeUntil.op_Implicit(UpdateInterval);
+			resultPoller.Update();
+			uploadQueue.Update(resultPoller);
 		}
 	}
 
-	private static void FinishUpload()
+	public static void Shutdown()
 	{
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		Task<bool> uploadTask = uploading.UploadTask;
-		if (uploadTask.IsCompletedSuccessfully && uploadTask.Result)
-		{
-			queue.Remove(uploading);
-		}
-		else
-		{
-			if (uploadTask.IsFaulted)
-			{
-				Debug.LogException((Exception)uploadTask.Exception);
-			}
-			uploading.Attempts++;
-			if (uploading.Attempts >= MaxAttempts)
-			{
-				Debug.LogWarning((object)$"Gave up uploading {uploading.Description.ContentType} for moderation after {MaxAttempts} attempts");
-				queue.Remove(uploading);
-			}
-			else
-			{
-				uploading.UntilUpload = RealTimeUntil.op_Implicit(FailureCooldown);
-			}
-		}
-		uploading.UploadTask = null;
-		uploading = null;
-	}
-
-	private static async Task<bool> TryUpload(Description description, byte[] content)
-	{
-		string text = JsonConvert.SerializeObject((object)description);
-		using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, UploadUrl);
-		request.Headers.Add(Analytics.AnalyticsHeader, string.IsNullOrEmpty(Analytics.AnalyticsSecret) ? Analytics.AnalyticsPublicKey : Analytics.AnalyticsSecret);
-		ByteArrayContent byteArrayContent = new ByteArrayContent(content);
-		byteArrayContent.Headers.ContentType = BinaryContentType;
-		request.Content = new MultipartFormDataContent
-		{
-			{
-				new StringContent(text, Encoding.UTF8, "application/json"),
-				"description"
-			},
-			{ byteArrayContent, "content", "content" }
-		};
-		if (Analytics.Log || Analytics.DryRun)
-		{
-			Debug.Log((object)$"UGC POST {UploadUrl}: {content.Length} bytes\n{text}");
-		}
-		if (Analytics.DryRun)
-		{
-			return true;
-		}
-		try
-		{
-			using CancellationTokenSource timeout = new CancellationTokenSource(UploadTimeout);
-			using HttpResponseMessage httpResponseMessage = await WebUtil.HttpClient.SendAsync(request, timeout.Token);
-			if (!httpResponseMessage.IsSuccessStatusCode && Analytics.Log)
-			{
-				Debug.Log((object)$"UGC upload failed: {(int)httpResponseMessage.StatusCode} {httpResponseMessage.ReasonPhrase}");
-			}
-			return httpResponseMessage.IsSuccessStatusCode;
-		}
-		catch (Exception ex) when (ex is HttpRequestException || ex is OperationCanceledException)
-		{
-			if (Analytics.Log)
-			{
-				Debug.Log((object)("HTTP Error when uploading UGC: " + ex.Message));
-			}
-			return false;
-		}
+		resultPoller.Close();
 	}
 }

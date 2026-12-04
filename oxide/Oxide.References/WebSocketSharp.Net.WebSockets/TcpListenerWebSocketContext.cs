@@ -119,7 +119,7 @@ internal class TcpListenerWebSocketContext : WebSocketContext
 		string chal = new AuthenticationChallenge(scheme, realm).ToString();
 		int retry = -1;
 		Func<bool> auth = null;
-		auth = delegate
+		auth = () =>
 		{
 			retry++;
 			if (retry > 99)

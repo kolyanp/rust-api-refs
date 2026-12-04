@@ -12,19 +12,19 @@ public class CameraInput : BaseHandler<AppCameraInput>
 
 	public override ValueTask Execute()
 	{
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		if (!CameraRenderer.enabled)
 		{
 			SendError("not_enabled");
 			return default;
 		}
-		IRemoteControllable currentCamera = Client.CurrentCamera;
-		if (currentCamera == null)
+		if (Client.CurrentCamera == null)
 		{
 			Client.EndViewing();
 			SendError("no_camera");
@@ -35,22 +35,31 @@ public class CameraInput : BaseHandler<AppCameraInput>
 			SendError("no_camera");
 			return default;
 		}
-		InputState inputState = Client.InputState;
+		Vector3 val = Sanitize(Vector2.op_Implicit(Proto.mouseDelta));
+		Apply(Client, Proto.buttons, val);
+		Server.Listener?.NoteCameraInput(Client, Proto.buttons != 0 || val != Vector3.zero);
+		SendSuccess();
+		return default;
+	}
+
+	public static void Apply(IConnection client, int buttons, Vector3 mouseDelta)
+	{
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		InputState inputState = client.InputState;
 		if (inputState == null)
 		{
-			inputState = new InputState();
-			Client.InputState = inputState;
+			inputState = (client.InputState = new InputState());
 		}
 		InputMessage val = Pool.Get<InputMessage>();
-		val.buttons = Proto.buttons;
-		val.mouseDelta = Sanitize(Vector2.op_Implicit(Proto.mouseDelta));
+		val.buttons = buttons;
+		val.mouseDelta = mouseDelta;
 		val.aimAngles = Vector3.zero;
 		inputState.Flip(val);
 		val.Dispose();
-		val = null;
-		currentCamera.UserInput(inputState, new CameraViewerId(Client.ControllingSteamId, Client.ConnectionId));
-		SendSuccess();
-		return default;
+		client.CurrentCamera.UserInput(inputState, new CameraViewerId(client.ControllingSteamId, client.ConnectionId));
 	}
 
 	private static Vector3 Sanitize(Vector3 value)

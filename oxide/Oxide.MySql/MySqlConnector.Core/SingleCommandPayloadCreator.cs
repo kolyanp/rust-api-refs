@@ -8,15 +8,15 @@ using MySqlConnector.Protocol.Serialization;
 
 namespace MySqlConnector.Core;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 internal sealed class SingleCommandPayloadCreator : ICommandPayloadCreator
 {
 	public static ICommandPayloadCreator Instance { get; } = new SingleCommandPayloadCreator();
 
 	public static string OutParameterSentinelColumnName => "\ue001\b\v";
 
-	public bool WriteQueryCommand(ref CommandListPosition commandListPosition, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })] IDictionary<string, CachedProcedure> cachedProcedures, ByteBufferWriter writer, bool appendSemicolon)
+	public bool WriteQueryCommand(ref CommandListPosition commandListPosition, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })] IDictionary<string, CachedProcedure> cachedProcedures, ByteBufferWriter writer, bool appendSemicolon)
 	{
 		if (commandListPosition.CommandIndex == commandListPosition.CommandCount)
 		{
@@ -35,7 +35,7 @@ internal sealed class SingleCommandPayloadCreator : ICommandPayloadCreator
 				writer.Write((byte)1);
 				if (rawAttributes != null && rawAttributes.Count > 0)
 				{
-					WriteBinaryParameters(writer, rawAttributes.Select([_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)] (MySqlAttribute x) => x.ToParameter()).ToArray(), mySqlCommand, supportsQueryAttributes: true, 0);
+					WriteBinaryParameters(writer, rawAttributes.Select([_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)] (MySqlAttribute x) => x.ToParameter()).ToArray(), mySqlCommand, supportsQueryAttributes: true, 0);
 				}
 			}
 			else
@@ -64,7 +64,7 @@ internal sealed class SingleCommandPayloadCreator : ICommandPayloadCreator
 		return true;
 	}
 
-	public static bool WriteQueryPayload(IMySqlCommand command, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })] IDictionary<string, CachedProcedure> cachedProcedures, ByteBufferWriter writer, bool appendSemicolon, bool isFirstCommand, bool isLastCommand)
+	public static bool WriteQueryPayload(IMySqlCommand command, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })] IDictionary<string, CachedProcedure> cachedProcedures, ByteBufferWriter writer, bool appendSemicolon, bool isFirstCommand, bool isLastCommand)
 	{
 		if (command.CommandType != CommandType.StoredProcedure)
 		{
@@ -201,7 +201,7 @@ internal sealed class SingleCommandPayloadCreator : ICommandPayloadCreator
 		}
 	}
 
-	private static bool WriteStoredProcedure(IMySqlCommand command, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })] IDictionary<string, CachedProcedure> cachedProcedures, ByteBufferWriter writer)
+	private static bool WriteStoredProcedure(IMySqlCommand command, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })] IDictionary<string, CachedProcedure> cachedProcedures, ByteBufferWriter writer)
 	{
 		MySqlParameterCollection mySqlParameterCollection = command.RawParameters;
 		CachedProcedure cachedProcedure = cachedProcedures[command.CommandText];
@@ -267,13 +267,21 @@ internal sealed class SingleCommandPayloadCreator : ICommandPayloadCreator
 	{
 		bool flag = (command.CommandBehavior & CommandBehavior.SchemaOnly) != 0;
 		bool flag2 = (command.CommandBehavior & CommandBehavior.SingleRow) != 0;
-		if ((flag || flag2) && isFirstCommand)
+		if ((flag | flag2) & isFirstCommand)
 		{
-			ReadOnlySpan<byte> span = ((!command.Connection.SupportsPerQueryVariables) ? (flag2 ? "SET sql_select_limit=1;\n"u8 : "SET sql_select_limit=0;\n"u8) : (flag2 ? "SET STATEMENT sql_select_limit=1 FOR "u8 : "SET STATEMENT sql_select_limit=0 FOR "u8));
+			ReadOnlySpan<byte> span;
+			if (command.Connection.SupportsPerQueryVariables)
+			{
+				span = (flag2 ? "SET STATEMENT sql_select_limit=1 FOR "u8 : "SET STATEMENT sql_select_limit=0 FOR "u8);
+			}
+			else
+			{
+				span = (flag2 ? "SET sql_select_limit=1;\n"u8 : "SET sql_select_limit=0;\n"u8);
+			}
 			writer.Write(span);
 		}
-		bool flag3 = new StatementPreparer(command.CommandText, command.RawParameters, (StatementPreparerOptions)((int)command.CreateStatementPreparerOptions() | ((appendSemicolon || flag || flag2) ? 512 : 0))).ParseAndBindParameters(writer);
-		if ((flag || flag2) && isLastCommand && flag3 && !command.Connection.SupportsPerQueryVariables)
+		bool flag3 = new StatementPreparer(command.CommandText, command.RawParameters, (StatementPreparerOptions)((int)command.CreateStatementPreparerOptions() | ((appendSemicolon | flag | flag2) ? 512 : 0))).ParseAndBindParameters(writer);
+		if (((flag | flag2) & isLastCommand & flag3) && !command.Connection.SupportsPerQueryVariables)
 		{
 			writer.Write("\nSET sql_select_limit=default;"u8);
 		}

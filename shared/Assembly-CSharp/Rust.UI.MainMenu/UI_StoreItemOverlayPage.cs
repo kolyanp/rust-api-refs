@@ -57,8 +57,8 @@ public class UI_StoreItemOverlayPage : UI_Window
 	}
 
 	[Space]
-	[SerializeField]
 	[Header("Page Content")]
+	[SerializeField]
 	private CanvasGroup bodyCanvasGroup;
 
 	[SerializeField]
@@ -133,8 +133,8 @@ public class UI_StoreItemOverlayPage : UI_Window
 	[SerializeField]
 	private GameObject ownedButton;
 
-	[SerializeField]
 	[Space]
+	[SerializeField]
 	private bool autoCycleEnabled = true;
 
 	[SerializeField]

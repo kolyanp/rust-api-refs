@@ -17,11 +17,7 @@ public class State_ScientistSurprised : FSMStateBase
 
 	public float maxDuration = 1f;
 
-	public ENPCVoicelineCategory voicelineCategory = ENPCVoicelineCategory.Surprise;
-
 	private NpcShootingComponent _shooting;
-
-	private NpcBarkComponent _barkComponent;
 
 	private float elapsedTime;
 
@@ -35,8 +31,6 @@ public class State_ScientistSurprised : FSMStateBase
 
 	private NpcShootingComponent Shooting => _shooting ?? (_shooting = ((Component)Owner).GetComponent<NpcShootingComponent>());
 
-	private NpcBarkComponent BarkComponent => _barkComponent ?? (_barkComponent = ((Component)Owner).GetComponent<NpcBarkComponent>());
-
 	public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 	{
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
@@ -45,11 +39,11 @@ public class State_ScientistSurprised : FSMStateBase
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
 		if (!Senses.FindTargetLKP(out var lkp))
 		{
 			return EFSMStateStatus.Failure;
@@ -59,7 +53,6 @@ public class State_ScientistSurprised : FSMStateBase
 		Agent.Pause(this);
 		Shooting.AllowShooting = false;
 		Shooting.AllowBeingAccurate = false;
-		BarkComponent.PlayVoicelineFromCategory(voicelineCategory);
 		elapsedTime = 0f;
 		elapsedTimeShooting = 0f;
 		if (angularSpeedOverride > 0f)

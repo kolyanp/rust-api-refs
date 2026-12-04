@@ -1,8 +1,6 @@
 using System.Collections;
 using ConVar;
-using Unity.AI.Navigation;
 using UnityEngine;
-using UnityEngine.AI;
 
 namespace Prefabs.Misc;
 
@@ -20,42 +18,6 @@ public class GhostShip : JunkPileWater, IDeepSeaSpawner
 
 	private BaseEntity spawnedMapMarker;
 
-	private NavMeshDataInstance navMeshInst;
-
-	private Matrix4x4 navMeshTransf;
-
-	public override Matrix4x4 WorldToNavMeshSpace
-	{
-		get
-		{
-			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-			if (!navMeshInst.valid)
-			{
-				return base.WorldToNavMeshSpace;
-			}
-			return navMeshTransf * ((Component)this).transform.worldToLocalMatrix;
-		}
-	}
-
-	public override Matrix4x4 NavMeshToWorldSpace
-	{
-		get
-		{
-			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-			if (!navMeshInst.valid)
-			{
-				return base.WorldToNavMeshSpace;
-			}
-			return ((Component)this).transform.localToWorldMatrix * navMeshTransf.inverse;
-		}
-	}
-
 	protected override void StartTimeout()
 	{
 	}
@@ -64,41 +26,12 @@ public class GhostShip : JunkPileWater, IDeepSeaSpawner
 	{
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
 		base.ServerInit();
 		DeepSeaManager.ServerGhostShips.Add(this);
 		if (mapMarkerPrefab.isValid)
 		{
 			spawnedMapMarker = gameManager.CreateEntity(mapMarkerPrefab.resourcePath, ((Component)this).transform.position, ((Component)this).transform.rotation);
 			spawnedMapMarker.Spawn();
-		}
-		if (AI.useUnityNavmesh)
-		{
-			NavMeshSurface componentInChildren = ((Component)this).GetComponentInChildren<NavMeshSurface>();
-			if (Object.op_Implicit((Object)(object)componentInChildren) && (Object)(object)componentInChildren.navMeshData != (Object)null)
-			{
-				Vector3 position = ((Component)this).transform.position;
-				Quaternion rotation = ((Component)this).transform.rotation;
-				navMeshInst = NavMesh.AddNavMeshData(componentInChildren.navMeshData, position, rotation);
-				navMeshInst.owner = (Object)(object)this;
-				navMeshTransf = Matrix4x4.TRS(position, rotation, Vector3.one);
-				if ((Object)(object)SingletonComponent<DynamicNavMesh>.Instance != (Object)null)
-				{
-					SingletonComponent<DynamicNavMesh>.Instance.IgnoreRoots.Add(((Component)this).transform);
-				}
-			}
 		}
 		if (CollectionEx.IsEmpty(_spawnGroups))
 		{
@@ -108,20 +41,8 @@ public class GhostShip : JunkPileWater, IDeepSeaSpawner
 
 	internal override void DoServerDestroy()
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		base.DoServerDestroy();
 		DeepSeaManager.ServerGhostShips.Remove(this);
-		if (AI.useUnityNavmesh)
-		{
-			if (navMeshInst.valid)
-			{
-				NavMesh.RemoveNavMeshData(navMeshInst);
-			}
-			if ((Object)(object)SingletonComponent<DynamicNavMesh>.Instance != (Object)null)
-			{
-				SingletonComponent<DynamicNavMesh>.Instance.IgnoreRoots.Remove(((Component)this).transform);
-			}
-		}
 		if ((Object)(object)spawnedMapMarker != (Object)null)
 		{
 			spawnedMapMarker.Kill();

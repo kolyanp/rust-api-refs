@@ -7,7 +7,7 @@ namespace WebSocketSharp.Net;
 [Serializable]
 public class HttpListenerException : Win32Exception
 {
-	public override int ErrorCode => base.NativeErrorCode;
+	public override int ErrorCode => NativeErrorCode;
 
 	protected HttpListenerException(SerializationInfo serializationInfo, StreamingContext streamingContext)
 		: base(serializationInfo, streamingContext)

@@ -14,8 +14,8 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParameter, ICloneable
 {
 	private DbType m_dbType;
@@ -28,7 +28,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 
 	private string m_sourceColumn;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private object m_value;
 
 	public override DbType DbType
@@ -87,7 +87,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		{
 			return m_name;
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			m_name = value ?? "";
@@ -105,7 +105,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		{
 			return m_sourceColumn;
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			m_sourceColumn = value ?? "";
@@ -116,15 +116,15 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 
 	public override DataRowVersion SourceVersion { get; set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public override object Value
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get
 		{
 			return m_value;
 		}
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		set
 		{
 			m_value = value;
@@ -146,20 +146,20 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 
 	internal string NormalizedParameterName { get; private set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal MySqlParameterCollection ParameterCollection
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		set;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private static ReadOnlySpan<byte> BinaryBytes
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 		get
 		{
 			return "_binary'"u8;
@@ -171,7 +171,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 	{
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public MySqlParameter(string name, object value)
 	{
 		ResetDbType();
@@ -273,7 +273,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		}
 		if (Value is string text)
 		{
-			WriteString(writer, flag, MemoryExtensions.AsSpan(text));
+			WriteString(writer, flag, text);
 			return;
 		}
 		if (Value is ReadOnlyMemory<char> readOnlyMemory)
@@ -290,7 +290,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		{
 			writer.Write((byte)39);
 			char c2 = c;
-			if (c2 != 0)
+			if (c2 != '\0')
 			{
 				if (c2 != '\'')
 				{
@@ -367,7 +367,27 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		if ((value9 is byte[] || value9 is ReadOnlyMemory<byte> || value9 is Memory<byte> || value9 is ArraySegment<byte> || value9 is MySqlGeometry || value9 is MemoryStream) ? true : false)
 		{
 			value9 = Value;
-			ReadOnlySpan<byte> readOnlySpan = ((value9 is byte[] array) ? ((ReadOnlySpan<byte>)MemoryExtensions.AsSpan(array)) : ((value9 is ArraySegment<byte> segment) ? ((ReadOnlySpan<byte>)MemoryExtensions.AsSpan(segment)) : ((value9 is Memory<byte> memory2) ? ((ReadOnlySpan<byte>)memory2.Span) : ((value9 is MySqlGeometry mySqlGeometry) ? mySqlGeometry.ValueSpan : ((!(value9 is MemoryStream memoryStream)) ? ((ReadOnlyMemory<byte>)Value).Span : ((ReadOnlySpan<byte>)(memoryStream.TryGetBuffer(out var buffer) ? MemoryExtensions.AsSpan(buffer) : MemoryExtensions.AsSpan(memoryStream.ToArray()))))))));
+			ReadOnlySpan<byte> readOnlySpan;
+			if (value9 is byte[] array)
+			{
+				readOnlySpan = MemoryExtensions.AsSpan(array);
+			}
+			else if (value9 is ArraySegment<byte> segment)
+			{
+				readOnlySpan = MemoryExtensions.AsSpan(segment);
+			}
+			else if (value9 is Memory<byte> memory2)
+			{
+				readOnlySpan = memory2.Span;
+			}
+			else if (value9 is MySqlGeometry mySqlGeometry)
+			{
+				readOnlySpan = mySqlGeometry.ValueSpan;
+			}
+			else
+			{
+				readOnlySpan = ((!(value9 is MemoryStream memoryStream)) ? ((ReadOnlyMemory<byte>)Value).Span : ((ReadOnlySpan<byte>)(memoryStream.TryGetBuffer(out var buffer) ? MemoryExtensions.AsSpan(buffer) : MemoryExtensions.AsSpan(memoryStream.ToArray()))));
+			}
 			ReadOnlySpan<byte> readOnlySpan2 = readOnlySpan;
 			int num2 = readOnlySpan2.Length + BinaryBytes.Length + 1;
 			readOnlySpan = readOnlySpan2;
@@ -448,11 +468,11 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		}
 		if (Value is DateTime dateTime)
 		{
-			if ((options & StatementPreparerOptions.DateTimeUtc) != StatementPreparerOptions.None && dateTime.Kind == DateTimeKind.Local)
+			if ((options & StatementPreparerOptions.DateTimeUtc) != 0 && dateTime.Kind == DateTimeKind.Local)
 			{
 				throw new MySqlException("DateTime.Kind must not be Local when DateTimeKind setting is Utc (parameter name: " + ParameterName + ")");
 			}
-			if ((options & StatementPreparerOptions.DateTimeLocal) != StatementPreparerOptions.None && dateTime.Kind == DateTimeKind.Utc)
+			if ((options & StatementPreparerOptions.DateTimeLocal) != 0 && dateTime.Kind == DateTimeKind.Utc)
 			{
 				throw new MySqlException("DateTime.Kind must not be Utc when DateTimeKind setting is Local (parameter name: " + ParameterName + ")");
 			}
@@ -526,7 +546,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		}
 		if (Value is StringBuilder stringBuilder)
 		{
-			WriteString(writer, flag, MemoryExtensions.AsSpan(stringBuilder.ToString()));
+			WriteString(writer, flag, stringBuilder.ToString());
 			return;
 		}
 		MySqlDbType mySqlDbType = MySqlDbType;
@@ -580,8 +600,8 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		IL_0105:
 		writer.Write(c.ToString());
 		goto IL_0112;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
-		static void WriteString([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] ByteBufferWriter byteBufferWriter, bool noBackslashEscapes, ReadOnlySpan<char> readOnlySpan3)
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
+		static void WriteString([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] ByteBufferWriter byteBufferWriter, bool noBackslashEscapes, ReadOnlySpan<char> readOnlySpan3)
 		{
 			byteBufferWriter.Write((byte)39);
 			int num6 = 0;
@@ -602,7 +622,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 					{
 						byteBufferWriter.Write((ushort)23644);
 					}
-					else if (readOnlySpan4[num8] == '\\' && noBackslashEscapes)
+					else if ((readOnlySpan4[num8] == '\\') & noBackslashEscapes)
 					{
 						byteBufferWriter.Write((byte)92);
 					}
@@ -614,7 +634,7 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 					{
 						byteBufferWriter.Write((ushort)12380);
 					}
-					else if (readOnlySpan4[num8] == '\0' && noBackslashEscapes)
+					else if ((readOnlySpan4[num8] == '\0') & noBackslashEscapes)
 					{
 						byteBufferWriter.Write((byte)0);
 					}
@@ -769,11 +789,11 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 		}
 		if (value is DateTime dateTime)
 		{
-			if ((options & StatementPreparerOptions.DateTimeUtc) != StatementPreparerOptions.None && dateTime.Kind == DateTimeKind.Local)
+			if ((options & StatementPreparerOptions.DateTimeUtc) != 0 && dateTime.Kind == DateTimeKind.Local)
 			{
 				throw new MySqlException("DateTime.Kind must not be Local when DateTimeKind setting is Utc (parameter name: " + ParameterName + ")");
 			}
-			if ((options & StatementPreparerOptions.DateTimeLocal) != StatementPreparerOptions.None && dateTime.Kind == DateTimeKind.Utc)
+			if ((options & StatementPreparerOptions.DateTimeLocal) != 0 && dateTime.Kind == DateTimeKind.Utc)
 			{
 				throw new MySqlException("DateTime.Kind must not be Utc when DateTimeKind setting is Local (parameter name: " + ParameterName + ")");
 			}
@@ -945,8 +965,8 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 			}
 			return text;
 		}
-		_003C54935a9f_002D04ec_002D42f0_002Db2db_002Dde3406f234de_003E_003CPrivateImplementationDetails_003E.ThrowInvalidOperationException();
-		string result = default(string);
+		_003Ce12aef1d_002D05bf_002D4a49_002D9ec2_002Dae8339d5a859_003E_003CPrivateImplementationDetails_003E.ThrowInvalidOperationException();
+		string result = default;
 		return result;
 		IL_00c9:
 		return text.Substring(1, length - 1);
@@ -955,7 +975,15 @@ public sealed class MySqlParameter : DbParameter, IDbDataParameter, IDataParamet
 	private static void WriteDateTime(ByteBufferWriter writer, DateTime dateTime)
 	{
 		int num = (int)(dateTime.Ticks % 10000000) / 10;
-		byte b = (byte)((num != 0) ? 11 : ((dateTime.Hour == 0 && dateTime.Minute == 0 && dateTime.Second == 0) ? 4 : 7));
+		byte b;
+		if (num != 0)
+		{
+			b = 11;
+		}
+		else
+		{
+			b = (byte)((dateTime.Hour == 0 && dateTime.Minute == 0 && dateTime.Second == 0) ? 4 : 7);
+		}
 		writer.Write(b);
 		writer.Write((ushort)dateTime.Year);
 		writer.Write((byte)dateTime.Month);

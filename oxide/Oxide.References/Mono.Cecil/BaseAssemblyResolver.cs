@@ -115,9 +115,9 @@ public abstract class BaseAssemblyResolver : IAssemblyResolver
 		{
 			return assemblyDefinition;
 		}
-		if (this.ResolveFailure != null)
+		if (ResolveFailure != null)
 		{
-			assemblyDefinition = this.ResolveFailure(this, name);
+			assemblyDefinition = ResolveFailure(this, name);
 			if (assemblyDefinition != null)
 			{
 				return assemblyDefinition;

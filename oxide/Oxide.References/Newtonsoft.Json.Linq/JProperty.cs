@@ -189,14 +189,14 @@ public class JProperty : JContainer
 		}
 		if (!JContainer.IsTokenUnchanged(Value, item))
 		{
-			if (base.Parent != null)
+			if (Parent != null)
 			{
-				((JObject)base.Parent).InternalPropertyChanging(this);
+				((JObject)Parent).InternalPropertyChanging(this);
 			}
 			base.SetItem(0, item);
-			if (base.Parent != null)
+			if (Parent != null)
 			{
-				((JObject)base.Parent).InternalPropertyChanged(this);
+				((JObject)Parent).InternalPropertyChanged(this);
 			}
 		}
 	}

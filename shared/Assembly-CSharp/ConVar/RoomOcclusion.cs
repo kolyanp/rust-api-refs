@@ -15,7 +15,7 @@ public class RoomOcclusion : ConsoleSystem
 
 		public int Boundaries;
 
-		public int Portals;
+		public int Doorways;
 	}
 
 	private const float LiveDrawInterval = 1f;
@@ -50,7 +50,7 @@ public class RoomOcclusion : ConsoleSystem
 		new Color(0.7f, 0.5f, 1f)
 	};
 
-	private static readonly Color OutsideRoomColor = new Color(0.75f, 0.75f, 0.75f);
+	private static readonly Color ExteriorRoomColor = new Color(0.75f, 0.75f, 0.75f);
 
 	private const float DefaultDrawRange = 40f;
 
@@ -84,7 +84,7 @@ public class RoomOcclusion : ConsoleSystem
 	public static float occlusion_door_immediate_range = 30f;
 
 	[ServerVar(Help = "How long a room must have been out of sight before it is dropped from a player's client, in seconds. Stops a door being opened and shut, or a walk past a doorway, from destroying and re-sending a whole room. 0 = drop immediately.")]
-	public static float occlusion_linger = 5f;
+	public static float occlusion_linger = 300f;
 
 	[ServerVar(Help = "Continuously draw the room partition around every player, refreshing as the base changes. Needs room.occlusion on (1 = shadow mode draws without hiding anything). Editor/dev tool - it redraws for everyone connected, so do not leave it on.")]
 	public static bool draw_live = false;
@@ -95,7 +95,7 @@ public class RoomOcclusion : ConsoleSystem
 	[ServerVar(Help = "Draw the normal arrows and face outlines of the room.draw_live overlay (off = room-coloured outlines only, much less traffic)")]
 	public static bool draw_live_normals = true;
 
-	[ServerVar(Help = "Continuously draw room contents, boundary groups and portal subscription state around every player. Needs room.occlusion on. Editor/dev tool - do not leave it on.")]
+	[ServerVar(Help = "Continuously draw room contents, boundary groups and doorway subscription state around every player. Needs room.occlusion on. Editor/dev tool - do not leave it on.")]
 	public static bool draw_networkgroups_live = false;
 
 	public static void DrawLiveTick()
@@ -230,11 +230,11 @@ public class RoomOcclusion : ConsoleSystem
 		foreach (Room room in rooms)
 		{
 			hashSet.Add(room);
-			if (result.Rooms + result.Boundaries + result.Portals < maxDraws && !(room.Bounds.SqrDistance(position) > num))
+			if (result.Rooms + result.Boundaries + result.Doorways < maxDraws && !(room.Bounds.SqrDistance(position) > num))
 			{
 				Group obj = RoomNetworkGroups.Resolve(room.NetworkGroupIndex);
 				Color color = NetworkGroupColor(player, obj);
-				string text = $"R{room.DebugId} RG{room.VisibilityGroup}\nNG {NetworkGroupLabel(room.NetworkGroupIndex, obj, player)}";
+				string text = $"R{room.DebugId} RC{room.ClusterId}\nNG {NetworkGroupLabel(room.NetworkGroupIndex, obj, player)}";
 				UnityEngine.DDraw.Bounds(player, room.Bounds, color, duration);
 				UnityEngine.DDraw.Text(player, room.Bounds.center, text, color, duration, distanceFade: true, zTest: true, 1.5f);
 				result.Rooms++;
@@ -261,7 +261,7 @@ public class RoomOcclusion : ConsoleSystem
 		}
 		foreach (BuildingBlock item3 in hashSet2)
 		{
-			if (result.Rooms + result.Boundaries + result.Portals >= maxDraws)
+			if (result.Rooms + result.Boundaries + result.Doorways >= maxDraws)
 			{
 				break;
 			}
@@ -280,11 +280,11 @@ public class RoomOcclusion : ConsoleSystem
 			}
 			result.Boundaries++;
 		}
-		List<Portal> list = new List<Portal>();
-		RoomOcclusionManager.GatherPortals(list);
-		foreach (Portal item4 in list)
+		List<RoomDoorway> list = new List<RoomDoorway>();
+		RoomOcclusionManager.GatherDoorways(list);
+		foreach (RoomDoorway item4 in list)
 		{
-			if (result.Rooms + result.Boundaries + result.Portals >= maxDraws)
+			if (result.Rooms + result.Boundaries + result.Doorways >= maxDraws)
 			{
 				break;
 			}
@@ -302,8 +302,8 @@ public class RoomOcclusion : ConsoleSystem
 					item4.RoomA.NetworkGroupIndex,
 					item4.RoomB.DebugId,
 					item4.RoomB.NetworkGroupIndex
-				}) + (flag2 ? $"OPEN: V{item4.RoomA.VisibilityGroup}" : "closed"), color3, duration, distanceFade: true, zTest: false, 1.25f);
-				result.Portals++;
+				}) + (flag2 ? $"OPEN: RC{item4.RoomA.ClusterId}" : "closed"), color3, duration, distanceFade: true, zTest: false, 1.25f);
+				result.Doorways++;
 			}
 		}
 		return result;
@@ -317,15 +317,15 @@ public class RoomOcclusion : ConsoleSystem
 		foreach (BlockFace face in block.faces)
 		{
 			Room room = face.Room;
-			if (room == null || room.EffectivelyOutside || room.Anchor == 0L)
+			if (room == null || room.OpenToExterior || room.Id == 0L)
 			{
 				return false;
 			}
 			if (num == 0L)
 			{
-				num = room.Anchor;
+				num = room.Id;
 			}
-			else if (num != room.Anchor)
+			else if (num != room.Id)
 			{
 				flag = true;
 			}
@@ -346,7 +346,7 @@ public class RoomOcclusion : ConsoleSystem
 		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
 		if (group == null)
 		{
-			return OutsideRoomColor;
+			return ExteriorRoomColor;
 		}
 		if (player.net?.subscriber?.IsSubscribed(group) == true)
 		{
@@ -415,11 +415,11 @@ public class RoomOcclusion : ConsoleSystem
 	{
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		if (!room.IsOutside)
+		if (!room.IsExterior)
 		{
 			return roomColors[room.DebugId % roomColors.Length];
 		}
-		return OutsideRoomColor;
+		return ExteriorRoomColor;
 	}
 
 	private static string DrawLegend(int drawn, int skipped, float range)
@@ -450,7 +450,7 @@ public class RoomOcclusion : ConsoleSystem
 		}
 		string text = SnapshotRooms();
 		TextTable val = new TextTable();
-		val.AddColumns(new string[5] { "Room", "Outside", "Faces", "Group", "Eff. outside" });
+		val.AddColumns(new string[5] { "Room", "Exterior", "Faces", "Cluster", "Open to ext." });
 		HashSet<Room> hashSet = new HashSet<Room>();
 		CollectBuildingRooms(block, hashSet);
 		foreach (Room item in hashSet)
@@ -458,10 +458,10 @@ public class RoomOcclusion : ConsoleSystem
 			val.AddRow(new string[5]
 			{
 				item.DebugId.ToString(),
-				item.IsOutside ? "x" : "",
+				item.IsExterior ? "x" : "",
 				item.Faces.Count.ToString(),
-				item.VisibilityGroup.ToString(),
-				item.EffectivelyOutside ? "x" : ""
+				item.ClusterId.ToString(),
+				item.OpenToExterior ? "x" : ""
 			});
 		}
 		arg.ReplyWith(string.Format("'{0}' (building {1}): {2} rooms\n{3}{4}", new object[5] { block.ShortPrefabName, block.buildingID, hashSet.Count, val, text }));
@@ -502,8 +502,8 @@ public class RoomOcclusion : ConsoleSystem
 			{
 				item.DebugId,
 				item.Faces.Count,
-				item.IsOutside ? " (OUTSIDE, drawn dim white)" : "",
-				(item.EffectivelyOutside && !item.IsOutside) ? " (effectively outside)" : ""
+				item.IsExterior ? " (EXTERIOR, drawn dim white)" : "",
+				(item.OpenToExterior && !item.IsExterior) ? " (open to the exterior)" : ""
 			}));
 			Enumerator<BlockFace> enumerator2 = item.Faces.GetEnumerator();
 			try
@@ -534,8 +534,8 @@ public class RoomOcclusion : ConsoleSystem
 		}));
 	}
 
-	[ServerVar(Help = "Prints every portal of the building you are looking at (rooms joined, filler, open state)")]
-	public static void printportals(Arg arg)
+	[ServerVar(Help = "Prints every doorway of the building you are looking at (rooms joined, door, open state)")]
+	public static void printdoorways(Arg arg)
 	{
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002e: Expected Obj, but got Unknown
@@ -548,18 +548,18 @@ public class RoomOcclusion : ConsoleSystem
 		HashSet<Room> hashSet = new HashSet<Room>();
 		CollectBuildingRooms(block, hashSet);
 		TextTable val = new TextTable();
-		val.AddColumns(new string[4] { "Rooms", "Filler", "Blocks vision", "Open" });
-		List<Portal> list = new List<Portal>();
-		RoomOcclusionManager.GatherPortals(list);
-		foreach (Portal item in list)
+		val.AddColumns(new string[4] { "Rooms", "Door", "Blocks vision", "Open" });
+		List<RoomDoorway> list = new List<RoomDoorway>();
+		RoomOcclusionManager.GatherDoorways(list);
+		foreach (RoomDoorway item in list)
 		{
 			if (hashSet.Contains(item.RoomA) || hashSet.Contains(item.RoomB))
 			{
 				val.AddRow(new string[4]
 				{
 					$"{item.RoomA.DebugId} <-> {item.RoomB.DebugId}",
-					item.PermanentlyOpen ? "(low wall)" : (item.Filler?.ShortPrefabName ?? "(empty)"),
-					item.FillerBlocksVision ? "x" : "",
+					item.PermanentlyOpen ? "(low wall)" : (item.Door?.ShortPrefabName ?? "(empty)"),
+					item.DoorBlocksVision ? "x" : "",
 					item.IsOpen() ? "x" : ""
 				});
 			}
@@ -567,8 +567,8 @@ public class RoomOcclusion : ConsoleSystem
 		arg.ReplyWith($"{val}{arg2}");
 	}
 
-	[ServerVar(Help = "Draws the portals of the building you are looking at (green = open, red = closed)")]
-	public static void draw_portals(Arg arg)
+	[ServerVar(Help = "Draws the doorways of the building you are looking at (green = open, red = closed)")]
+	public static void draw_doorways(Arg arg)
 	{
 		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
@@ -608,9 +608,9 @@ public class RoomOcclusion : ConsoleSystem
 		HashSet<Room> hashSet = new HashSet<Room>();
 		CollectBuildingRooms(block, hashSet);
 		int num = 0;
-		List<Portal> list = new List<Portal>();
-		RoomOcclusionManager.GatherPortals(list);
-		foreach (Portal item in list)
+		List<RoomDoorway> list = new List<RoomDoorway>();
+		RoomOcclusionManager.GatherDoorways(list);
+		foreach (RoomDoorway item in list)
 		{
 			if (hashSet.Contains(item.RoomA) || hashSet.Contains(item.RoomB))
 			{
@@ -630,13 +630,13 @@ public class RoomOcclusion : ConsoleSystem
 				}
 				else
 				{
-					arg3 = (((Object)(object)item.Filler == (Object)null) ? "empty frame" : (item.Filler.ShortPrefabName + ": " + (flag ? "open" : "SHUT")));
+					arg3 = (((Object)(object)item.Door == (Object)null) ? "empty frame" : (item.Door.ShortPrefabName + ": " + (flag ? "open" : "SHUT")));
 				}
 				UnityEngine.DDraw.Text(player, pos, $"{item.RoomA.DebugId}<->{item.RoomB.DebugId}\n{arg3}", color, duration, distanceFade: true, zTest: false, 1.5f);
 				num++;
 			}
 		}
-		arg.ReplyWith($"{num} portals (green = see-through, red = blocked){arg2}");
+		arg.ReplyWith($"{num} doorways (green = see-through, red = blocked){arg2}");
 	}
 
 	[ServerVar(Help = "Prints the room a player is standing in and every room they can see into. Defaults to yourself.")]
@@ -657,18 +657,18 @@ public class RoomOcclusion : ConsoleSystem
 			arg.ReplyWith("Room system is not running (the face graph could not be built - see the server log)");
 			return;
 		}
-		Room roomForPlayer = RoomEntityBridge.GetRoomForPlayer(basePlayer);
+		Room roomForPlayer = RoomLookup.GetRoomForPlayer(basePlayer);
 		if (roomForPlayer == null)
 		{
-			arg.ReplyWith(basePlayer.displayName + " is out in the world - no room resolved under them, so they see everything that is effectively outside and nothing sealed" + text);
+			arg.ReplyWith(basePlayer.displayName + " is out in the world - no room resolved under them, so they see everything that is open to the exterior and nothing sealed" + text);
 			return;
 		}
 		TextTable val = new TextTable();
-		val.AddColumns(new string[4] { "Room", "Outside", "Faces", "Portals" });
+		val.AddColumns(new string[4] { "Room", "Exterior", "Faces", "Doorways" });
 		int num = 0;
 		foreach (Room room in solver.Rooms)
 		{
-			if (RoomVisibility.CanSee(roomForPlayer, room))
+			if (RoomClusters.CanSee(roomForPlayer, room))
 			{
 				num++;
 				if (num <= 64)
@@ -676,20 +676,20 @@ public class RoomOcclusion : ConsoleSystem
 					val.AddRow(new string[4]
 					{
 						(room == roomForPlayer) ? $"{room.DebugId} (here)" : room.DebugId.ToString(),
-						room.IsOutside ? "x" : "",
+						room.IsExterior ? "x" : "",
 						room.Faces.Count.ToString(),
-						room.Portals.Count.ToString()
+						room.Doorways.Count.ToString()
 					});
 				}
 			}
 		}
 		string text2 = ((num > 64) ? $" (showing first {64})" : "");
-		arg.ReplyWith(string.Format("{0} in room {1} (group {2}{3}), sees {4} of {5} rooms{6}\n{7}{8}", new object[9]
+		arg.ReplyWith(string.Format("{0} in room {1} (cluster {2}{3}), sees {4} of {5} rooms{6}\n{7}{8}", new object[9]
 		{
 			basePlayer.displayName,
 			roomForPlayer.DebugId,
-			roomForPlayer.VisibilityGroup,
-			roomForPlayer.EffectivelyOutside ? ", effectively outside" : "",
+			roomForPlayer.ClusterId,
+			roomForPlayer.OpenToExterior ? ", open to the exterior" : "",
 			num,
 			solver.Rooms.Count,
 			text2,
@@ -728,7 +728,7 @@ public class RoomOcclusion : ConsoleSystem
 		}
 		float duration = arg.GetFloat(0, 10f);
 		float num = arg.GetFloat(1, 60f);
-		Room roomForPlayer = RoomEntityBridge.GetRoomForPlayer(basePlayer);
+		Room roomForPlayer = RoomLookup.GetRoomForPlayer(basePlayer);
 		float rangeSqr = num * num;
 		Vector3 position = basePlayer.eyes.position;
 		Color val = new Color(0.3f, 1f, 0.4f);
@@ -738,7 +738,7 @@ public class RoomOcclusion : ConsoleSystem
 		int num4 = 0;
 		foreach (Room room in solver.Rooms)
 		{
-			bool flag = RoomVisibility.CanSeeFrom(roomForPlayer, room);
+			bool flag = RoomClusters.CanSeeFrom(roomForPlayer, room);
 			if (!flag)
 			{
 				num4++;
@@ -798,7 +798,7 @@ public class RoomOcclusion : ConsoleSystem
 			return;
 		}
 		TextTable val2 = new TextTable();
-		val2.AddColumns(new string[4] { "Room", "Vis group", "Net group", "Entities" });
+		val2.AddColumns(new string[4] { "Room", "Cluster", "Net group", "Entities" });
 		int num = 0;
 		foreach (Room room in solver.Rooms)
 		{
@@ -808,7 +808,7 @@ public class RoomOcclusion : ConsoleSystem
 				val2.AddRow(new string[4]
 				{
 					room.DebugId.ToString(),
-					room.VisibilityGroup.ToString(),
+					room.ClusterId.ToString(),
 					obj.ID.ToString(),
 					(obj.networkables?.Count ?? 0).ToString()
 				});
@@ -833,10 +833,10 @@ public class RoomOcclusion : ConsoleSystem
 		HashSet<Room> rooms = new HashSet<Room>();
 		CollectBuildingRooms(block, rooms);
 		NetworkGroupDrawCounts networkGroupDrawCounts = DrawNetworkGroups(player, rooms, duration, range);
-		arg.ReplyWith($"{networkGroupDrawCounts.Rooms} room contents, {networkGroupDrawCounts.Boundaries} boundary groups and {networkGroupDrawCounts.Portals} portals drawn" + "\nC = contents group, B = boundary group. Green = subscribed, yellow = held but not subscribed, red = not held, grey = positional grid." + text);
+		arg.ReplyWith($"{networkGroupDrawCounts.Rooms} room contents, {networkGroupDrawCounts.Boundaries} boundary groups and {networkGroupDrawCounts.Doorways} doorways drawn" + "\nC = contents group, B = boundary group. Green = subscribed, yellow = held but not subscribed, red = not held, grey = positional grid." + text);
 	}
 
-	[ServerVar(Help = "Prints interior occlusion's shadow-mode report: how much of the world ended up effectively outside (fail open) and how much each player has hidden")]
+	[ServerVar(Help = "Prints interior occlusion's shadow-mode report: how much of the world ended up open to the exterior (fail open) and how much each player has hidden")]
 	public static void occlusionstats(Arg arg)
 	{
 		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
@@ -860,7 +860,7 @@ public class RoomOcclusion : ConsoleSystem
 			{
 				num++;
 				num3 += room.Faces.Count;
-				if (room.EffectivelyOutside)
+				if (room.OpenToExterior)
 				{
 					num2++;
 					num4 += room.Faces.Count;
@@ -869,7 +869,7 @@ public class RoomOcclusion : ConsoleSystem
 		}
 		float num5 = ((num3 == 0) ? 0f : ((float)num4 / (float)num3));
 		TextTable val = new TextTable();
-		val.AddColumns(new string[4] { "Player", "Room", "Vis group", "Room groups held" });
+		val.AddColumns(new string[4] { "Player", "Room", "Cluster", "Room groups held" });
 		int num6 = 0;
 		Enumerator<BasePlayer> enumerator2 = BasePlayer.activePlayerList.GetEnumerator();
 		try
@@ -882,12 +882,12 @@ public class RoomOcclusion : ConsoleSystem
 					num6++;
 					if (num6 <= 64)
 					{
-						Room roomForPlayer = RoomEntityBridge.GetRoomForPlayer(current2);
+						Room roomForPlayer = RoomLookup.GetRoomForPlayer(current2);
 						val.AddRow(new string[4]
 						{
 							current2.displayName,
 							roomForPlayer?.DebugId.ToString() ?? "(world)",
-							roomForPlayer?.VisibilityGroup.ToString() ?? "-",
+							roomForPlayer?.ClusterId.ToString() ?? "-",
 							(current2.net?.roomGroups?.Count).GetValueOrDefault().ToString()
 						});
 					}
@@ -898,7 +898,7 @@ public class RoomOcclusion : ConsoleSystem
 		{
 			((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
 		}
-		arg.ReplyWith(string.Format("occlusion {0} ({1})", occlusion, (occlusion == 0) ? "off" : ((occlusion == 1) ? "shadow" : "enforce")) + $", solver failed open: {RoomOcclusionManager.FailedOpen}, delivery failed: {RoomOcclusionDelivery.Failed}\n" + string.Format("{0} rooms ({1} effectively outside), {2} faces ({3} effectively outside)\n", new object[4] { num, num2, num3, num4 }) + $"fail-open rate: {num5:P1}, room clusters with no outward-facing room: {RoomOcclusionManager.FailedOpenBuildings}\n" + $"network groups: {RoomNetworkGroups.ContentsGroupCount} contents + {RoomNetworkGroups.BoundaryGroupCount} boundary" + $" ({RoomNetworkGroups.AllocatedGroups} ever allocated, {RoomNetworkGroups.MultiRoomBlocks} cumulative 3+ room blocks)\n" + $"deployables occupying more than one room: {RoomNetworkGroups.SpanningDeployables} cumulative\n" + $"{RoomOcclusionDelivery.GroupedEntities} entities currently in a room group\n" + $"{num6} players tracked\n{val}{arg2}");
+		arg.ReplyWith(string.Format("occlusion {0} ({1})", occlusion, (occlusion == 0) ? "off" : ((occlusion == 1) ? "shadow" : "enforce")) + $", solver failed open: {RoomOcclusionManager.FailedOpen}, delivery failed: {RoomOcclusionDelivery.Failed}\n" + string.Format("{0} rooms ({1} open to the exterior), {2} faces ({3} open to the exterior)\n", new object[4] { num, num2, num3, num4 }) + $"fail-open rate: {num5:P1}, buildings with no outward-facing room: {RoomOcclusionManager.BuildingsWithNoExterior}\n" + $"network groups: {RoomNetworkGroups.ContentsGroupCount} contents + {RoomNetworkGroups.BoundaryGroupCount} boundary" + $" ({RoomNetworkGroups.AllocatedGroups} ever allocated, {RoomNetworkGroups.MultiRoomBlocks} cumulative 3+ room blocks)\n" + $"deployables occupying more than one room: {RoomNetworkGroups.SpanningDeployables} cumulative\n" + $"{RoomOcclusionDelivery.GroupedEntities} entities currently in a room group\n" + $"{num6} players tracked\n{val}{arg2}");
 	}
 
 	private static void CollectBuildingRooms(BuildingBlock startBlock, HashSet<Room> rooms)
@@ -1009,8 +1009,8 @@ public class RoomOcclusion : ConsoleSystem
 					val.AddRow(new string[8]
 					{
 						num.ToString(),
-						face.FacePrefab.localName,
-						edge.EdgePrefab.localName,
+						face.FaceDefinition.localName,
+						edge.EdgeDefinition.localName,
 						"",
 						"(none)",
 						"",
@@ -1023,11 +1023,11 @@ public class RoomOcclusion : ConsoleSystem
 				val.AddRow(new string[8]
 				{
 					num.ToString(),
-					face.FacePrefab.localName,
-					edge.EdgePrefab.localName,
+					face.FaceDefinition.localName,
+					edge.EdgeDefinition.localName,
 					GetEntityId(closestFace.Entity).ToString(),
 					closestFace.Entity.ShortPrefabName,
-					closestFace.FacePrefab.localName,
+					closestFace.FaceDefinition.localName,
 					string.Format("{0:0.00}{1}", num2, (num2 > 3.5f) ? " !" : ""),
 					closestFace.Room?.DebugId.ToString() ?? "-"
 				});
@@ -1118,7 +1118,7 @@ public class RoomOcclusion : ConsoleSystem
 				{
 					color = ((result.Room != null) ? RoomColor(result.Room) : val);
 				}
-				result.DDraw(basePlayer, color, duration, drawNormal: true, flag2 ? result.FacePrefab.localName : null);
+				result.DDraw(basePlayer, color, duration, drawNormal: true, flag2 ? result.FaceDefinition.localName : null);
 				num2++;
 			}
 			else

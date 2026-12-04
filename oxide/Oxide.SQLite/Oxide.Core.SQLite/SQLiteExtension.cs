@@ -41,7 +41,7 @@ public class SQLiteExtension : Extension
 
 	public override void Load()
 	{
-		base.Manager.RegisterLibrary("SQLite", new Oxide.Core.SQLite.Libraries.SQLite());
+		Manager.RegisterLibrary("SQLite", new Oxide.Core.SQLite.Libraries.SQLite());
 	}
 
 	public override void LoadPluginWatchers(string pluginDirectory)

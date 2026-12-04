@@ -133,7 +133,7 @@ public static class TelephoneManager
 		int num = 0;
 		foreach (KeyValuePair<int, PhoneController> allTelephone in allTelephones)
 		{
-			if (allTelephone.Value.serverState != Telephone.CallState.Idle)
+			if (allTelephone.Value.serverState != Telephone.CallState.Idle && !allTelephone.Value.IsCallingNPC)
 			{
 				num++;
 			}
@@ -150,7 +150,7 @@ public static class TelephoneManager
 		directory.entries = Pool.Get<List<DirectoryEntry>>();
 		int startIndex = page * perPage;
 		int count = 0;
-		if (!AddPhonesToDirectory(playerOnly: true) && !AddPhonesToDirectory(playerOnly: false) && !AddNPCPhonesToDirectory())
+		if (!AddNPCPhonesToDirectory() && !AddPhonesToDirectory(playerOnly: true) && !AddPhonesToDirectory(playerOnly: false))
 		{
 			directory.atEnd = true;
 		}

@@ -8,7 +8,7 @@ namespace MySqlConnector.ColumnReaders;
 
 internal abstract class ColumnReader
 {
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public static ColumnReader Create(bool isBinary, ColumnDefinitionPayload columnDefinition, MySqlConnection connection)
 	{
 		bool flag = (columnDefinition.ColumnFlags & ColumnFlags.Unsigned) != 0;
@@ -93,7 +93,7 @@ internal abstract class ColumnReader
 			{
 				return connection.GuidFormat switch
 				{
-					MySqlGuidFormat.Binary16 => GuidBinary16ColumnReader.Instance, 
+					MySqlGuidFormat.Binary16 => (ColumnReader)GuidBinary16ColumnReader.Instance, 
 					MySqlGuidFormat.TimeSwapBinary16 => GuidTimeSwapBinary16ColumnReader.Instance, 
 					MySqlGuidFormat.LittleEndianBinary16 => GuidLittleEndianBinary16ColumnReader.Instance, 
 					_ => BytesColumnReader.Instance, 
@@ -161,10 +161,10 @@ internal abstract class ColumnReader
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-	public abstract object ReadValue([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)] ReadOnlySpan<byte> data, ColumnDefinitionPayload columnDefinition);
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+	public abstract object ReadValue([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)] ReadOnlySpan<byte> data, ColumnDefinitionPayload columnDefinition);
 
-	public virtual int? TryReadInt32(ReadOnlySpan<byte> data, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] ColumnDefinitionPayload columnDefinition)
+	public virtual int? TryReadInt32(ReadOnlySpan<byte> data, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] ColumnDefinitionPayload columnDefinition)
 	{
 		return null;
 	}

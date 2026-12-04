@@ -10,6 +10,8 @@ public struct PlayerAnimationHandle : IEquatable<PlayerAnimationHandle>
 
 	public SafePlayable<AnimatorControllerPlayable> Controller { get; private set; }
 
+	public SafePlayable<AnimationScriptPlayable> Script { get; private set; }
+
 	public SafePlayable<AnimationLayerMixerPlayable> LayerMixer { get; private set; }
 
 	public PlayableGraph Graph
@@ -35,9 +37,9 @@ public struct PlayerAnimationHandle : IEquatable<PlayerAnimationHandle>
 	{
 		get
 		{
-			if (!Playable.IsValid())
+			if (!Playable.IsValid() && !Controller.IsValid())
 			{
-				return Controller.IsValid();
+				return Script.IsValid();
 			}
 			return true;
 		}
@@ -177,6 +179,7 @@ public struct PlayerAnimationHandle : IEquatable<PlayerAnimationHandle>
 			LayerMixer.DisconnectInput(InputPort);
 			Playable.Destroy();
 			Controller.Destroy();
+			Script.Destroy();
 		}
 	}
 
@@ -197,25 +200,19 @@ public struct PlayerAnimationHandle : IEquatable<PlayerAnimationHandle>
 
 	public static PlayerAnimationHandle Create(AnimationClip clip, PlayableGraph playableGraph, SafePlayable<AnimationLayerMixerPlayable> layerMixer, int inputPort, AvatarMask mask, bool additive, bool autoPlay = true, float initialWeight = 1f)
 	{
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)clip == (Object)null || !playableGraph.IsValid() || !layerMixer.HasInput(inputPort))
 		{
 			return InvalidHandle;
 		}
-		PlayerAnimationHandle result = default;
-		layerMixer.DisconnectInput(inputPort);
-		result.Length = clip.length;
-		result.Graph = playableGraph;
-		result.LayerMixer = layerMixer;
-		result.InputPort = inputPort;
-		result.Playable = AnimationClipPlayable.Create(playableGraph, clip);
-		result.CurrentMask = mask;
-		layerMixer.ConnectInput<AnimationClipPlayable>(inputPort, result.Playable, 0);
-		layerMixer.SetInputWeight(inputPort, initialWeight);
-		layerMixer.SetLayerMaskFromAvatarMask((uint)inputPort, mask);
-		layerMixer.SetLayerAdditive((uint)inputPort, additive);
+		AnimationClipPlayable val = AnimationClipPlayable.Create(playableGraph, clip);
+		PlayerAnimationHandle result = Connect<AnimationClipPlayable>(val, clip.length, playableGraph, layerMixer, inputPort, mask, additive, initialWeight);
+		result.Playable = val;
 		if (!autoPlay)
 		{
 			result.Playable.Pause();
@@ -229,24 +226,55 @@ public struct PlayerAnimationHandle : IEquatable<PlayerAnimationHandle>
 
 	public static PlayerAnimationHandle Create(RuntimeAnimatorController controller, PlayableGraph playableGraph, SafePlayable<AnimationLayerMixerPlayable> layerMixer, int inputPort, AvatarMask mask, bool additive, float initialWeight = 1f)
 	{
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)controller == (Object)null || !playableGraph.IsValid() || !layerMixer.HasInput(inputPort))
 		{
 			return InvalidHandle;
 		}
-		PlayerAnimationHandle result = default;
+		AnimatorControllerPlayable val = AnimatorControllerPlayable.Create(playableGraph, controller);
+		PlayerAnimationHandle result = Connect<AnimatorControllerPlayable>(val, 0f, playableGraph, layerMixer, inputPort, mask, additive, initialWeight);
+		result.Controller = val;
+		return result;
+	}
+
+	public static PlayerAnimationHandle Create<TJob>(TJob job, float length, PlayableGraph playableGraph, SafePlayable<AnimationLayerMixerPlayable> layerMixer, int inputPort, AvatarMask mask, bool additive, float initialWeight = 1f) where TJob : struct, IAnimationJob
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		if (!playableGraph.IsValid() || !layerMixer.HasInput(inputPort))
+		{
+			return InvalidHandle;
+		}
+		AnimationScriptPlayable val = AnimationScriptPlayable.Create<TJob>(playableGraph, job, 0);
+		PlayerAnimationHandle result = Connect<AnimationScriptPlayable>(val, length, playableGraph, layerMixer, inputPort, mask, additive, initialWeight);
+		result.Script = val;
+		return result;
+	}
+
+	private static PlayerAnimationHandle Connect<TPlayable>(TPlayable playable, float length, PlayableGraph playableGraph, SafePlayable<AnimationLayerMixerPlayable> layerMixer, int inputPort, AvatarMask mask, bool additive, float initialWeight) where TPlayable : struct, IPlayable
+	{
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 		layerMixer.DisconnectInput(inputPort);
-		result.Graph = playableGraph;
-		result.LayerMixer = layerMixer;
-		result.InputPort = inputPort;
-		result.Controller = AnimatorControllerPlayable.Create(playableGraph, controller);
-		result.CurrentMask = mask;
-		layerMixer.ConnectInput<AnimatorControllerPlayable>(inputPort, result.Controller, 0);
+		layerMixer.ConnectInput<TPlayable>(inputPort, playable, 0);
 		layerMixer.SetInputWeight(inputPort, initialWeight);
 		layerMixer.SetLayerMaskFromAvatarMask((uint)inputPort, mask);
 		layerMixer.SetLayerAdditive((uint)inputPort, additive);
-		return result;
+		return new PlayerAnimationHandle
+		{
+			Length = length,
+			Graph = playableGraph,
+			LayerMixer = layerMixer,
+			InputPort = inputPort,
+			CurrentMask = mask
+		};
 	}
 }

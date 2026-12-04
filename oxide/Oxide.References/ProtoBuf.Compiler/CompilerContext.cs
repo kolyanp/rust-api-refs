@@ -86,7 +86,7 @@ internal sealed class CompilerContext
 			ctx.EndFinally();
 			this.local = null;
 			ctx = null;
-			label = default(CodeLabel);
+			label = default;
 		}
 	}
 

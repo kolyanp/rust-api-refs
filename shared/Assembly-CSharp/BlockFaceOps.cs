@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Facepunch;
 using UnityEngine;
@@ -27,7 +28,7 @@ public static class BlockFaceOps
 		}
 	}
 
-	public static void Teardown(List<BlockFace> faces, string ownerName)
+	public static void RemoveFaces(List<BlockFace> faces, string ownerName)
 	{
 		if (faces == null || faces.Count == 0)
 		{
@@ -53,13 +54,13 @@ public static class BlockFaceOps
 		Pool.FreeUnmanaged<BlockFace>(ref list);
 		foreach (BlockFace face2 in faces)
 		{
-			if (face2.LinksPerFace.Count > 0)
+			if (face2.ConnectedFaces.Count > 0)
 			{
-				Debug.LogError((object)$"Face '{face2.FacePrefab?.localName}' on '{ownerName}' still has {face2.LinksPerFace.Count} connections after teardown");
-				foreach (KeyValuePair<BlockFace, int> item in face2.LinksPerFace)
+				Debug.LogError((object)$"Face '{face2.FaceDefinition?.localName}' on '{ownerName}' still has {face2.ConnectedFaces.Count} connections after teardown");
+				foreach (KeyValuePair<BlockFace, int> connectedFace in face2.ConnectedFaces)
 				{
-					BlockFace key = item.Key;
-					key.LinksPerFace.Remove(face2);
+					BlockFace key = connectedFace.Key;
+					key.ConnectedFaces.Remove(face2);
 					foreach (EdgeLink edge2 in key.Edges)
 					{
 						if (edge2.ClosestFace == face2)
@@ -75,7 +76,7 @@ public static class BlockFaceOps
 		faces.Clear();
 	}
 
-	public static void Release(List<BlockFace> faces)
+	public static void FreeFaces(List<BlockFace> faces)
 	{
 		if (faces == null || faces.Count == 0)
 		{
@@ -84,9 +85,9 @@ public static class BlockFaceOps
 		foreach (BlockFace face in faces)
 		{
 			UnregisterEdges(face);
-			foreach (KeyValuePair<BlockFace, int> item in face.LinksPerFace)
+			foreach (KeyValuePair<BlockFace, int> connectedFace in face.ConnectedFaces)
 			{
-				item.Key.LinksPerFace.Remove(face);
+				connectedFace.Key.ConnectedFaces.Remove(face);
 			}
 			FreeFace(face);
 		}
@@ -106,9 +107,9 @@ public static class BlockFaceOps
 
 	private static void FreeFace(BlockFace face)
 	{
-		if (face.Portal != null)
+		if (face.Doorway != null)
 		{
-			RoomPortalBuilder.Release(face.Portal);
+			RoomDoorwayBuilder.Release(face.Doorway);
 		}
 		if (face.Room != null)
 		{
@@ -130,9 +131,9 @@ public static class BlockFaceOps
 	{
 		foreach (BlockFace face in faces)
 		{
-			foreach (KeyValuePair<BlockFace, int> item in face.LinksPerFace)
+			foreach (KeyValuePair<BlockFace, int> connectedFace in face.ConnectedFaces)
 			{
-				BlockFace key = item.Key;
+				BlockFace key = connectedFace.Key;
 				if (!faces.Contains(key) && !results.Contains(key))
 				{
 					results.Add(key);
@@ -149,8 +150,8 @@ public static class BlockFaceOps
 			{
 				foreach (EntityLink link in edge.Links)
 				{
-					List<EntityLink> connections = link.connections;
-					for (int i = 0; i < connections.Count; i++)
+					ReadOnlySpan<EntityLink> connections = link.connections;
+					for (int i = 0; i < connections.Length; i++)
 					{
 						List<EdgeLink> edges = connections[i].edges;
 						for (int j = 0; j < edges.Count; j++)

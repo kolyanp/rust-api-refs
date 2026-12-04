@@ -31,16 +31,16 @@ public class AntiHack : ConsoleSystem
 	[Help("whether or not to force the position on the client")]
 	public static bool forceposition = true;
 
-	[Help("0 == allow RPCs from stalled players, 1 == ignore RPCs from currently stalled players, 2 == ignore RPCs from recently stalled players")]
 	[ServerVar]
+	[Help("0 == allow RPCs from stalled players, 1 == ignore RPCs from currently stalled players, 2 == ignore RPCs from recently stalled players")]
 	public static int rpcstallmode = 1;
 
-	[Help("time in seconds before player is no longer treated as wasStalled")]
 	[ServerVar]
+	[Help("time in seconds before player is no longer treated as wasStalled")]
 	public static float rpcstallfade = 2.5f;
 
-	[Help("time in seconds we can receive no ticks for before player is considered stalling")]
 	[ServerVar]
+	[Help("time in seconds we can receive no ticks for before player is considered stalling")]
 	public static float rpcstallthreshold = 0.8f;
 
 	[ServerVar]
@@ -51,16 +51,16 @@ public class AntiHack : ConsoleSystem
 	[Help("0 == users, 1 == admins, 2 == developers")]
 	public static int userlevel = 2;
 
-	[Help("0 == no enforcement, 1 == kick, 2 == ban (DISABLED)")]
 	[ServerVar]
+	[Help("0 == no enforcement, 1 == kick, 2 == ban (DISABLED)")]
 	public static int enforcementlevel = 1;
 
 	[ServerVar]
 	[Help("max allowed client desync, lower value = more false positives")]
 	public static float maxdesync = 0.8f;
 
-	[Help("max allowed client tick interval delta time, lower value = more false positives")]
 	[ServerVar]
+	[Help("max allowed client tick interval delta time, lower value = more false positives")]
 	public static float maxdeltatime = 1f;
 
 	[ServerVar]
@@ -71,13 +71,9 @@ public class AntiHack : ConsoleSystem
 	[Help("how much forgiveness to add when checking the distance from the player tick history")]
 	public static float tickhistoryforgiveness = 0.1f;
 
-	[Help("how far past a player's bounds, along their view direction, hits on their arms are forgiven while they aim a projectile weapon")]
 	[ServerVar]
+	[Help("how far past a player's bounds, along their view direction, hits on their arms are forgiven while they hold an item that extends their arms (ex: guns)")]
 	public static float limbreach = 0.3f;
-
-	[ServerVar]
-	[Help("for how many seconds after a player stops aiming hits on their outstretched arms are still forgiven (ex: drawn bow)")]
-	public static float limbreachgrace = 0.5f;
 
 	[ServerVar]
 	[Help("use parent position history for mounted player projectile validation (more accurate, uses ~192 bytes per mounted player)")]
@@ -91,8 +87,8 @@ public class AntiHack : ConsoleSystem
 	[Help("the time before violation values go back down")]
 	public static float relaxationpause = 10f;
 
-	[Help("violation value above this results in enforcement")]
 	[ServerVar]
+	[Help("violation value above this results in enforcement")]
 	public static float maxviolation = 100f;
 
 	[ServerVar]
@@ -143,8 +139,8 @@ public class AntiHack : ConsoleSystem
 	[Help("movement curve max steps, lower value = more false positives")]
 	public static int noclip_maxsteps = 15;
 
-	[Help("0 == disabled, 1 == simple, 2 == advanced, 3 == vertical swim protection")]
 	[ServerVar]
+	[Help("0 == disabled, 1 == simple, 2 == advanced, 3 == vertical swim protection")]
 	public static int speedhack_protection = 3;
 
 	[ServerVar]
@@ -195,8 +191,8 @@ public class AntiHack : ConsoleSystem
 	[Help("distance threshold to assume flyhacking, lower value = more false positives")]
 	public static float flyhack_forgiveness_horizontal = 1.5f;
 
-	[Help("distance threshold to assume flyhacking, lower value = more false positives")]
 	[ServerVar]
+	[Help("distance threshold to assume flyhacking, lower value = more false positives")]
 	public static float flyhack_forgiveness_horizontal_inertia = 10f;
 
 	[ServerVar]
@@ -227,8 +223,8 @@ public class AntiHack : ConsoleSystem
 	[Help("projectile speed forgiveness in percent, lower value = more false positives")]
 	public static float projectile_forgiveness = 0.5f;
 
-	[Help("projectile server frames to include in delay, lower value = more false positives")]
 	[ServerVar]
+	[Help("projectile server frames to include in delay, lower value = more false positives")]
 	public static float projectile_serverframes = 2f;
 
 	[ServerVar]
@@ -255,8 +251,8 @@ public class AntiHack : ConsoleSystem
 	[Help("projectile desync forgiveness, lower value = more false positives")]
 	public static float projectile_desync = 1f;
 
-	[Help("projectile backtracking when checking for LOS")]
 	[ServerVar]
+	[Help("projectile backtracking when checking for LOS")]
 	public static float projectile_backtracking = 0.01f;
 
 	[ServerVar]
@@ -287,16 +283,16 @@ public class AntiHack : ConsoleSystem
 	[Help("whether or not to include deployed layer in the projectile LOS checks")]
 	public static bool projectile_deployedcheck = true;
 
-	[Help("whether or not to compensate for the client / server vehicle position offset")]
 	[ServerVar]
+	[Help("whether or not to compensate for the client / server vehicle position offset")]
 	public static bool projectile_positionoffset = true;
 
-	[Help("minimum distance before we verify client projectile distance mismatch, lower value = more false positives")]
 	[ServerVar]
+	[Help("minimum distance before we verify client projectile distance mismatch, lower value = more false positives")]
 	public static float projectile_distance_forgiveness_minimum = 25f;
 
-	[Help("maximum number of projectile updates to allow before rejecting damage")]
 	[ServerVar]
+	[Help("maximum number of projectile updates to allow before rejecting damage")]
 	public static int projectile_update_limit = 4;
 
 	[ServerVar]
@@ -307,84 +303,84 @@ public class AntiHack : ConsoleSystem
 	[Help("violation penalty to hand out when melee hack is detected")]
 	public static float melee_penalty = 0f;
 
-	[Help("melee distance forgiveness in percent, lower value = more false positives")]
 	[ServerVar]
+	[Help("melee distance forgiveness in percent, lower value = more false positives")]
 	public static float melee_forgiveness = 0.5f;
 
 	[ServerVar]
 	[Help("melee server frames to include in delay, lower value = more false positives")]
 	public static float melee_serverframes = 2f;
 
-	[Help("melee client frames to include in delay, lower value = more false positives")]
 	[ServerVar]
+	[Help("melee client frames to include in delay, lower value = more false positives")]
 	public static float melee_clientframes = 2f;
 
-	[Help("melee backtracking when checking for LOS")]
 	[ServerVar]
+	[Help("melee backtracking when checking for LOS")]
 	public static float melee_backtracking = 0.01f;
 
-	[Help("line of sight directional forgiveness when checking eye or center position")]
 	[ServerVar]
+	[Help("line of sight directional forgiveness when checking eye or center position")]
 	public static float melee_losforgiveness = 0.2f;
 
 	[ServerVar]
 	[Help("whether or not to include terrain in the melee LOS checks")]
 	public static bool melee_terraincheck = true;
 
-	[Help("whether or not to include vehicles in the melee LOS checks")]
 	[ServerVar]
+	[Help("whether or not to include vehicles in the melee LOS checks")]
 	public static bool melee_vehiclecheck = true;
 
-	[Help("melee collider bounds validation radius for hit entities, higher value = more forgiveness")]
 	[ServerVar]
+	[Help("melee collider bounds validation radius for hit entities, higher value = more forgiveness")]
 	public static float melee_entity_bounds_radius = 0.05f;
 
-	[Help("whether or not to verify line of sight to the entity's real server-side position")]
 	[ServerVar]
+	[Help("whether or not to verify line of sight to the entity's real server-side position")]
 	public static bool melee_los_entity_realpos = true;
 
-	[Help("max tolerance for distance between hit pos and closest bound pos")]
 	[ServerVar]
+	[Help("max tolerance for distance between hit pos and closest bound pos")]
 	public static float melee_los_entity_realpos_distance = 1.3f;
 
-	[Help("0 == disabled, 1 == distance, 2 == distance + LOS, 3 = distance + LOS + altitude, 4 = distance + LOS + altitude + noclip, 5 = distance + LOS + altitude + noclip + history")]
 	[ServerVar]
+	[Help("0 == disabled, 1 == distance, 2 == distance + LOS, 3 = distance + LOS + altitude, 4 = distance + LOS + altitude + noclip, 5 = distance + LOS + altitude + noclip + history")]
 	public static int eye_protection = 4;
 
-	[Help("violation penalty to hand out when eye hack is detected")]
 	[ServerVar]
+	[Help("violation penalty to hand out when eye hack is detected")]
 	public static float eye_penalty = 0f;
 
-	[Help("eye distance forgiveness, lower value = more false positives")]
 	[ServerVar]
+	[Help("eye distance forgiveness, lower value = more false positives")]
 	public static float eye_forgiveness = 0.4f;
 
 	[ServerVar]
 	[Help("eye distance forgiveness for parented or mounted players, lower value = more false positives")]
 	public static float eye_distance_parented_mounted_forgiveness = 2f;
 
-	[Help("eye server frames to include in delay, lower value = more false positives")]
 	[ServerVar]
+	[Help("eye server frames to include in delay, lower value = more false positives")]
 	public static float eye_serverframes = 2f;
 
 	[ServerVar]
 	[Help("eye client frames to include in delay, lower value = more false positives")]
 	public static float eye_clientframes = 2f;
 
-	[Help("whether or not to include terrain in the eye LOS checks")]
 	[ServerVar]
+	[Help("whether or not to include terrain in the eye LOS checks")]
 	public static bool eye_terraincheck = true;
 
 	[ServerVar]
 	[Help("whether or not to include vehicles in the eye LOS checks")]
 	public static bool eye_vehiclecheck = true;
 
-	[Help("distance at which to start testing eye noclipping")]
 	[ServerVar]
+	[Help("distance at which to start testing eye noclipping")]
 	public static float eye_noclip_cutoff = 0.06f;
 
-	[Help("collider margin when checking for noclipping")]
 	[ServerVar]
+	[Help("collider margin when checking for noclipping")]
 	public static float eye_noclip_margin = 0.25f;
 
 	[ServerVar]
@@ -399,20 +395,20 @@ public class AntiHack : ConsoleSystem
 	[Help("violation penalty to hand out when eye history mismatch is detected")]
 	public static float eye_history_penalty = 100f;
 
-	[Help("how much forgiveness to add when checking the distance between player tick history and player eye history")]
 	[ServerVar]
+	[Help("how much forgiveness to add when checking the distance between player tick history and player eye history")]
 	public static float eye_history_forgiveness = 0.1f;
 
-	[Help("maximum distance an impact effect can be from the entities bounds")]
 	[ServerVar]
+	[Help("maximum distance an impact effect can be from the entities bounds")]
 	public static float impact_effect_distance_forgiveness = 0.45f;
 
 	[ServerVar]
 	[Help("line of sight sphere cast radius, 0 == raycast")]
 	public static float build_losradius = 0.01f;
 
-	[Help("line of sight sphere cast radius, 0 == raycast")]
 	[ServerVar]
+	[Help("line of sight sphere cast radius, 0 == raycast")]
 	public static float build_losradius_sleepingbag = 0.3f;
 
 	[ServerVar]
@@ -427,16 +423,16 @@ public class AntiHack : ConsoleSystem
 	[Help("whether or not to check for building being done on the wrong side of something (e.g. inside rocks). 0 = Disabled, 1 = Info only, 2 = Enabled")]
 	public static int build_inside_check = 2;
 
-	[Help("the maximum distance we check for for inside mesh")]
 	[ServerVar]
+	[Help("the maximum distance we check for for inside mesh")]
 	public static float mesh_inside_check_distance = 50f;
 
-	[Help("use the older, simpler is inside check. has several loopholes that aren't properly catered to")]
 	[ServerVar]
+	[Help("use the older, simpler is inside check. has several loopholes that aren't properly catered to")]
 	public static bool use_legacy_mesh_inside_check = true;
 
-	[Help("whether or not to ensure players are always networked to server administrators")]
 	[ServerVar]
+	[Help("whether or not to ensure players are always networked to server administrators")]
 	public static bool server_occlusion_admin_bypass = false;
 
 	[ServerVar]
@@ -447,16 +443,16 @@ public class AntiHack : ConsoleSystem
 	[Help("number of neighbour checks permitted before line-of-sight fails")]
 	public static int server_occlusion_neighbour_threshold = 2;
 
-	[Help("whether to use server occlusion caching")]
 	[ServerVar]
+	[Help("whether to use server occlusion caching")]
 	public static bool server_occlusion_caching = true;
 
-	[Help("whether to save sub grid for map to a file on first time init, faster subsequent server launching")]
 	[ServerVar]
+	[Help("whether to save sub grid for map to a file on first time init, faster subsequent server launching")]
 	public static bool server_occlusion_save_grid = true;
 
-	[Help("whether to use neighbour threshold limitations")]
 	[ServerVar]
+	[Help("whether to use neighbour threshold limitations")]
 	public static bool server_occlusion_use_neighbour_thresholds = false;
 
 	[ServerVar]
@@ -467,8 +463,8 @@ public class AntiHack : ConsoleSystem
 	[Help("whether or not to skip the line-of-sight process for sleepers")]
 	public static bool server_occlusion_disable_sleeper_los = false;
 
-	[Help("How far a player is allowed to move in a single tick")]
 	[ServerVar]
+	[Help("How far a player is allowed to move in a single tick")]
 	public static float tick_max_distance = 1.1f;
 
 	[ServerVar]
@@ -487,16 +483,16 @@ public class AntiHack : ConsoleSystem
 	[Help("How many seconds worth of ticks can be sent before server tick finalizing before we revert to noclip_protection 2")]
 	public static float tick_buffer_noclip_threshold = 2f;
 
-	[Help("How many seconds worth of ticks can be sent before server tick finalizing before we reject movement")]
 	[ServerVar]
+	[Help("How many seconds worth of ticks can be sent before server tick finalizing before we reject movement")]
 	public static float tick_buffer_reject_threshold = 3f;
 
-	[Help("How long it should take for a server to process a frame before we decide to skip additional tick validation measures")]
 	[ServerVar]
+	[Help("How long it should take for a server to process a frame before we decide to skip additional tick validation measures")]
 	public static float tick_buffer_server_lag_threshold = 0.3f;
 
-	[Help("How far a player is allowed to move in forgiveness scenarios")]
 	[ServerVar]
+	[Help("How far a player is allowed to move in forgiveness scenarios")]
 	public static float tick_distance_forgiveness = 5f;
 
 	[ServerVar(Help = "Should explosives parented to vehicles damage deployables")]

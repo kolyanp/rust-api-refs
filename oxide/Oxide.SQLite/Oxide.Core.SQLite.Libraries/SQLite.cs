@@ -90,7 +90,7 @@ public class SQLite : Library, IDatabaseProvider
 				Interface.Oxide.LogException(text, ex);
 				Cleanup();
 			}
-			Interface.Oxide.NextTick(delegate
+			Interface.Oxide.NextTick(() =>
 			{
 				Connection?.Plugin?.TrackStart();
 				try

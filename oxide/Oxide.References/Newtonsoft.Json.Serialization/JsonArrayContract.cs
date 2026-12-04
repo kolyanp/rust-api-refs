@@ -78,16 +78,16 @@ public class JsonArrayContract : JsonContainerContract
 		: base(underlyingType)
 	{
 		ContractType = JsonContractType.Array;
-		IsArray = base.CreatedType.IsArray;
+		IsArray = CreatedType.IsArray;
 		bool canDeserialize;
 		Type implementingType;
 		if (IsArray)
 		{
-			CollectionItemType = ReflectionUtils.GetCollectionItemType(base.UnderlyingType);
+			CollectionItemType = ReflectionUtils.GetCollectionItemType(UnderlyingType);
 			IsReadOnlyOrFixedSize = true;
 			_genericCollectionDefinitionType = typeof(List<>).MakeGenericType(CollectionItemType);
 			canDeserialize = true;
-			IsMultidimensionalArray = IsArray && base.UnderlyingType.GetArrayRank() > 1;
+			IsMultidimensionalArray = IsArray && UnderlyingType.GetArrayRank() > 1;
 		}
 		else if (typeof(IList).IsAssignableFrom(underlyingType))
 		{
@@ -101,7 +101,7 @@ public class JsonArrayContract : JsonContainerContract
 			}
 			if ((object)underlyingType == typeof(IList))
 			{
-				base.CreatedType = typeof(List<object>);
+				CreatedType = typeof(List<object>);
 			}
 			if ((object)CollectionItemType != null)
 			{
@@ -115,7 +115,7 @@ public class JsonArrayContract : JsonContainerContract
 			CollectionItemType = _genericCollectionDefinitionType.GetGenericArguments()[0];
 			if (ReflectionUtils.IsGenericDefinition(underlyingType, typeof(ICollection<>)) || ReflectionUtils.IsGenericDefinition(underlyingType, typeof(IList<>)))
 			{
-				base.CreatedType = typeof(List<>).MakeGenericType(CollectionItemType);
+				CreatedType = typeof(List<>).MakeGenericType(CollectionItemType);
 			}
 			_parameterizedConstructor = CollectionUtils.ResolveEnumerableCollectionConstructor(underlyingType, CollectionItemType);
 			canDeserialize = true;
@@ -124,12 +124,12 @@ public class JsonArrayContract : JsonContainerContract
 		else if (ReflectionUtils.ImplementsGenericDefinition(underlyingType, typeof(IEnumerable<>), out implementingType))
 		{
 			CollectionItemType = implementingType.GetGenericArguments()[0];
-			if (ReflectionUtils.IsGenericDefinition(base.UnderlyingType, typeof(IEnumerable<>)))
+			if (ReflectionUtils.IsGenericDefinition(UnderlyingType, typeof(IEnumerable<>)))
 			{
-				base.CreatedType = typeof(List<>).MakeGenericType(CollectionItemType);
+				CreatedType = typeof(List<>).MakeGenericType(CollectionItemType);
 			}
 			_parameterizedConstructor = CollectionUtils.ResolveEnumerableCollectionConstructor(underlyingType, CollectionItemType);
-			if (underlyingType.IsGenericType() && (object)underlyingType.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+			if (Newtonsoft.Json.Utilities.TypeExtensions.IsGenericType(underlyingType) && (object)underlyingType.GetGenericTypeDefinition() == typeof(IEnumerable<>))
 			{
 				_genericCollectionDefinitionType = implementingType;
 				IsReadOnlyOrFixedSize = false;
@@ -150,7 +150,7 @@ public class JsonArrayContract : JsonContainerContract
 			ShouldCreateWrapper = true;
 		}
 		CanDeserialize = canDeserialize;
-		if ((object)CollectionItemType != null && ReflectionUtils.IsNullableType(CollectionItemType) && (ReflectionUtils.InheritsGenericDefinition(base.CreatedType, typeof(List<>), out implementingType) || (IsArray && !IsMultidimensionalArray)))
+		if ((object)CollectionItemType != null && ReflectionUtils.IsNullableType(CollectionItemType) && (ReflectionUtils.InheritsGenericDefinition(CreatedType, typeof(List<>), out implementingType) || (IsArray && !IsMultidimensionalArray)))
 		{
 			ShouldCreateWrapper = true;
 		}

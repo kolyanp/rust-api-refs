@@ -9,9 +9,19 @@ using UnityEngine;
 
 public static class SculptFormat
 {
-	private static readonly byte[] _decompressArr = new byte[81920];
+	public const int MaxDecodedBytes = 655360;
 
-	public unsafe static void SerializeToSculpt(BaseSculpture sculpture, BufferStream bufferStream)
+	private const int ProtoOverheadBytes = 64;
+
+	private static readonly byte[] _decompressArr = new byte[655360];
+
+	public static int MaxEncodedBytes(Vector3Int resolution)
+	{
+		int num = resolution.x * resolution.y * resolution.z + 64;
+		return num + num / 255 + 16;
+	}
+
+	public unsafe static void SerializeToSculpt(ISculptable sculpture, BufferStream bufferStream)
 	{
 		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
@@ -19,8 +29,8 @@ public static class SculptFormat
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("SculptFormat.SerializeToSculpt"))
 		{
 			Sculpt val = Pool.Get<Sculpt>();
@@ -36,7 +46,7 @@ public static class SculptFormat
 					UnsafeUtility.MemCpy(ptr2, NativeArrayUnsafeUtility.GetUnsafePtr<byte>(flatArray), (long)(flatArray.Length * UnsafeUtility.SizeOf<byte>()));
 				}
 				val.data = new ArraySegment<byte>(array, 0, flatArray.Length);
-				val.ownerId = sculpture.net.ID;
+				val.ownerId = sculpture.SculptEntity.net.ID;
 				val.ToProto(bufferStream);
 			}
 			finally

@@ -31,6 +31,12 @@ public class UI_FullscreenSkinViewer : UI_Window
 	public RustButton worldmodelButton;
 
 	[SerializeField]
+	private RustButton viewmodelButton;
+
+	[SerializeField]
+	private RustButton playerButton;
+
+	[SerializeField]
 	private RustButton animatorToggleButton;
 
 	[Space]
@@ -44,8 +50,8 @@ public class UI_FullscreenSkinViewer : UI_Window
 	[SerializeField]
 	private GameObject navButtonsGroup;
 
-	[SerializeField]
 	[Header("Drag")]
+	[SerializeField]
 	private float inertiaDecay = 5f;
 
 	[Header("Pan")]
@@ -58,15 +64,15 @@ public class UI_FullscreenSkinViewer : UI_Window
 	[SerializeField]
 	private float panSpeed = 0.0001f;
 
-	[SerializeField]
 	[Header("Zoom")]
+	[SerializeField]
 	private float zoomSpeed = 0.1f;
 
 	[SerializeField]
 	private Vector2 minMaxFov = new Vector2(20f, 8f);
 
-	[SerializeField]
 	[Header("Idle")]
+	[SerializeField]
 	private float idleSwaySpeed = 0.1f;
 
 	[SerializeField]

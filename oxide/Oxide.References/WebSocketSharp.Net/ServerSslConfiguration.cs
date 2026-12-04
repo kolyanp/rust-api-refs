@@ -26,11 +26,11 @@ public class ServerSslConfiguration : SslConfiguration
 	{
 		get
 		{
-			return base.CertificateValidationCallback;
+			return CertificateValidationCallback;
 		}
 		set
 		{
-			base.CertificateValidationCallback = value;
+			CertificateValidationCallback = value;
 		}
 	}
 

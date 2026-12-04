@@ -36,7 +36,7 @@ public static class ExtensionMethods
 			value = stack.Pop();
 			return true;
 		}
-		value = default(T);
+		value = default;
 		return false;
 	}
 
@@ -47,7 +47,7 @@ public static class ExtensionMethods
 			value = stack.Peek();
 			return true;
 		}
-		value = default(T);
+		value = default;
 		return false;
 	}
 
@@ -58,7 +58,7 @@ public static class ExtensionMethods
 			value = queue.Dequeue();
 			return true;
 		}
-		value = default(T);
+		value = default;
 		return false;
 	}
 
@@ -69,7 +69,7 @@ public static class ExtensionMethods
 			value = queue.Peek();
 			return true;
 		}
-		value = default(T);
+		value = default;
 		return false;
 	}
 }

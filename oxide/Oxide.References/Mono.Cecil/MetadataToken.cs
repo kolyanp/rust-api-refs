@@ -4,7 +4,7 @@ public struct MetadataToken
 {
 	private readonly uint token;
 
-	public static readonly MetadataToken Zero;
+	public static readonly MetadataToken Zero = new MetadataToken(0u);
 
 	public uint RID => token & 0xFFFFFF;
 
@@ -16,8 +16,8 @@ public struct MetadataToken
 	}
 
 	public MetadataToken(TokenType type)
+		: this(type, 0)
 	{
-		this = new MetadataToken(type, 0);
 	}
 
 	public MetadataToken(TokenType type, uint rid)
@@ -67,10 +67,5 @@ public struct MetadataToken
 	public override string ToString()
 	{
 		return string.Format("[{0}:0x{1}]", TokenType, RID.ToString("x4"));
-	}
-
-	static MetadataToken()
-	{
-		Zero = new MetadataToken(0u);
 	}
 }

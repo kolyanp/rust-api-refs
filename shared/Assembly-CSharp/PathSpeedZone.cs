@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 
 public class PathSpeedZone : MonoBehaviour, IAIPathSpeedZone
 {
 	public Bounds bounds;
 
+	[NonSerialized]
 	public OBB obbBounds;
 
 	public float maxVelocityPerSec = 5f;

@@ -45,39 +45,22 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 	{
 		get
 		{
-			if (!EnsureNewNavmesh())
-			{
-				return null;
-			}
 			return _defaultNavmesh;
 		}
 		private set
 		{
-			if (EnsureNewNavmesh())
+			_defaultNavmesh = value;
+			if (_defaultNavmesh != null)
 			{
-				_defaultNavmesh = value;
-				if (_defaultNavmesh != null)
-				{
-					_defaultNavmesh.EmitTileChangeEvents = true;
-					_defaultNavmesh.debugName = "default";
-				}
-				OnDefaultNavmeshInstanceChanged();
-				RustNavDoorGates.ForgetPolyRefs();
+				_defaultNavmesh.EmitTileChangeEvents = true;
+				_defaultNavmesh.debugName = "default";
 			}
+			OnDefaultNavmeshInstanceChanged();
+			RustNavDoorGates.ForgetPolyRefs();
 		}
 	}
 
-	private HashSet<IndependantNavmesh> Navmeshes
-	{
-		get
-		{
-			if (!EnsureNewNavmesh())
-			{
-				return null;
-			}
-			return _navmeshes;
-		}
-	}
+	private HashSet<IndependantNavmesh> Navmeshes => _navmeshes;
 
 	public static bool HasTunnelRegions { get; private set; }
 
@@ -108,7 +91,7 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 	[MonoPInvokeCallback(typeof(RecastWrapper.LogCallback))]
 	public static void LogMessage(string message)
 	{
-		if ((AI.logIssues || IsSaveOrLoadMessage(message)) && EnsureNewNavmesh())
+		if (AI.logIssues || IsSaveOrLoadMessage(message))
 		{
 			Debug.Log((object)("[RustNav] DLL Log: " + message));
 		}
@@ -127,24 +110,6 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 		return false;
 	}
 
-	public static bool EnsureNewNavmesh()
-	{
-		if (AI.useUnityNavmesh)
-		{
-			LogError("Trying to use new navmesh despite -useOldNavmesh being set on server boot.");
-		}
-		return !AI.useUnityNavmesh;
-	}
-
-	public static bool EnsureUnityNavmesh()
-	{
-		if (!AI.useUnityNavmesh)
-		{
-			LogError("Trying to use unity navmesh despite -useOldNavmesh not being set on server boot.");
-		}
-		return AI.useUnityNavmesh;
-	}
-
 	private void Awake()
 	{
 		if ((Object)(object)Instance == (Object)null)
@@ -152,10 +117,7 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 			Instance = this;
 			RustNavDoorGates.Clear();
 			BackgroundTileBuilder.ClearColliderFacts();
-			if (!AI.useUnityNavmesh)
-			{
-				RecastWrapper.SetLogCallback(logMessageDelegate);
-			}
+			RecastWrapper.SetLogCallback(logMessageDelegate);
 		}
 		else
 		{
@@ -182,22 +144,15 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	public IEnumerator BootstrapBuildNavMesh()
 	{
-		if (!AI.useUnityNavmesh)
+		yield return (object)new WaitUntil((Func<bool>)(() => !AiManager.nav_disable && AI.move));
+		if (DefaultNavmesh == null)
 		{
-			yield return (object)new WaitUntil((Func<bool>)(() => !AiManager.nav_disable && AI.move));
-			if (DefaultNavmesh == null)
-			{
-				RebuildDefaultNavmesh();
-			}
+			RebuildDefaultNavmesh();
 		}
 	}
 
 	public void RebuildDefaultNavmesh(bool synchronous = false)
 	{
-		if (!EnsureNewNavmesh())
-		{
-			return;
-		}
 		if (tileBuilder == null)
 		{
 			tileBuilder = new BackgroundTileBuilder();
@@ -245,23 +200,17 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	public void AddNavmesh(IndependantNavmesh navmesh)
 	{
-		if (EnsureNewNavmesh())
+		if (tileBuilder == null)
 		{
-			if (tileBuilder == null)
-			{
-				tileBuilder = new BackgroundTileBuilder();
-			}
-			Navmeshes.Add(navmesh);
-			navmesh.Rebuild(tileBuilder);
+			tileBuilder = new BackgroundTileBuilder();
 		}
+		Navmeshes.Add(navmesh);
+		navmesh.Rebuild(tileBuilder);
 	}
 
 	public void RemoveNavmesh(IndependantNavmesh navmesh)
 	{
-		if (EnsureNewNavmesh())
-		{
-			Navmeshes.Remove(navmesh);
-		}
+		Navmeshes.Remove(navmesh);
 	}
 
 	public void AddTunnelRegion(Bounds worldBounds)
@@ -359,16 +308,21 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	public void Tick()
 	{
-		if (!AI.useUnityNavmesh)
+		if (DefaultNavmesh != null)
 		{
-			if (DefaultNavmesh != null)
-			{
-				DefaultNavmesh.PollSaveOnMainThread();
-			}
-			if (tileBuilder != null)
-			{
-				tileBuilder.TickOnMainThread();
-			}
+			DefaultNavmesh.PollSaveOnMainThread();
+		}
+		if (tileBuilder != null)
+		{
+			tileBuilder.TickOnMainThread();
+		}
+	}
+
+	private void OnApplicationQuit()
+	{
+		if (tileBuilder != null)
+		{
+			tileBuilder.Dispose();
 		}
 	}
 
@@ -378,18 +332,15 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 		{
 			Instance = null;
 		}
-		if (!AI.useUnityNavmesh)
+		if (DefaultNavmesh != null)
 		{
-			if (DefaultNavmesh != null)
-			{
-				DefaultNavmesh.Dispose();
-				DefaultNavmesh = null;
-			}
-			if (tileBuilder != null)
-			{
-				tileBuilder.Dispose();
-				tileBuilder = null;
-			}
+			DefaultNavmesh.Dispose();
+			DefaultNavmesh = null;
+		}
+		if (tileBuilder != null)
+		{
+			tileBuilder.Dispose();
+			tileBuilder = null;
 		}
 	}
 
@@ -455,7 +406,7 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	public void JoinSave()
 	{
-		if (!AI.useUnityNavmesh && DefaultNavmesh != null)
+		if (DefaultNavmesh != null)
 		{
 			DefaultNavmesh.JoinSaveOnMainThread();
 		}
@@ -463,7 +414,7 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	public void JoinSaveAndLandParkedTiles()
 	{
-		if (!AI.useUnityNavmesh && DefaultNavmesh != null)
+		if (DefaultNavmesh != null)
 		{
 			DefaultNavmesh.JoinSaveAndLandParkedTilesOnMainThread();
 		}
@@ -471,7 +422,7 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	public void FlushSaves()
 	{
-		if (!AI.useUnityNavmesh && DefaultNavmesh != null)
+		if (DefaultNavmesh != null)
 		{
 			DefaultNavmesh.FlushSavesOnMainThread();
 		}
@@ -479,10 +430,6 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	private bool CanSave()
 	{
-		if (!EnsureNewNavmesh())
-		{
-			return false;
-		}
 		return DefaultNavmesh != null;
 	}
 
@@ -490,10 +437,6 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 	{
 		using (TimeWarning.New("RustNavigation.Load"))
 		{
-			if (!EnsureNewNavmesh())
-			{
-				return false;
-			}
 			Log($"Loading navmesh from path: {path} (synchronous: {synchronous})...");
 			JoinSave();
 			if (!File.Exists(path))
@@ -528,10 +471,6 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	public void ResetTileBuilder()
 	{
-		if (!EnsureNewNavmesh())
-		{
-			return;
-		}
 		PooledList<(RustNavmesh, int, int)> val = Pool.Get<PooledList<(RustNavmesh, int, int)>>();
 		try
 		{
@@ -567,10 +506,6 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 	{
 		using (TimeWarning.New("RustNavigation.IsDefaultNavmeshBuilt"))
 		{
-			if (!EnsureNewNavmesh())
-			{
-				return false;
-			}
 			return DefaultNavmesh != null && DefaultNavmesh.IsBuilt();
 		}
 	}
@@ -649,15 +584,11 @@ public class RustNavigation : FacepunchBehaviour, IServerComponent
 
 	public void RebuildTilesInBounds(Bounds rebuildBounds, bool synchronous = false)
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavigation.RebuildTilesInBounds"))
 		{
-			if (!EnsureNewNavmesh())
-			{
-				return;
-			}
 			PooledList<IndependantNavmesh> val = Pool.Get<PooledList<IndependantNavmesh>>();
 			try
 			{

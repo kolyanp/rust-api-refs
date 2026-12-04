@@ -1,0 +1,9 @@
+using Microsoft.CodeAnalysis;
+
+namespace System.Runtime.CompilerServices;
+
+[CompilerGenerated]
+[_003C10659011_002D7aa7_002D437f_002Db2fc_002D2d298c918a9e_003EEmbedded]
+internal sealed class _003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnlyAttribute : Attribute
+{
+}

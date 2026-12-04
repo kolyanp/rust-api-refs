@@ -267,6 +267,51 @@ public class TerrainTopologyMap : TerrainMap<int>
 		return src[z * res + x];
 	}
 
+	public bool[] GetNearestOceanLandlockedMask()
+	{
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		int num = res * res;
+		NativeArray<bool> landlocked = new NativeArray<bool>(num, (Allocator)3, (NativeArrayOptions)1);
+		NativeArray<bool> reached = new NativeArray<bool>(num, (Allocator)3, (NativeArrayOptions)1);
+		NativeArray<int> queue = new NativeArray<int>(num, (Allocator)3, (NativeArrayOptions)0);
+		NativeReference<int> edgeOceanCount = new NativeReference<int>(AllocatorHandle.op_Implicit((Allocator)3), (NativeArrayOptions)1);
+		try
+		{
+			NearestOceanLandlockedJob nearestOceanLandlockedJob = new NearestOceanLandlockedJob
+			{
+				Landlocked = landlocked,
+				EdgeOceanCount = edgeOceanCount,
+				Reached = reached,
+				Queue = queue,
+				Data = src,
+				Res = res
+			};
+			IJobExtensions.RunByRef<NearestOceanLandlockedJob>(ref nearestOceanLandlockedJob);
+			return (edgeOceanCount.Value > 0) ? landlocked.ToArray() : null;
+		}
+		finally
+		{
+			landlocked.Dispose();
+			reached.Dispose();
+			queue.Dispose();
+			edgeOceanCount.Dispose();
+		}
+	}
+
 	public void GetTopologies(NativeArray<Vector3> worldPos, NativeArray<int> results)
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
@@ -557,6 +602,47 @@ public class TerrainTopologyMap : TerrainMap<int>
 	public bool HasTopology(float normX, float normZ, float radius, int mask)
 	{
 		return GetTopologyJob(normX, normZ, radius, mask, stopOnAny: true) != 0;
+	}
+
+	public float GetTopologyFade(float normX, float normZ, int mask, float distance)
+	{
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		int num = Index(normX);
+		int num2 = Index(normZ);
+		if (GetTopology(num, num2, mask))
+		{
+			return 0f;
+		}
+		if (distance <= 0f)
+		{
+			return 1f;
+		}
+		float num3 = TerrainMeta.Size.x / (float)res;
+		int num4 = Mathf.CeilToInt(distance / num3) + 1;
+		int num5 = Mathf.Max(num - num4, 0);
+		int num6 = Mathf.Min(num + num4, res - 1);
+		int num7 = Mathf.Max(num2 - num4, 0);
+		int num8 = Mathf.Min(num2 + num4, res - 1);
+		if (TerrainTopologyMapJobUtil.AnyRadius(GetHierarchyQuery(), num5, num, num6, num7, num2, num8, 2 * num4, mask) == 0)
+		{
+			return 1f;
+		}
+		float num9 = float.MaxValue;
+		for (int i = num7; i <= num8; i++)
+		{
+			for (int j = num5; j <= num6; j++)
+			{
+				if (GetTopology(j, i, mask))
+				{
+					float num10 = (Coordinate(j) - normX) * TerrainMeta.Size.x;
+					float num11 = (Coordinate(i) - normZ) * TerrainMeta.Size.z;
+					num9 = Mathf.Min(num9, num10 * num10 + num11 * num11);
+				}
+			}
+		}
+		return Mathf.InverseLerp(0f, distance, Mathf.Sqrt(num9) - num3 * 0.5f);
 	}
 
 	public void SetTopology(Vector3 worldPos, int mask, float radius, float fade = 0f)

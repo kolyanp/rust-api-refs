@@ -15,7 +15,7 @@ public class UnityScript : MonoBehaviour
 	public static void Create()
 	{
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Expected O, but got Unknown
+		//IL_000f: Expected Obj, but got Unknown
 		Instance = new GameObject("Oxide.Core.Unity");
 		Object.DontDestroyOnLoad((Object)(object)Instance);
 		Instance.AddComponent<UnityScript>();
@@ -24,7 +24,7 @@ public class UnityScript : MonoBehaviour
 	private void Awake()
 	{
 		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Expected O, but got Unknown
+		//IL_0097: Expected Obj, but got Unknown
 		RealtimeSinceStartup = Time.realtimeSinceStartup;
 		oxideMod = Interface.Oxide;
 		EventInfo eventInfo = typeof(Application).GetEvent("logMessageReceived");
@@ -36,17 +36,17 @@ public class UnityScript : MonoBehaviour
 			{
 				Interface.Oxide.LogWarning("No Unity application log callback is registered");
 			}
-			Application.RegisterLogCallback((LogCallback)delegate(string message, string stack_trace, LogType type)
+			Application.RegisterLogCallback((LogCallback)((string message, string stack_trace, LogType type) =>
 			{
 				//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 				//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-				LogCallback obj3 = logCallback;
-				if (obj3 != null)
+				LogCallback val = logCallback;
+				if (val != null)
 				{
-					obj3.Invoke(message, stack_trace, type);
+					val.Invoke(message, stack_trace, type);
 				}
 				LogMessageReceived(message, stack_trace, type);
-			});
+			}));
 		}
 		else
 		{

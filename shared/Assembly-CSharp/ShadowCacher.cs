@@ -275,7 +275,6 @@ public class ShadowCacher
 		if (!pendingCapture)
 		{
 			light.shadows = (LightShadows)2;
-			light.AddCommandBuffer((LightEvent)1, shadowCopyCommandBuffer);
 			pendingCapture = true;
 			captureRoutine = ((MonoBehaviour)lightLod).StartCoroutine(FinishCaptureAtEndOfFrame());
 		}
@@ -291,10 +290,7 @@ public class ShadowCacher
 	{
 		light.shadows = (LightShadows)0;
 		light.cookie = (Texture)(object)cachedShadowMap;
-		if (shadowCopyCommandBuffer != null)
-		{
-			light.RemoveCommandBuffer((LightEvent)1, shadowCopyCommandBuffer);
-		}
+		_ = shadowCopyCommandBuffer;
 		pendingCapture = false;
 	}
 
@@ -320,10 +316,7 @@ public class ShadowCacher
 				originalCookieTexture = null;
 			}
 			light.cookie = originalCookieTexture;
-			if (shadowCopyCommandBuffer != null)
-			{
-				light.RemoveCommandBuffer((LightEvent)1, shadowCopyCommandBuffer);
-			}
+			_ = shadowCopyCommandBuffer;
 		}
 		CommandBuffer val = shadowCopyCommandBuffer;
 		if (val != null)

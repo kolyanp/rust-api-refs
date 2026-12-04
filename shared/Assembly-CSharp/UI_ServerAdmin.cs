@@ -36,15 +36,15 @@ public class UI_ServerAdmin : UI_Window
 	[SerializeField]
 	private RustInput playerListSearchInput;
 
-	[SerializeField]
 	[Header("Server Info")]
+	[SerializeField]
 	private GameObjectRef serverInfoEntryPrefab;
 
 	[SerializeField]
 	private RectTransform serverInfoParent;
 
-	[SerializeField]
 	[Header("Convars")]
+	[SerializeField]
 	private GameObjectRef convarInfoEntryPrefab;
 
 	[SerializeField]

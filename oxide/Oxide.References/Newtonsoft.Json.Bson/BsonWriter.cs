@@ -50,7 +50,7 @@ public class BsonWriter : JsonWriter
 	{
 		base.WriteEnd(token);
 		RemoveParent();
-		if (base.Top == 0)
+		if (Top == 0)
 		{
 			_writer.WriteToken(_root);
 		}
@@ -97,7 +97,7 @@ public class BsonWriter : JsonWriter
 	public override void Close()
 	{
 		base.Close();
-		if (base.CloseOutput && _writer != null)
+		if (CloseOutput && _writer != null)
 		{
 			_writer.Close();
 		}
@@ -267,7 +267,7 @@ public class BsonWriter : JsonWriter
 	public override void WriteValue(DateTime value)
 	{
 		base.WriteValue(value);
-		value = DateTimeUtils.EnsureDateTime(value, base.DateTimeZoneHandling);
+		value = DateTimeUtils.EnsureDateTime(value, DateTimeZoneHandling);
 		AddValue(value, BsonType.Date);
 	}
 

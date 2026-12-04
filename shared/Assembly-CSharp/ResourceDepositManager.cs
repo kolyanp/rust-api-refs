@@ -76,6 +76,7 @@ public class ResourceDepositManager : BaseEntity
 
 	private const int resolution = 20;
 
+	[NonSerialized]
 	public Dictionary<Vector2i, ResourceDeposit> _deposits;
 
 	public static Vector2i GetIndexFrom(Vector3 pos)

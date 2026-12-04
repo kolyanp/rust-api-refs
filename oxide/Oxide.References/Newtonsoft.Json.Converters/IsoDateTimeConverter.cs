@@ -111,7 +111,7 @@ public class IsoDateTimeConverter : DateTimeConverterBase
 			throw JsonSerializationException.Create(reader, "Unexpected token parsing date. Expected String, got {0}.".FormatWith(CultureInfo.InvariantCulture, reader.TokenType));
 		}
 		string text = reader.Value.ToString();
-		if (string.IsNullOrEmpty(text) && flag)
+		if (string.IsNullOrEmpty(text) & flag)
 		{
 			return null;
 		}

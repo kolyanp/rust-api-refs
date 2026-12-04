@@ -22,7 +22,7 @@ public class JsonContainerContract : JsonContract
 			_itemContract = value;
 			if (_itemContract != null)
 			{
-				_finalItemContract = (_itemContract.UnderlyingType.IsSealed() ? _itemContract : null);
+				_finalItemContract = (TypeExtensions.IsSealed(_itemContract.UnderlyingType) ? _itemContract : null);
 			}
 			else
 			{

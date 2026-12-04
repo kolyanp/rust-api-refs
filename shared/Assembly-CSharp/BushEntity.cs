@@ -1,3 +1,4 @@
+using CompanionServer.Cameras;
 using ConVar;
 using UnityEngine;
 
@@ -24,6 +25,10 @@ public class BushEntity : BaseEntity, IPrefabPreProcess
 		{
 			TreeManager.OnTreeSpawned(this);
 		}
+		else
+		{
+			CameraTrees.OnBushSpawned(this);
+		}
 	}
 
 	internal override void DoServerDestroy()
@@ -32,6 +37,10 @@ public class BushEntity : BaseEntity, IPrefabPreProcess
 		if (globalBillboard)
 		{
 			TreeManager.OnTreeDestroyed(this);
+		}
+		else
+		{
+			CameraTrees.OnBushDestroyed(this);
 		}
 	}
 

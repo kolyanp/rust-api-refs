@@ -8,9 +8,13 @@ namespace AntiHackJobs;
 [BurstCompile]
 public struct CalcDistAndBudgetJob : IJobFor
 {
-	[WriteOnly]
 	[NativeDisableParallelForRestriction]
-	public NativeArray<(float Dist, float Budget)> DistAndBudget;
+	[WriteOnly]
+	public NativeArray<float> Distances;
+
+	[NativeDisableParallelForRestriction]
+	[WriteOnly]
+	public NativeArray<float> Budgets;
 
 	[WriteOnly]
 	public NativeList<int> IndicesForNormalSample;
@@ -42,7 +46,8 @@ public struct CalcDistAndBudgetJob : IJobFor
 		Vector3 val = End[num] - Start[num];
 		float num2 = ((isSwimming && Use3DMagnitude) ? val.magnitude : Vector3Ex.Magnitude2D(val));
 		float num3 = Speed[jobInd] * DeltaTime[num];
-		DistAndBudget[num] = (num2, num3);
+		Distances[num] = num2;
+		Budgets[num] = num3;
 		if (!isSwimming && num2 > num3)
 		{
 			IndicesForNormalSample.AddNoResize(num);

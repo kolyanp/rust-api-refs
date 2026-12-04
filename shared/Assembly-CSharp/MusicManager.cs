@@ -54,6 +54,7 @@ public class MusicManager : SingletonComponent<MusicManager>, IClientComponent
 	[Range(0f, 1f)]
 	public float intensity;
 
+	[NonSerialized]
 	public Dictionary<MusicTheme.PositionedClip, ClipPlaybackData> clipPlaybackData = new Dictionary<MusicTheme.PositionedClip, ClipPlaybackData>();
 
 	public int holdIntensityUntilBar;

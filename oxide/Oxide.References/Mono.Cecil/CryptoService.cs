@@ -10,8 +10,7 @@ internal static class CryptoService
 {
 	public static void StrongName(Stream stream, ImageWriter writer, StrongNameKeyPair key_pair)
 	{
-		int strong_name_pointer;
-		byte[] strong_name = CreateStrongName(key_pair, HashStream(stream, writer, out strong_name_pointer));
+		byte[] strong_name = CreateStrongName(key_pair, HashStream(stream, writer, out var strong_name_pointer));
 		PatchStrongName(stream, strong_name_pointer, strong_name);
 	}
 

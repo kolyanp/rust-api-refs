@@ -10,8 +10,8 @@ using MySqlConnector.Protocol.Serialization;
 
 namespace MySqlConnector.Core;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 internal sealed class SchemaProvider(MySqlConnection connection)
 {
 	private void DoFillDataSourceInformation(DataTable dataTable)
@@ -157,15 +157,15 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		}
 	}
 
-	private async Task FillDataTableAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 0, 1, 1 })] List<KeyValuePair<string, string>> columns, CancellationToken cancellationToken)
+	private async Task FillDataTableAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 0, 1, 1 })] List<KeyValuePair<string, string>> columns, CancellationToken cancellationToken)
 	{
-		await FillDataTableAsync(ioBehavior, dataTable, delegate(MySqlCommand command)
+		await FillDataTableAsync(ioBehavior, dataTable, (MySqlCommand command) =>
 		{
 			command.CommandText = "SELECT " + string.Join(", ", from DataColumn x in dataTable.Columns
 				select x.ColumnName) + " FROM INFORMATION_SCHEMA." + tableName;
 			if (columns != null && columns.Count > 0)
 			{
-				command.CommandText = command.CommandText + " WHERE " + string.Join(" AND ", columns.Select([_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)] (KeyValuePair<string, string> x) => x.Key + " = @" + x.Key));
+				command.CommandText = command.CommandText + " WHERE " + string.Join(" AND ", columns.Select([_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)] (KeyValuePair<string, string> x) => x.Key + " = @" + x.Key));
 				foreach (KeyValuePair<string, string> column in columns)
 				{
 					command.Parameters.AddWithValue("@" + column.Key, column.Value);
@@ -211,9 +211,9 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		close?.Invoke();
 	}
 
-	private Task DoFillForeignKeysAsync(IOBehavior ioBehavior, DataTable dataTable, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private Task DoFillForeignKeysAsync(IOBehavior ioBehavior, DataTable dataTable, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
-		return FillDataTableAsync(ioBehavior, dataTable, delegate(MySqlCommand command)
+		return FillDataTableAsync(ioBehavior, dataTable, (MySqlCommand command) =>
 		{
 			command.CommandText = "SELECT rc.constraint_catalog, rc.constraint_schema, rc.constraint_name,\n\tkcu.table_catalog, kcu.table_schema,\n\trc.table_name, rc.match_option, rc.update_rule, rc.delete_rule, \n\tNULL as referenced_table_catalog, kcu.referenced_table_schema, rc.referenced_table_name \nFROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS rc\n\tLEFT JOIN INFORMATION_SCHEMA.KEY_COLUMN_USAGE kcu ON \n\t(\n\t\t(kcu.constraint_catalog = rc.constraint_catalog OR (kcu.constraint_catalog IS NULL AND rc.constraint_catalog IS NULL)) AND\n\t\t(kcu.constraint_schema = rc.constraint_schema OR (kcu.constraint_schema IS NULL AND rc.constraint_schema IS NULL)) AND\n\t\t(kcu.constraint_name = rc.constraint_name OR (kcu.constraint_name IS NULL AND rc.constraint_name IS NULL))\n\t)\nWHERE kcu.ORDINAL_POSITION = 1";
 			if (restrictionValues != null && restrictionValues.Length >= 2)
@@ -246,9 +246,9 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		}, cancellationToken);
 	}
 
-	private Task DoFillIndexesAsync(IOBehavior ioBehavior, DataTable dataTable, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private Task DoFillIndexesAsync(IOBehavior ioBehavior, DataTable dataTable, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
-		return FillDataTableAsync(ioBehavior, dataTable, delegate(MySqlCommand command)
+		return FillDataTableAsync(ioBehavior, dataTable, (MySqlCommand command) =>
 		{
 			command.CommandText = "SELECT null AS INDEX_CATALOG, INDEX_SCHEMA,\n\tINDEX_NAME, TABLE_NAME,\n\t!NON_UNIQUE as `UNIQUE`, \n\tINDEX_NAME='PRIMARY' as `PRIMARY`,\n\tINDEX_TYPE as TYPE, COMMENT \nFROM INFORMATION_SCHEMA.STATISTICS\nWHERE SEQ_IN_INDEX=1";
 			if (restrictionValues != null && restrictionValues.Length >= 2)
@@ -281,9 +281,9 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		}, cancellationToken);
 	}
 
-	private Task DoFillIndexColumnsAsync(IOBehavior ioBehavior, DataTable dataTable, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private Task DoFillIndexColumnsAsync(IOBehavior ioBehavior, DataTable dataTable, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
-		return FillDataTableAsync(ioBehavior, dataTable, delegate(MySqlCommand command)
+		return FillDataTableAsync(ioBehavior, dataTable, (MySqlCommand command) =>
 		{
 			command.CommandText = "SELECT null AS INDEX_CATALOG, INDEX_SCHEMA,\n\tINDEX_NAME, TABLE_NAME,\n\tCOLUMN_NAME,\n\tSEQ_IN_INDEX as `ORDINAL_POSITION`,\n\tCOLLATION as SORT_ORDER\nFROM INFORMATION_SCHEMA.STATISTICS\nWHERE 1=1";
 			if (restrictionValues != null && restrictionValues.Length >= 2)
@@ -325,8 +325,8 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		}, cancellationToken);
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
-	public async ValueTask<DataTable> GetSchemaAsync(IOBehavior ioBehavior, string collectionName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
+	public async ValueTask<DataTable> GetSchemaAsync(IOBehavior ioBehavior, string collectionName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (collectionName == null)
 		{
@@ -468,7 +468,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		return dataTable;
 	}
 
-	private Task FillMetaDataCollectionsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private Task FillMetaDataCollectionsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -516,7 +516,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		return Task.CompletedTask;
 	}
 
-	private async Task FillCharacterSetsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillCharacterSetsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -533,7 +533,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "CHARACTER_SETS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillCollationsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillCollationsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -552,7 +552,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "COLLATIONS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillCollationCharacterSetApplicabilityAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillCollationCharacterSetApplicabilityAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -567,7 +567,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "COLLATION_CHARACTER_SET_APPLICABILITY", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillColumnsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillColumnsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length > 4)
 		{
@@ -621,7 +621,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "COLUMNS", list, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillDatabasesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillDatabasesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -639,7 +639,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "SCHEMATA", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private Task FillDataSourceInformationAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private Task FillDataSourceInformationAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -670,7 +670,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		return Task.CompletedTask;
 	}
 
-	private Task FillDataTypesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private Task FillDataTypesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -707,7 +707,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		return Task.CompletedTask;
 	}
 
-	private async Task FillEnginesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillEnginesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -726,7 +726,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "ENGINES", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillKeyColumnUsageAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillKeyColumnUsageAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -751,7 +751,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "KEY_COLUMN_USAGE", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillKeyWordsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillKeyWordsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -766,7 +766,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "KEYWORDS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillParametersAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillParametersAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -795,7 +795,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "PARAMETERS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillPartitionsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillPartitionsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -833,7 +833,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "PARTITIONS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillPluginsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillPluginsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -857,7 +857,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "PLUGINS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillProceduresAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillProceduresAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -890,7 +890,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "ROUTINES", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillProcessListAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillProcessListAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -911,7 +911,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "PROCESSLIST", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillProfilingAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillProfilingAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -942,7 +942,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "PROFILING", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillReferentialConstraintsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillReferentialConstraintsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -966,7 +966,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "REFERENTIAL_CONSTRAINTS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private Task FillReservedWordsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private Task FillReservedWordsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -981,7 +981,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		return Task.CompletedTask;
 	}
 
-	private async Task FillResourceGroupsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillResourceGroupsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -999,7 +999,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "RESOURCE_GROUPS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private Task FillRestrictionsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private Task FillRestrictionsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -1037,7 +1037,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		return Task.CompletedTask;
 	}
 
-	private async Task FillSchemaPrivilegesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillSchemaPrivilegesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -1055,7 +1055,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "SCHEMA_PRIVILEGES", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillTablesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillTablesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length > 4)
 		{
@@ -1109,7 +1109,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "TABLES", list, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillTableConstraintsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillTableConstraintsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -1128,7 +1128,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "TABLE_CONSTRAINTS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillTablePrivilegesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillTablePrivilegesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -1147,7 +1147,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "TABLE_PRIVILEGES", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillTableSpacesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillTableSpacesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -1169,7 +1169,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "TABLESPACES", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillTriggersAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillTriggersAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -1204,7 +1204,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "TRIGGERS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillUserPrivilegesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillUserPrivilegesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -1221,7 +1221,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "USER_PRIVILEGES", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillViewsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillViewsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length != 0)
 		{
@@ -1244,7 +1244,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await FillDataTableAsync(ioBehavior, dataTable, "VIEWS", null, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillForeignKeysAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillForeignKeysAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length > 4)
 		{
@@ -1269,7 +1269,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await DoFillForeignKeysAsync(ioBehavior, dataTable, restrictionValues, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillIndexesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillIndexesAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length > 4)
 		{
@@ -1290,7 +1290,7 @@ internal sealed class SchemaProvider(MySqlConnection connection)
 		await DoFillIndexesAsync(ioBehavior, dataTable, restrictionValues, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	private async Task FillIndexColumnsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
+	private async Task FillIndexColumnsAsync(IOBehavior ioBehavior, DataTable dataTable, string tableName, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string[] restrictionValues, CancellationToken cancellationToken)
 	{
 		if (restrictionValues != null && restrictionValues.Length > 5)
 		{

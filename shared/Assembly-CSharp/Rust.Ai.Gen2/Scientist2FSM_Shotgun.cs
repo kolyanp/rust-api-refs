@@ -1,10 +1,10 @@
-using UnityEngine;
+using System;
 
 namespace Rust.Ai.Gen2;
 
 [SoftRequireComponent(typeof(RustNavMeshAgent), typeof(RootMotionPlayer), typeof(SenseComponent))]
-[SoftRequireComponent(typeof(BlackboardComponent), typeof(NpcBarkManager))]
 [SoftRequireComponent(typeof(NpcZoneComponent), typeof(NPCEncounterTimer), typeof(NpcShootingComponent))]
+[SoftRequireComponent(typeof(BlackboardComponent))]
 public class Scientist2FSM_Shotgun : FSMComponent
 {
 	public State_PatrolIdle idle = new State_PatrolIdle();
@@ -27,11 +27,8 @@ public class Scientist2FSM_Shotgun : FSMComponent
 
 	private Trans_Triggerable_HitInfo HurtTrans;
 
+	[NonSerialized]
 	public Trans_Triggerable RushPositionTrans;
-
-	private NpcBarkComponent _barkComponent;
-
-	private NpcBarkComponent BarkComponent => _barkComponent ?? (_barkComponent = ((Component)baseEntity).GetComponent<NpcBarkComponent>());
 
 	protected override AliveLayout BuildAlive(State_Nothing onNavmesh)
 	{
@@ -96,10 +93,7 @@ public class Scientist2FSM_Shotgun : FSMComponent
 		}) + dogFight.AddTickTransition(goHide, ~new Trans_TargetLkpInRange
 		{
 			Range = 50f
-		} | (trans_IsReloading & new Trans_Bark
-		{
-			category = ENPCVoicelineCategory.Reload
-		})).AddTickTransition(chase, transition).AddTickTransition(chase, new Trans_ElapsedTimeRandomized
+		} | trans_IsReloading).AddTickTransition(chase, transition).AddTickTransition(chase, new Trans_ElapsedTimeRandomized
 		{
 			MinDuration = 1.0,
 			MaxDuration = 4.0
@@ -128,10 +122,7 @@ public class Scientist2FSM_Shotgun : FSMComponent
 		}, flank, trans_And).AddTickBranchingTrans(state_Nothing5, trans_CanSeeTarget, surprised, dstState2Trans) + flank.AddTickBranchingTrans(state_Nothing5, trans_CanSeeTarget, surprised, dstState2Trans).AddFailureTransition(chase).AddEndTransition(state_Search) + (state_Nothing4.AddTickBranchingTrans(state_Nothing5, trans_CanSeeTarget, surprised, dstState2Trans).AddTickTransition(flank, new Trans_Cooldown
 		{
 			cooldown = 5f
-		} & fSMTransitionBase2 & new Trans_HeardNoise()).AddFailureTransition(goHide) + state_Search.AddEndTransition(search, new Trans_Bark
-		{
-			category = ENPCVoicelineCategory.Search
-		}) + search) + surprised.AddEndTransition(state_Nothing5)) + chase.AddTickBranchingTrans(dogFight, new Trans_CanSeeTarget() & new Trans_TargetLkpInRange
+		} & fSMTransitionBase2 & new Trans_HeardNoise()).AddFailureTransition(goHide) + state_Search.AddEndTransition(search) + search) + surprised.AddEndTransition(state_Nothing5)) + chase.AddTickBranchingTrans(dogFight, new Trans_CanSeeTarget() & new Trans_TargetLkpInRange
 		{
 			Range = num
 		}, surprised, dstState2Trans).AddFailureTransition(goHide).AddEndTransition(state_Search));

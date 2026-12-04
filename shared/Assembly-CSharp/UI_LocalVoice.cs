@@ -1,12 +1,3 @@
-using UnityEngine;
-
-public class UI_LocalVoice : PriorityListComponent<UI_LocalVoice>
+public static class UI_LocalVoice
 {
-	public CanvasGroup voiceCanvas;
-
-	public CanvasGroup levelImage;
-
-	public Canvas canvas;
-
-	public GameObject mutedIcon;
 }

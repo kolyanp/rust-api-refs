@@ -17,6 +17,9 @@ public class Time : BasePlayerHandler<AppEmpty>
 		val.sunrise = instance.SunriseTime;
 		val.sunset = instance.SunsetTime;
 		val.time = instance.Cycle.Hour;
+		val.year = instance.Cycle.Year;
+		val.month = instance.Cycle.Month;
+		val.day = instance.Cycle.Day;
 		AppResponse val2 = Pool.Get<AppResponse>();
 		val2.time = val;
 		Send(val2);

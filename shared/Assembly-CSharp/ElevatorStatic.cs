@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Facepunch;
 using Rust;
@@ -27,6 +28,7 @@ public class ElevatorStatic : Elevator
 
 	public const Flags LiftRecentlyArrived = Flags.Reserved3;
 
+	[NonSerialized]
 	public List<EntityRef<ElevatorStatic>> clientFloorPositions = new List<EntityRef<ElevatorStatic>>();
 
 	public List<ElevatorStatic> floorPositions = new List<ElevatorStatic>();

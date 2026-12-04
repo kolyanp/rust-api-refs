@@ -42,7 +42,7 @@ public class JsonObjectContract : JsonContainerContract
 		{
 			if (_creatorParameters == null)
 			{
-				_creatorParameters = new JsonPropertyCollection(base.UnderlyingType);
+				_creatorParameters = new JsonPropertyCollection(UnderlyingType);
 			}
 			return _creatorParameters;
 		}
@@ -139,7 +139,7 @@ public class JsonObjectContract : JsonContainerContract
 		: base(underlyingType)
 	{
 		ContractType = JsonContractType.Object;
-		Properties = new JsonPropertyCollection(base.UnderlyingType);
+		Properties = new JsonPropertyCollection(UnderlyingType);
 	}
 
 	internal object GetUninitializedObject()

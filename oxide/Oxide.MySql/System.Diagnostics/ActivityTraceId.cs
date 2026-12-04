@@ -7,7 +7,7 @@ using System.Security;
 
 namespace System.Diagnostics;
 
-[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 [SecuritySafeCritical]
 internal struct ActivityTraceId : IEquatable<ActivityTraceId>
 {
@@ -31,7 +31,7 @@ internal struct ActivityTraceId : IEquatable<ActivityTraceId>
 		{
 			throw new ArgumentOutOfRangeException("idData");
 		}
-		return new ActivityTraceId(System.HexConverter.ToString(idData, System.HexConverter.Casing.Lower));
+		return new ActivityTraceId(HexConverter.ToString(idData, HexConverter.Casing.Lower));
 	}
 
 	public static ActivityTraceId CreateFromUtf8String(ReadOnlySpan<byte> idData)
@@ -48,13 +48,13 @@ internal struct ActivityTraceId : IEquatable<ActivityTraceId>
 		return new ActivityTraceId(idData.ToString());
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 	public string ToHexString()
 	{
 		return _hexString ?? "00000000000000000000000000000000";
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 	public override string ToString()
 	{
 		return ToHexString();
@@ -75,8 +75,8 @@ internal struct ActivityTraceId : IEquatable<ActivityTraceId>
 		return _hexString == traceId._hexString;
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
-	public override bool Equals([_003C8138f099_002Ddb66_002D4e8d_002Da0f5_002D5476a41f5864_003ENotNullWhen(true)] object obj)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
+	public override bool Equals([_003Ccb97a7da_002D6682_002D4442_002D91b9_002Dcbc5e4154fce_003ENotNullWhen(true)] object obj)
 	{
 		if (obj is ActivityTraceId activityTraceId)
 		{
@@ -112,12 +112,12 @@ internal struct ActivityTraceId : IEquatable<ActivityTraceId>
 			span[0] = BinaryPrimitives.ReverseEndianness(span[0]);
 			span[1] = BinaryPrimitives.ReverseEndianness(span[1]);
 		}
-		_hexString = System.HexConverter.ToString(MemoryMarshal.AsBytes(span), System.HexConverter.Casing.Lower);
+		_hexString = HexConverter.ToString(MemoryMarshal.AsBytes(span), HexConverter.Casing.Lower);
 	}
 
 	public void CopyTo(Span<byte> destination)
 	{
-		SetSpanFromHexChars(MemoryExtensions.AsSpan(ToHexString()), destination);
+		SetSpanFromHexChars(ToHexString(), destination);
 	}
 
 	internal static void SetToRandomBytes(Span<byte> outBytes)
@@ -140,8 +140,8 @@ internal struct ActivityTraceId : IEquatable<ActivityTraceId>
 
 	internal static byte HexByteFromChars(char char1, char char2)
 	{
-		int num = System.HexConverter.FromLowerChar(char1);
-		int num2 = System.HexConverter.FromLowerChar(char2);
+		int num = HexConverter.FromLowerChar(char1);
+		int num2 = HexConverter.FromLowerChar(char2);
 		if ((num | num2) == 255)
 		{
 			throw new ArgumentOutOfRangeException("idData");
@@ -155,7 +155,7 @@ internal struct ActivityTraceId : IEquatable<ActivityTraceId>
 		for (int i = 0; i < idData.Length; i++)
 		{
 			char c = idData[i];
-			if (!System.HexConverter.IsHexLowerChar(c))
+			if (!HexConverter.IsHexLowerChar(c))
 			{
 				return false;
 			}

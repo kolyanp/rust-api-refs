@@ -560,25 +560,23 @@ internal sealed class TypeSerializer : IProtoTypeSerializer, IProtoSerializer
 		CodeLabel label2 = ctx.DefineLabel();
 		ctx.Branch(codeLabel, @short: false);
 		ctx.MarkLabel(label2);
-		BasicList.NodeEnumerator enumerator = BasicList.GetContiguousGroups(fieldNumbers, serializers).GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (BasicList.Group contiguousGroup in BasicList.GetContiguousGroups(fieldNumbers, serializers))
 		{
-			BasicList.Group obj = (BasicList.Group)enumerator.Current;
 			CodeLabel label3 = ctx.DefineLabel();
-			int count = obj.Items.Count;
+			int count = contiguousGroup.Items.Count;
 			if (count == 1)
 			{
 				ctx.LoadValue(local2);
-				ctx.LoadValue(obj.First);
+				ctx.LoadValue(contiguousGroup.First);
 				CodeLabel codeLabel2 = ctx.DefineLabel();
 				ctx.BranchIfEqual(codeLabel2, @short: true);
 				ctx.Branch(label3, @short: false);
-				WriteFieldHandler(ctx, expectedType, local, codeLabel2, codeLabel, (IProtoSerializer)obj.Items[0]);
+				WriteFieldHandler(ctx, expectedType, local, codeLabel2, codeLabel, (IProtoSerializer)contiguousGroup.Items[0]);
 			}
 			else
 			{
 				ctx.LoadValue(local2);
-				ctx.LoadValue(obj.First);
+				ctx.LoadValue(contiguousGroup.First);
 				ctx.Subtract();
 				CodeLabel[] array = new CodeLabel[count];
 				for (int i = 0; i < count; i++)
@@ -590,7 +588,7 @@ internal sealed class TypeSerializer : IProtoTypeSerializer, IProtoSerializer
 				ctx.Branch(label3, @short: false);
 				for (int j = 0; j < count; j++)
 				{
-					WriteFieldHandler(ctx, expectedType, local, array[j], codeLabel, (IProtoSerializer)obj.Items[j]);
+					WriteFieldHandler(ctx, expectedType, local, array[j], codeLabel, (IProtoSerializer)contiguousGroup.Items[j]);
 				}
 			}
 			ctx.MarkLabel(label3);

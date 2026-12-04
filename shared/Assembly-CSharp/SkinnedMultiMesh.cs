@@ -37,6 +37,7 @@ public class SkinnedMultiMesh : MonoBehaviour
 
 	public SkeletonSkinLod skeletonSkinLod;
 
+	[NonSerialized]
 	public List<Part> parts = new List<Part>();
 
 	[NonSerialized]
@@ -61,9 +62,17 @@ public class SkinnedMultiMesh : MonoBehaviour
 
 	public float dyeNumber;
 
+	public float eyeNumber;
+
 	public int skinType;
 
 	public SkinSetCollection SkinCollection;
+
+	public float headHairNum = -1f;
+
+	public float facialHairNum = -1f;
+
+	public float eyebrowHairNum = -1f;
 
 	public List<Renderer> Renderers { get; } = new List<Renderer>(32);
 }

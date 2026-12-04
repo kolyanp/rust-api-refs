@@ -70,6 +70,7 @@ public class SlotMachine : BaseMountable, INotifyLOD
 
 	public GameObjectRef StoragePrefab;
 
+	[NonSerialized]
 	public EntityRef StorageInstance;
 
 	public SoundDefinition SpinSound;
@@ -321,8 +322,8 @@ public class SlotMachine : BaseMountable, INotifyLOD
 		return component.inventory.GetSlot(0)?.amount ?? 0;
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	private void RPC_Spin(RPCMessage rpc)
 	{
 		if (IsSpinning || (Object)(object)rpc.player != (Object)(object)GetMounted())

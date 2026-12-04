@@ -19,17 +19,13 @@ public class Meta : ConsoleSystem
 		{
 			args.ReplyWith("Cannot set replicated convars from the client (use sv to do this)");
 		}
-		else if (args.IsServerside && command.ServerAdmin && !args.IsAdmin)
-		{
-			args.ReplyWith("Permission denied");
-		}
 		else if (!float.TryParse(command.String, out result))
 		{
 			args.ReplyWith("Convar value cannot be parsed as a number");
 		}
-		else
+		else if (ConsoleSystem.RunWithResult(args.Option.Quiet(), command.FullName, result + num).Result == CommandResultType.PermissionDenied)
 		{
-			command.Set(result + num);
+			args.ReplyWith("Permission denied");
 		}
 	}
 

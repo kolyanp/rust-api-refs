@@ -65,6 +65,7 @@ public class DemoClient : Client, IDisposable
 		NetRead netRead = Pool.Get<NetRead>();
 		netRead.Start(0uL, string.Empty, buffer);
 		Decrypt(netRead.connection, netRead);
+		PendingRead pending = ParseRead(netRead);
 		byte b = netRead.PacketID();
 		if (b < 140)
 		{
@@ -79,7 +80,7 @@ public class DemoClient : Client, IDisposable
 			netRead.RemoveReference();
 			return;
 		}
-		Message message = StartMessage((Message.Type)b, netRead);
+		Message message = StartMessage((Message.Type)b, pending);
 		if (callbackHandler != null)
 		{
 			try

@@ -43,9 +43,9 @@ internal class UnixBinaryClientFormatterSink : IClientChannelSink, IMessageSink,
 	public void AsyncProcessResponse(IClientResponseChannelSinkStack sinkStack, object state, ITransportHeaders headers, Stream stream)
 	{
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Expected O, but got Unknown
+		//IL_0019: Expected Obj, but got Unknown
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Expected O, but got Unknown
+		//IL_001f: Expected Obj, but got Unknown
 		IMessage val = (IMessage)_binaryCore.Deserializer.DeserializeMethodResponse(stream, (HeaderHandler)null, (IMethodCallMessage)state);
 		sinkStack.DispatchReplyMessage(val);
 	}
@@ -63,9 +63,9 @@ internal class UnixBinaryClientFormatterSink : IClientChannelSink, IMessageSink,
 	public IMessageCtrl AsyncProcessMessage(IMessage msg, IMessageSink replySink)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Expected O, but got Unknown
+		//IL_0006: Expected Obj, but got Unknown
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Expected O, but got Unknown
+		//IL_004d: Expected Obj, but got Unknown
 		ITransportHeaders val = (ITransportHeaders)new TransportHeaders();
 		Stream stream = _nextInChain.GetRequestStream(msg, val);
 		if (stream == null)
@@ -86,16 +86,16 @@ internal class UnixBinaryClientFormatterSink : IClientChannelSink, IMessageSink,
 	public IMessage SyncProcessMessage(IMessage msg)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Expected O, but got Unknown
+		//IL_0006: Expected Obj, but got Unknown
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Expected O, but got Unknown
+		//IL_00b6: Expected Obj, but got Unknown
 		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Expected O, but got Unknown
+		//IL_00b8: Expected Obj, but got Unknown
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Expected O, but got Unknown
+		//IL_0096: Expected Obj, but got Unknown
 		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Expected O, but got Unknown
+		//IL_009d: Expected Obj, but got Unknown
 		try
 		{
 			ITransportHeaders val = (ITransportHeaders)new TransportHeaders();
@@ -111,8 +111,8 @@ internal class UnixBinaryClientFormatterSink : IClientChannelSink, IMessageSink,
 			{
 				stream.Position = 0L;
 			}
-			ITransportHeaders val2 = default(ITransportHeaders);
-			Stream stream2 = default(Stream);
+			ITransportHeaders val2 = default;
+			Stream stream2 = default;
 			_nextInChain.ProcessMessage(msg, val, stream, ref val2, ref stream2);
 			return (IMessage)_binaryCore.Deserializer.DeserializeMethodResponse(stream2, (HeaderHandler)null, (IMethodCallMessage)msg);
 		}

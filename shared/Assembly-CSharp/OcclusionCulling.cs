@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Development.Attributes;
-using Rust.RenderPipeline.Runtime;
 using RustNative;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 
+[RequireComponent(typeof(Camera))]
+[DefaultExecutionOrder(-1275)]
+[RequireComponent(typeof(Camera))]
 [ResetStaticFields]
-[RequireComponent(typeof(Camera))]
-[RequireComponent(typeof(Camera))]
 public class OcclusionCulling : MonoBehaviour
 {
 	public class BufferSet
@@ -334,6 +334,7 @@ public class OcclusionCulling : MonoBehaviour
 		}
 	}
 
+	[Serializable]
 	public class HashedPoolValue
 	{
 		public ulong hashedPoolKey = ulong.MaxValue;
@@ -689,8 +690,10 @@ public class OcclusionCulling : MonoBehaviour
 
 		public bool isVisible;
 
+		[NonSerialized]
 		public SmartList staticBucket;
 
+		[NonSerialized]
 		public SmartList dynamicBucket;
 
 		public void Reset()
@@ -1213,15 +1216,6 @@ public class OcclusionCulling : MonoBehaviour
 		};
 		val.Create();
 		return val;
-	}
-
-	public void GrabDepthTexture()
-	{
-		if ((Object)(object)depthTexture != (Object)null)
-		{
-			Graphics.Blit((Texture)null, depthTexture, depthCopyMat, 0);
-			depthTextureReady = true;
-		}
 	}
 
 	public void GrabDepthTexture(CommandBuffer commandBuffer, Camera renderingCamera)
@@ -2076,17 +2070,17 @@ public class OcclusionCulling : MonoBehaviour
 
 	private void OnBeginCameraRendering(ScriptableRenderContext context, Camera renderingCamera)
 	{
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		if ((Object)(object)renderingCamera != (Object)(object)camera || !RustRenderPipeline.IsActive())
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		if ((Object)(object)renderingCamera != (Object)(object)camera)
 		{
 			return;
 		}
@@ -2131,20 +2125,6 @@ public class OcclusionCulling : MonoBehaviour
 				Debug.LogWarning((object)("[OcclusionCulling] Grid size and result capacity are out of sync: " + grid.Size + ", " + gridSet.resultData.Length));
 			}
 		}
-	}
-
-	private void OnPostRender()
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		bool sRGBWrite = GL.sRGBWrite;
-		RenderBuffer activeColorBuffer = Graphics.activeColorBuffer;
-		RenderBuffer activeDepthBuffer = Graphics.activeDepthBuffer;
-		GrabDepthTexture();
-		Graphics.SetRenderTarget(activeColorBuffer, activeDepthBuffer);
-		GL.sRGBWrite = sRGBWrite;
 	}
 
 	private float[] MatrixToFloatArray(Matrix4x4 m)

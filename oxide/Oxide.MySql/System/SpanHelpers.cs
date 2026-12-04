@@ -60,7 +60,7 @@ internal static class SpanHelpers
 	{
 		if (comparable == null)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentNullException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.comparable);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentNullException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.comparable);
 		}
 		return BinarySearch(ref MemoryMarshal.GetReference(span), span.Length, comparable);
 	}
@@ -2326,16 +2326,16 @@ internal static class SpanHelpers
 		IntPtr zero;
 		for (zero = IntPtr.Zero; zero.LessThanEqual(byteLength - sizeof(Reg64)); zero += sizeof(Reg64))
 		{
-			Unsafe.As<byte, Reg64>(ref Unsafe.Add(ref b, zero)) = default(Reg64);
+			Unsafe.As<byte, Reg64>(ref Unsafe.Add(ref b, zero)) = default;
 		}
 		if (zero.LessThanEqual(byteLength - sizeof(Reg32)))
 		{
-			Unsafe.As<byte, Reg32>(ref Unsafe.Add(ref b, zero)) = default(Reg32);
+			Unsafe.As<byte, Reg32>(ref Unsafe.Add(ref b, zero)) = default;
 			zero += sizeof(Reg32);
 		}
 		if (zero.LessThanEqual(byteLength - sizeof(Reg16)))
 		{
-			Unsafe.As<byte, Reg16>(ref Unsafe.Add(ref b, zero)) = default(Reg16);
+			Unsafe.As<byte, Reg16>(ref Unsafe.Add(ref b, zero)) = default;
 			zero += sizeof(Reg16);
 		}
 		if (zero.LessThanEqual(byteLength - 8))
@@ -2356,33 +2356,33 @@ internal static class SpanHelpers
 		IntPtr zero = IntPtr.Zero;
 		while ((zero = intPtr + 8).LessThanEqual(pointerSizeLength))
 		{
-			Unsafe.Add(ref ip, intPtr + 0) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 1) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 2) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 3) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 4) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 5) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 6) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 7) = default(IntPtr);
+			Unsafe.Add(ref ip, intPtr + 0) = default;
+			Unsafe.Add(ref ip, intPtr + 1) = default;
+			Unsafe.Add(ref ip, intPtr + 2) = default;
+			Unsafe.Add(ref ip, intPtr + 3) = default;
+			Unsafe.Add(ref ip, intPtr + 4) = default;
+			Unsafe.Add(ref ip, intPtr + 5) = default;
+			Unsafe.Add(ref ip, intPtr + 6) = default;
+			Unsafe.Add(ref ip, intPtr + 7) = default;
 			intPtr = zero;
 		}
 		if ((zero = intPtr + 4).LessThanEqual(pointerSizeLength))
 		{
-			Unsafe.Add(ref ip, intPtr + 0) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 1) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 2) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 3) = default(IntPtr);
+			Unsafe.Add(ref ip, intPtr + 0) = default;
+			Unsafe.Add(ref ip, intPtr + 1) = default;
+			Unsafe.Add(ref ip, intPtr + 2) = default;
+			Unsafe.Add(ref ip, intPtr + 3) = default;
 			intPtr = zero;
 		}
 		if ((zero = intPtr + 2).LessThanEqual(pointerSizeLength))
 		{
-			Unsafe.Add(ref ip, intPtr + 0) = default(IntPtr);
-			Unsafe.Add(ref ip, intPtr + 1) = default(IntPtr);
+			Unsafe.Add(ref ip, intPtr + 0) = default;
+			Unsafe.Add(ref ip, intPtr + 1) = default;
 			intPtr = zero;
 		}
 		if ((intPtr + 1).LessThanEqual(pointerSizeLength))
 		{
-			Unsafe.Add(ref ip, intPtr) = default(IntPtr);
+			Unsafe.Add(ref ip, intPtr) = default;
 		}
 	}
 

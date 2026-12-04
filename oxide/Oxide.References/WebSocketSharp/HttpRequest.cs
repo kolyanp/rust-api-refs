@@ -20,12 +20,12 @@ internal class HttpRequest : HttpBase
 	{
 		get
 		{
-			string text = base.Headers["Authorization"];
+			string text = Headers["Authorization"];
 			return (text != null && text.Length > 0) ? AuthenticationResponse.Parse(text) : null;
 		}
 	}
 
-	public CookieCollection Cookies => base.Headers.GetCookies(response: false);
+	public CookieCollection Cookies => Headers.GetCookies(response: false);
 
 	public string HttpMethod => _method;
 
@@ -35,8 +35,8 @@ internal class HttpRequest : HttpBase
 		{
 			if (!_websocketRequestSet)
 			{
-				NameValueCollection headers = base.Headers;
-				_websocketRequest = _method == "GET" && base.ProtocolVersion > HttpVersion.Version10 && headers.Contains("Upgrade", "websocket") && headers.Contains("Connection", "Upgrade");
+				NameValueCollection headers = Headers;
+				_websocketRequest = _method == "GET" && ProtocolVersion > HttpVersion.Version10 && headers.Contains("Upgrade", "websocket") && headers.Contains("Connection", "Upgrade");
 				_websocketRequestSet = true;
 			}
 			return _websocketRequest;
@@ -55,7 +55,7 @@ internal class HttpRequest : HttpBase
 	internal HttpRequest(string method, string uri)
 		: this(method, uri, HttpVersion.Version11, new NameValueCollection())
 	{
-		base.Headers["User-Agent"] = "websocket-sharp/1.0";
+		Headers["User-Agent"] = "websocket-sharp/1.0";
 	}
 
 	internal static HttpRequest CreateConnectRequest(Uri uri)
@@ -125,22 +125,22 @@ internal class HttpRequest : HttpBase
 		if (length > 2)
 		{
 			stringBuilder.Length = length - 2;
-			base.Headers["Cookie"] = stringBuilder.ToString();
+			Headers["Cookie"] = stringBuilder.ToString();
 		}
 	}
 
 	public override string ToString()
 	{
 		StringBuilder stringBuilder = new StringBuilder(64);
-		stringBuilder.AppendFormat("{0} {1} HTTP/{2}{3}", new object[4] { _method, _uri, base.ProtocolVersion, "\r\n" });
-		NameValueCollection headers = base.Headers;
+		stringBuilder.AppendFormat("{0} {1} HTTP/{2}{3}", new object[4] { _method, _uri, ProtocolVersion, "\r\n" });
+		NameValueCollection headers = Headers;
 		string[] allKeys = headers.AllKeys;
 		foreach (string text in allKeys)
 		{
 			stringBuilder.AppendFormat("{0}: {1}{2}", text, headers[text], "\r\n");
 		}
 		stringBuilder.Append("\r\n");
-		string entityBody = base.EntityBody;
+		string entityBody = EntityBody;
 		if (entityBody.Length > 0)
 		{
 			stringBuilder.Append(entityBody);

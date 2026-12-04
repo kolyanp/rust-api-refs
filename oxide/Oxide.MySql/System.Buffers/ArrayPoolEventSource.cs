@@ -12,7 +12,7 @@ internal sealed class ArrayPoolEventSource : EventSource
 		PoolExhausted
 	}
 
-	internal static readonly System.Buffers.ArrayPoolEventSource Log = new System.Buffers.ArrayPoolEventSource();
+	internal static readonly ArrayPoolEventSource Log = new ArrayPoolEventSource();
 
 	[Event(1, Level = EventLevel.Verbose)]
 	internal unsafe void BufferRented(int bufferId, int bufferSize, int poolId, int bucketId)

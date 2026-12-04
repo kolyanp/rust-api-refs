@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Facepunch;
 using UnityEngine;
 using UnityEngine.AI;
@@ -24,13 +25,24 @@ public class AsyncTerrainNavMeshBake : CustomYieldInstruction
 
 	private bool alpha;
 
-	private Action worker;
+	private readonly Task worker;
 
 	private const float cutoffAlpha = 0.1f;
 
-	public override bool keepWaiting => worker != null;
+	public override bool keepWaiting => !isDone;
 
-	public bool isDone => worker == null;
+	public bool isDone
+	{
+		get
+		{
+			if (!worker.IsCompleted)
+			{
+				return false;
+			}
+			worker.GetAwaiter().GetResult();
+			return true;
+		}
+	}
 
 	public Mesh mesh
 	{
@@ -100,7 +112,7 @@ public class AsyncTerrainNavMeshBake : CustomYieldInstruction
 		vertices = Pool.Get<List<Vector3>>();
 		normals = (normal ? Pool.Get<List<Vector3>>() : null);
 		triangles = Pool.Get<List<int>>();
-		Invoke();
+		worker = Task.Run((Action)DoWork);
 	}
 
 	private void DoWork()
@@ -191,17 +203,5 @@ public class AsyncTerrainNavMeshBake : CustomYieldInstruction
 			num5++;
 			num4++;
 		}
-	}
-
-	private void Invoke()
-	{
-		worker = DoWork;
-		worker.BeginInvoke(Callback, null);
-	}
-
-	private void Callback(IAsyncResult result)
-	{
-		worker.EndInvoke(result);
-		worker = null;
 	}
 }

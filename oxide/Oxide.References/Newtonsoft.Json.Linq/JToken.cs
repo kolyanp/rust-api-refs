@@ -354,7 +354,7 @@ public abstract class JToken : IJEnumerable<JToken>, IEnumerable<JToken>, IEnume
 		{
 			return jToken.Convert<JToken, T>();
 		}
-		return default(T);
+		return default;
 	}
 
 	public virtual JEnumerable<JToken> Children()
@@ -1267,8 +1267,7 @@ public abstract class JToken : IJEnumerable<JToken>, IEnumerable<JToken>, IEnume
 	{
 		if (JsonConvert.DefaultSettings == null)
 		{
-			bool isEnum;
-			PrimitiveTypeCode typeCode = ConvertUtils.GetTypeCode(objectType, out isEnum);
+			PrimitiveTypeCode typeCode = ConvertUtils.GetTypeCode(objectType, out var isEnum);
 			if (isEnum)
 			{
 				if (Type == JTokenType.String)
@@ -1279,13 +1278,13 @@ public abstract class JToken : IJEnumerable<JToken>, IEnumerable<JToken>, IEnume
 					}
 					catch (Exception innerException)
 					{
-						Type type = (objectType.IsEnum() ? objectType : Nullable.GetUnderlyingType(objectType));
+						Type type = (TypeExtensions.IsEnum(objectType) ? objectType : Nullable.GetUnderlyingType(objectType));
 						throw new ArgumentException("Could not convert '{0}' to {1}.".FormatWith(CultureInfo.InvariantCulture, (string)this, type.Name), innerException);
 					}
 				}
 				if (Type == JTokenType.Integer)
 				{
-					return Enum.ToObject(objectType.IsEnum() ? objectType : Nullable.GetUnderlyingType(objectType), ((JValue)this).Value);
+					return Enum.ToObject(TypeExtensions.IsEnum(objectType) ? objectType : Nullable.GetUnderlyingType(objectType), ((JValue)this).Value);
 				}
 			}
 			switch (typeCode)

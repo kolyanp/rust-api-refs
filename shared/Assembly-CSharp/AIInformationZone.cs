@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using ConVar;
 using Rust.Ai.Gen2;
-using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -26,8 +25,6 @@ public class AIInformationZone : BaseMonoBehaviour, IServerComponent, IFlattenKe
 	private AICoverPoint[] coverPointArray;
 
 	private AIMovePoint[] movePointArray;
-
-	public List<NavMeshLink> navMeshLinks = new List<NavMeshLink>();
 
 	public List<AIMovePointPath> paths = new List<AIMovePointPath>();
 
@@ -532,10 +529,8 @@ public class AIInformationZone : BaseMonoBehaviour, IServerComponent, IFlattenKe
 			AddMovePoint(point2);
 		}
 		RefreshPointArrays();
-		NavMeshLink[] componentsInChildren3 = ((Component)((Component)this).transform).GetComponentsInChildren<NavMeshLink>(true);
-		navMeshLinks.AddRange(componentsInChildren3);
-		AIMovePointPath[] componentsInChildren4 = ((Component)((Component)this).transform).GetComponentsInChildren<AIMovePointPath>();
-		paths.AddRange(componentsInChildren4);
+		AIMovePointPath[] componentsInChildren3 = ((Component)((Component)this).transform).GetComponentsInChildren<AIMovePointPath>();
+		paths.AddRange(componentsInChildren3);
 	}
 
 	private void RefreshPointArrays()
@@ -924,27 +919,5 @@ public class AIInformationZone : BaseMonoBehaviour, IServerComponent, IFlattenKe
 			}
 		}
 		return coverPointsInRange;
-	}
-
-	public NavMeshLink GetClosestNavMeshLink(Vector3 pos)
-	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		NavMeshLink result = null;
-		float num = float.PositiveInfinity;
-		foreach (NavMeshLink navMeshLink in navMeshLinks)
-		{
-			float num2 = Vector3.Distance(((Component)navMeshLink).gameObject.transform.position, pos);
-			if (num2 < num)
-			{
-				result = navMeshLink;
-				num = num2;
-				if (num2 < 0.25f)
-				{
-					break;
-				}
-			}
-		}
-		return result;
 	}
 }

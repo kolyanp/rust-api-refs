@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using Facepunch;
 using Newtonsoft.Json;
-using Rust.UI.MainMenu;
 using Steamworks;
 using UnityEngine;
 
@@ -303,7 +302,7 @@ public class Inventory : ConsoleSystem
 		{
 			basePlayer.Command("note.inv", item.info.itemid, num);
 		}
-		Debug.Log((object)("giving " + UI_Utils.StreamerModeSanitizeShort(basePlayer.displayName) + " " + num + " x " + item.info.displayName.english));
+		Debug.Log((object)("giving " + StreamerModeText.SanitizeShort(basePlayer.displayName) + " " + num + " x " + item.info.displayName.english));
 		if (basePlayer.IsDeveloper)
 		{
 			if (!flag)
@@ -500,7 +499,7 @@ public class Inventory : ConsoleSystem
 			return;
 		}
 		basePlayer.Command("note.inv", item.info.itemid, num);
-		Debug.Log((object)(" [ServerVar] giving " + UI_Utils.StreamerModeSanitizeShort(basePlayer.displayName) + " " + num + " x " + item.info.displayName.english));
+		Debug.Log((object)(" [ServerVar] giving " + StreamerModeText.SanitizeShort(basePlayer.displayName) + " " + num + " x " + item.info.displayName.english));
 		if (basePlayer.IsDeveloper)
 		{
 			basePlayer.ChatMessage("you silently gave yourself " + num + " x " + item.info.displayName.english);
@@ -535,7 +534,7 @@ public class Inventory : ConsoleSystem
 			return;
 		}
 		basePlayer.Command("note.inv", item.info.itemid, num);
-		Debug.Log((object)(" [ServerVar] giving " + UI_Utils.StreamerModeSanitizeShort(basePlayer.displayName) + " " + item.amount + " x " + item.info.displayName.english));
+		Debug.Log((object)(" [ServerVar] giving " + StreamerModeText.SanitizeShort(basePlayer.displayName) + " " + item.amount + " x " + item.info.displayName.english));
 		if (basePlayer.IsDeveloper)
 		{
 			basePlayer.ChatMessage("you silently gave yourself " + item.amount + " x " + item.info.displayName.english);
@@ -892,7 +891,7 @@ public class Inventory : ConsoleSystem
 			basePlayer2.inventory.GetContainer(PlayerInventory.Type.BackpackContents)?.Clear();
 			stringBuilder.AppendLine(basePlayer2.displayName + "'s whole inventory cleared");
 		}
-		basePlayer2.SV_ClothingChanged();
+		basePlayer2.SV_UpdateStatsFromClothing();
 		arg.ReplyWith(stringBuilder.ToString());
 		ItemManager.DoRemoves();
 	}

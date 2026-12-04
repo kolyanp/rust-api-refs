@@ -4,7 +4,7 @@ using ProtoBuf;
 using Rust;
 using UnityEngine;
 
-public class PlayerCorpse : LootableCorpse
+public class PlayerCorpse : LootableCorpse, IServerFileReceiver, ICensorableContent
 {
 	public Buoyancy buoyancy;
 
@@ -12,7 +12,17 @@ public class PlayerCorpse : LootableCorpse
 
 	public uint underwearSkin;
 
+	public CharacterAppearance appearance;
+
 	private int paintballColor;
+
+	public NetworkableId tattooOwnerId;
+
+	public uint tattooHeadCrc;
+
+	public uint tattooBodyCrc;
+
+	public float tattooFade;
 
 	public PlayerBonePosData bonePosData;
 
@@ -41,6 +51,16 @@ public class PlayerCorpse : LootableCorpse
 		protected get
 		{
 			return true;
+		}
+	}
+
+	protected override NetworkableId FileStorageId
+	{
+		get
+		{
+			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+			return BasePlayer.FindAwakeOrSleepingByID(playerSteamID)?.net.ID ?? tattooOwnerId;
 		}
 	}
 
@@ -269,12 +289,38 @@ public class PlayerCorpse : LootableCorpse
 	{
 	}
 
+	public override void Load(LoadInfo info)
+	{
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		base.Load(info);
+		if (info.msg.lootableCorpse != null)
+		{
+			underwearSkin = info.msg.lootableCorpse.underwearSkin;
+			paintballColor = info.msg.lootableCorpse.paintballColor;
+			appearance = CharacterAppearanceGame.FromProto(info.msg.lootableCorpse.appearance);
+			tattooOwnerId = info.msg.lootableCorpse.tattooOwnerId;
+			tattooHeadCrc = info.msg.lootableCorpse.tattooHeadCrc;
+			tattooBodyCrc = info.msg.lootableCorpse.tattooBodyCrc;
+			tattooFade = info.msg.lootableCorpse.tattooFade;
+		}
+	}
+
 	public override void Save(SaveInfo info)
 	{
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		base.Save(info);
 		if (info.msg.lootableCorpse != null)
 		{
 			info.msg.lootableCorpse.underwearSkin = underwearSkin;
+			info.msg.lootableCorpse.appearance = CharacterAppearanceGame.ToProto(in appearance);
+			info.msg.lootableCorpse.tattooOwnerId = tattooOwnerId;
+			info.msg.lootableCorpse.tattooHeadCrc = tattooHeadCrc;
+			info.msg.lootableCorpse.tattooBodyCrc = tattooBodyCrc;
+			info.msg.lootableCorpse.tattooFade = tattooFade;
 			if (IsWornItemPresent(PaintballColorLookup.instance.overallsItemDefinition.itemid, out var item))
 			{
 				info.msg.lootableCorpse.paintballColor = item.instanceData?.dataInt ?? 0;

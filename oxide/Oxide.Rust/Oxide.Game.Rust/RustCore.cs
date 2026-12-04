@@ -1002,20 +1002,6 @@ public class RustCore : CSPlugin
 	}
 
 	[HookMethod("IOnNpcTarget")]
-	private object IOnNpcTarget(BaseNpc npc, BaseEntity target)
-	{
-		if (Interface.CallHook("OnNpcTarget", npc, target) != null)
-		{
-			npc.SetFact(BaseNpc.Facts.HasEnemy, 0);
-			npc.SetFact(BaseNpc.Facts.EnemyRange, 3);
-			npc.SetFact(BaseNpc.Facts.AfraidRange, 1);
-			npc.playerTargetDecisionStartTime = 0f;
-			return 0f;
-		}
-		return null;
-	}
-
-	[HookMethod("IOnNpcTarget")]
 	private object IOnNpcTarget(SenseComponent sense, BaseEntity target)
 	{
 		if (!Object.op_Implicit((Object)(object)sense) || !Object.op_Implicit((Object)(object)target))

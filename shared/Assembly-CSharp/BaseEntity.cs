@@ -224,6 +224,104 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		}
 	}
 
+	public class LinkPiece<T> : IPooled where T : BaseEntity
+	{
+		public List<T> entities = new List<T>();
+
+		private Queue<BaseEntity> queue = new Queue<BaseEntity>();
+
+		private LinkPiece<T> mergedInto;
+
+		private uint protocol;
+
+		public bool IsMerged => mergedInto != null;
+
+		public bool IsFinished => queue.Count == 0;
+
+		public LinkPiece<T> Root
+		{
+			get
+			{
+				if (mergedInto != null)
+				{
+					return mergedInto.Root;
+				}
+				return this;
+			}
+		}
+
+		public void Start(BaseEntity entity, uint protocol)
+		{
+			this.protocol = protocol;
+			Add(entity);
+		}
+
+		private void Add(BaseEntity entity)
+		{
+			entity.broadcastProtocol = protocol;
+			queue.Enqueue(entity);
+			if (entity is T)
+			{
+				entities.Add(entity as T);
+			}
+		}
+
+		public void Merge(LinkPiece<T> other)
+		{
+			entities.AddRange(other.entities);
+			other.entities.Clear();
+			while (other.queue.Count > 0)
+			{
+				queue.Enqueue(other.queue.Dequeue());
+			}
+			other.mergedInto = this;
+		}
+
+		public void Step(BaseEntity removed, List<LinkPiece<T>> pieces, uint firstProtocol, bool onlyBuildingConnections)
+		{
+			List<EntityLink> entityLinks = queue.Dequeue().GetEntityLinks();
+			for (int i = 0; i < entityLinks.Count; i++)
+			{
+				EntityLink entityLink = entityLinks[i];
+				if (onlyBuildingConnections && !entityLink.socket.ConnectsBuildings)
+				{
+					continue;
+				}
+				for (int j = 0; j < entityLink.connections.Length; j++)
+				{
+					BaseEntity owner = entityLink.connections[j].owner;
+					if (owner == removed)
+					{
+						continue;
+					}
+					uint num = owner.broadcastProtocol - firstProtocol;
+					if (num >= pieces.Count)
+					{
+						Add(owner);
+						continue;
+					}
+					LinkPiece<T> root = pieces[(int)num].Root;
+					if (root != this)
+					{
+						Merge(root);
+					}
+				}
+			}
+		}
+
+		public void EnterPool()
+		{
+			entities.Clear();
+			queue.Clear();
+			mergedInto = null;
+			protocol = 0u;
+		}
+
+		public void LeavePool()
+		{
+		}
+	}
+
 	[Serializable]
 	public struct MovementModify
 	{
@@ -1065,6 +1163,8 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 		public ulong ownerID;
 
+		public NetworkableId oldEntityID;
+
 		public List<ChildPreserveInfo> childPreserveInfos;
 	}
 
@@ -1302,6 +1402,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	private bool linkedToNeighbours;
 
+	[NonSerialized]
 	public List<BlockFace> faces;
 
 	private EntityLinks pendingEntityLinks;
@@ -1351,7 +1452,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	private const float EpsilonSqr = 9.9999994E-11f;
 
-	private EntityRef[] entitySlots = new EntityRef[8];
+	private EntityRef[] entitySlots;
 
 	private const float SYNC_VAR_QUEUE_UPDATE_INTERVAL = 0.0333f;
 
@@ -1418,6 +1519,15 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	public static HashSet<BaseEntity> saveList = new HashSet<BaseEntity>();
 
 	public virtual float RealisticMass => 100f;
+
+	protected virtual NetworkableId FileStorageId
+	{
+		get
+		{
+			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+			return net.ID;
+		}
+	}
 
 	protected float TransferProtectionRemaining
 	{
@@ -1492,20 +1602,16 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	{
 		get
 		{
-			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 			if (triggers == null)
 			{
 				return 0f;
 			}
 			float num = 0f;
-			Vector3 networkPosition = GetNetworkPosition();
 			foreach (TriggerBase trigger in triggers)
 			{
 				if (trigger is TriggerWetness triggerWetness)
 				{
-					num += triggerWetness.WorkoutWetness(networkPosition);
+					num += triggerWetness.WorkoutWetness(this);
 				}
 			}
 			return Mathf.Clamp01(num);
@@ -1974,10 +2080,10 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		}
 		faces = Pool.Get<List<BlockFace>>();
 		BlockFaceDefinition[] array2 = array;
-		foreach (BlockFaceDefinition facePrefab in array2)
+		foreach (BlockFaceDefinition faceDefinition in array2)
 		{
 			BlockFace blockFace = Pool.Get<BlockFace>();
-			blockFace.Init(this, facePrefab);
+			blockFace.Init(this, faceDefinition);
 			faces.Add(blockFace);
 			foreach (EdgeLink edge in blockFace.Edges)
 			{
@@ -2009,7 +2115,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	{
 		if (faces != null)
 		{
-			BlockFaceOps.Teardown(faces, ShortPrefabName);
+			BlockFaceOps.RemoveFaces(faces, ShortPrefabName);
 			Pool.FreeUnmanaged<BlockFace>(ref faces);
 		}
 	}
@@ -2018,7 +2124,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	{
 		if (faces != null)
 		{
-			BlockFaceOps.Release(faces);
+			BlockFaceOps.FreeFaces(faces);
 			Pool.FreeUnmanaged<BlockFace>(ref faces);
 		}
 	}
@@ -2082,7 +2188,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		for (int i = 0; i < entityLinks.Count; i++)
 		{
 			EntityLink entityLink = entityLinks[i];
-			for (int j = 0; j < entityLink.connections.Count; j++)
+			for (int j = 0; j < entityLink.connections.Length; j++)
 			{
 				EntityLink entityLink2 = entityLink.connections[j];
 				if (entityLink2.owner is T)
@@ -2100,7 +2206,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		for (int i = 0; i < entityLinks.Count; i++)
 		{
 			EntityLink entityLink = entityLinks[i];
-			for (int j = 0; j < entityLink.connections.Count; j++)
+			for (int j = 0; j < entityLink.connections.Length; j++)
 			{
 				EntityLink entityLink2 = entityLink.connections[j];
 				if (entityLink2.owner is T)
@@ -2121,7 +2227,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 			{
 				continue;
 			}
-			for (int j = 0; j < entityLink.connections.Count; j++)
+			for (int j = 0; j < entityLink.connections.Length; j++)
 			{
 				EntityLink entityLink2 = entityLink.connections[j];
 				if (entityLink2.owner is T)
@@ -2152,7 +2258,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 				{
 					continue;
 				}
-				for (int j = 0; j < entityLink.connections.Count; j++)
+				for (int j = 0; j < entityLink.connections.Length; j++)
 				{
 					BaseEntity owner = entityLink.connections[j].owner;
 					if (owner.broadcastProtocol != globalBroadcastProtocol)
@@ -2185,7 +2291,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 			for (int i = 0; i < entityLinks.Count; i++)
 			{
 				EntityLink entityLink = entityLinks[i];
-				for (int j = 0; j < entityLink.connections.Count; j++)
+				for (int j = 0; j < entityLink.connections.Length; j++)
 				{
 					BaseEntity owner = entityLink.connections[j].owner;
 					if (owner.broadcastProtocol != globalBroadcastProtocol)
@@ -2222,7 +2328,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 				{
 					continue;
 				}
-				for (int j = 0; j < entityLink.connections.Count; j++)
+				for (int j = 0; j < entityLink.connections.Length; j++)
 				{
 					BaseEntity owner = entityLink.connections[j].owner;
 					if (owner.broadcastProtocol != globalBroadcastProtocol)
@@ -2255,7 +2361,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 				{
 					continue;
 				}
-				for (int j = 0; j < entityLink.connections.Count; j++)
+				for (int j = 0; j < entityLink.connections.Length; j++)
 				{
 					BaseEntity owner = entityLink.connections[j].owner;
 					if (owner.broadcastProtocol != globalBroadcastProtocol)
@@ -2271,6 +2377,79 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	public bool ReceivedEntityLinkBroadcast()
 	{
 		return broadcastProtocol == globalBroadcastProtocol;
+	}
+
+	public void EntityLinkSplit<T>(List<LinkPiece<T>> pieces, bool onlyBuildingConnections = false) where T : BaseEntity
+	{
+		uint num = globalBroadcastProtocol + 1;
+		List<EntityLink> entityLinks = GetEntityLinks(linkToNeighbours: false);
+		for (int i = 0; i < entityLinks.Count; i++)
+		{
+			EntityLink entityLink = entityLinks[i];
+			if (onlyBuildingConnections && !entityLink.socket.ConnectsBuildings)
+			{
+				continue;
+			}
+			for (int j = 0; j < entityLink.connections.Length; j++)
+			{
+				BaseEntity owner = entityLink.connections[j].owner;
+				if (owner != this && owner.broadcastProtocol - num >= pieces.Count)
+				{
+					LinkPiece<T> linkPiece = Pool.Get<LinkPiece<T>>();
+					linkPiece.Start(owner, num + (uint)pieces.Count);
+					pieces.Add(linkPiece);
+				}
+			}
+		}
+		globalBroadcastProtocol += (uint)pieces.Count;
+		LinkPiece<T> linkPiece2 = ((pieces.Count == 1) ? pieces[0] : null);
+		while (pieces.Count > 1)
+		{
+			LinkPiece<T> linkPiece3 = null;
+			int num2 = 0;
+			int num3 = 0;
+			linkPiece2 = null;
+			foreach (LinkPiece<T> piece in pieces)
+			{
+				if (piece.IsMerged)
+				{
+					continue;
+				}
+				if (linkPiece2 == null || piece.entities.Count > linkPiece2.entities.Count)
+				{
+					linkPiece2 = piece;
+				}
+				if (piece.IsFinished)
+				{
+					num3 = Mathf.Max(num3, piece.entities.Count);
+					continue;
+				}
+				num2++;
+				if (linkPiece3 == null || piece.entities.Count < linkPiece3.entities.Count)
+				{
+					linkPiece3 = piece;
+				}
+			}
+			if (linkPiece3 == null)
+			{
+				break;
+			}
+			if (num2 == 1 && linkPiece3.entities.Count >= num3)
+			{
+				linkPiece2 = linkPiece3;
+				break;
+			}
+			linkPiece3.Step(this, pieces, num, onlyBuildingConnections);
+		}
+		for (int num4 = pieces.Count - 1; num4 >= 0; num4--)
+		{
+			LinkPiece<T> linkPiece4 = pieces[num4];
+			if (linkPiece4.IsMerged || linkPiece4 == linkPiece2)
+			{
+				pieces.RemoveAt(num4);
+				Pool.Free<LinkPiece<T>>(ref linkPiece4);
+			}
+		}
 	}
 
 	public List<EntityLink> GetEntityLinks(bool linkToNeighbours = true)
@@ -2362,6 +2541,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		{
 			if (isServer)
 			{
+				RoomOcclusionManager.OnEntityUnlinking(this);
 				ClearLinkedFaces();
 				FreePendingEntityLinks();
 			}
@@ -2410,8 +2590,8 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	private void SaveEntityLinks(SaveInfo info)
 	{
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
 		if (links.Count == 0 || !linkedToNeighbours)
 		{
 			return;
@@ -2421,12 +2601,14 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		val.connections = Pool.Get<List<EntityLinkConnection>>();
 		for (int i = 0; i < links.Count; i++)
 		{
-			foreach (EntityLink connection in links[i].connections)
+			ReadOnlySpan<EntityLink> connections = links[i].connections;
+			for (int j = 0; j < connections.Length; j++)
 			{
-				BaseEntity owner = connection.owner;
+				EntityLink entityLink = connections[j];
+				BaseEntity owner = entityLink.owner;
 				if (owner.IsValid())
 				{
-					int num = owner.links.IndexOf(connection);
+					int num = owner.links.IndexOf(entityLink);
 					if (num >= 0)
 					{
 						EntityLinkConnection val2 = Pool.Get<EntityLinkConnection>();
@@ -2534,8 +2716,8 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	internal int SendRequestedFile(Connection connection, ulong part, uint crc)
 	{
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		byte[] array = FileStorage.server.Get(net.ID, part, crc) ?? Array.Empty<byte>();
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		byte[] array = FileStorage.server.Get(FileStorageId, part, crc) ?? Array.Empty<byte>();
 		SendInfo sendInfo = new SendInfo(connection);
 		sendInfo.channel = 2;
 		sendInfo.method = SendMethod.Reliable;
@@ -3322,18 +3504,21 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	private void Reskin_Preserve_Children(ref BaseEntityPreserveInfo preserve)
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		preserve.oldEntityID = net.ID;
 		preserve.childPreserveInfos = Pool.Get<List<ChildPreserveInfo>>();
 		foreach (BaseEntity child in children)
 		{
@@ -3373,8 +3558,12 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		}
 		foreach (ChildPreserveInfo childPreserveInfo in preserve.childPreserveInfos)
 		{
-			childPreserveInfo.targetEntity.SetParent(null, worldPositionStays: true);
+			childPreserveInfo.targetEntity.SetParent(null, worldPositionStays: true, sendImmediate: true);
 		}
+	}
+
+	public virtual void OnParentReskinned(NetworkableId oldParentID, BaseEntity newParent)
+	{
 	}
 
 	public virtual void Reskin_Restore(ref SprayCan.ReskinPreserveInfo preserveInfo)
@@ -3414,6 +3603,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	private void Reskin_Restore_Children(ref BaseEntityPreserveInfo preserve)
 	{
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 		HashSet<IOEntity> hashSet = Pool.Get<HashSet<IOEntity>>();
@@ -3430,6 +3620,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 				((Component)childPreserveInfo.targetEntity).transform.localPosition = childPreserveInfo.localPosition;
 				((Component)childPreserveInfo.targetEntity).transform.localRotation = childPreserveInfo.localRotation;
 			}
+			childPreserveInfo.targetEntity.OnParentReskinned(preserve.oldEntityID, this);
 		}
 		foreach (IOEntity item in hashSet)
 		{
@@ -3761,9 +3952,12 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		{
 			OnParentSpawningEx.BroadcastOnParentSpawning(((Component)this).gameObject);
 		}
-		for (int i = 0; i < entitySlots.Length; i++)
+		if (entitySlots != null)
 		{
-			entitySlots[i] = default;
+			for (int i = 0; i < entitySlots.Length; i++)
+			{
+				entitySlots[i] = default;
+			}
 		}
 	}
 
@@ -4152,8 +4346,8 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		return axis;
 	}
 
-	[RPC_Server.FromOwnerOrMounted]
 	[RPC_Server]
+	[RPC_Server.FromOwnerOrMounted]
 	private void BroadcastSignalFromClient(RPCMessage msg)
 	{
 		uint num = StringPool.Get("BroadcastSignalFromClient");
@@ -4188,6 +4382,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	{
 		if (net != null && net.group != null && !limitNetworking && Interface.CallHook("OnSignalBroadcast", this, sourceConnection, signal, arg) == null)
 		{
+			OnSignalBroadcast(signal);
 			ClientRPC(SignalTarget("SignalFromServerEx"), (int)signal, arg, sourceConnection?.userid ?? 0);
 		}
 	}
@@ -4196,8 +4391,13 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	{
 		if (net != null && net.group != null)
 		{
+			OnSignalBroadcast(signal);
 			ClientRPC(SignalTarget("SignalFromServer"), (int)signal, sourceConnection?.userid ?? 0);
 		}
+	}
+
+	protected virtual void OnSignalBroadcast(Signal signal)
+	{
 	}
 
 	private RpcTarget SignalTarget(string funcName)
@@ -4226,9 +4426,9 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	public void SignalBroadcast(Signal signal, string arg, Connection sourceConnection, string fallbackEffect, float maxDistance = 0f)
 	{
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = maxDistance > 0f;
 		if ((!flag || !ConVar.Server.long_distance_sounds) && !ServerOcclusion.OcclusionEnabled && !shouldFilterSubscribers)
 		{
@@ -4240,6 +4440,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 			{
 				return;
 			}
+			OnSignalBroadcast(signal);
 			PooledHashSet<ulong> val = Pool.Get<PooledHashSet<ulong>>();
 			try
 			{
@@ -4335,6 +4536,10 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	public virtual bool HasAnySlot()
 	{
+		if (entitySlots == null)
+		{
+			return false;
+		}
 		for (int i = 0; i < entitySlots.Length; i++)
 		{
 			if (entitySlots[i].IsValid(isServer))
@@ -4347,6 +4552,10 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	public BaseEntity GetSlot(Slot slot)
 	{
+		if (entitySlots == null)
+		{
+			return null;
+		}
 		return entitySlots[(int)slot].Get(isServer);
 	}
 
@@ -4362,6 +4571,10 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	public void SetSlot(Slot slot, BaseEntity ent)
 	{
+		if (entitySlots == null)
+		{
+			entitySlots = new EntityRef[8];
+		}
 		entitySlots[(int)slot].Set(ent);
 		SendNetworkUpdate();
 	}
@@ -4775,14 +4988,23 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		{
 			return null;
 		}
+		BaseEntity baseEntity = GetParentEntity();
+		TriggerParent triggerParent = null;
 		foreach (TriggerBase trigger in triggers)
 		{
-			if (trigger is TriggerParent triggerParent && triggerParent.ShouldParent(this, bypassOtherTriggerCheck: true))
+			if (trigger is TriggerParent triggerParent2 && triggerParent2.ShouldParent(this, bypassOtherTriggerCheck: true))
 			{
-				return triggerParent;
+				if (baseEntity.IsValid() && (Object)(object)triggerParent2.Entity == (Object)(object)baseEntity)
+				{
+					return triggerParent2;
+				}
+				if (triggerParent == null)
+				{
+					triggerParent = triggerParent2;
+				}
 			}
 		}
-		return null;
+		return triggerParent;
 	}
 
 	public virtual BasePlayer ToPlayer()
@@ -5965,25 +6187,25 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	public override void Load(LoadInfo info)
 	{
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0295: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0341: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_035d: Unknown result type (might be due to invalid IL or missing references)
 		base.Load(info);
 		if (info.msg.baseEntity != null)
 		{
@@ -6011,6 +6233,10 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		}
 		if (info.msg.entitySlots != null)
 		{
+			if (entitySlots == null)
+			{
+				entitySlots = new EntityRef[8];
+			}
 			entitySlots[0].uid = info.msg.entitySlots.slotLock;
 			entitySlots[1].uid = info.msg.entitySlots.slotFireMod;
 			entitySlots[2].uid = info.msg.entitySlots.slotUpperModification;
@@ -6018,7 +6244,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 			entitySlots[6].uid = info.msg.entitySlots.lowerCenterDecoration;
 			entitySlots[7].uid = info.msg.entitySlots.storageMonitor;
 		}
-		else
+		else if (entitySlots != null)
 		{
 			for (int i = 0; i < entitySlots.Length; i++)
 			{

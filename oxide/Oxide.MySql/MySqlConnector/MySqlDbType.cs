@@ -19,7 +19,7 @@ public enum MySqlDbType
 	Time = 11,
 	DateTime = 12,
 	[Obsolete("The Datetime enum value is obsolete.  Please use DateTime.")]
-	Datetime = 12,
+	Datetime = DateTime,
 	Year = 13,
 	Newdate = 14,
 	VarString = 15,

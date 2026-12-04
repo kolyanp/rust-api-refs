@@ -154,7 +154,7 @@ internal class UnixMessageIO
 	public static ITransportHeaders ReceiveHeaders(Stream networkStream, byte[] buffer)
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Expected O, but got Unknown
+		//IL_0013: Expected Obj, but got Unknown
 		StreamRead(networkStream, buffer, 2);
 		byte b = buffer[0];
 		TransportHeaders val = new TransportHeaders();

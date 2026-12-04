@@ -15,6 +15,8 @@ public class SkinSet : ScriptableObject
 
 	public float MaxEyeBrightness = 1f;
 
+	public EyeColourCollection EyeColours;
+
 	public HairSetCollection HairCollection;
 
 	[Header("Models")]
@@ -63,5 +65,16 @@ public class SkinSet : ScriptableObject
 	internal float GetEyeBrightness(float skinNumber)
 	{
 		return Mathf.Lerp(MinEyeBrightness, MaxEyeBrightness, skinNumber);
+	}
+
+	internal Color GetEyeColour(float eyeNumber)
+	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		if (!((Object)(object)EyeColours != (Object)null))
+		{
+			return Color.white;
+		}
+		return EyeColours.Get(eyeNumber);
 	}
 }

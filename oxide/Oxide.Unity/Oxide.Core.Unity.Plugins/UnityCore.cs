@@ -10,15 +10,15 @@ public class UnityCore : CSPlugin
 
 	public UnityCore()
 	{
-		base.Title = "Unity";
-		base.Author = UnityExtension.AssemblyAuthors;
-		base.Version = UnityExtension.AssemblyVersion;
+		Title = "Unity";
+		Author = UnityExtension.AssemblyAuthors;
+		Version = UnityExtension.AssemblyVersion;
 	}
 
 	[HookMethod("InitLogging")]
 	private void InitLogging()
 	{
-		Interface.Oxide.NextTick(delegate
+		Interface.Oxide.NextTick(() =>
 		{
 			logger = new UnityLogger();
 			Interface.Oxide.RootLogger.AddLogger(logger);

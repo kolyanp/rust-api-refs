@@ -1,7 +1,7 @@
 using UnityEngine;
-using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.Rendering;
 
 public class SubmarineOverlay : MonoBehaviour
 {
-	public PostProcessVolume postProcessVolume;
+	public Volume postProcessVolumeRRP;
 }

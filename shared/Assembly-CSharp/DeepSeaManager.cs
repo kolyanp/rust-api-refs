@@ -2279,21 +2279,16 @@ public class DeepSeaManager : PointEntity<DeepSeaManager>
 		for (int i = 0; i < ServerIslands.Count; i++)
 		{
 			DeepSeaIsland deepSeaIsland = ServerIslands[i];
-			if ((Object)(object)deepSeaIsland == (Object)null || (Object)(object)deepSeaIsland.monumentNavMesh == (Object)null)
+			if (!((Object)(object)deepSeaIsland == (Object)null) && !((Object)(object)deepSeaIsland.monumentNavMesh == (Object)null))
 			{
-				continue;
-			}
-			if (AI.move)
-			{
-				yield return ((MonoBehaviour)deepSeaIsland).StartCoroutine(deepSeaIsland.UpdateNavMesh());
-				if (AI.useUnityNavmesh)
+				if (AI.move)
 				{
-					yield return WaitNavMeshInterval;
+					yield return ((MonoBehaviour)deepSeaIsland).StartCoroutine(deepSeaIsland.UpdateNavMesh());
 				}
-			}
-			else
-			{
-				deepSeaIsland.GenerateNavMesh();
+				else
+				{
+					deepSeaIsland.GenerateNavMesh();
+				}
 			}
 		}
 	}

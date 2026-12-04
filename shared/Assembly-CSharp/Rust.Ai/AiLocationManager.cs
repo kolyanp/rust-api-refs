@@ -19,8 +19,6 @@ public class AiLocationManager : FacepunchBehaviour, IServerComponent
 
 	public Transform PatrolPointGroup;
 
-	public CoverPointVolume DynamicCoverPointVolume;
-
 	public bool SnapCoverPointsToGround;
 
 	private List<PathInterestNode> patrolPoints;

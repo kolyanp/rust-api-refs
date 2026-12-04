@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Rust.Ai.Gen2;
 
+[Serializable]
 public abstract class FSMTransitionBase
 {
 	[SerializeField]
@@ -12,9 +13,13 @@ public abstract class FSMTransitionBase
 	[NonSerialized]
 	public BaseEntity Owner;
 
+	private FSMComponent fsm;
+
 	private SenseComponent _senses;
 
 	private RustNavMeshAgent _agent;
+
+	protected FSMComponent Fsm => fsm ?? (fsm = ((Component)Owner).GetComponent<FSMComponent>());
 
 	protected SenseComponent Senses => _senses ?? (_senses = ((Component)Owner).GetComponent<SenseComponent>());
 
@@ -74,7 +79,9 @@ public abstract class FSMTransitionBase
 
 	public virtual FSMTransitionBase Clone()
 	{
-		return (FSMTransitionBase)MemberwiseClone();
+		FSMTransitionBase fSMTransitionBase = (FSMTransitionBase)MemberwiseClone();
+		fSMTransitionBase.fsm = null;
+		return fSMTransitionBase;
 	}
 
 	public static Trans_And operator &(FSMTransitionBase lhs, FSMTransitionBase rhs)

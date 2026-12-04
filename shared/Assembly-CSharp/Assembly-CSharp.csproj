@@ -47,7 +47,6 @@
     <Reference Include="Unity.Collections" />
     <Reference Include="Unity.Mathematics" />
     <Reference Include="UnityEngine.AudioModule" />
-    <Reference Include="Unity.AI.Navigation" />
     <Reference Include="Newtonsoft.Json" />
     <Reference Include="CurvedTextMeshPro" />
     <Reference Include="Rust.Platform.Common" />

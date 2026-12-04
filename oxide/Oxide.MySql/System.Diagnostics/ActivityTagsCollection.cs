@@ -4,26 +4,26 @@ using System.Runtime.CompilerServices;
 
 namespace System.Diagnostics;
 
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 internal class ActivityTagsCollection : IDictionary<string, object>, ICollection<KeyValuePair<string, object>>, IEnumerable<KeyValuePair<string, object>>, IEnumerable
 {
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(0)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(0)]
 	public struct Enumerator : IEnumerator<KeyValuePair<string, object>>, IDisposable, IEnumerator
 	{
 		private List<KeyValuePair<string, object>>.Enumerator _enumerator;
 
-		[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })]
 		public KeyValuePair<string, object> Current
 		{
-			[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })]
+			[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })]
 			get
 			{
 				return _enumerator.Current;
 			}
 		}
 
-		[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)]
+		[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)]
 		object IEnumerator.Current => ((IEnumerator)_enumerator).Current;
 
 		internal Enumerator(List<KeyValuePair<string, object>> list)
@@ -49,10 +49,10 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 
 	private List<KeyValuePair<string, object>> _list = new List<KeyValuePair<string, object>>();
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public object this[string key]
 	{
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 		get
 		{
 			int num = FindIndex(key);
@@ -62,7 +62,7 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 			}
 			return null;
 		}
-		[param: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+		[param: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 		set
 		{
 			if (key == null)
@@ -101,10 +101,10 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 2 })]
 	public ICollection<object> Values
 	{
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 2 })]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 2 })]
 		get
 		{
 			List<object> list = new List<object>(_list.Count);
@@ -124,7 +124,7 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 	{
 	}
 
-	public ActivityTagsCollection([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> list)
+	public ActivityTagsCollection([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> list)
 	{
 		if (list == null)
 		{
@@ -139,7 +139,7 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 		}
 	}
 
-	public void Add(string key, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object value)
+	public void Add(string key, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object value)
 	{
 		if (key == null)
 		{
@@ -148,12 +148,12 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 		int num = FindIndex(key);
 		if (num >= 0)
 		{
-			throw new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.Format(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.KeyAlreadyExist, key));
+			throw new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.Format(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.KeyAlreadyExist, key));
 		}
 		_list.Add(new KeyValuePair<string, object>(key, value));
 	}
 
-	public void Add([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
+	public void Add([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
 	{
 		if (item.Key == null)
 		{
@@ -162,7 +162,7 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 		int num = FindIndex(item.Key);
 		if (num >= 0)
 		{
-			throw new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.Format(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.KeyAlreadyExist, item.Key));
+			throw new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.Format(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.KeyAlreadyExist, item.Key));
 		}
 		_list.Add(item);
 	}
@@ -172,7 +172,7 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 		_list.Clear();
 	}
 
-	public bool Contains([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
+	public bool Contains([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
 	{
 		return _list.Contains(item);
 	}
@@ -182,7 +182,7 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 		return FindIndex(key) >= 0;
 	}
 
-	public void CopyTo([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })] KeyValuePair<string, object>[] array, int arrayIndex)
+	public void CopyTo([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })] KeyValuePair<string, object>[] array, int arrayIndex)
 	{
 		_list.CopyTo(array, arrayIndex);
 	}
@@ -217,12 +217,12 @@ internal class ActivityTagsCollection : IDictionary<string, object>, ICollection
 		return false;
 	}
 
-	public bool Remove([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
+	public bool Remove([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
 	{
 		return _list.Remove(item);
 	}
 
-	public bool TryGetValue(string key, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] out object value)
+	public bool TryGetValue(string key, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] out object value)
 	{
 		int num = FindIndex(key);
 		if (num >= 0)

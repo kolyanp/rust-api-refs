@@ -13,7 +13,9 @@ public struct TestAreSpeedingJob : IJobFor
 
 	public NativeArray<AntiHack.PlayerSpeedhackState> PlayerStates;
 
-	public ReadOnly<(float Dist, float Budget)> DistAndBudget;
+	public ReadOnly<float> Distances;
+
+	public ReadOnly<float> Budgets;
 
 	public ReadOnly<float> DeltaTime;
 
@@ -32,17 +34,16 @@ public struct TestAreSpeedingJob : IJobFor
 		float num2 = Mathf.Max((reference.PauseTime > 0f) ? ForgivenessInertia : Forgiveness, 0.1f);
 		float num3 = num2 + Mathf.Max(Forgiveness, 0.1f);
 		reference.Distance = Mathf.Clamp(reference.Distance, 0f - num3, num3);
-		(float, float) tuple = DistAndBudget[num];
-		float item = tuple.Item1;
-		float item2 = tuple.Item2;
-		float num4 = ((reference.ExtraSpeedTime > 0f) ? (reference.ExtraSpeed * DeltaTime[num]) : 0f);
-		reference.Distance = Mathf.Clamp(reference.Distance - item2 - num4, 0f - num3, num3);
+		float num4 = Distances[num];
+		float num5 = Budgets[num];
+		float num6 = ((reference.ExtraSpeedTime > 0f) ? (reference.ExtraSpeed * DeltaTime[num]) : 0f);
+		reference.Distance = Mathf.Clamp(reference.Distance - num5 - num6, 0f - num3, num3);
 		if (reference.Distance > num2)
 		{
 			Results[jobInd] = true;
 			return;
 		}
-		reference.Distance = Mathf.Clamp(reference.Distance + item, 0f - num3, num3);
+		reference.Distance = Mathf.Clamp(reference.Distance + num4, 0f - num3, num3);
 		if (reference.Distance > num2)
 		{
 			Results[jobInd] = true;

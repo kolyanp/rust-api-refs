@@ -143,7 +143,7 @@ internal sealed class ArrayDecorator : ProtoDecoratorBase
 		}
 		else
 		{
-			token = default(SubItemToken);
+			token = default;
 		}
 		bool flag2 = !SupportNull;
 		for (int i = 0; i < count; i++)

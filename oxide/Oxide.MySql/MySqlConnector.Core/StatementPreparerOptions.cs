@@ -12,10 +12,10 @@ internal enum StatementPreparerOptions
 	DateTimeLocal = 0x10,
 	GuidFormatChar36 = 0x20,
 	GuidFormatChar32 = 0x40,
-	GuidFormatBinary16 = 0x60,
+	GuidFormatBinary16 = GuidFormatChar36 | GuidFormatChar32,
 	GuidFormatTimeSwapBinary16 = 0x80,
-	GuidFormatLittleEndianBinary16 = 0xA0,
-	GuidFormatMask = 0xE0,
+	GuidFormatLittleEndianBinary16 = GuidFormatChar36 | GuidFormatTimeSwapBinary16,
+	GuidFormatMask = GuidFormatBinary16 | GuidFormatTimeSwapBinary16,
 	NoBackslashEscapes = 0x100,
 	AppendSemicolon = 0x200
 }

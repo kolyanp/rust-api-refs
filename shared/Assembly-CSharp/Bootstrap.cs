@@ -26,7 +26,6 @@ using Rust.Ai;
 using Rust.Ai.Gen2.Nav;
 using Rust.UI;
 using UnityEngine;
-using UnityEngine.AI;
 
 [ResetStaticFields]
 public class Bootstrap : SingletonComponent<Bootstrap>
@@ -135,7 +134,6 @@ public class Bootstrap : SingletonComponent<Bootstrap>
 		{
 			NetworkInitRaknet();
 		}
-		AI.useUnityNavmesh = CommandLine.HasSwitch("-useOldNavmesh");
 		AI.checkTileValid = CommandLine.HasSwitch("-checkTileValid");
 		if (!Application.isEditor)
 		{
@@ -182,7 +180,7 @@ public class Bootstrap : SingletonComponent<Bootstrap>
 		val.OnManifestUpdated += CpuAffinity.Apply;
 		Application.Initialize((BaseIntegration)val);
 		Performance.GetMemoryUsage = () => SystemInfoEx.systemMemoryUsed;
-		PostUpdateHook.OnLateUpdate = (Action)Delegate.Combine(PostUpdateHook.OnLateUpdate, new Action(RuntimeProfiler.Update));
+		PreUpdateHook.StartOfFrame = (Action)Delegate.Combine(PreUpdateHook.StartOfFrame, new Action(RuntimeProfiler.Update));
 	}
 
 	public static void Init_Config()
@@ -243,7 +241,7 @@ public class Bootstrap : SingletonComponent<Bootstrap>
 		if (!Application.isEditor)
 		{
 			bool flag = ExceptionReporter.IsReleaseBranch(BuildInfo.Current.Scm.Branch);
-			ExceptionReporter.Initialize("https://gw.facepunch.com/facetry/errors", ExceptionReporter.GetSentryProject(flag), "https://gw.facepunch.com/facetry/minidump");
+			ExceptionReporter.Initialize("https://api.facepunch.com/facetry/errors", ExceptionReporter.GetSentryProject(flag), "https://api.facepunch.com/facetry/minidump");
 			bool num = CommandLine.Full.Contains("-official") || CommandLine.Full.Contains("-server.official") || CommandLine.Full.Contains("+official") || CommandLine.Full.Contains("+server.official");
 			bool flag2 = CommandLine.Full.Contains("-stats") || CommandLine.Full.Contains("-server.stats") || CommandLine.Full.Contains("+stats") || CommandLine.Full.Contains("+server.stats");
 			ExceptionReporter.Disabled = !(num & flag2);
@@ -482,54 +480,32 @@ public class Bootstrap : SingletonComponent<Bootstrap>
 		{
 			yield return ((MonoBehaviour)SingletonComponent<WorldSetup>.Instance).StartCoroutine(SingletonComponent<WorldSetup>.Instance.InitCoroutine());
 		}
-		if (AI.useUnityNavmesh && Object.op_Implicit((Object)(object)SingletonComponent<DynamicNavMesh>.Instance) && ((Behaviour)SingletonComponent<DynamicNavMesh>.Instance).enabled && !AiManager.nav_disable)
+		if (Object.op_Implicit((Object)(object)SingletonComponent<AiManager>.Instance) && ((Behaviour)SingletonComponent<AiManager>.Instance).enabled && !AiManager.nav_disable && AI.npc_enable && (Object)(object)TerrainMeta.Path != (Object)null)
 		{
-			yield return ((MonoBehaviour)SingletonComponent<DynamicNavMesh>.Instance).StartCoroutine(SingletonComponent<DynamicNavMesh>.Instance.UpdateNavMeshAndWait());
-		}
-		if (Object.op_Implicit((Object)(object)SingletonComponent<AiManager>.Instance) && ((Behaviour)SingletonComponent<AiManager>.Instance).enabled)
-		{
-			SingletonComponent<AiManager>.Instance.Initialize();
-			if (!AiManager.nav_disable && AI.npc_enable && (Object)(object)TerrainMeta.Path != (Object)null)
+			foreach (MonumentInfo monument in TerrainMeta.Path.Monuments)
 			{
-				foreach (MonumentInfo monument in TerrainMeta.Path.Monuments)
+				if (monument.HasNavmesh)
 				{
-					if (monument.HasNavmesh)
-					{
-						yield return ((MonoBehaviour)monument).StartCoroutine(monument.GetMonumentNavMesh().UpdateNavMeshAndWait());
-					}
+					yield return ((MonoBehaviour)monument).StartCoroutine(monument.GetMonumentNavMesh().UpdateNavMeshAndWait());
 				}
-				if (Object.op_Implicit((Object)(object)TerrainMeta.Path) && World.SpawnedPrefabs.TryGetValue("Dungeon", out var value))
-				{
-					DungeonNavmesh dungeonNavmesh = new GameObject("DungeonGridNavMesh").AddComponent<DungeonNavmesh>();
-					dungeonNavmesh.NavMeshCollectGeometry = (NavMeshCollectGeometry)1;
-					dungeonNavmesh.LayerMask = LayerMask.op_Implicit(65537);
-					yield return ((MonoBehaviour)dungeonNavmesh).StartCoroutine(dungeonNavmesh.UpdateNavMeshAndWait(value));
-				}
-				else
-				{
-					NavMeshTools.LogWarning("Failed to find DungeonGridRoot, NOT generating Dungeon navmesh");
-				}
-				if (Object.op_Implicit((Object)(object)TerrainMeta.Path) && World.SpawnedPrefabs.TryGetValue("DungeonBase", out var value2))
-				{
-					if (AI.useUnityNavmesh)
-					{
-						DungeonNavmesh dungeonNavmesh2 = new GameObject("DungeonBaseNavMesh").AddComponent<DungeonNavmesh>();
-						dungeonNavmesh2.NavmeshResolutionModifier = 0.3f;
-						dungeonNavmesh2.NavMeshCollectGeometry = (NavMeshCollectGeometry)1;
-						dungeonNavmesh2.LayerMask = LayerMask.op_Implicit(65537);
-						yield return ((MonoBehaviour)dungeonNavmesh2).StartCoroutine(dungeonNavmesh2.UpdateNavMeshAndWait(value2));
-					}
-					else
-					{
-						GenerateDungeonBase.SetupNavmesh();
-					}
-				}
-				else
-				{
-					NavMeshTools.LogWarning("Failed to find DungeonBaseRoot , NOT generating Dungeon navmesh");
-				}
-				GenerateDungeonBase.SetupAI();
 			}
+			if (Object.op_Implicit((Object)(object)TerrainMeta.Path) && World.SpawnedPrefabs.TryGetValue("Dungeon", out var value))
+			{
+				DungeonNavmesh.RegisterTunnelRegions(value);
+			}
+			else
+			{
+				NavMeshTools.LogWarning("Failed to find DungeonGridRoot, NOT generating Dungeon navmesh");
+			}
+			if (Object.op_Implicit((Object)(object)TerrainMeta.Path) && World.SpawnedPrefabs.TryGetValue("DungeonBase", out var _))
+			{
+				GenerateDungeonBase.SetupNavmesh();
+			}
+			else
+			{
+				NavMeshTools.LogWarning("Failed to find DungeonBaseRoot , NOT generating Dungeon navmesh");
+			}
+			GenerateDungeonBase.SetupAI();
 		}
 		Object.DontDestroyOnLoad((Object)(object)GameManager.server.CreatePrefab("assets/bundled/prefabs/system/shared.prefab"));
 		GameObject val = GameManager.server.CreatePrefab("assets/bundled/prefabs/system/server.prefab");
@@ -540,7 +516,7 @@ public class Bootstrap : SingletonComponent<Bootstrap>
 		{
 			yield return CoroutineEx.waitForSecondsRealtime(0.1f);
 		}
-		if (!AI.useUnityNavmesh && !AiManager.nav_disable && Object.op_Implicit((Object)(object)RustNavigation.Instance) && ((Behaviour)RustNavigation.Instance).enabled && !RustNavigation.Instance.IsDefaultNavmeshBuilt())
+		if (!AiManager.nav_disable && Object.op_Implicit((Object)(object)RustNavigation.Instance) && ((Behaviour)RustNavigation.Instance).enabled && !RustNavigation.Instance.IsDefaultNavmeshBuilt())
 		{
 			RustNavigation.Log("No navmesh loaded from save, building navmesh now");
 			((MonoBehaviour)RustNavigation.Instance).StartCoroutine(RustNavigation.Instance.BootstrapBuildNavMesh());
@@ -649,6 +625,7 @@ public class Bootstrap : SingletonComponent<Bootstrap>
 		RustEmojiLibrary.FindAllServerEmoji();
 		_ = PaintballColorLookup.instance;
 		UnderwearManifest.Get();
+		CharacterCreatorManifest.Get();
 		if (ConVar.Time.pausewhileloading)
 		{
 			Time.timeScale = timeScale;

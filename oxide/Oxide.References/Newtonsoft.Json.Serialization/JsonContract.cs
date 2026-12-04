@@ -51,8 +51,8 @@ public abstract class JsonContract
 		set
 		{
 			_createdType = value;
-			IsSealed = _createdType.IsSealed();
-			IsInstantiable = !_createdType.IsInterface() && !_createdType.IsAbstract();
+			IsSealed = Newtonsoft.Json.Utilities.TypeExtensions.IsSealed(_createdType);
+			IsInstantiable = !Newtonsoft.Json.Utilities.TypeExtensions.IsInterface(_createdType) && !Newtonsoft.Json.Utilities.TypeExtensions.IsAbstract(_createdType);
 		}
 	}
 
@@ -131,7 +131,7 @@ public abstract class JsonContract
 			{
 				return null;
 			}
-			return OnDeserializedCallbacks[0].Method();
+			return Newtonsoft.Json.Utilities.TypeExtensions.Method(OnDeserializedCallbacks[0]);
 		}
 		set
 		{
@@ -149,7 +149,7 @@ public abstract class JsonContract
 			{
 				return null;
 			}
-			return OnDeserializingCallbacks[0].Method();
+			return Newtonsoft.Json.Utilities.TypeExtensions.Method(OnDeserializingCallbacks[0]);
 		}
 		set
 		{
@@ -167,7 +167,7 @@ public abstract class JsonContract
 			{
 				return null;
 			}
-			return OnSerializedCallbacks[0].Method();
+			return Newtonsoft.Json.Utilities.TypeExtensions.Method(OnSerializedCallbacks[0]);
 		}
 		set
 		{
@@ -185,7 +185,7 @@ public abstract class JsonContract
 			{
 				return null;
 			}
-			return OnSerializingCallbacks[0].Method();
+			return Newtonsoft.Json.Utilities.TypeExtensions.Method(OnSerializingCallbacks[0]);
 		}
 		set
 		{
@@ -203,7 +203,7 @@ public abstract class JsonContract
 			{
 				return null;
 			}
-			return OnErrorCallbacks[0].Method();
+			return Newtonsoft.Json.Utilities.TypeExtensions.Method(OnErrorCallbacks[0]);
 		}
 		set
 		{
@@ -224,7 +224,7 @@ public abstract class JsonContract
 		NonNullableUnderlyingType = ((IsNullable && ReflectionUtils.IsNullableType(underlyingType)) ? Nullable.GetUnderlyingType(underlyingType) : underlyingType);
 		CreatedType = NonNullableUnderlyingType;
 		IsConvertable = ConvertUtils.IsConvertible(NonNullableUnderlyingType);
-		IsEnum = NonNullableUnderlyingType.IsEnum();
+		IsEnum = Newtonsoft.Json.Utilities.TypeExtensions.IsEnum(NonNullableUnderlyingType);
 		InternalReadType = ReadType.Read;
 	}
 
@@ -290,7 +290,7 @@ public abstract class JsonContract
 
 	internal static SerializationCallback CreateSerializationCallback(MethodInfo callbackMethodInfo)
 	{
-		return delegate(object o, StreamingContext context)
+		return (object o, StreamingContext context) =>
 		{
 			callbackMethodInfo.Invoke(o, new object[1] { context });
 		};
@@ -298,7 +298,7 @@ public abstract class JsonContract
 
 	internal static SerializationErrorCallback CreateSerializationErrorCallback(MethodInfo callbackMethodInfo)
 	{
-		return delegate(object o, StreamingContext context, ErrorContext econtext)
+		return (object o, StreamingContext context, ErrorContext econtext) =>
 		{
 			callbackMethodInfo.Invoke(o, new object[2] { context, econtext });
 		};

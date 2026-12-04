@@ -174,7 +174,7 @@ public sealed class ProtoContractAttribute : Attribute
 		}
 		else
 		{
-			flags = (byte)(flags & ~flag);
+			flags &= (byte)(~flag);
 		}
 	}
 }

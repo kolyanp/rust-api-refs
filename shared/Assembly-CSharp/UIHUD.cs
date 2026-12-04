@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class UIHUD : SingletonComponent<UIHUD>, IUIScreen
 {
-	public UIChat chatPanel;
-
 	public HudElement Hunger;
 
 	public HudElement Thirst;
@@ -23,13 +21,15 @@ public class UIHUD : SingletonComponent<UIHUD>, IUIScreen
 
 	public RectTransform vitalsRect;
 
-	public RectTransform noticesRect;
-
 	public CanvasGroup healthCanvasGroup;
+
+	public RustIcon VehicleHealthIcon;
+
+	public UIChatUGui chatPanel;
+
+	public RectTransform noticesRect;
 
 	public UICompass CompassWidget;
 
 	public GameObject KeyboardCaptureMode;
-
-	public RustIcon VehicleHealthIcon;
 }

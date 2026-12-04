@@ -114,6 +114,21 @@ public static class SafeAnimatorControllerPlayableEx
 		return raw.IsInTransition(layer);
 	}
 
+	public static AnimatorTransitionInfo GetAnimatorTransitionInfo(this SafePlayable<AnimatorControllerPlayable> playable, int layer)
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		if (!playable.HasLayer(layer))
+		{
+			return default;
+		}
+		AnimatorControllerPlayable raw = playable.Raw;
+		return raw.GetAnimatorTransitionInfo(layer);
+	}
+
 	public static bool CanPlayOnLayer(this SafePlayable<AnimatorControllerPlayable> playable, int layerOrAnyLayerWhenNegative)
 	{
 		if (layerOrAnyLayerWhenNegative >= 0)

@@ -197,12 +197,12 @@ public static class RustNavDoorGates
 
 	public static void Register(Door door)
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		if (!AI.useUnityNavmesh && gatesEnabled && !((Object)(object)door == (Object)null) && door.IsNavGate && !BackgroundTileBuilder.NeverBakes(door))
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		if (gatesEnabled && !((Object)(object)door == (Object)null) && door.IsNavGate && !BackgroundTileBuilder.NeverBakes(door))
 		{
 			Vector3 position = ((Component)door).transform.position;
 			if (allDoors.TryAdd(door, new DoorEntry
@@ -237,17 +237,17 @@ public static class RustNavDoorGates
 
 	public static void OnDoorToggled(Door door)
 	{
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh || !gatesEnabled || (Object)(object)door == (Object)null || !allDoors.TryGetValue(door, out var value))
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		if (!gatesEnabled || (Object)(object)door == (Object)null || !allDoors.TryGetValue(door, out var value))
 		{
 			return;
 		}
@@ -576,7 +576,7 @@ public static class RustNavDoorGates
 
 	public static void ReassertAll()
 	{
-		if (AI.useUnityNavmesh || !gatesEnabled)
+		if (!gatesEnabled)
 		{
 			return;
 		}

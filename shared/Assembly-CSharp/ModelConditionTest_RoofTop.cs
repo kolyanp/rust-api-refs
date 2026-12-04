@@ -38,7 +38,7 @@ public class ModelConditionTest_RoofTop : ModelConditionTest
 		{
 			return false;
 		}
-		for (int i = 0; i < entityLink.connections.Count; i++)
+		for (int i = 0; i < entityLink.connections.Length; i++)
 		{
 			if (entityLink.connections[i].name.EndsWith("sockets/neighbour/3"))
 			{
@@ -51,7 +51,7 @@ public class ModelConditionTest_RoofTop : ModelConditionTest
 		{
 			return false;
 		}
-		for (int j = 0; j < entityLink2.connections.Count; j++)
+		for (int j = 0; j < entityLink2.connections.Length; j++)
 		{
 			if (entityLink2.connections[j].name.EndsWith("sockets/neighbour/4"))
 			{

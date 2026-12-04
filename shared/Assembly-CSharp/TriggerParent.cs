@@ -273,9 +273,9 @@ public class TriggerParent : TriggerBase, IServerComponent
 	[NonSerialized]
 	public int StableIndex = -1;
 
-	[SerializeField]
 	[Header("General")]
 	[Tooltip("Deparent if the parented entity clips into an obstacle")]
+	[SerializeField]
 	protected bool doClippingCheck;
 
 	[Tooltip("If deparenting via clipping, this will be used (if assigned) to also move the entity to a valid dismount position")]
@@ -303,8 +303,8 @@ public class TriggerParent : TriggerBase, IServerComponent
 	[Tooltip("Requires associatedMountable to be set. Prevents players entering the trigger if there's something between their feet and the bottom of the parent trigger")]
 	public bool checkForObjUnderFeet;
 
-	[SerializeField]
 	[Header("You probably don't need it")]
+	[SerializeField]
 	private bool doExpensivePlayerClippingChecks;
 
 	[Tooltip("TickMode 1 only - Allow trigger to sleep if it hasn't moved on selected axis. Set to None if it should never ignore")]
@@ -379,7 +379,7 @@ public class TriggerParent : TriggerBase, IServerComponent
 		}
 	}
 
-	protected BaseEntity Entity
+	public BaseEntity Entity
 	{
 		get
 		{
@@ -685,52 +685,52 @@ public class TriggerParent : TriggerBase, IServerComponent
 		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0346: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0351: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0361: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0367: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0372: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0377: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0395: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0360: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0376: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0381: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0391: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03cf: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0412: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0404: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0408: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0413: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0417: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0423: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0428: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_044b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0450: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0456: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0461: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0466: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0475: Unknown result type (might be due to invalid IL or missing references)
-		//IL_047a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0486: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_042c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0431: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0442: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0465: Unknown result type (might be due to invalid IL or missing references)
+		//IL_046a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0470: Unknown result type (might be due to invalid IL or missing references)
+		//IL_047b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0480: Unknown result type (might be due to invalid IL or missing references)
+		//IL_048f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0494: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04fa: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("InitialShouldParentChecks"))
 		{
 			int frameCount = Time.frameCount;
@@ -804,39 +804,48 @@ public class TriggerParent : TriggerBase, IServerComponent
 								BaseEntity parentEntity = entityContent.GetParentEntity();
 								if (parentEntity.IsValid() && (Object)(object)parentEntity != (Object)(object)triggerParent.Entity)
 								{
-									goto IL_0319;
+									goto IL_0333;
 								}
 							}
 							TriggerParentExclusion triggerParentExclusion = entityContent.FindTrigger<TriggerParentExclusion>();
-							if (!((Object)(object)triggerParentExclusion != (Object)null) || !triggerParentExclusion.IgnoreIfOnLadder || !(entityContent is BasePlayer basePlayer3) || !((basePlayer3.ActivePlayerInd != -1) ? cachedStates[basePlayer3.ActivePlayerInd].IsOnLadder : basePlayer3.OnLadder()))
+							if ((Object)(object)triggerParentExclusion != (Object)null)
 							{
-								basePlayer2 = entityContent.ToPlayer();
-								if ((Object)(object)basePlayer2 != (Object)null)
+								bool flag7 = false;
+								if (triggerParentExclusion.IgnoreIfOnLadder && entityContent is BasePlayer basePlayer3)
 								{
-									if (!triggerParent.parentSwimmers)
+									flag7 = ((basePlayer3.ActivePlayerInd != -1) ? cachedStates[basePlayer3.ActivePlayerInd].IsOnLadder : basePlayer3.OnLadder());
+								}
+								if (!flag7)
+								{
+									goto IL_0333;
+								}
+							}
+							basePlayer2 = entityContent.ToPlayer();
+							if ((Object)(object)basePlayer2 != (Object)null)
+							{
+								if (!triggerParent.parentSwimmers)
+								{
+									if (basePlayer2.ActivePlayerInd != -1)
 									{
-										if (basePlayer2.ActivePlayerInd != -1)
+										if (cachedStates[basePlayer2.ActivePlayerInd].IsSwimming)
 										{
-											if (cachedStates[basePlayer2.ActivePlayerInd].IsSwimming)
-											{
-												goto IL_0319;
-											}
-										}
-										else
-										{
-											flag6 = true;
+											goto IL_0333;
 										}
 									}
-									if ((!triggerParent.parentMountedPlayers && basePlayer2.isMounted) || (!triggerParent.parentSleepers && basePlayer2.IsSleeping()) || (triggerParent.parentSleepers && basePlayer2.IsServerFalling() && !basePlayer2.IsLoadingAfterTransfer() && !basePlayer2.IsReceivingSnapshot) || (flag && basePlayer2.isMounted && !triggerParent.IsParentedToUs(basePlayer2) && !baseMountable.HasValidDismountPosition(basePlayer2)))
+									else
 									{
-										goto IL_0319;
+										flag6 = true;
 									}
 								}
-								flag5 = true;
+								if ((!triggerParent.parentMountedPlayers && basePlayer2.isMounted) || basePlayer2.OnLadderNotPartOf(triggerParent.Entity) || (!triggerParent.parentSleepers && basePlayer2.IsSleeping()) || (triggerParent.parentSleepers && basePlayer2.IsServerFalling() && !basePlayer2.IsLoadingAfterTransfer() && !basePlayer2.IsReceivingSnapshot) || (flag && basePlayer2.isMounted && !triggerParent.IsParentedToUs(basePlayer2) && !baseMountable.HasValidDismountPosition(basePlayer2)))
+								{
+									goto IL_0333;
+								}
 							}
+							flag5 = true;
 						}
-						goto IL_0319;
-						IL_0319:
+						goto IL_0333;
+						IL_0333:
 						if (flag5)
 						{
 							if (!triggerParent.parentSwimmers & flag6)
@@ -985,14 +994,16 @@ public class TriggerParent : TriggerBase, IServerComponent
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RunCheckForObjUnderFeet"))
 		{
 			TraceHits.Expand<RaycastHit>(state.Commands.Length, (NativeArrayOptions)0, false, false);
@@ -1002,7 +1013,7 @@ public class TriggerParent : TriggerBase, IServerComponent
 			{
 				RaycastHit val = TraceHits[i];
 				bool flag = false;
-				if (val.colliderInstanceID != 0)
+				if (val.colliderEntityId != EntityId.None)
 				{
 					TriggerParent triggerParent = objects[state.TriggerLookup[i]];
 					BaseEntity entity = triggerParent.Entity;
@@ -1025,21 +1036,21 @@ public class TriggerParent : TriggerBase, IServerComponent
 	{
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RunCheckForObjUnderFeet"))
 		{
 			using (TimeWarning.New("Wait for overlaps"))
@@ -1057,7 +1068,9 @@ public class TriggerParent : TriggerBase, IServerComponent
 				}
 				TriggerParent triggerParent = objects[state.TriggerLookup[i]];
 				bool flag = (Object)(object)triggerParent.associatedMountable != (Object)null;
-				bool flag2 = false;
+				BasePlayer basePlayer = null;
+				bool flag2 = triggerParent.doExpensivePlayerClippingChecks && (Object)(object)(basePlayer = entities[num].ToPlayer()) != (Object)null;
+				bool flag3 = false;
 				for (int j = 0; j < 6; j++)
 				{
 					ColliderHit val = ClippingHits[i * 6 + j];
@@ -1065,30 +1078,21 @@ public class TriggerParent : TriggerBase, IServerComponent
 					{
 						break;
 					}
-					if (flag)
+					if (!flag || !triggerParent.ShouldIgnoreClippingCollider(val.collider, flag2))
 					{
-						BaseEntity baseEntity = GameObjectEx.ToBaseEntity(val.collider);
-						if (!Object.op_Implicit((Object)(object)baseEntity) || !baseEntity.isServer || (Object)(object)baseEntity.GetRootParentEntity() == (Object)(object)triggerParent.associatedMountable)
-						{
-							continue;
-						}
+						flag3 = true;
 					}
-					flag2 = true;
 				}
-				if (flag2 && triggerParent.doExpensivePlayerClippingChecks)
+				if (flag3 & flag2)
 				{
-					BasePlayer basePlayer = entities[num].ToPlayer();
-					if ((Object)(object)basePlayer != (Object)null)
+					Vector3 val2 = basePlayer.TriggerPoint();
+					float radius = BasePlayer.NoClipRadius(ConVar.AntiHack.noclip_margin);
+					if (!AntiHack.TestNoClipping(basePlayer, val2, val2 + Vector3.one * 0.0001f, radius, ConVar.AntiHack.noclip_backtracking, out var _, overlapVehicleLayer: true, triggerParent.associatedMountable))
 					{
-						Vector3 val2 = basePlayer.TriggerPoint();
-						float radius = BasePlayer.NoClipRadius(ConVar.AntiHack.noclip_margin);
-						if (!AntiHack.TestNoClipping(basePlayer, val2, val2 + Vector3.one * 0.0001f, radius, ConVar.AntiHack.noclip_backtracking, out var _, overlapVehicleLayer: true, triggerParent.associatedMountable))
-						{
-							flag2 = false;
-						}
+						flag3 = false;
 					}
 				}
-				if (flag2)
+				if (flag3)
 				{
 					shouldParentEnt[num] = false;
 				}
@@ -1236,6 +1240,10 @@ public class TriggerParent : TriggerBase, IServerComponent
 				return false;
 			}
 			if (!parentMountedPlayers && basePlayer2.isMounted)
+			{
+				return false;
+			}
+			if (basePlayer2.OnLadderNotPartOf(Entity))
 			{
 				return false;
 			}
@@ -1408,33 +1416,29 @@ public class TriggerParent : TriggerBase, IServerComponent
 
 	protected virtual bool IsClipping(BaseEntity ent)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = (Object)(object)associatedMountable != (Object)null;
+		BasePlayer basePlayer = null;
+		bool flag2 = doExpensivePlayerClippingChecks && (Object)(object)(basePlayer = ent.ToPlayer()) != (Object)null;
 		List<Collider> list = Pool.Get<List<Collider>>();
 		GamePhysics.OverlapOBB(ent.WorldSpaceBounds(), list, 1218511105, (QueryTriggerInteraction)1);
-		bool flag2 = false;
+		bool flag3 = false;
 		foreach (Collider item in list)
 		{
-			if (flag)
+			if (!flag || !ShouldIgnoreClippingCollider(item, flag2))
 			{
-				BaseEntity baseEntity = GameObjectEx.ToBaseEntity(item);
-				if (!Object.op_Implicit((Object)(object)baseEntity) || !baseEntity.isServer || (Object)(object)baseEntity.GetRootParentEntity() == (Object)(object)associatedMountable)
-				{
-					continue;
-				}
+				flag3 = true;
+				break;
 			}
-			flag2 = true;
-			break;
 		}
-		BasePlayer basePlayer = null;
-		if ((doExpensivePlayerClippingChecks & flag2) && (Object)(object)(basePlayer = ent.ToPlayer()) != (Object)null)
+		if (flag2 & flag3)
 		{
 			Vector3 val = basePlayer.TriggerPoint();
 			bool result = AntiHack.TestNoClipping(basePlayer, val, val + Vector3.one * 0.0001f, BasePlayer.NoClipRadius(ConVar.AntiHack.noclip_margin), ConVar.AntiHack.noclip_backtracking, out var _, overlapVehicleLayer: true, associatedMountable);
@@ -1442,7 +1446,21 @@ public class TriggerParent : TriggerBase, IServerComponent
 			return result;
 		}
 		Pool.FreeUnmanaged<Collider>(ref list);
-		return flag2;
+		return flag3;
+	}
+
+	private bool ShouldIgnoreClippingCollider(Collider col, bool keepWorldColliders)
+	{
+		BaseEntity baseEntity = GameObjectEx.ToBaseEntity(col);
+		if (!Object.op_Implicit((Object)(object)baseEntity))
+		{
+			return !keepWorldColliders;
+		}
+		if (baseEntity.isServer)
+		{
+			return (Object)(object)baseEntity.GetRootParentEntity() == (Object)(object)associatedMountable;
+		}
+		return true;
 	}
 
 	private bool HasObjUnderFeet(BaseEntity ent)

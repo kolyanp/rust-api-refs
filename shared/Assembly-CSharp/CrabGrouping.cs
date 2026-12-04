@@ -48,8 +48,8 @@ public class CrabGrouping : IDisposable
 		[Tooltip("Random variation in how long a crab dawdles before setting off after the entity, in seconds. Stops the swarm surging as one block.")]
 		public Vector2 catchUpDelayRange;
 
-		[Tooltip("How far a crab travels in one trip, as a fraction of the swarm radius. Picked randomly per trip.")]
 		[Header("Wandering")]
+		[Tooltip("How far a crab travels in one trip, as a fraction of the swarm radius. Picked randomly per trip.")]
 		public Vector2 wanderDistanceRange;
 
 		[Tooltip("How long a crab sits still after finishing a trip, in seconds. Higher means a calmer swarm.")]
@@ -71,8 +71,8 @@ public class CrabGrouping : IDisposable
 		[Tooltip("How far a fleeing crab may stray outside the swarm radius, as a multiplier. It wanders back in once it calms down.")]
 		public float startleBoundsMultiplier;
 
-		[Tooltip("Speed at which the walk animation reaches full blend. Below this the legs scale down, at 0 speed the crab is still.")]
 		[Header("Animation")]
+		[Tooltip("Speed at which the walk animation reaches full blend. Below this the legs scale down, at 0 speed the crab is still.")]
 		public float fullAnimationSpeed;
 
 		[Tooltip("How quickly the walk animation blends in and out as the crab starts and stops.")]
@@ -83,8 +83,8 @@ public class CrabGrouping : IDisposable
 
 		public float maxScale;
 
-		[Tooltip("Each crab picks a random point along this, applied where the material's colour mask is white.")]
 		[Header("Tint")]
+		[Tooltip("Each crab picks a random point along this, applied where the material's colour mask is white.")]
 		public Gradient tintRange;
 
 		[Tooltip("Replaces the gradient for the odd crab, eg a rare blue one.")]

@@ -636,7 +636,7 @@ public class ValueMember
 		}
 		else
 		{
-			flags = (byte)(flags & ~flag);
+			flags &= (byte)(~flag);
 		}
 	}
 

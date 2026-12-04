@@ -25,6 +25,7 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 		public Renderer[] renderers;
 	}
 
+	[NonSerialized]
 	public Item AssociatedItemInstance;
 
 	private TimeSince timeSinceItemLockRefresh;
@@ -58,8 +59,8 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 	[SerializeField]
 	private TriggerParent[] triggerParents;
 
-	[SerializeField]
 	[Header("Sliding Components")]
+	[SerializeField]
 	private VehicleModuleSlidingComponent[] slidingComponents;
 
 	[SerializeField]
@@ -247,8 +248,8 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 	{
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	public void RPC_Use(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;
@@ -318,7 +319,7 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 	{
 		base.PreProcess(process, rootObj, name, serverside, clientside, bundling);
 		damageRenderer = ((Component)this).GetComponent<DamageRenderer>();
-		RefreshParameters();
+		RefreshParameters(removeMissing: false);
 		lights = ((Component)this).GetComponentsInChildren<VehicleLight>();
 		npcMountable = ((Component)this).GetComponent<NPCMountable>();
 	}
@@ -328,14 +329,17 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 		return true;
 	}
 
-	public void RefreshParameters()
+	public void RefreshParameters(bool removeMissing = true)
 	{
 		for (int num = conditionals.Count - 1; num >= 0; num--)
 		{
 			ConditionalObject conditionalObject = conditionals[num];
 			if ((Object)(object)conditionalObject.gameObject == (Object)null)
 			{
-				conditionals.RemoveAt(num);
+				if (removeMissing)
+				{
+					conditionals.RemoveAt(num);
+				}
 			}
 			else if (conditionalObject.restrictOnHealth)
 			{
@@ -497,17 +501,22 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 
 	private void RefreshConditional(ConditionalObject conditional, bool canGib)
 	{
-		if (conditional == null || (Object)(object)conditional.gameObject == (Object)null)
+		if (conditional != null && !((Object)(object)conditional.gameObject == (Object)null))
 		{
-			return;
+			bool active = ConditionalShows(conditional, out var _);
+			_ = conditional.gameObject.activeInHierarchy;
+			conditional.SetActive(active);
 		}
+	}
+
+	private bool ConditionalShows(ConditionalObject conditional, out bool failedHealth)
+	{
 		bool flag = true;
+		failedHealth = false;
 		if (conditional.restrictOnHealth)
 		{
 			flag = ((!Mathf.Approximately(conditional.healthRestrictionMin, conditional.healthRestrictionMax)) ? (healthFraction > conditional.healthRestrictionMin && healthFraction <= conditional.healthRestrictionMax) : Mathf.Approximately(healthFraction, conditional.healthRestrictionMin));
-			if (!canGib)
-			{
-			}
+			failedHealth = !flag;
 		}
 		if (flag && IsOnAVehicle && conditional.restrictOnLockable)
 		{
@@ -584,8 +593,22 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 				}
 			}
 		}
-		_ = conditional.gameObject.activeInHierarchy;
-		conditional.SetActive(flag);
+		return flag;
+	}
+
+	public int ShownConditionals()
+	{
+		int num = 0;
+		int num2 = 0;
+		while (conditionals != null && num2 < conditionals.Count && num2 < 30)
+		{
+			if (conditionals[num2] != null && ConditionalShows(conditionals[num2], out var _))
+			{
+				num |= 1 << num2;
+			}
+			num2++;
+		}
+		return num;
 	}
 
 	private bool TryGetAdjacentModuleInFront(out BaseVehicleModule result)

@@ -13,7 +13,7 @@ public class UriConverter : JsonConverter
 	{
 		return reader.TokenType switch
 		{
-			JsonToken.String => new Uri((string)reader.Value), 
+			JsonToken.String => (object)new Uri((string)reader.Value), 
 			JsonToken.Null => null, 
 			_ => throw new InvalidOperationException("Unhandled case for UriConverter. Check to see if this converter has been applied to the wrong serialization type."), 
 		};

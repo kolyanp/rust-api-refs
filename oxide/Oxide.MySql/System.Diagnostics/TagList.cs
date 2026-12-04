@@ -15,20 +15,20 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 
 		private int _index;
 
-		[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })]
 		public KeyValuePair<string, object> Current
 		{
-			[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })]
+			[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })]
 			get
 			{
 				return _tagList[_index];
 			}
 		}
 
-		[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)]
+		[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)]
 		object IEnumerator.Current => _tagList[_index];
 
-		internal Enumerator([In][_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly] ref TagList tagList)
+		internal Enumerator([In][_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly] ref TagList tagList)
 		{
 			_index = -1;
 			_tagList = tagList;
@@ -75,7 +75,7 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 
 	public int Count
 	{
-		[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+		[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 		get
 		{
 			return _tagsCount;
@@ -84,18 +84,18 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 
 	public bool IsReadOnly
 	{
-		[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+		[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 		get
 		{
 			return false;
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })]
 	public KeyValuePair<string, object> this[int index]
 	{
-		[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })]
 		get
 		{
 			if ((uint)index >= (uint)_tagsCount)
@@ -116,10 +116,10 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 				5 => Tag6, 
 				6 => Tag7, 
 				7 => Tag8, 
-				_ => default(KeyValuePair<string, object>), 
+				_ => default, 
 			};
 		}
-		[param: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })]
+		[param: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })]
 		set
 		{
 			if ((uint)index >= (uint)_tagsCount)
@@ -161,19 +161,19 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0, 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0, 1, 2 })]
 	internal KeyValuePair<string, object>[] Tags
 	{
-		[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+		[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 		get
 		{
 			return _overflowTags;
 		}
 	}
 
-	public TagList([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 0, 1, 2 })] ReadOnlySpan<KeyValuePair<string, object>> tagList)
+	public TagList([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 0, 1, 2 })] ReadOnlySpan<KeyValuePair<string, object>> tagList)
 	{
-		this = default(TagList);
+		this = default;
 		_tagsCount = tagList.Length;
 		switch (_tagsCount)
 		{
@@ -210,13 +210,13 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 		}
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	public void Add(string key, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object value)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	public void Add(string key, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object value)
 	{
 		Add(new KeyValuePair<string, object>(key, value));
 	}
 
-	public void Add([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag)
+	public void Add([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> tag)
 	{
 		if (_overflowTags != null)
 		{
@@ -263,12 +263,12 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 		_tagsCount++;
 	}
 
-	[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
-	public void CopyTo([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 0, 1, 2 })] Span<KeyValuePair<string, object>> tags)
+	[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
+	public void CopyTo([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 0, 1, 2 })] Span<KeyValuePair<string, object>> tags)
 	{
 		if (tags.Length < _tagsCount)
 		{
-			throw new ArgumentException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.Arg_BufferTooSmall);
+			throw new ArgumentException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.Arg_BufferTooSmall);
 		}
 		if (_overflowTags != null)
 		{
@@ -308,8 +308,8 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 		tags[0] = Tag1;
 	}
 
-	[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
-	public void CopyTo([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })] KeyValuePair<string, object>[] array, int arrayIndex)
+	[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
+	public void CopyTo([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })] KeyValuePair<string, object>[] array, int arrayIndex)
 	{
 		if (array == null)
 		{
@@ -322,7 +322,7 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 		CopyTo(MemoryExtensions.AsSpan(array).Slice(arrayIndex));
 	}
 
-	public void Insert(int index, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
+	public void Insert(int index, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
 	{
 		if ((uint)index > (uint)_tagsCount)
 		{
@@ -455,13 +455,13 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 		_tagsCount = 0;
 	}
 
-	[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
-	public bool Contains([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
+	[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
+	public bool Contains([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
 	{
 		return IndexOf(item) >= 0;
 	}
 
-	public bool Remove([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
+	public bool Remove([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
 	{
 		int num = IndexOf(item);
 		if (num >= 0)
@@ -472,21 +472,21 @@ internal struct TagList : IList<KeyValuePair<string, object>>, ICollection<KeyVa
 		return false;
 	}
 
-	[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })]
+	[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })]
 	public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
 	{
 		return new Enumerator(ref this);
 	}
 
-	[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+	[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 	IEnumerator IEnumerable.GetEnumerator()
 	{
 		return new Enumerator(ref this);
 	}
 
-	[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
-	public int IndexOf([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
+	[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
+	public int IndexOf([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1, 2 })] KeyValuePair<string, object> item)
 	{
 		if (_overflowTags != null)
 		{

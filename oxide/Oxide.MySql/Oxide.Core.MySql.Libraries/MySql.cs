@@ -89,7 +89,7 @@ public class MySql : Library, IDatabaseProvider
 				Interface.Oxide.LogException(text, ex);
 				Cleanup();
 			}
-			Interface.Oxide.NextTick(delegate
+			Interface.Oxide.NextTick(() =>
 			{
 				Connection?.Plugin?.TrackStart();
 				try
@@ -203,12 +203,12 @@ public class MySql : Library, IDatabaseProvider
 		}
 		else
 		{
-			Connection obj = new Connection(conStr, persistent)
+			Connection connection = new Connection(conStr, persistent)
 			{
 				Plugin = plugin,
 				Con = new MySqlConnection(conStr)
 			};
-			value2 = (value[conStr] = obj);
+			value2 = (value[conStr] = connection);
 		}
 		if (plugin != null && !_pluginRemovedFromManager.ContainsKey(plugin))
 		{

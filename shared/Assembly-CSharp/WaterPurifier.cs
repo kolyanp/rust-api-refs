@@ -2,7 +2,7 @@ using Oxide.Core;
 using Rust;
 using UnityEngine;
 
-public class WaterPurifier : LiquidContainer
+public class WaterPurifier : LiquidContainer, IChildIOEntityProvider
 {
 	public static class WaterPurifierFlags
 	{
@@ -26,6 +26,10 @@ public class WaterPurifier : LiquidContainer
 	public float dirtyWaterProcssed;
 
 	public float pendingFreshWater;
+
+	GameObjectRef IChildIOEntityProvider.ChildIOEntityPrefab => storagePrefab;
+
+	Transform IChildIOEntityProvider.ChildIOEntityAnchor => storagePrefabAnchor;
 
 	public bool IsBoiling()
 	{

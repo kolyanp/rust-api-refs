@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CompanionServer.Cameras;
 using Facepunch;
 using Fleck;
 using ProtoBuf;
@@ -27,6 +28,8 @@ public class Connection : IConnection
 
 	private bool _isControllingCamera;
 
+	private CameraTrees.Viewer _treeCells;
+
 	public long ConnectionId { get; private set; }
 
 	public bool IsClosed { get; private set; }
@@ -46,6 +49,12 @@ public class Connection : IConnection
 			return _currentCamera;
 		}
 	}
+
+	public CameraTrees.Viewer TreeCells => _treeCells ?? (_treeCells = new CameraTrees.Viewer());
+
+	public uint CameraViewVersion { get; set; }
+
+	public bool SkipCameraRays { get; set; }
 
 	public bool IsControllingCamera
 	{

@@ -132,7 +132,7 @@ internal class JsonSerializerInternalWriter(JsonSerializer serializer) : JsonSer
 		case JsonContractType.Dictionary:
 		{
 			JsonDictionaryContract jsonDictionaryContract = (JsonDictionaryContract)valueContract;
-			object values;
+			IDictionary values;
 			if (!(value is IDictionary))
 			{
 				IDictionary dictionary = jsonDictionaryContract.CreateWrapper(value);
@@ -142,7 +142,7 @@ internal class JsonSerializerInternalWriter(JsonSerializer serializer) : JsonSer
 			{
 				values = (IDictionary)value;
 			}
-			SerializeDictionary(writer, (IDictionary)values, jsonDictionaryContract, member, containerContract, containerProperty);
+			SerializeDictionary(writer, values, jsonDictionaryContract, member, containerContract, containerProperty);
 			break;
 		}
 		case JsonContractType.Serializable:
@@ -365,8 +365,7 @@ internal class JsonSerializerInternalWriter(JsonSerializer serializer) : JsonSer
 				{
 					JsonContract contractSafe = GetContractSafe(item.Key);
 					JsonContract contractSafe2 = GetContractSafe(item.Value);
-					bool escape;
-					string propertyName = GetPropertyName(writer, item.Key, contractSafe, out escape);
+					string propertyName = GetPropertyName(writer, item.Key, contractSafe, out var _);
 					if (ShouldWriteReference(item.Value, null, contractSafe2, contract, member))
 					{
 						writer.WritePropertyName(propertyName);
@@ -548,9 +547,9 @@ internal class JsonSerializerInternalWriter(JsonSerializer serializer) : JsonSer
 	{
 		OnSerializing(writer, contract, values);
 		_serializeStack.Add(values);
-		bool num = WriteStartArray(writer, values, contract, member, collectionContract, containerProperty);
+		bool flag = WriteStartArray(writer, values, contract, member, collectionContract, containerProperty);
 		SerializeMultidimensionalArray(writer, values, contract, member, writer.Top, new int[0]);
-		if (num)
+		if (flag)
 		{
 			writer.WriteEndObject();
 		}
@@ -607,7 +606,7 @@ internal class JsonSerializerInternalWriter(JsonSerializer serializer) : JsonSer
 	{
 		bool flag = (ResolveIsReference(contract, member, containerContract, containerProperty) ?? HasFlag(Serializer._preserveReferencesHandling, PreserveReferencesHandling.Arrays)) && (member?.Writable ?? true);
 		bool flag2 = ShouldWriteType(TypeNameHandling.Arrays, contract, member, containerContract, containerProperty);
-		bool num = flag || flag2;
+		bool num = flag | flag2;
 		if (num)
 		{
 			writer.WriteStartObject();
@@ -641,20 +640,18 @@ internal class JsonSerializerInternalWriter(JsonSerializer serializer) : JsonSer
 		WriteObjectStart(writer, value, contract, member, collectionContract, containerProperty);
 		SerializationInfo serializationInfo = new SerializationInfo(contract.UnderlyingType, new FormatterConverter());
 		value.GetObjectData(serializationInfo, Serializer._context);
-		SerializationInfoEnumerator enumerator = serializationInfo.GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (SerializationEntry item in serializationInfo)
 		{
-			SerializationEntry current = enumerator.Current;
-			JsonContract contractSafe = GetContractSafe(current.Value);
-			if (ShouldWriteReference(current.Value, null, contractSafe, contract, member))
+			JsonContract contractSafe = GetContractSafe(item.Value);
+			if (ShouldWriteReference(item.Value, null, contractSafe, contract, member))
 			{
-				writer.WritePropertyName(current.Name);
-				WriteReference(writer, current.Value);
+				writer.WritePropertyName(item.Name);
+				WriteReference(writer, item.Value);
 			}
-			else if (CheckForCircularReference(writer, current.Value, null, contractSafe, contract, member))
+			else if (CheckForCircularReference(writer, item.Value, null, contractSafe, contract, member))
 			{
-				writer.WritePropertyName(current.Name);
-				SerializeValue(writer, current.Value, contractSafe, null, contract, member);
+				writer.WritePropertyName(item.Name);
+				SerializeValue(writer, item.Value, contractSafe, null, contract, member);
 			}
 		}
 		writer.WriteEndObject();

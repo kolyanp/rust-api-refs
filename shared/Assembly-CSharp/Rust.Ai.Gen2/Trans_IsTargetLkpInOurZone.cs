@@ -6,11 +6,7 @@ public class Trans_IsTargetLkpInOurZone : FSMTransitionBase
 {
 	private NpcZoneComponent _npcZoneComponent;
 
-	private NpcBarkComponent _barkComponent;
-
 	private NpcZoneComponent NpcZoneComponent => _npcZoneComponent ?? (_npcZoneComponent = ((Component)Owner).GetComponent<NpcZoneComponent>());
-
-	private NpcBarkComponent BarkComponent => _barkComponent ?? (_barkComponent = ((Component)Owner).GetComponent<NpcBarkComponent>());
 
 	protected override bool EvaluateInternal(ref FSMPayload payload)
 	{
@@ -21,12 +17,7 @@ public class Trans_IsTargetLkpInOurZone : FSMTransitionBase
 			{
 				return false;
 			}
-			if (NpcZoneComponent.IsPointInsideZone(lkp))
-			{
-				return true;
-			}
-			BarkComponent.PlayVoicelineFromCategory(ENPCVoicelineCategory.Hold);
-			return false;
+			return NpcZoneComponent.IsPointInsideZone(lkp);
 		}
 	}
 }

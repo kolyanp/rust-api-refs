@@ -267,7 +267,7 @@ internal class DictionaryWrapper<TKey, TValue> : IDictionary<TKey, TValue>, ICol
 		{
 			if (!_dictionary.Contains(key))
 			{
-				value = default(TValue);
+				value = default;
 				return false;
 			}
 			value = (TValue)_dictionary[key];

@@ -1,5 +1,3 @@
-using ConVar;
-using Prefabs.Misc;
 using UnityEngine;
 
 namespace Rust.Ai.Gen2;
@@ -42,19 +40,10 @@ public class ScientistNPC2 : BaseNPC2
 	{
 		get
 		{
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 			RustNavMeshAgent rustNavMeshAgent = default;
-			if (AI.useUnityNavmesh)
-			{
-				GhostShip ghostShip = GetParentEntity() as GhostShip;
-				if (Object.op_Implicit((Object)(object)ghostShip))
-				{
-					return ghostShip.WorldToNavMeshSpace;
-				}
-			}
-			else if (((Component)this).TryGetComponent<RustNavMeshAgent>(ref rustNavMeshAgent) && rustNavMeshAgent.HasValidIndependantNavmesh)
+			if (((Component)this).TryGetComponent<RustNavMeshAgent>(ref rustNavMeshAgent) && rustNavMeshAgent.HasValidIndependantNavmesh)
 			{
 				return rustNavMeshAgent.independantNavmesh.WorldToNavMatrix;
 			}
@@ -66,19 +55,10 @@ public class ScientistNPC2 : BaseNPC2
 	{
 		get
 		{
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 			RustNavMeshAgent rustNavMeshAgent = default;
-			if (AI.useUnityNavmesh)
-			{
-				GhostShip ghostShip = GetParentEntity() as GhostShip;
-				if (Object.op_Implicit((Object)(object)ghostShip))
-				{
-					return ghostShip.NavMeshToWorldSpace;
-				}
-			}
-			else if (((Component)this).TryGetComponent<RustNavMeshAgent>(ref rustNavMeshAgent) && rustNavMeshAgent.HasValidIndependantNavmesh)
+			if (((Component)this).TryGetComponent<RustNavMeshAgent>(ref rustNavMeshAgent) && rustNavMeshAgent.HasValidIndependantNavmesh)
 			{
 				return rustNavMeshAgent.independantNavmesh.NavToWorldMatrix;
 			}

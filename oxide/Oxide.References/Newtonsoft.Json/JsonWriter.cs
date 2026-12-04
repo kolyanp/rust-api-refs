@@ -407,7 +407,7 @@ public abstract class JsonWriter : IDisposable
 		}
 		else
 		{
-			_currentPosition = default(JsonPosition);
+			_currentPosition = default;
 		}
 		return currentPosition.Type;
 	}
@@ -586,7 +586,15 @@ public abstract class JsonWriter : IDisposable
 
 	internal virtual void WriteToken(JsonReader reader, bool writeChildren, bool writeDateConstructorAsDate, bool writeComments)
 	{
-		int num = ((reader.TokenType == JsonToken.None) ? (-1) : (JsonTokenUtils.IsStartToken(reader.TokenType) ? reader.Depth : (reader.Depth + 1)));
+		int num;
+		if (reader.TokenType != JsonToken.None)
+		{
+			num = (JsonTokenUtils.IsStartToken(reader.TokenType) ? reader.Depth : (reader.Depth + 1));
+		}
+		else
+		{
+			num = -1;
+		}
 		do
 		{
 			if (writeDateConstructorAsDate && reader.TokenType == JsonToken.StartConstructor && string.Equals(reader.Value.ToString(), "Date", StringComparison.Ordinal))
@@ -598,7 +606,7 @@ public abstract class JsonWriter : IDisposable
 				WriteToken(reader.TokenType, reader.Value);
 			}
 		}
-		while (num - 1 < reader.Depth - (JsonTokenUtils.IsEndToken(reader.TokenType) ? 1 : 0) && writeChildren && reader.Read());
+		while (((num - 1 < reader.Depth - (JsonTokenUtils.IsEndToken(reader.TokenType) ? 1 : 0)) & writeChildren) && reader.Read());
 	}
 
 	private void WriteConstructorDate(JsonReader reader)
@@ -1136,7 +1144,7 @@ public abstract class JsonWriter : IDisposable
 
 	protected virtual void Dispose(bool disposing)
 	{
-		if (_currentState != State.Closed && disposing)
+		if ((_currentState != State.Closed) & disposing)
 		{
 			Close();
 		}
@@ -1263,11 +1271,11 @@ public abstract class JsonWriter : IDisposable
 		}
 		if (value is IConvertible)
 		{
-			IConvertible obj = (IConvertible)value;
-			TypeInformation typeInformation = ConvertUtils.GetTypeInformation(obj);
+			IConvertible convertible = (IConvertible)value;
+			TypeInformation typeInformation = ConvertUtils.GetTypeInformation(convertible);
 			PrimitiveTypeCode typeCode2 = ((typeInformation.TypeCode == PrimitiveTypeCode.Object) ? PrimitiveTypeCode.String : typeInformation.TypeCode);
 			Type conversionType = ((typeInformation.TypeCode == PrimitiveTypeCode.Object) ? typeof(string) : typeInformation.Type);
-			object value2 = obj.ToType(conversionType, CultureInfo.InvariantCulture);
+			object value2 = convertible.ToType(conversionType, CultureInfo.InvariantCulture);
 			WriteValue(writer, typeCode2, value2);
 			return;
 		}

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Room : IPooled
 {
-	public int Id;
+	public int CreationOrder;
 
 	public RoomSolver Solver;
 
@@ -12,13 +12,13 @@ public class Room : IPooled
 
 	public int DebugId;
 
-	public ulong Anchor;
+	public ulong Id;
 
 	public int NetworkGroupIndex;
 
-	public ulong ClaimedAnchor;
+	public ulong ClaimedId;
 
-	public bool IsOutside;
+	public bool IsExterior;
 
 	public float Outwardness;
 
@@ -26,37 +26,34 @@ public class Room : IPooled
 
 	public ListHashSet<BlockFace> Faces = new ListHashSet<BlockFace>();
 
-	public List<Portal> Portals = new List<Portal>();
+	public List<RoomDoorway> Doorways = new List<RoomDoorway>();
 
-	public int VisibilityGroup;
+	public int ClusterId;
 
-	public bool EffectivelyOutside;
+	public bool OpenToExterior;
 
 	public int Generation;
-
-	public uint BuildingId;
 
 	public Bounds Bounds;
 
 	void IPooled.EnterPool()
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		Id = 0;
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		CreationOrder = 0;
 		Solver = null;
 		SolverIndex = 0;
 		DebugId = 0;
-		Anchor = 0uL;
+		Id = 0uL;
 		NetworkGroupIndex = 0;
-		ClaimedAnchor = 0uL;
-		IsOutside = false;
+		ClaimedId = 0uL;
+		IsExterior = false;
 		Outwardness = 0f;
 		OutwardFaces = 0;
-		VisibilityGroup = 0;
-		EffectivelyOutside = false;
-		BuildingId = 0u;
+		ClusterId = 0;
+		OpenToExterior = false;
 		Bounds = default;
 		Faces.Clear();
-		Portals.Clear();
+		Doorways.Clear();
 		Generation++;
 	}
 

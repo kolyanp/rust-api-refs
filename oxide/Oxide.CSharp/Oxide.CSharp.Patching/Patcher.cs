@@ -57,10 +57,10 @@ public static class Patcher
 			Interface.Oxide.RootLogger.WriteDebug(LogType.Info, LogEvent.Patch, "Patcher", $"Found {Patches.Count} patches");
 		}
 		PatchContext patchContext = new PatchContext(module);
-		foreach (KeyValuePair<Type, List<PatchValidationAttribute>> patch in Patches)
+		foreach (KeyValuePair<Type, List<PatchValidationAttribute>> patch2 in Patches)
 		{
-			Type key = patch.Key;
-			List<PatchValidationAttribute> list = (patchContext.PatchValidators = patch.Value);
+			Type key = patch2.Key;
+			List<PatchValidationAttribute> list = (patchContext.PatchValidators = patch2.Value);
 			bool flag = false;
 			for (int i = 0; i < list.Count; i++)
 			{
@@ -74,9 +74,9 @@ public static class Patcher
 			{
 				try
 				{
-					IPatch obj = (IPatch)Activator.CreateInstance(key, nonPublic: true);
+					IPatch patch = (IPatch)Activator.CreateInstance(key, nonPublic: true);
 					patchContext.ContextPatches = 0;
-					obj.Patch(patchContext);
+					patch.Patch(patchContext);
 					Interface.Oxide.RootLogger.WriteDebug(LogType.Info, LogEvent.Patch, "Patcher", $"{key.Name} has applied {patchContext.ContextPatches} patches to {module.Name?.Name ?? module.FullName}");
 				}
 				catch (Exception exception)

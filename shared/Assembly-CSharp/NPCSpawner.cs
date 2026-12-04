@@ -84,24 +84,17 @@ public class NPCSpawner : SpawnGroup
 
 	public bool WaitingForNavMesh()
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)monumentNavMesh != (Object)null)
 		{
 			return monumentNavMesh.IsBuilding;
 		}
-		if (!AI.useUnityNavmesh)
+		IndependantNavmesh independantNavmesh = IndependantNavmesh.FindNavmeshAtPosition(((Component)this).transform.position);
+		if ((Object)(object)independantNavmesh != (Object)null)
 		{
-			IndependantNavmesh independantNavmesh = IndependantNavmesh.FindNavmeshAtPosition(((Component)this).transform.position);
-			if ((Object)(object)independantNavmesh != (Object)null)
-			{
-				return !independantNavmesh.IsBuilt();
-			}
-			if (!RustNavigation.Instance.IsDefaultNavmeshBuilt())
-			{
-				return true;
-			}
+			return !independantNavmesh.IsBuilt();
 		}
-		if (!DungeonNavmesh.NavReady())
+		if (!RustNavigation.Instance.IsDefaultNavmeshBuilt())
 		{
 			return true;
 		}

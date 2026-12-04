@@ -71,6 +71,7 @@ public class VineMountable : BaseMountable
 
 	private VinePoint origin;
 
+	[NonSerialized]
 	public VinePoint currentLocation;
 
 	public const Flags Away = Flags.Reserved1;
@@ -800,8 +801,8 @@ public class VineMountable : BaseMountable
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	private void SV_Descend(RPCMessage msg)
 	{
 		if (!IsMounted() && ConVar.Server.allowVineSwinging)

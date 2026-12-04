@@ -14,8 +14,10 @@ public class TrainEngineAudio : TrainCarAudio
 
 		public Sound sound;
 
+		[NonSerialized]
 		public SoundModulation.Modulator pitchMod;
 
+		[NonSerialized]
 		public SoundModulation.Modulator gainMod;
 
 		public float distance = 20f;
@@ -30,8 +32,8 @@ public class TrainEngineAudio : TrainCarAudio
 	[SerializeField]
 	private Transform hornSoundPosition;
 
-	[SerializeField]
 	[Header("Engine")]
+	[SerializeField]
 	private SoundDefinition engineStartSound;
 
 	[SerializeField]

@@ -210,6 +210,7 @@ public class BaseVehicle : BaseMountable, VehicleSpawner.IVehicleSpawnUser
 
 	private const float MIN_TIME_BETWEEN_PUSHES = 1f;
 
+	[NonSerialized]
 	public TimeSince timeSinceLastPush;
 
 	private bool prevSleeping;
@@ -766,9 +767,9 @@ public class BaseVehicle : BaseMountable, VehicleSpawner.IVehicleSpawnUser
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 		base.ServerInit();
 		clearRecentDriverAction = ClearRecentDriver;
 		prevSleeping = false;
@@ -781,22 +782,19 @@ public class BaseVehicle : BaseMountable, VehicleSpawner.IVehicleSpawnUser
 		lastPosition = ((Component)this).transform.position;
 		lastNavmeshMoveTime = Time.time;
 		navmeshRebuildPending = false;
-		if (!AI.useUnityNavmesh)
-		{
-			RustNavigation.Instance.RebuildTilesInBounds(lastNavmeshBuildBounds);
-		}
+		RustNavigation.Instance.RebuildTilesInBounds(lastNavmeshBuildBounds);
 	}
 
 	protected override void TransformChanged()
 	{
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("BaseVehicle.TransformChanged"))
 		{
 			base.TransformChanged();
-			if (!AI.useUnityNavmesh && Vector3.Distance(lastPosition, ((Component)this).transform.position) > 1f)
+			if (Vector3.Distance(lastPosition, ((Component)this).transform.position) > 1f)
 			{
 				lastPosition = ((Component)this).transform.position;
 				lastNavmeshMoveTime = Time.time;

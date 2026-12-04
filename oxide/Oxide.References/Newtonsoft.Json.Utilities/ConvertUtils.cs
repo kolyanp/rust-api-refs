@@ -330,7 +330,7 @@ internal static class ConvertUtils
 			isEnum = false;
 			return value;
 		}
-		if (t.IsEnum())
+		if (TypeExtensions.IsEnum(t))
 		{
 			isEnum = true;
 			return GetTypeCode(Enum.GetUnderlyingType(t));
@@ -338,7 +338,7 @@ internal static class ConvertUtils
 		if (ReflectionUtils.IsNullableType(t))
 		{
 			Type underlyingType = Nullable.GetUnderlyingType(t);
-			if (underlyingType.IsEnum())
+			if (TypeExtensions.IsEnum(underlyingType))
 			{
 				Type t2 = typeof(Nullable<>).MakeGenericType(Enum.GetUnderlyingType(underlyingType));
 				isEnum = true;
@@ -428,7 +428,7 @@ internal static class ConvertUtils
 		}
 		if (IsConvertible(initialValue.GetType()) && IsConvertible(targetType))
 		{
-			if (targetType.IsEnum())
+			if (TypeExtensions.IsEnum(targetType))
 			{
 				if (initialValue is string)
 				{
@@ -519,7 +519,7 @@ internal static class ConvertUtils
 			value = null;
 			return ConvertResult.CannotConvertNull;
 		}
-		if (targetType.IsInterface() || targetType.IsGenericTypeDefinition() || targetType.IsAbstract())
+		if (TypeExtensions.IsInterface(targetType) || TypeExtensions.IsGenericTypeDefinition(targetType) || TypeExtensions.IsAbstract(targetType))
 		{
 			value = null;
 			return ConvertResult.NotInstantiableType;

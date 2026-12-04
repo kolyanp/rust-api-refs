@@ -142,7 +142,16 @@ internal class AuthenticationResponse : AuthenticationBase
 				return null;
 			}
 			string text = array[0].ToLower();
-			return (text == "basic") ? new AuthenticationResponse(AuthenticationSchemes.Basic, ParseBasicCredentials(array[1])) : ((text == "digest") ? new AuthenticationResponse(AuthenticationSchemes.Digest, AuthenticationBase.ParseParameters(array[1])) : null);
+			AuthenticationResponse result;
+			if (text == "basic")
+			{
+				result = new AuthenticationResponse(AuthenticationSchemes.Basic, ParseBasicCredentials(array[1]));
+			}
+			else
+			{
+				result = ((text == "digest") ? new AuthenticationResponse(AuthenticationSchemes.Digest, AuthenticationBase.ParseParameters(array[1])) : null);
+			}
+			return result;
 		}
 		catch
 		{
@@ -205,7 +214,7 @@ internal class AuthenticationResponse : AuthenticationBase
 
 	public IIdentity ToIdentity()
 	{
-		AuthenticationSchemes scheme = base.Scheme;
+		AuthenticationSchemes scheme = Scheme;
 		IIdentity result;
 		if (scheme != AuthenticationSchemes.Basic)
 		{

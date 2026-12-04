@@ -9,7 +9,7 @@ public enum Signum
 	SIGILL = 4,
 	SIGTRAP = 5,
 	SIGABRT = 6,
-	SIGIOT = 6,
+	SIGIOT = SIGABRT,
 	SIGBUS = 7,
 	SIGFPE = 8,
 	SIGKILL = 9,
@@ -21,7 +21,7 @@ public enum Signum
 	SIGTERM = 15,
 	SIGSTKFLT = 16,
 	SIGCLD = 17,
-	SIGCHLD = 17,
+	SIGCHLD = SIGCLD,
 	SIGCONT = 18,
 	SIGSTOP = 19,
 	SIGTSTP = 20,
@@ -34,8 +34,8 @@ public enum Signum
 	SIGPROF = 27,
 	SIGWINCH = 28,
 	SIGPOLL = 29,
-	SIGIO = 29,
+	SIGIO = SIGPOLL,
 	SIGPWR = 30,
 	SIGSYS = 31,
-	SIGUNUSED = 31
+	SIGUNUSED = SIGSYS
 }

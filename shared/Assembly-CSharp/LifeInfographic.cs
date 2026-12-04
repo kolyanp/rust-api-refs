@@ -34,6 +34,9 @@ public class LifeInfographic : SingletonComponent<LifeInfographic>, IPrefabPrePr
 
 	public RawImage AttackerAvatarImage;
 
+	[SerializeField]
+	private GameObject attackerPremiumFrame;
+
 	public Image DamageSourceImage;
 
 	public LifeInfographicStat[] Stats;

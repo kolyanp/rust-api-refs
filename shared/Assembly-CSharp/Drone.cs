@@ -42,9 +42,6 @@ public class Drone : RemoteControlEntity, IRemoteControllableClientCallbacks, IR
 	[ServerVar]
 	public static bool disableSamTargeting;
 
-	[ServerVar(Help = "Radius at which a SAM missile's proximity fuse detonates against drones, capped by the missile's 20m trigger sphere")]
-	public static float samProximityFuseRadius = 10f;
-
 	[ClientVar(ClientAdmin = true)]
 	public static float windTimeDivisor = 10f;
 
@@ -163,6 +160,20 @@ public class Drone : RemoteControlEntity, IRemoteControllableClientCallbacks, IR
 	public DroneInputState currentInput;
 
 	public float lastInputTime;
+
+	private const float YawReferenceInterval = 1f / 32f;
+
+	private const float MinYawInterval = 1f / 128f;
+
+	private const float MaxYawInterval = 0.25f;
+
+	private float lastYawTime;
+
+	private int lastYawFrame = -1;
+
+	private float yawInterval = 1f / 32f;
+
+	private float frameYaw;
 
 	public double lastCollision = -1000.0;
 
@@ -329,7 +340,15 @@ public class Drone : RemoteControlEntity, IRemoteControllableClientCallbacks, IR
 			Vector3 val = new Vector3((float)num2, 0f, (float)num);
 			reference.movement = val.normalized;
 			currentInput.throttle = (inputState.IsDown(BUTTON.SPRINT) ? 1 : 0) + (inputState.IsDown(BUTTON.DUCK) ? (-1) : 0);
-			currentInput.yaw = inputState.current.mouseDelta.x;
+			if (Time.frameCount != lastYawFrame)
+			{
+				yawInterval = Mathf.Clamp(Time.time - lastYawTime, 1f / 128f, 0.25f);
+				lastYawTime = Time.time;
+				lastYawFrame = Time.frameCount;
+				frameYaw = 0f;
+			}
+			frameYaw += inputState.current.mouseDelta.x;
+			currentInput.yaw = frameYaw * (1f / 32f / yawInterval);
 			currentInput.pitch = inputState.current.mouseDelta.y;
 			if (inputState.WasJustPressed(BUTTON.FIRE_PRIMARY))
 			{
@@ -680,21 +699,6 @@ public class Drone : RemoteControlEntity, IRemoteControllableClientCallbacks, IR
 		}
 	}
 
-	public void OnTriggerStay(Collider other)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		if (isServer && ((Component)other).CompareTag("MLRSRocketTrigger"))
-		{
-			TimedExplosive componentInParent = ((Component)other).GetComponentInParent<TimedExplosive>();
-			if (!((Object)(object)componentInParent == (Object)null) && !(Vector3.Distance(((Component)componentInParent).transform.position, CenterPoint()) > samProximityFuseRadius))
-			{
-				Hurt(health * 2f, DamageType.Explosion, componentInParent.creatorEntity, useProtection: false);
-				componentInParent.Explode();
-			}
-		}
-	}
-
 	public override void Hurt(HitInfo info)
 	{
 		base.Hurt(info);
@@ -749,8 +753,8 @@ public class Drone : RemoteControlEntity, IRemoteControllableClientCallbacks, IR
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	public void SV_OpenStorage(RPCMessage msg)
 	{
 		if (CanBeLooted(msg.player))

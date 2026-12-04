@@ -31,7 +31,7 @@ internal static class CryptoConvert
 
 	private static RSA FromCapiPrivateKeyBlob(byte[] blob, int offset)
 	{
-		RSAParameters parameters = default(RSAParameters);
+		RSAParameters parameters = default;
 		try
 		{
 			if (blob[offset] != 7 || blob[offset + 1] != 2 || blob[offset + 2] != 0 || blob[offset + 3] != 0 || ToUInt32LE(blob, offset + 8) != 843141970)

@@ -30,7 +30,7 @@ internal sealed class ObservableCounter<T> : ObservableInstrument<T> where T : s
 		Publish();
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 0 })]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 0 })]
 	protected override IEnumerable<Measurement<T>> Observe()
 	{
 		return ObservableInstrument<T>.Observe(_callback);

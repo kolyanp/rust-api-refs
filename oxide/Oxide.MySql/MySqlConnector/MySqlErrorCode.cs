@@ -278,10 +278,10 @@ public enum MySqlErrorCode
 	WarningDataOutOfRange = 1264,
 	[Obsolete("Use WarningDataTruncated.")]
 	WaningDataTruncated = 1265,
-	WarningDataTruncated = 1265,
+	WarningDataTruncated = WaningDataTruncated,
 	[Obsolete("Use WarningUsingOtherHandler.")]
 	WaningUsingOtherHandler = 1266,
-	WarningUsingOtherHandler = 1266,
+	WarningUsingOtherHandler = WaningUsingOtherHandler,
 	CannotAggregateTwoCollations = 1267,
 	DropUserError = 1268,
 	RevokeGrantsError = 1269,
@@ -293,7 +293,7 @@ public enum MySqlErrorCode
 	ServerIsInSecureAuthMode = 1275,
 	[Obsolete("Use WarningFieldResolved.")]
 	WaningFieldResolved = 1276,
-	WarningFieldResolved = 1276,
+	WarningFieldResolved = WaningFieldResolved,
 	BadSlaveUntilCondition = 1277,
 	MissingSkipSlave = 1278,
 	ErrorUntilConditionIgnored = 1279,
@@ -306,7 +306,7 @@ public enum MySqlErrorCode
 	UnknownStorageEngine = 1286,
 	[Obsolete("Use WarningDeprecatedSyntax.")]
 	WaningDeprecatedSyntax = 1287,
-	WarningDeprecatedSyntax = 1287,
+	WarningDeprecatedSyntax = WaningDeprecatedSyntax,
 	NonUpdateableTable = 1288,
 	FeatureDisabled = 1289,
 	OptionPreventsStatement = 1290,
@@ -628,7 +628,7 @@ public enum MySqlErrorCode
 	TriggerCannotOpenTable = 1606,
 	CannotCreateSubRoutine = 1607,
 	[Obsolete("Use CannotCreateSubRoutine")]
-	CannoCreateSubRoutine = 1607,
+	CannoCreateSubRoutine = CannotCreateSubRoutine,
 	SlaveAmbiguousExecMode = 1608,
 	NoFormatDescriptionEventBeforeBinLogStatement = 1609,
 	SlaveCorruptEvent = 1610,

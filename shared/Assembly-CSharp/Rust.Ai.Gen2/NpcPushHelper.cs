@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using ConVar;
 using Facepunch;
 using UnityEngine;
 
@@ -22,11 +21,6 @@ public static class NpcPushHelper
 				entity = target,
 				position = lkp
 			});
-			NpcBarkComponent npcBarkComponent = default;
-			if (AI.npcBarksEnabled && ((Component)coordinator).TryGetComponent<NpcBarkComponent>(ref npcBarkComponent))
-			{
-				npcBarkComponent.PlayVoicelineFromCategory(ENPCVoicelineCategory.Push, bestPartner);
-			}
 		}
 	}
 

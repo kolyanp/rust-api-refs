@@ -33,7 +33,7 @@ public class ModelConditionTest_SpiralStairs : ModelConditionTest
 		{
 			return false;
 		}
-		for (int i = 0; i < entityLink.connections.Count; i++)
+		for (int i = 0; i < entityLink.connections.Length; i++)
 		{
 			BuildingBlock buildingBlock2 = entityLink.connections[i].owner as BuildingBlock;
 			if (!((Object)(object)buildingBlock2 == (Object)null) && buildingBlock2.grade == buildingBlock.grade)

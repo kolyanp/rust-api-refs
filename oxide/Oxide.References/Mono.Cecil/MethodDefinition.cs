@@ -57,7 +57,7 @@ public sealed class MethodDefinition : MethodReference, IMemberDefinition, ICust
 			{
 				return sem_attrs;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				ReadSemantics();
 				return sem_attrs;
@@ -127,7 +127,7 @@ public sealed class MethodDefinition : MethodReference, IMemberDefinition, ICust
 			{
 				return null;
 			}
-			if (base.HasImage && rva != 0)
+			if (HasImage && rva != 0)
 			{
 				return Module.Read(ref body, this, (MethodDefinition method, MetadataReader reader) => reader.ReadMethodBody(method));
 			}
@@ -168,7 +168,7 @@ public sealed class MethodDefinition : MethodReference, IMemberDefinition, ICust
 			{
 				return pinvoke;
 			}
-			if (base.HasImage && IsPInvokeImpl)
+			if (HasImage && IsPInvokeImpl)
 			{
 				return Module.Read(ref pinvoke, this, (MethodDefinition method, MetadataReader reader) => reader.ReadPInvokeInfo(method));
 			}
@@ -189,7 +189,7 @@ public sealed class MethodDefinition : MethodReference, IMemberDefinition, ICust
 			{
 				return overrides.Count > 0;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(this, (MethodDefinition method, MetadataReader reader) => reader.HasOverrides(method));
 			}
@@ -205,7 +205,7 @@ public sealed class MethodDefinition : MethodReference, IMemberDefinition, ICust
 			{
 				return overrides;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(ref overrides, this, (MethodDefinition method, MetadataReader reader) => reader.ReadOverrides(method));
 			}

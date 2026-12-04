@@ -26,7 +26,16 @@ internal class HttpHeaderInfo
 
 	public bool IsMultiValue(bool response)
 	{
-		return ((_type & HttpHeaderType.MultiValue) != HttpHeaderType.MultiValue) ? (response ? IsMultiValueInResponse : IsMultiValueInRequest) : (response ? IsResponse : IsRequest);
+		bool result;
+		if ((_type & HttpHeaderType.MultiValue) != HttpHeaderType.MultiValue)
+		{
+			result = (response ? IsMultiValueInResponse : IsMultiValueInRequest);
+		}
+		else
+		{
+			result = (response ? IsResponse : IsRequest);
+		}
+		return result;
 	}
 
 	public bool IsRestricted(bool response)

@@ -121,7 +121,7 @@ internal static class ReflectionUtils
 	public static bool HasDefaultConstructor(Type t, bool nonPublic)
 	{
 		ValidationUtils.ArgumentNotNull(t, "t");
-		if (t.IsValueType())
+		if (TypeExtensions.IsValueType(t))
 		{
 			return true;
 		}
@@ -146,7 +146,7 @@ internal static class ReflectionUtils
 	public static bool IsNullable(Type t)
 	{
 		ValidationUtils.ArgumentNotNull(t, "t");
-		if (t.IsValueType())
+		if (TypeExtensions.IsValueType(t))
 		{
 			return IsNullableType(t);
 		}
@@ -156,7 +156,7 @@ internal static class ReflectionUtils
 	public static bool IsNullableType(Type t)
 	{
 		ValidationUtils.ArgumentNotNull(t, "t");
-		if (t.IsGenericType())
+		if (TypeExtensions.IsGenericType(t))
 		{
 			return (object)t.GetGenericTypeDefinition() == typeof(Nullable<>);
 		}
@@ -174,7 +174,7 @@ internal static class ReflectionUtils
 
 	public static bool IsGenericDefinition(Type type, Type genericInterfaceDefinition)
 	{
-		if (!type.IsGenericType())
+		if (!TypeExtensions.IsGenericType(type))
 		{
 			return false;
 		}
@@ -191,11 +191,11 @@ internal static class ReflectionUtils
 	{
 		ValidationUtils.ArgumentNotNull(type, "type");
 		ValidationUtils.ArgumentNotNull(genericInterfaceDefinition, "genericInterfaceDefinition");
-		if (!genericInterfaceDefinition.IsInterface() || !genericInterfaceDefinition.IsGenericTypeDefinition())
+		if (!TypeExtensions.IsInterface(genericInterfaceDefinition) || !TypeExtensions.IsGenericTypeDefinition(genericInterfaceDefinition))
 		{
 			throw new ArgumentNullException("'{0}' is not a generic interface definition.".FormatWith(CultureInfo.InvariantCulture, genericInterfaceDefinition));
 		}
-		if (type.IsInterface() && type.IsGenericType())
+		if (TypeExtensions.IsInterface(type) && TypeExtensions.IsGenericType(type))
 		{
 			Type genericTypeDefinition = type.GetGenericTypeDefinition();
 			if ((object)genericInterfaceDefinition == genericTypeDefinition)
@@ -207,7 +207,7 @@ internal static class ReflectionUtils
 		Type[] interfaces = type.GetInterfaces();
 		foreach (Type type2 in interfaces)
 		{
-			if (type2.IsGenericType())
+			if (TypeExtensions.IsGenericType(type2))
 			{
 				Type genericTypeDefinition2 = type2.GetGenericTypeDefinition();
 				if ((object)genericInterfaceDefinition == genericTypeDefinition2)
@@ -231,7 +231,7 @@ internal static class ReflectionUtils
 	{
 		ValidationUtils.ArgumentNotNull(type, "type");
 		ValidationUtils.ArgumentNotNull(genericClassDefinition, "genericClassDefinition");
-		if (!genericClassDefinition.IsClass() || !genericClassDefinition.IsGenericTypeDefinition())
+		if (!TypeExtensions.IsClass(genericClassDefinition) || !TypeExtensions.IsGenericTypeDefinition(genericClassDefinition))
 		{
 			throw new ArgumentNullException("'{0}' is not a generic class definition.".FormatWith(CultureInfo.InvariantCulture, genericClassDefinition));
 		}
@@ -240,7 +240,7 @@ internal static class ReflectionUtils
 
 	private static bool InheritsGenericDefinitionInternal(Type currentType, Type genericClassDefinition, out Type implementingType)
 	{
-		if (currentType.IsGenericType())
+		if (TypeExtensions.IsGenericType(currentType))
 		{
 			Type genericTypeDefinition = currentType.GetGenericTypeDefinition();
 			if ((object)genericClassDefinition == genericTypeDefinition)
@@ -249,12 +249,12 @@ internal static class ReflectionUtils
 				return true;
 			}
 		}
-		if ((object)currentType.BaseType() == null)
+		if ((object)TypeExtensions.BaseType(currentType) == null)
 		{
 			implementingType = null;
 			return false;
 		}
-		return InheritsGenericDefinitionInternal(currentType.BaseType(), genericClassDefinition, out implementingType);
+		return InheritsGenericDefinitionInternal(TypeExtensions.BaseType(currentType), genericClassDefinition, out implementingType);
 	}
 
 	public static Type GetCollectionItemType(Type type)
@@ -266,7 +266,7 @@ internal static class ReflectionUtils
 		}
 		if (ImplementsGenericDefinition(type, typeof(IEnumerable<>), out var implementingType))
 		{
-			if (implementingType.IsGenericTypeDefinition())
+			if (TypeExtensions.IsGenericTypeDefinition(implementingType))
 			{
 				throw new Exception("Type {0} is not a collection.".FormatWith(CultureInfo.InvariantCulture, type));
 			}
@@ -284,7 +284,7 @@ internal static class ReflectionUtils
 		ValidationUtils.ArgumentNotNull(dictionaryType, "dictionaryType");
 		if (ImplementsGenericDefinition(dictionaryType, typeof(IDictionary<, >), out var implementingType))
 		{
-			if (implementingType.IsGenericTypeDefinition())
+			if (TypeExtensions.IsGenericTypeDefinition(implementingType))
 			{
 				throw new Exception("Type {0} is not a dictionary.".FormatWith(CultureInfo.InvariantCulture, dictionaryType));
 			}
@@ -306,7 +306,7 @@ internal static class ReflectionUtils
 	public static Type GetMemberUnderlyingType(MemberInfo member)
 	{
 		ValidationUtils.ArgumentNotNull(member, "member");
-		return member.MemberType() switch
+		return TypeExtensions.MemberType(member) switch
 		{
 			MemberTypes.Field => ((FieldInfo)member).FieldType, 
 			MemberTypes.Property => ((PropertyInfo)member).PropertyType, 
@@ -336,7 +336,7 @@ internal static class ReflectionUtils
 	{
 		ValidationUtils.ArgumentNotNull(member, "member");
 		ValidationUtils.ArgumentNotNull(target, "target");
-		switch (member.MemberType())
+		switch (TypeExtensions.MemberType(member))
 		{
 		case MemberTypes.Field:
 			return ((FieldInfo)member).GetValue(target);
@@ -358,7 +358,7 @@ internal static class ReflectionUtils
 	{
 		ValidationUtils.ArgumentNotNull(member, "member");
 		ValidationUtils.ArgumentNotNull(target, "target");
-		switch (member.MemberType())
+		switch (TypeExtensions.MemberType(member))
 		{
 		case MemberTypes.Field:
 			((FieldInfo)member).SetValue(target, value);
@@ -373,7 +373,7 @@ internal static class ReflectionUtils
 
 	public static bool CanReadMemberValue(MemberInfo member, bool nonPublic)
 	{
-		switch (member.MemberType())
+		switch (TypeExtensions.MemberType(member))
 		{
 		case MemberTypes.Field:
 		{
@@ -408,7 +408,7 @@ internal static class ReflectionUtils
 
 	public static bool CanSetMemberValue(MemberInfo member, bool nonPublic, bool canSetReadOnly)
 	{
-		switch (member.MemberType())
+		switch (TypeExtensions.MemberType(member))
 		{
 		case MemberTypes.Field:
 		{
@@ -484,7 +484,7 @@ internal static class ReflectionUtils
 
 	private static bool IsOverridenGenericMember(MemberInfo memberInfo, BindingFlags bindingAttr)
 	{
-		if (memberInfo.MemberType() != MemberTypes.Property)
+		if (TypeExtensions.MemberType(memberInfo) != MemberTypes.Property)
 		{
 			return false;
 		}
@@ -494,7 +494,7 @@ internal static class ReflectionUtils
 			return false;
 		}
 		Type declaringType = propertyInfo.DeclaringType;
-		if (!declaringType.IsGenericType())
+		if (!TypeExtensions.IsGenericType(declaringType))
 		{
 			return false;
 		}
@@ -634,7 +634,7 @@ internal static class ReflectionUtils
 
 	public static MemberInfo GetMemberInfoFromType(Type targetType, MemberInfo memberInfo)
 	{
-		MemberTypes memberTypes = memberInfo.MemberType();
+		MemberTypes memberTypes = TypeExtensions.MemberType(memberInfo);
 		if (memberTypes == MemberTypes.Property)
 		{
 			PropertyInfo propertyInfo = (PropertyInfo)memberInfo;
@@ -642,7 +642,7 @@ internal static class ReflectionUtils
 				select p.ParameterType).ToArray();
 			return targetType.GetProperty(propertyInfo.Name, BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic, null, propertyInfo.PropertyType, types, null);
 		}
-		return targetType.GetMember(memberInfo.Name, memberInfo.MemberType(), BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).SingleOrDefault();
+		return targetType.GetMember(memberInfo.Name, TypeExtensions.MemberType(memberInfo), BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).SingleOrDefault();
 	}
 
 	public static IEnumerable<FieldInfo> GetFields(Type targetType, BindingFlags bindingAttr)
@@ -660,7 +660,7 @@ internal static class ReflectionUtils
 			return;
 		}
 		BindingFlags bindingAttr2 = bindingAttr.RemoveFlag(BindingFlags.Public);
-		while ((object)(targetType = targetType.BaseType()) != null)
+		while ((object)(targetType = TypeExtensions.BaseType(targetType)) != null)
 		{
 			IEnumerable<MemberInfo> collection = (from f in targetType.GetFields(bindingAttr2)
 				where f.IsPrivate
@@ -673,7 +673,7 @@ internal static class ReflectionUtils
 	{
 		ValidationUtils.ArgumentNotNull(targetType, "targetType");
 		List<PropertyInfo> list = new List<PropertyInfo>(targetType.GetProperties(bindingAttr));
-		if (targetType.IsInterface())
+		if (TypeExtensions.IsInterface(targetType))
 		{
 			Type[] interfaces = targetType.GetInterfaces();
 			foreach (Type type in interfaces)
@@ -705,7 +705,7 @@ internal static class ReflectionUtils
 
 	private static void GetChildPrivateProperties(IList<PropertyInfo> initialProperties, Type targetType, BindingFlags bindingAttr)
 	{
-		while ((object)(targetType = targetType.BaseType()) != null)
+		while ((object)(targetType = TypeExtensions.BaseType(targetType)) != null)
 		{
 			PropertyInfo[] properties = targetType.GetProperties(bindingAttr);
 			foreach (PropertyInfo propertyInfo in properties)
@@ -745,7 +745,7 @@ internal static class ReflectionUtils
 
 	public static object GetDefaultValue(Type type)
 	{
-		if (!type.IsValueType())
+		if (!TypeExtensions.IsValueType(type))
 		{
 			return null;
 		}

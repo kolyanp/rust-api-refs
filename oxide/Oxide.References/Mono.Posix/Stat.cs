@@ -65,7 +65,7 @@ public struct Stat
 		}
 		else
 		{
-			ATime = default(DateTime);
+			ATime = default;
 		}
 		if (mtime != 0L)
 		{
@@ -73,7 +73,7 @@ public struct Stat
 		}
 		else
 		{
-			MTime = default(DateTime);
+			MTime = default;
 		}
 		if (ctime != 0L)
 		{
@@ -81,7 +81,7 @@ public struct Stat
 		}
 		else
 		{
-			CTime = default(DateTime);
+			CTime = default;
 		}
 	}
 

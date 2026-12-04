@@ -25,8 +25,10 @@ public class ServerConsole : SingletonComponent<ServerConsole>
 		public List<string> StatusUpdate = null;
 	}
 
+	[NonSerialized]
 	public ConsoleWindow console;
 
+	[NonSerialized]
 	public ConsoleInput input;
 
 	private CancellationTokenSource logThreadCancellation;

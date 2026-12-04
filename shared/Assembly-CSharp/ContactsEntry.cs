@@ -1,3 +1,4 @@
+using System;
 using Rust.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,5 +11,6 @@ public class ContactsEntry : MonoBehaviour
 
 	public RawImage smallMugshot;
 
+	[NonSerialized]
 	public RelationshipManager.PlayerRelationshipInfo info;
 }

@@ -9,11 +9,11 @@ namespace Facepunch.MarchingCubes;
 [GenerateTestsForBurstCompatibility]
 public struct QuantizedFloatData3DArray : IDisposable
 {
-	public const float MaxValue = 2.5f;
+	public const float MaxValue = 5f;
 
-	public const float InvMaxValue = 0.4f;
+	public const float InvMaxValue = 0.2f;
 
-	public const float MaxSmoothing = 0.625f;
+	public const float MaxSmoothing = 1.25f;
 
 	public NativeArray<byte> FlatArray;
 
@@ -146,9 +146,71 @@ public struct QuantizedFloatData3DArray : IDisposable
 		return (int)FlatArray[flatIndex];
 	}
 
+	public float SampleTrilinear(float3 p)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+		p = math.clamp(p, float3.op_Implicit(0f), float3.op_Implicit(Bounds - 1));
+		int3 val = math.min((int3)math.floor(p), Bounds - 2);
+		float3 val2 = p - float3.op_Implicit(val);
+		float num = math.lerp((float)(int)GetByte(val.x, val.y, val.z), (float)(int)GetByte(val.x + 1, val.y, val.z), val2.x);
+		float num2 = math.lerp((float)(int)GetByte(val.x, val.y + 1, val.z), (float)(int)GetByte(val.x + 1, val.y + 1, val.z), val2.x);
+		float num3 = math.lerp((float)(int)GetByte(val.x, val.y, val.z + 1), (float)(int)GetByte(val.x + 1, val.y, val.z + 1), val2.x);
+		float num4 = math.lerp((float)(int)GetByte(val.x, val.y + 1, val.z + 1), (float)(int)GetByte(val.x + 1, val.y + 1, val.z + 1), val2.x);
+		return math.lerp(math.lerp(num, num2, val2.y), math.lerp(num3, num4, val2.y), val2.z);
+	}
+
 	public byte Compress(float f)
 	{
-		return (byte)Mathf.Clamp((int)((f * 0.4f * 0.5f + 0.5f) * 255f), 0, 255);
+		return (byte)Mathf.Clamp((int)((f * 0.2f * 0.5f + 0.5f) * 255f), 0, 255);
 	}
 
 	public void Dispose()

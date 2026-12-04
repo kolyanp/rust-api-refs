@@ -465,7 +465,16 @@ public sealed class Cookie
 
 	internal string ToResponseString()
 	{
-		return (_name.Length <= 0) ? string.Empty : ((_version == 0) ? toResponseStringVersion0() : toResponseStringVersion1());
+		string result;
+		if (_name.Length <= 0)
+		{
+			result = string.Empty;
+		}
+		else
+		{
+			result = ((_version == 0) ? toResponseStringVersion0() : toResponseStringVersion1());
+		}
+		return result;
 	}
 
 	public override bool Equals(object comparand)

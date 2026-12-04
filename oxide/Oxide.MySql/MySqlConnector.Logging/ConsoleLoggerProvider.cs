@@ -7,8 +7,8 @@ namespace MySqlConnector.Logging;
 
 public class ConsoleLoggerProvider : IMySqlConnectorLoggerProvider
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	private sealed class ConsoleLogger(ConsoleLoggerProvider provider, string name) : IMySqlConnectorLogger
 	{
 		private static readonly string[] s_levels = new string[7] { "", "[TRACE]", "[DEBUG]", "[INFO]", "[WARN]", "[ERROR]", "[FATAL]" };
@@ -37,8 +37,8 @@ public class ConsoleLoggerProvider : IMySqlConnectorLoggerProvider
 			return false;
 		}
 
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-		public void Log(MySqlConnectorLogLevel level, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] string message, object[] args = null, Exception exception = null)
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+		public void Log(MySqlConnectorLogLevel level, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] string message, object[] args = null, Exception exception = null)
 		{
 			if (!IsEnabled(level))
 			{
@@ -91,7 +91,7 @@ public class ConsoleLoggerProvider : IMySqlConnectorLoggerProvider
 		m_isColored = isColored;
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public IMySqlConnectorLogger CreateLogger(string name)
 	{
 		return new ConsoleLogger(this, name);

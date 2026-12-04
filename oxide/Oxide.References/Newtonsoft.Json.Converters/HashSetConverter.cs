@@ -39,7 +39,7 @@ public class HashSetConverter : JsonConverter
 
 	public override bool CanConvert(Type objectType)
 	{
-		if (objectType.IsGenericType())
+		if (Newtonsoft.Json.Utilities.TypeExtensions.IsGenericType(objectType))
 		{
 			return (object)objectType.GetGenericTypeDefinition() == typeof(HashSet<>);
 		}

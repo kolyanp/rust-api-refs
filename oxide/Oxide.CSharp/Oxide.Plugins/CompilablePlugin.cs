@@ -36,7 +36,7 @@ public class CompilablePlugin : CompilableFile
 			return;
 		}
 		LoadCallback = callback;
-		CompiledAssembly.LoadAssembly(delegate(bool loaded)
+		CompiledAssembly.LoadAssembly((bool loaded) =>
 		{
 			if (!loaded)
 			{

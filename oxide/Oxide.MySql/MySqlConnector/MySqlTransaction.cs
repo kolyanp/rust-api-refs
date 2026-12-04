@@ -14,28 +14,28 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 public sealed class MySqlTransaction : DbTransaction
 {
 	private readonly ILogger m_logger;
 
 	private bool m_isDisposed;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public new MySqlConnection Connection
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		private set;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	protected override DbConnection DbConnection
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get
 		{
 			return Connection;
@@ -46,7 +46,7 @@ public sealed class MySqlTransaction : DbTransaction
 
 	public override void Commit()
 	{
-		CommitAsync(IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		CommitAsync(IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
 	public Task CommitAsync(CancellationToken cancellationToken = default(CancellationToken))
@@ -81,7 +81,7 @@ public sealed class MySqlTransaction : DbTransaction
 
 	public override void Rollback()
 	{
-		RollbackAsync(IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		RollbackAsync(IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
 	public Task RollbackAsync(CancellationToken cancellationToken = default(CancellationToken))
@@ -99,7 +99,7 @@ public sealed class MySqlTransaction : DbTransaction
 
 	public void Release(string savepointName)
 	{
-		ExecuteSavepointAsync("release ", savepointName, IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		ExecuteSavepointAsync("release ", savepointName, IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
 	public Task ReleaseAsync(string savepointName, CancellationToken cancellationToken = default(CancellationToken))
@@ -109,7 +109,7 @@ public sealed class MySqlTransaction : DbTransaction
 
 	public void Rollback(string savepointName)
 	{
-		ExecuteSavepointAsync("rollback to ", savepointName, IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		ExecuteSavepointAsync("rollback to ", savepointName, IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
 	public Task RollbackAsync(string savepointName, CancellationToken cancellationToken = default(CancellationToken))
@@ -119,7 +119,7 @@ public sealed class MySqlTransaction : DbTransaction
 
 	public void Save(string savepointName)
 	{
-		ExecuteSavepointAsync("", savepointName, IOBehavior.Synchronous, default(CancellationToken)).GetAwaiter().GetResult();
+		ExecuteSavepointAsync("", savepointName, IOBehavior.Synchronous, default).GetAwaiter().GetResult();
 	}
 
 	public Task SaveAsync(string savepointName, CancellationToken cancellationToken = default(CancellationToken))

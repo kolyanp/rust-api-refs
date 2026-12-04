@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class BlockFaceDefinition : PrefabAttribute
 {
@@ -15,7 +16,8 @@ public class BlockFaceDefinition : PrefabAttribute
 	[NonSerialized]
 	public Vector3 LocalNormal;
 
-	public Vector3[] DebugPoints;
+	[FormerlySerializedAs("DebugPoints")]
+	public Vector3[] Outline;
 
 	protected override Type GetIndexedType()
 	{

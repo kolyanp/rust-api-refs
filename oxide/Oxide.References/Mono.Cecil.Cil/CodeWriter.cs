@@ -71,8 +71,7 @@ internal sealed class CodeWriter : ByteBuffer
 
 	private void WriteUnresolvedMethodBody(MethodDefinition method)
 	{
-		MethodSymbols symbols;
-		ByteBuffer byteBuffer = metadata.module.Read(method, (MethodDefinition _, MetadataReader reader) => reader.code).PatchRawMethodBody(method, this, out symbols);
+		ByteBuffer byteBuffer = metadata.module.Read(method, (MethodDefinition _, MetadataReader reader) => reader.code).PatchRawMethodBody(method, this, out var symbols);
 		WriteBytes(byteBuffer);
 		if (!symbols.instructions.IsNullOrEmpty())
 		{
@@ -549,10 +548,10 @@ internal sealed class CodeWriter : ByteBuffer
 		WriteByte(1);
 		WriteByte((byte)(handlers.Count * 12 + 4));
 		WriteBytes(2);
-		WriteExceptionHandlers(handlers, delegate(int i)
+		WriteExceptionHandlers(handlers, (int i) =>
 		{
 			WriteUInt16((ushort)i);
-		}, delegate(int i)
+		}, (int i) =>
 		{
 			WriteByte((byte)i);
 		});
@@ -565,7 +564,7 @@ internal sealed class CodeWriter : ByteBuffer
 		WriteByte((byte)(num & 0xFF));
 		WriteByte((byte)((num >> 8) & 0xFF));
 		WriteByte((byte)((num >> 16) & 0xFF));
-		WriteExceptionHandlers(handlers, base.WriteInt32, base.WriteInt32);
+		WriteExceptionHandlers(handlers, WriteInt32, WriteInt32);
 	}
 
 	private void WriteExceptionHandlers(Collection<ExceptionHandler> handlers, Action<int> write_entry, Action<int> write_length)

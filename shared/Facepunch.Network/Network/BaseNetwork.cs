@@ -13,7 +13,7 @@ public abstract class BaseNetwork
 {
 	private struct DelayedRead
 	{
-		public NetRead Read;
+		public PendingRead Read;
 
 		public long DeliverAtTimestamp;
 	}
@@ -45,7 +45,7 @@ public abstract class BaseNetwork
 
 	private Stopwatch stopwatch = new Stopwatch();
 
-	private ConcurrentQueue<NetRead> readQueue;
+	private ConcurrentQueue<PendingRead> readQueue;
 
 	private ConcurrentQueue<PendingWrite> writeQueue;
 
@@ -148,7 +148,7 @@ public abstract class BaseNetwork
 		}
 		if (Multithreading)
 		{
-			readQueue = new ConcurrentQueue<NetRead>();
+			readQueue = new ConcurrentQueue<PendingRead>();
 			writeQueue = new ConcurrentQueue<PendingWrite>();
 			decryptQueue = new ConcurrentQueue<NetRead>();
 			readQueueSizeInBytes = 0;
@@ -205,11 +205,11 @@ public abstract class BaseNetwork
 		writeThreadReset.Set();
 	}
 
-	public void EnqueueRead(NetRead read)
+	public void EnqueueRead(PendingRead pending)
 	{
-		int value = (int)read.Length;
-		readQueue.Enqueue(read);
-		Interlocked.Add(ref readQueueSizeInBytes, value);
+		int length = pending.Length;
+		readQueue.Enqueue(pending);
+		Interlocked.Add(ref readQueueSizeInBytes, length);
 		Interlocked.Increment(ref readQueueCount);
 	}
 
@@ -238,8 +238,18 @@ public abstract class BaseNetwork
 	{
 	}
 
-	public virtual void ProcessRead(NetRead read)
+	protected virtual void ApplyEncryptionLevel(Connection connection, uint level)
 	{
+		connection.encryptionLevel = level;
+	}
+
+	public virtual void ProcessRead(PendingRead pending)
+	{
+	}
+
+	protected virtual PendingRead ParseRead(NetRead read)
+	{
+		return new PendingRead(read);
 	}
 
 	protected virtual bool TrySplitBatchedPacket(NetRead read)
@@ -269,13 +279,14 @@ public abstract class BaseNetwork
 
 	protected void EnqueueOrProcessRead(NetRead read)
 	{
+		PendingRead pending = ParseRead(read);
 		if (Multithreading)
 		{
-			EnqueueRead(read);
+			EnqueueRead(pending);
 		}
 		else
 		{
-			ProcessRead(read);
+			ProcessRead(pending);
 		}
 	}
 
@@ -374,6 +385,11 @@ public abstract class BaseNetwork
 					SetBatching(result.IsStartBatching);
 					continue;
 				}
+				if (result.EncryptionLevel.HasValue)
+				{
+					ApplyEncryptionLevel(result.Connection, result.EncryptionLevel.Value);
+					continue;
+				}
 				PacketCapture?.Capture(result.Write);
 				ProcessWrite(result.Write);
 			}
@@ -412,10 +428,10 @@ public abstract class BaseNetwork
 			stopwatch.Restart();
 			if (SimulatedReadLatencyMs <= 0f)
 			{
-				NetRead result;
+				PendingRead result;
 				while (readQueue.TryDequeue(out result))
 				{
-					Interlocked.Add(ref readQueueSizeInBytes, -(int)result.Length);
+					Interlocked.Add(ref readQueueSizeInBytes, -result.Length);
 					Interlocked.Decrement(ref readQueueCount);
 					decryptThreadReset.Set();
 					if (IsConnected())
@@ -456,7 +472,7 @@ public abstract class BaseNetwork
 		}
 	}
 
-	private bool TryEnqueueDelayed(NetRead read, long deliverAtTimestamp)
+	private bool TryEnqueueDelayed(PendingRead read, long deliverAtTimestamp)
 	{
 		if (delayedReadCount >= 4096)
 		{
@@ -486,7 +502,7 @@ public abstract class BaseNetwork
 
 	private void DequeueDelayed()
 	{
-		delayedReads[delayedReadHead].Read = null;
+		delayedReads[delayedReadHead].Read = default;
 		delayedReadHead++;
 		if (delayedReadHead >= 4096)
 		{
@@ -508,10 +524,10 @@ public abstract class BaseNetwork
 		EnsureDelayedReadQueue();
 		long timestamp = Stopwatch.GetTimestamp();
 		long num = (long)((double)simulatedReadLatencyMs * ((double)Stopwatch.Frequency / 1000.0));
-		NetRead result;
+		PendingRead result;
 		while (readQueue.TryDequeue(out result))
 		{
-			Interlocked.Add(ref readQueueSizeInBytes, -(int)result.Length);
+			Interlocked.Add(ref readQueueSizeInBytes, -result.Length);
 			Interlocked.Decrement(ref readQueueCount);
 			decryptThreadReset.Set();
 			if (!IsConnected())
@@ -532,7 +548,7 @@ public abstract class BaseNetwork
 		DelayedRead item;
 		while (TryPeekDelayed(out item) && item.DeliverAtTimestamp <= timestamp && IsConnected())
 		{
-			NetRead read = item.Read;
+			PendingRead read = item.Read;
 			DequeueDelayed();
 			ProcessRead(read);
 			if (!(stopwatch.Elapsed.TotalMilliseconds > (double)MaxReceiveTimeValue))
@@ -549,13 +565,16 @@ public abstract class BaseNetwork
 		return Interlocked.Read(in _timeCacheTicks);
 	}
 
-	protected Message StartMessage(Message.Type type, NetRead read)
+	protected Message StartMessage(Message.Type type, PendingRead pending)
 	{
 		Message message = Pool.Get<Message>();
 		message.peer = this;
 		message.type = type;
-		message.read = read;
-		NetProfileCapture.OnReceive(this, type, read);
+		message.read = pending.Read;
+		message.approval = pending.Approval;
+		message.entity = pending.Entity;
+		message.entityUpdateIndex = pending.EntityUpdateIndex;
+		NetProfileCapture.OnReceive(this, type, pending.Read);
 		return message;
 	}
 

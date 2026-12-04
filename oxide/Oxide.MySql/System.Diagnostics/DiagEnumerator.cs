@@ -5,7 +5,7 @@ namespace System.Diagnostics;
 
 internal struct DiagEnumerator<T>(DiagNode<T> head) : IEnumerator<T>, IDisposable, IEnumerator
 {
-	private static readonly DiagNode<T> s_Empty = new DiagNode<T>(default(T));
+	private static readonly DiagNode<T> s_Empty = new DiagNode<T>(default);
 
 	private DiagNode<T> _nextNode = head;
 

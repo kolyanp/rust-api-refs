@@ -22,8 +22,8 @@ public class MarchingCubesManager : FacepunchBehaviour
 
 	private MarchingCubesGenerator[] generators;
 
-	[ClientVar]
 	[ServerVar]
+	[ClientVar]
 	public static bool DebugLog = false;
 
 	private static int _generatorPoolCount;
@@ -190,28 +190,29 @@ public class MarchingCubesManager : FacepunchBehaviour
 		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0282: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0287: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0316: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0243: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0250: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0284: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0289: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034d: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("FreeMemoryCheck"))
 		{
 			MarchingCubesGenerator[] array = generators;
@@ -266,11 +267,11 @@ public class MarchingCubesManager : FacepunchBehaviour
 					marchingCubesGenerator2.Scale = marchingCubesTarget2.VertexScale;
 					val3[j] = results.Length;
 					val4[j] = RenderMeshCount(marchingCubesTarget2);
-					val2[j] = marchingCubesGenerator2.ScheduleMarchChain(marchingCubesTarget2.SDFSet, val4[j], ColliderMipLevel, censored, results, marchingCubesTarget2.SDFSet.ConsumeDataDependency());
+					val2[j] = marchingCubesGenerator2.ScheduleMarchChain(marchingCubesTarget2.SDFSet, val4[j], ColliderMipLevel, censored, marchingCubesTarget2.WantsCurvature, results, marchingCubesTarget2.SDFSet.ConsumeDataDependency());
 				}
 			}
 			JobHandle.CompleteAll(val2);
-			NativeArray<int> val5 = new NativeArray<int>(num3, (Allocator)3, (NativeArrayOptions)1);
+			NativeArray<EntityId> val5 = new NativeArray<EntityId>(num3, (Allocator)3, (NativeArrayOptions)1);
 			NativeArray<bool> val6 = new NativeArray<bool>(num3, (Allocator)3, (NativeArrayOptions)1);
 			using (TimeWarning.New("Apply Updates"))
 			{
@@ -279,10 +280,13 @@ public class MarchingCubesManager : FacepunchBehaviour
 					IMarchingCubesTarget marchingCubesTarget3 = ((List<IMarchingCubesTarget>)(object)val)[k];
 					MarchingCubesGenerator marchingCubesGenerator3 = generators[k];
 					int num4 = val3[k];
-					marchingCubesGenerator3.ApplyMeshData(results[num4], marchingCubesTarget3.TargetMeshForCollision);
-					val5[k] = marchingCubesGenerator3.CollisionMeshInstanceId;
-					val6[k] = marchingCubesTarget3.WantsConvexCollider;
-					awaitingPhysicsAssignment.Add(marchingCubesTarget3);
+					if ((Object)(object)marchingCubesTarget3.TargetMeshForCollision != (Object)null)
+					{
+						marchingCubesGenerator3.ApplyMeshData(results[num4], marchingCubesTarget3.TargetMeshForCollision);
+						val5[k] = marchingCubesGenerator3.CollisionMeshInstanceId;
+						val6[k] = marchingCubesTarget3.WantsConvexCollider;
+						awaitingPhysicsAssignment.Add(marchingCubesTarget3);
+					}
 					if (val4[k] > 0)
 					{
 						marchingCubesGenerator3.ApplyMeshData(results[num4 + 1], marchingCubesTarget3.TargetMesh);

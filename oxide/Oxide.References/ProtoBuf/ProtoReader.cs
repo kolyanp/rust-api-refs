@@ -205,8 +205,7 @@ public sealed class ProtoReader : IDisposable
 
 	private uint ReadUInt32Variant(bool trimNegative)
 	{
-		uint value;
-		int num = TryReadUInt32VariantWithoutMoving(trimNegative, out value);
+		int num = TryReadUInt32VariantWithoutMoving(trimNegative, out var value);
 		if (num > 0)
 		{
 			ioIndex += num;
@@ -483,8 +482,7 @@ public sealed class ProtoReader : IDisposable
 
 	private ulong ReadUInt64Variant()
 	{
-		ulong value;
-		int num = TryReadUInt64VariantWithoutMoving(out value);
+		int num = TryReadUInt64VariantWithoutMoving(out var value);
 		if (num > 0)
 		{
 			ioIndex += num;
@@ -706,8 +704,7 @@ public sealed class ProtoReader : IDisposable
 		{
 			return false;
 		}
-		uint value;
-		int num = TryReadUInt32VariantWithoutMoving(trimNegative: false, out value);
+		int num = TryReadUInt32VariantWithoutMoving(trimNegative: false, out var value);
 		WireType wireType;
 		if (num > 0 && (int)value >> 3 == field && (wireType = (WireType)(value & 7)) != WireType.EndGroup)
 		{
@@ -954,8 +951,7 @@ public sealed class ProtoReader : IDisposable
 
 	public static int DirectReadVarintInt32(Stream source)
 	{
-		uint value;
-		int num = TryReadUInt32Variant(source, out value);
+		int num = TryReadUInt32Variant(source, out var value);
 		if (num <= 0)
 		{
 			throw EoF(null);

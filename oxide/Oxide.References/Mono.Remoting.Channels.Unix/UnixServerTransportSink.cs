@@ -52,20 +52,19 @@ internal class UnixServerTransportSink : IServerChannelSink, IChannelSinkBase
 	internal void InternalProcessMessage(ClientConnection connection, Stream stream)
 	{
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Expected O, but got Unknown
+		//IL_0015: Expected Obj, but got Unknown
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Expected I4, but got Unknown
-		ITransportHeaders headers;
-		Stream stream2 = UnixMessageIO.ReceiveMessageStream(stream, out headers, connection.Buffer);
+		Stream stream2 = UnixMessageIO.ReceiveMessageStream(stream, out var headers, connection.Buffer);
 		ServerChannelSinkStack val = new ServerChannelSinkStack();
 		val.Push((IServerChannelSink)(object)this, (object)connection);
-		IMessage val3 = default(IMessage);
-		ITransportHeaders requestHeaders = default(ITransportHeaders);
-		Stream data = default(Stream);
+		IMessage val3 = default;
+		ITransportHeaders requestHeaders = default;
+		Stream data = default;
 		ServerProcessing val2 = next_sink.ProcessMessage((IServerChannelSinkStack)(object)val, (IMessage)null, headers, stream2, ref val3, ref requestHeaders, ref data);
 		ServerProcessing val4 = val2;
 		switch ((int)val4)

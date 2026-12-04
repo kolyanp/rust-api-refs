@@ -25,8 +25,8 @@ public class Climate : SingletonComponent<Climate>
 		[Horizontal(4, -1)]
 		public Float4 FogAmbientIntensity = Float4.One();
 
-		[Range(0f, 1f)]
 		[Horizontal(4, -1)]
+		[Range(0f, 1f)]
 		public Float4 FogAmbientSaturation = Float4.One();
 
 		[Horizontal(4, -1)]
@@ -59,6 +59,7 @@ public class Climate : SingletonComponent<Climate>
 		public float RainChance;
 	}
 
+	[Serializable]
 	public class Value4<T>
 	{
 		public T Dawn;
@@ -705,20 +706,30 @@ public class Climate : SingletonComponent<Climate>
 	public static float GetRain(Vector3 position)
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		if (!Initialized())
 		{
 			return 0f;
 		}
-		if (DeepSeaManager.IsInsidePortal(position, DeepSeaPortal.PortalModeEnum.Entrance) || DeepSeaManager.IsInsidePortal(position, DeepSeaPortal.PortalModeEnum.Exit))
+		if (UsesDeepSeaPortalWeather(position))
 		{
 			return SingletonComponent<Climate>.Instance.WeatherState.Rain;
 		}
 		float num = (Object.op_Implicit((Object)(object)TerrainMeta.BiomeMap) ? TerrainMeta.BiomeMap.GetBiome(position, 1) : 0f);
 		float num2 = (Object.op_Implicit((Object)(object)TerrainMeta.BiomeMap) ? TerrainMeta.BiomeMap.GetBiome(position, 8) : 0f);
 		return SingletonComponent<Climate>.Instance.WeatherState.Rain * Mathf.Lerp(1f, 0.5f, num) * (1f - num2);
+	}
+
+	private static bool UsesDeepSeaPortalWeather(Vector3 position)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		if (!DeepSeaManager.IsInsidePortal(position, DeepSeaPortal.PortalModeEnum.Entrance))
+		{
+			return DeepSeaManager.IsInsidePortal(position, DeepSeaPortal.PortalModeEnum.Exit);
+		}
+		return true;
 	}
 
 	public static float GetSnow(Vector3 position)

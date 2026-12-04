@@ -55,7 +55,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 	{
 		get
 		{
-			if (base.CurrentState == State.Start && LinePosition == 0 && TokenType != JsonToken.Comment)
+			if (CurrentState == State.Start && LinePosition == 0 && TokenType != JsonToken.Comment)
 			{
 				return 0;
 			}
@@ -99,8 +99,15 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 		{
 		case ReadType.ReadAsBytes:
 		{
-			Guid g;
-			byte[] value2 = ((_stringReference.Length == 0) ? new byte[0] : ((_stringReference.Length != 36 || !ConvertUtils.TryConvertGuid(_stringReference.ToString(), out g)) ? Convert.FromBase64CharArray(_stringReference.Chars, _stringReference.StartIndex, _stringReference.Length) : g.ToByteArray()));
+			byte[] value2;
+			if (_stringReference.Length != 0)
+			{
+				value2 = ((_stringReference.Length != 36 || !ConvertUtils.TryConvertGuid(_stringReference.ToString(), out var g)) ? Convert.FromBase64CharArray(_stringReference.Chars, _stringReference.StartIndex, _stringReference.Length) : g.ToByteArray());
+			}
+			else
+			{
+				value2 = new byte[0];
+			}
 			SetToken(JsonToken.Bytes, value2, updateIndex: false);
 			return;
 		}
@@ -121,18 +128,18 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 			DateTimeOffset dt2;
 			if (readType switch
 			{
-				ReadType.ReadAsDateTime => 1, 
-				ReadType.ReadAsDateTimeOffset => 2, 
-				_ => (int)_dateParseHandling, 
-			} == 1)
+				ReadType.ReadAsDateTime => DateParseHandling.DateTime, 
+				ReadType.ReadAsDateTimeOffset => DateParseHandling.DateTimeOffset, 
+				_ => _dateParseHandling, 
+			} == DateParseHandling.DateTime)
 			{
-				if (DateTimeUtils.TryParseDateTime(_stringReference, base.DateTimeZoneHandling, base.DateFormatString, base.Culture, out var dt))
+				if (DateTimeUtils.TryParseDateTime(_stringReference, DateTimeZoneHandling, DateFormatString, Culture, out var dt))
 				{
 					SetToken(JsonToken.Date, dt, updateIndex: false);
 					return;
 				}
 			}
-			else if (DateTimeUtils.TryParseDateTimeOffset(_stringReference, base.DateFormatString, base.Culture, out dt2))
+			else if (DateTimeUtils.TryParseDateTimeOffset(_stringReference, DateFormatString, Culture, out dt2))
 			{
 				SetToken(JsonToken.Date, dt2, updateIndex: false);
 				return;
@@ -290,7 +297,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 				SetToken(JsonToken.None);
 				return false;
 			default:
-				throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, base.CurrentState));
+				throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, CurrentState));
 			}
 		}
 		while (!ParsePostValue());
@@ -403,7 +410,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 			ReadFinished();
 			return null;
 		default:
-			throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, base.CurrentState));
+			throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, CurrentState));
 		}
 	}
 
@@ -540,7 +547,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 			ReadFinished();
 			return null;
 		default:
-			throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, base.CurrentState));
+			throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, CurrentState));
 		}
 	}
 
@@ -647,7 +654,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 			ReadFinished();
 			return null;
 		default:
-			throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, base.CurrentState));
+			throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, CurrentState));
 		}
 	}
 
@@ -691,7 +698,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 					ParseString(c, readType);
 					return readType switch
 					{
-						ReadType.ReadAsInt32 => ReadInt32String(_stringReference.ToString()), 
+						ReadType.ReadAsInt32 => (object)ReadInt32String(_stringReference.ToString()), 
 						ReadType.ReadAsDecimal => ReadDecimalString(_stringReference.ToString()), 
 						ReadType.ReadAsDouble => ReadDoubleString(_stringReference.ToString()), 
 						_ => throw new ArgumentOutOfRangeException("readType"), 
@@ -760,7 +767,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 			ReadFinished();
 			return null;
 		default:
-			throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, base.CurrentState));
+			throw JsonReaderException.Create(this, "Unexpected state: {0}.".FormatWith(CultureInfo.InvariantCulture, CurrentState));
 		}
 	}
 
@@ -1062,7 +1069,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 	private void ClearRecentString()
 	{
 		_stringBuffer.Position = 0;
-		_stringReference = default(StringReference);
+		_stringReference = default;
 	}
 
 	private bool ParsePostValue()
@@ -1437,7 +1444,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 				break;
 			}
 		}
-		return !oneOrMore || flag2;
+		return !oneOrMore | flag2;
 	}
 
 	private void ParseConstructor()
@@ -1844,7 +1851,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 			return true;
 		}
 		case ')':
-			if (base.CurrentState == State.Constructor || base.CurrentState == State.ConstructorStart)
+			if (CurrentState == State.Constructor || CurrentState == State.ConstructorStart)
 			{
 				return true;
 			}
@@ -1981,7 +1988,7 @@ public class JsonTextReader : JsonReader, IJsonLineInfo
 			BufferUtils.ReturnBuffer(_arrayPool, _chars);
 			_chars = null;
 		}
-		if (base.CloseInput && _reader != null)
+		if (CloseInput && _reader != null)
 		{
 			_reader.Close();
 		}

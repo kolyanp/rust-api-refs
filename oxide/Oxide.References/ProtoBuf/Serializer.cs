@@ -122,7 +122,7 @@ public static class Serializer
 	public static TTo ChangeType<TFrom, TTo>(TFrom instance)
 	{
 		using MemoryStream memoryStream = new MemoryStream();
-		Serialize((Stream)memoryStream, instance);
+		Serialize(memoryStream, instance);
 		memoryStream.Position = 0L;
 		return Deserialize<TTo>(memoryStream);
 	}
@@ -162,14 +162,12 @@ public static class Serializer
 			throw new ArgumentNullException("instance");
 		}
 		using MemoryStream memoryStream = new MemoryStream();
-		Serialize((Stream)memoryStream, instance);
+		Serialize(memoryStream, instance);
 		writer.WriteBase64(memoryStream.GetBuffer(), 0, (int)memoryStream.Length);
 	}
 
 	public static void Merge<T>(XmlReader reader, T instance) where T : IXmlSerializable
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Invalid comparison between Unknown and I4
 		if (reader == null)
 		{
 			throw new ArgumentNullException("reader");
@@ -178,17 +176,17 @@ public static class Serializer
 		{
 			throw new ArgumentNullException("instance");
 		}
-		byte[] array = new byte[4096];
+		byte[] buffer = new byte[4096];
 		using MemoryStream memoryStream = new MemoryStream();
 		int depth = reader.Depth;
 		while (reader.Read() && reader.Depth > depth)
 		{
-			if ((int)reader.NodeType == 3)
+			if (reader.NodeType == XmlNodeType.Text)
 			{
 				int count;
-				while ((count = reader.ReadContentAsBase64(array, 0, 4096)) > 0)
+				while ((count = reader.ReadContentAsBase64(buffer, 0, 4096)) > 0)
 				{
-					memoryStream.Write(array, 0, count);
+					memoryStream.Write(buffer, 0, count);
 				}
 				if (reader.Depth <= depth)
 				{
@@ -197,7 +195,7 @@ public static class Serializer
 			}
 		}
 		memoryStream.Position = 0L;
-		Merge((Stream)memoryStream, instance);
+		Merge(memoryStream, instance);
 	}
 
 	public static void Merge<T>(SerializationInfo info, T instance) where T : class, ISerializable

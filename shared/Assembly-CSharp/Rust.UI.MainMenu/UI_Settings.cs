@@ -16,6 +16,7 @@ public class UI_Settings : UI_Page
 
 		public GameObject content;
 
+		[NonSerialized]
 		[ReadOnly]
 		public List<SettingEntry> settings;
 
@@ -154,8 +155,8 @@ public class UI_Settings : UI_Page
 	[SerializeField]
 	private GameObject searchButtonGroup;
 
-	[SerializeField]
 	[Space]
+	[SerializeField]
 	private GameObject gestureGroup;
 
 	[SerializeField]

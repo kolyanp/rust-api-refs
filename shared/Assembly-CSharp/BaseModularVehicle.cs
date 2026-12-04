@@ -16,6 +16,7 @@ public abstract class BaseModularVehicle : GroundVehicle, PlayerInventory.ICanMo
 
 	public Vector3 realLocalCOM;
 
+	[NonSerialized]
 	public Item AssociatedItemInstance;
 
 	private bool disablePhysics;

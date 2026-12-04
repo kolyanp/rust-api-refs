@@ -31,10 +31,13 @@ using UnityEngine.SceneManagement;
 
 public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 {
+	[NonSerialized]
 	public ConnectionQueue connectionQueue = new ConnectionQueue();
 
+	[NonSerialized]
 	public TimeAverageValueLookup<Message.Type> packetHistory = new TimeAverageValueLookup<Message.Type>();
 
+	[NonSerialized]
 	public TimeAverageValueLookup<uint> rpcHistory = new TimeAverageValueLookup<uint>();
 
 	private Stopwatch timer = new Stopwatch();
@@ -43,8 +46,10 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 
 	private ConnectionAuth auth;
 
+	[NonSerialized]
 	public UserPersistance persistance;
 
+	[NonSerialized]
 	public PlayerStateManager playerStateManager;
 
 	private AIThinkManager.QueueType aiTick;
@@ -419,16 +424,10 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 
 	public BasePlayer SpawnNewPlayer(Network.Connection connection)
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-		RelationshipManager.PlayerTeam playerTeam = RelationshipManager.ServerInstance.FindPlayersTeam(connection.userid);
-		BasePlayer.SpawnPoint spawnPoint = FindSpawnPoint(null, playerTeam?.teamID ?? 0);
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		BasePlayer.SpawnPoint spawnPoint = FindSpawnPoint(null, 0uL);
 		BasePlayer basePlayer = GameManager.server.CreateEntity("assets/prefabs/player/player.prefab", spawnPoint.pos, spawnPoint.rot).ToPlayer();
 		if (Interface.CallHook("OnPlayerSpawn", basePlayer, connection) != null)
 		{
@@ -469,16 +468,12 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 				DebugEx.Log($"\t{basePlayer} is sharing the account {basePlayer.net.connection.ownerid}", (StackTraceLogType)0);
 			}
 		}
-		if (playerTeam != null && playerTeam.usePartySpawn && spawnPoint.isProcedualSpawn && playerTeam.firstSpawnLocation == default(Vector3))
-		{
-			playerTeam.firstSpawnLocation = spawnPoint.pos;
-		}
 		return basePlayer;
 	}
 
 	private void ClientReady(Message packet)
 	{
-		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
 		if (packet.connection.state != Network.Connection.State.Welcoming)
 		{
 			Net.sv.Kick(packet.connection, "Invalid connection state");
@@ -495,6 +490,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 					packet.connection.info.Set(item.name, item.value);
 				}
 				packet.connection.globalNetworking = val.globalNetworking;
+				packet.connection.characterAppearance = val.characterAppearance;
 				packet.connection.state = Network.Connection.State.Connected;
 				connectionQueue.JoinedGame(packet.connection);
 				Facepunch.Rust.Analytics.Azure.OnPlayerConnected(packet.connection);
@@ -508,8 +504,8 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 						if (basePlayer.net.group.ID == 1)
 						{
 							basePlayer.net.UpdateGroups(basePlayer.ServerPosition, EntityNetworkRange.Medium);
-							basePlayer.SendCompleteSnapshot();
 						}
+						basePlayer.SendCompleteSnapshot();
 					}
 					else
 					{
@@ -532,6 +528,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 						Util.SendSignedInNotification(basePlayer);
 					}
 				}
+				packet.connection.characterAppearance = null;
 			}
 			finally
 			{
@@ -674,15 +671,15 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 			}
 			DebugEx.Log("Not kicking " + packet.connection?.ToString() + " for their branch '" + text + "' (is a developer)", (StackTraceLogType)0);
 		}
-		if (packet.connection.protocol > 2636)
+		if (packet.connection.protocol > 2637)
 		{
-			DebugEx.Log("Kicking " + packet.connection?.ToString() + " - their protocol is " + packet.connection.protocol + " not " + 2636, (StackTraceLogType)0);
+			DebugEx.Log("Kicking " + packet.connection?.ToString() + " - their protocol is " + packet.connection.protocol + " not " + 2637, (StackTraceLogType)0);
 			Net.sv.Kick(packet.connection, "Wrong Connection Protocol: Server update required!");
 			return;
 		}
-		if (packet.connection.protocol < 2636)
+		if (packet.connection.protocol < 2637)
 		{
-			DebugEx.Log("Kicking " + packet.connection?.ToString() + " - their protocol is " + packet.connection.protocol + " not " + 2636, (StackTraceLogType)0);
+			DebugEx.Log("Kicking " + packet.connection?.ToString() + " - their protocol is " + packet.connection.protocol + " not " + 2637, (StackTraceLogType)0);
 			Net.sv.Kick(packet.connection, "Wrong Connection Protocol: Client update required!");
 			return;
 		}
@@ -719,6 +716,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		{
 			World.LoadedFromSave = true;
 			World.LoadedFromSave = (skipInitialSpawn = SaveRestore.Load(saveFile, allowOutOfDateSaves));
+			PremiumSubscription.RefreshSleepingPlayers();
 		}
 		else
 		{
@@ -772,6 +770,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 	{
 		Net.sv.ip = ConVar.Server.ip;
 		Net.sv.port = ConVar.Server.port;
+		Net.sv.maxConnections = Mathf.Clamp(ConVar.Server.maxplayers * 2, 1024, 65535);
 		Net.sv.encryption = ConVar.Server.encryption;
 		NetworkPortsConfigured = true;
 		int num = Application.Manifest?.Features?.MinimumSecureEncryption ?? 2;
@@ -819,6 +818,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		}
 		EACServer.DoShutdown();
 		Facepunch.Rust.Analytics.ShutdownForServer();
+		UGCModeration.Shutdown();
 		RustRelayFakePlayer.Shutdown();
 		Net.sv.callbackHandler = null;
 		using (TimeWarning.New("sv.Stop"))
@@ -957,7 +957,10 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 
 	private void StartSteamServer()
 	{
-		PlatformService.Instance.Initialize((IPlatformHooks)(object)RustPlatformHooks.Instance);
+		if (!CommandLine.HasSwitch("-nosteam"))
+		{
+			PlatformService.Instance.Initialize((IPlatformHooks)(object)RustPlatformHooks.Instance);
+		}
 		((MonoBehaviour)this).InvokeRepeating("UpdateServerInformation", 2f, 30f);
 		((MonoBehaviour)this).InvokeRepeating("UpdateItemDefinitions", 10f, 3600f);
 		DebugEx.Log("SteamServer Initialized", (StackTraceLogType)0);
@@ -1416,10 +1419,6 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 					{
 						SingletonComponent<NpcNoiseManager>.Instance.Tick();
 					}
-					if ((Object)(object)SingletonComponent<NpcCoverManager>.Instance != (Object)null)
-					{
-						SingletonComponent<NpcCoverManager>.Instance.Tick();
-					}
 				}
 			}
 			catch (Exception ex29)
@@ -1876,8 +1875,8 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 				Net.sv.Kick(connection, "Authentication Timed Out");
 			}
 		}
-		float num = Mathf.Max(ConVar.Server.premiumRecheckInterval, 60f);
-		if (ConVar.Server.premium && (double)sinceLastPremiumRecheck > (double)num)
+		float num = Mathf.Max(ConVar.Server.verifiedRecheckInterval, 60f);
+		if (ConVar.Server.verified && (double)sinceLastPremiumRecheck > (double)num)
 		{
 			sinceLastPremiumRecheck = 0.0;
 			RecheckPremiumStatus();
@@ -1891,7 +1890,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 
 	private void RecheckPremiumStatus()
 	{
-		float num = Mathf.Clamp(ConVar.Server.premiumRecheckMinSeconds, 60f, 1800f);
+		float num = Mathf.Clamp(ConVar.Server.verifiedRecheckMinSeconds, 60f, 1800f);
 		double num2 = Time.realtimeSinceStartupAsDouble - (double)num;
 		List<Network.Connection> list = Pool.Get<List<Network.Connection>>();
 		foreach (Network.Connection connection in Net.sv.connections)
@@ -1907,7 +1906,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 			return;
 		}
 		list.Sort((Network.Connection x, Network.Connection y) => x.lastPremiumCheckTime.CompareTo(y.lastPremiumCheckTime));
-		int num3 = Mathf.Clamp(ConVar.Server.premiumRecheckMaxBatchSize, 10, 500);
+		int num3 = Mathf.Clamp(ConVar.Server.verifiedRecheckMaxBatchSize, 10, 500);
 		if (list.Count > num3)
 		{
 			list.RemoveRange(num3, list.Count - num3);
@@ -1922,7 +1921,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 				{
 					steamIds.Add(connection2.userid);
 				}
-				Dictionary<ulong, bool> dictionary = await PremiumUtil.CheckIfPlayersArePremium(steamIds);
+				Dictionary<ulong, bool> dictionary = await VerifiedUtil.CheckIfPlayersAreVerified(steamIds);
 				Pool.FreeUnmanaged<ulong>(ref steamIds);
 				double realtimeSinceStartupAsDouble = Time.realtimeSinceStartupAsDouble;
 				foreach (Network.Connection connection3 in connections)
@@ -2042,7 +2041,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 				obj = "0";
 			}
 			string text6 = (string)obj;
-			string text7 = (ConVar.Server.premium ? ",premium" : "");
+			string text7 = (ConVar.Server.verified ? ",premium" : "");
 			string text8 = _systemConfigTag.Get((ConVar.Server.useServerWideRequiredSystemConfig, ConVar.Server.usePerPlayerRequiredSystemConfig));
 			string text9 = (NexusServer.Started ? ",nexuszone" : "");
 			string text10 = PingEstimater.GetCachedClosestRegion().Code;
@@ -2057,7 +2056,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 				Net.sv.ProtocolId,
 				SingletonComponent<ServerMgr>.Instance.connectionQueue.Queued,
 				text10,
-				2636,
+				2637,
 				text3,
 				text5,
 				text,
@@ -2096,6 +2095,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 			bool flag = !ConVar.Server.mapenabled || ConVar.Server.fogofwar;
 			SetSteamKey("world.seed", flag ? "0" : World.Seed.ToString());
 			SetSteamKey("world.size", World.Size.ToString());
+			SetSteamKey("character.wipeid", SaveRestore.PublicWipeId);
 			SetSteamKey("pve", ConVar.Server.pve.ToString());
 			SetSteamKey("headerimage", ConVar.Server.headerimage);
 			SetSteamKey("logoimage", ConVar.Server.logoimage);
@@ -2150,7 +2150,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		connectionQueue.TryAddReservedSlot(connection);
 		connectionQueue.RemoveConnection(connection);
 		ConnectionAuth.OnDisconnect(connection);
-		if (connection.authStatusSteam == "ok")
+		if (connection.authStatusSteam == "ok" && PlatformService.Instance.IsValid)
 		{
 			PlatformService.Instance.EndPlayerSession(connection.userid);
 		}
@@ -2354,7 +2354,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 			netWrite.PacketID(Message.Type.Approved);
 			ProtoStreamExtensions.WriteToStream((IProto)(object)val, (Stream)netWrite, false, 2097152);
 			netWrite.Send(new SendInfo(connection));
-			connection.encryptionLevel = num;
+			Net.sv.SetEncryptionLevel(connection, num);
 		}
 		finally
 		{
@@ -2371,6 +2371,14 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		{
 			array[i].Kick("Server Shutting Down");
 		}
+		try
+		{
+			BasePlayer.EndAllTattooSessions();
+		}
+		catch (Exception ex)
+		{
+			Debug.LogException(ex);
+		}
 		ConsoleSystem.Run(ConsoleSystem.Option.Server, "server.save");
 		try
 		{
@@ -2379,9 +2387,9 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 				RustNavigation.Instance.FlushSaves();
 			}
 		}
-		catch (Exception ex)
+		catch (Exception ex2)
 		{
-			Debug.LogException(ex);
+			Debug.LogException(ex2);
 		}
 		ConsoleSystem.Run(ConsoleSystem.Option.Server, "server.writecfg");
 	}
@@ -2407,6 +2415,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 			yield return CoroutineEx.waitForSeconds(1f);
 		}
 		ShowToastToAllClients(GameTip.Styles.Server_Event, SERVER_RESTARTING, false);
+		BasePlayer.SaveAllTattooSessions();
 		yield return CoroutineEx.waitForSeconds(2f);
 		BasePlayer[] array = ((IEnumerable<BasePlayer>)BasePlayer.activePlayerList).ToArray();
 		for (int j = 0; j < array.Length; j++)
@@ -2521,8 +2530,8 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		//IL_00a2: Expected Obj, but got Unknown
 		player.SetPlayerFlag(BasePlayer.PlayerFlags.ReceivingSnapshot, b: true);
 		player.SetFlagLocal(BaseEntity.Flags.Protected, b: true);
-		player.net.SwitchGroup(BaseNetworkable.LimboNetworkGroup);
 		player.StartSleeping();
+		player.net.SwitchGroup(BaseNetworkable.LimboNetworkGroup);
 		player.net.connection.state = Network.Connection.State.Welcoming;
 		LoadMap val;
 		if (!sameLevel)

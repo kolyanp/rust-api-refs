@@ -1,8 +1,10 @@
 using System;
 using ConVar;
+using Facepunch;
 using Facepunch.Rust;
 using Network;
 using Oxide.Core;
+using ProtoBuf;
 using UnityEngine;
 using UnityEngine.Assertions;
 
@@ -29,7 +31,14 @@ public class StashContainer : StorageContainer
 	[ServerVar(Name = "reveal_tick_rate", Help = "(Generated) Interval in seconds between player-detection ticks for the stash container reveal mechanic; registered as stash.reveal_tick_rate")]
 	public static float PlayerDetectionTickRate = 0.5f;
 
+	[ServerVar(Name = "decay_hours", Help = "Hours a stash lasts without being hidden or revealed before it is destroyed")]
+	public static float DecayHours = 72f;
+
 	private float lastToggleTime;
+
+	private TimeUntil timeUntilDecay;
+
+	private static float DecayDelay => DecayHours * 60f * 60f;
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{
@@ -166,7 +175,7 @@ public class StashContainer : StorageContainer
 			ReturnToNetworkRange();
 		}
 		lastToggleTime = Time.realtimeSinceStartup;
-		Invoke(Decay, 259200f);
+		StartDecayTimer(DecayDelay);
 		if (!isServer)
 		{
 			return;
@@ -187,10 +196,29 @@ public class StashContainer : StorageContainer
 		Kill();
 	}
 
+	private void StartDecayTimer(float delay)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		timeUntilDecay = TimeUntil.op_Implicit(delay);
+		Invoke(Decay, delay);
+	}
+
 	public override void ServerInit()
 	{
 		base.ServerInit();
 		SetHidden(isHidden: false);
+		StartDecayTimer(DecayDelay);
+	}
+
+	public override void Save(SaveInfo info)
+	{
+		base.Save(info);
+		if (info.forDisk)
+		{
+			info.msg.simpleInt = Pool.Get<SimpleInt>();
+			info.msg.simpleInt.value = Mathf.CeilToInt(timeUntilDecay.LeftFrom(info.cachedTime.Time));
+		}
 	}
 
 	public override void PostServerLoad()
@@ -216,6 +244,15 @@ public class StashContainer : StorageContainer
 			Facepunch.Rust.Analytics.Azure.OnStashHidden(rpc.player, this);
 			SetHidden(isHidden: true);
 			Interface.CallHook("OnStashHidden", this, rpc.player);
+		}
+	}
+
+	public override void Load(LoadInfo info)
+	{
+		base.Load(info);
+		if (isServer && info.fromDisk && info.msg.simpleInt != null)
+		{
+			StartDecayTimer(info.msg.simpleInt.value);
 		}
 	}
 

@@ -7,6 +7,7 @@ using UtilityJobs;
 
 public class TerrainCollision : TerrainExtension
 {
+	[NonSerialized]
 	public TerrainIgnoreGrid TerrainIgnoreGrid;
 
 	public ListDictionary<Collider, List<Collider>> ignoredColliders;

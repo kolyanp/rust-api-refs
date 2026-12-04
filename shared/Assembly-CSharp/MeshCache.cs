@@ -34,19 +34,24 @@ public static class MeshCache
 
 		public string meshName;
 
+		[NonSerialized]
 		public SubMeshDescriptor[] submeshes;
 	}
 
-	public static ConcurrentDictionary<int, Data> dictionary = new ConcurrentDictionary<int, Data>();
+	public static ConcurrentDictionary<EntityId, Data> dictionary = new ConcurrentDictionary<EntityId, Data>();
 
 	public static Data Get(Mesh mesh)
 	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		int instanceID = ((Object)mesh).GetInstanceID();
-		if (!TryGet(instanceID, out var data))
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		EntityId entityId = ((Object)mesh).GetEntityId();
+		if (!TryGet(entityId, out var data))
 		{
 			data = new Data();
 			data.mesh = mesh;
@@ -66,13 +71,14 @@ public static class MeshCache
 			{
 				data.submeshes[i] = mesh.GetSubMesh(i);
 			}
-			dictionary.TryAdd(instanceID, data);
+			dictionary.TryAdd(entityId, data);
 		}
 		return data;
 	}
 
-	public static bool TryGet(int meshInstanceId, out Data data)
+	public static bool TryGet(EntityId meshInstanceId, out Data data)
 	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		return dictionary.TryGetValue(meshInstanceId, out data);
 	}
 }

@@ -12,8 +12,6 @@ public class RustNavMeshPath
 
 	public NavMeshPathStatus status = (NavMeshPathStatus)2;
 
-	public NavMeshPath unityPath;
-
 	public readonly ulong[] polyRefs = new ulong[256];
 
 	public int polyRefCount;
@@ -52,7 +50,6 @@ public class RustNavMeshPath
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		corners.Clear();
 		status = (NavMeshPathStatus)2;
-		unityPath = null;
 		polyRefCount = 0;
 	}
 
@@ -63,7 +60,6 @@ public class RustNavMeshPath
 		corners.Clear();
 		corners.AddRange(other.corners);
 		status = other.status;
-		unityPath = other.unityPath;
 		Array.Copy(other.polyRefs, polyRefs, other.polyRefCount);
 		polyRefCount = other.polyRefCount;
 	}

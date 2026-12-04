@@ -44,7 +44,7 @@ public sealed class GenericParameter : TypeReference, ICustomAttributeProvider, 
 			{
 				return constraints.Count > 0;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(this, (GenericParameter generic_parameter, MetadataReader reader) => reader.HasGenericConstraints(generic_parameter));
 			}
@@ -60,7 +60,7 @@ public sealed class GenericParameter : TypeReference, ICustomAttributeProvider, 
 			{
 				return constraints;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(ref constraints, this, (GenericParameter generic_parameter, MetadataReader reader) => reader.ReadGenericConstraints(generic_parameter));
 			}

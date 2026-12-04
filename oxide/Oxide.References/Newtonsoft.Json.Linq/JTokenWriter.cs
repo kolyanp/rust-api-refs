@@ -252,7 +252,7 @@ public class JTokenWriter : JsonWriter
 	public override void WriteValue(DateTime value)
 	{
 		base.WriteValue(value);
-		value = DateTimeUtils.EnsureDateTime(value, base.DateTimeZoneHandling);
+		value = DateTimeUtils.EnsureDateTime(value, DateTimeZoneHandling);
 		AddValue(value, JsonToken.Date);
 	}
 
@@ -289,7 +289,7 @@ public class JTokenWriter : JsonWriter
 	internal override void WriteToken(JsonReader reader, bool writeChildren, bool writeDateConstructorAsDate, bool writeComments)
 	{
 		JTokenReader jTokenReader = reader as JTokenReader;
-		if (jTokenReader != null && writeChildren && writeDateConstructorAsDate && writeComments)
+		if ((jTokenReader != null) & writeChildren & writeDateConstructorAsDate & writeComments)
 		{
 			if (jTokenReader.TokenType == JsonToken.None && !jTokenReader.Read())
 			{

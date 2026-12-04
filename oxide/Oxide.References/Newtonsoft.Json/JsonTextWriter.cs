@@ -145,7 +145,7 @@ public class JsonTextWriter : JsonWriter
 			BufferUtils.ReturnBuffer(_arrayPool, _writeBuffer);
 			_writeBuffer = null;
 		}
-		if (base.CloseOutput && _writer != null)
+		if (CloseOutput && _writer != null)
 		{
 			_writer.Close();
 		}
@@ -225,13 +225,13 @@ public class JsonTextWriter : JsonWriter
 
 	private void UpdateCharEscapeFlags()
 	{
-		_charEscapeFlags = JavaScriptUtils.GetCharEscapeFlags(base.StringEscapeHandling, _quoteChar);
+		_charEscapeFlags = JavaScriptUtils.GetCharEscapeFlags(StringEscapeHandling, _quoteChar);
 	}
 
 	protected override void WriteIndent()
 	{
 		_writer.WriteLine();
-		int num = base.Top * _indentation;
+		int num = Top * _indentation;
 		if (num > 0)
 		{
 			if (_indentChars == null)
@@ -301,7 +301,7 @@ public class JsonTextWriter : JsonWriter
 	private void WriteEscapedString(string value, bool quote)
 	{
 		EnsureWriteBuffer();
-		JavaScriptUtils.WriteEscapedJavaScriptString(_writer, value, _quoteChar, quote, _charEscapeFlags, base.StringEscapeHandling, _arrayPool, ref _writeBuffer);
+		JavaScriptUtils.WriteEscapedJavaScriptString(_writer, value, _quoteChar, quote, _charEscapeFlags, StringEscapeHandling, _arrayPool, ref _writeBuffer);
 	}
 
 	public override void WriteValue(int value)
@@ -333,7 +333,7 @@ public class JsonTextWriter : JsonWriter
 	public override void WriteValue(float value)
 	{
 		InternalWriteValue(JsonToken.Float);
-		WriteValueInternal(JsonConvert.ToString(value, base.FloatFormatHandling, QuoteChar, nullable: false), JsonToken.Float);
+		WriteValueInternal(JsonConvert.ToString(value, FloatFormatHandling, QuoteChar, nullable: false), JsonToken.Float);
 	}
 
 	public override void WriteValue(float? value)
@@ -344,13 +344,13 @@ public class JsonTextWriter : JsonWriter
 			return;
 		}
 		InternalWriteValue(JsonToken.Float);
-		WriteValueInternal(JsonConvert.ToString(value.GetValueOrDefault(), base.FloatFormatHandling, QuoteChar, nullable: true), JsonToken.Float);
+		WriteValueInternal(JsonConvert.ToString(value.GetValueOrDefault(), FloatFormatHandling, QuoteChar, nullable: true), JsonToken.Float);
 	}
 
 	public override void WriteValue(double value)
 	{
 		InternalWriteValue(JsonToken.Float);
-		WriteValueInternal(JsonConvert.ToString(value, base.FloatFormatHandling, QuoteChar, nullable: false), JsonToken.Float);
+		WriteValueInternal(JsonConvert.ToString(value, FloatFormatHandling, QuoteChar, nullable: false), JsonToken.Float);
 	}
 
 	public override void WriteValue(double? value)
@@ -361,7 +361,7 @@ public class JsonTextWriter : JsonWriter
 			return;
 		}
 		InternalWriteValue(JsonToken.Float);
-		WriteValueInternal(JsonConvert.ToString(value.GetValueOrDefault(), base.FloatFormatHandling, QuoteChar, nullable: true), JsonToken.Float);
+		WriteValueInternal(JsonConvert.ToString(value.GetValueOrDefault(), FloatFormatHandling, QuoteChar, nullable: true), JsonToken.Float);
 	}
 
 	public override void WriteValue(bool value)
@@ -411,20 +411,20 @@ public class JsonTextWriter : JsonWriter
 	public override void WriteValue(DateTime value)
 	{
 		InternalWriteValue(JsonToken.Date);
-		value = DateTimeUtils.EnsureDateTime(value, base.DateTimeZoneHandling);
-		if (string.IsNullOrEmpty(base.DateFormatString))
+		value = DateTimeUtils.EnsureDateTime(value, DateTimeZoneHandling);
+		if (string.IsNullOrEmpty(DateFormatString))
 		{
 			EnsureWriteBuffer();
 			int start = 0;
 			_writeBuffer[start++] = _quoteChar;
-			start = DateTimeUtils.WriteDateTimeString(_writeBuffer, start, value, null, value.Kind, base.DateFormatHandling);
+			start = DateTimeUtils.WriteDateTimeString(_writeBuffer, start, value, null, value.Kind, DateFormatHandling);
 			_writeBuffer[start++] = _quoteChar;
 			_writer.Write(_writeBuffer, 0, start);
 		}
 		else
 		{
 			_writer.Write(_quoteChar);
-			_writer.Write(value.ToString(base.DateFormatString, base.Culture));
+			_writer.Write(value.ToString(DateFormatString, Culture));
 			_writer.Write(_quoteChar);
 		}
 	}
@@ -446,19 +446,19 @@ public class JsonTextWriter : JsonWriter
 	public override void WriteValue(DateTimeOffset value)
 	{
 		InternalWriteValue(JsonToken.Date);
-		if (string.IsNullOrEmpty(base.DateFormatString))
+		if (string.IsNullOrEmpty(DateFormatString))
 		{
 			EnsureWriteBuffer();
 			int start = 0;
 			_writeBuffer[start++] = _quoteChar;
-			start = DateTimeUtils.WriteDateTimeString(_writeBuffer, start, (base.DateFormatHandling == DateFormatHandling.IsoDateFormat) ? value.DateTime : value.UtcDateTime, value.Offset, DateTimeKind.Local, base.DateFormatHandling);
+			start = DateTimeUtils.WriteDateTimeString(_writeBuffer, start, (DateFormatHandling == DateFormatHandling.IsoDateFormat) ? value.DateTime : value.UtcDateTime, value.Offset, DateTimeKind.Local, DateFormatHandling);
 			_writeBuffer[start++] = _quoteChar;
 			_writer.Write(_writeBuffer, 0, start);
 		}
 		else
 		{
 			_writer.Write(_quoteChar);
-			_writer.Write(value.ToString(base.DateFormatString, base.Culture));
+			_writer.Write(value.ToString(DateFormatString, Culture));
 			_writer.Write(_quoteChar);
 		}
 	}

@@ -1,9 +1,11 @@
+using System;
 using Rust.UI;
 using TMPro;
 using UnityEngine;
 
 public class EnumListItemUI : MonoBehaviour
 {
+	[NonSerialized]
 	public object Value;
 
 	public RustText TextValue;

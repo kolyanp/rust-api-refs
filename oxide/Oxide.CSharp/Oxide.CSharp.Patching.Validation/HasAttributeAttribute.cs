@@ -16,23 +16,23 @@ public class HasAttributeAttribute : HasNameAttribute
 	{
 		if (item is CustomAttribute customAttribute)
 		{
-			return base.IsValid((object)customAttribute.AttributeType.FullName);
+			return base.IsValid(customAttribute.AttributeType.FullName);
 		}
 		if (item is Collection<CustomAttribute> source)
 		{
-			return source.Any((CustomAttribute a) => base.IsValid((object)a.AttributeType.FullName));
+			return source.Any((CustomAttribute a) => base.IsValid(a.AttributeType.FullName));
 		}
 		if (item is AssemblyDefinition { HasCustomAttributes: not false } assemblyDefinition)
 		{
-			return assemblyDefinition.CustomAttributes.Any((CustomAttribute a) => base.IsValid((object)a.AttributeType.FullName));
+			return assemblyDefinition.CustomAttributes.Any((CustomAttribute a) => base.IsValid(a.AttributeType.FullName));
 		}
 		if (item is ModuleDefinition { HasCustomAttributes: not false } moduleDefinition)
 		{
-			return moduleDefinition.CustomAttributes.Any((CustomAttribute a) => base.IsValid((object)a.AttributeType.FullName));
+			return moduleDefinition.CustomAttributes.Any((CustomAttribute a) => base.IsValid(a.AttributeType.FullName));
 		}
 		if (item is IMemberDefinition { HasCustomAttributes: not false } memberDefinition)
 		{
-			return memberDefinition.CustomAttributes.Any((CustomAttribute a) => base.IsValid((object)a.AttributeType.FullName));
+			return memberDefinition.CustomAttributes.Any((CustomAttribute a) => base.IsValid(a.AttributeType.FullName));
 		}
 		return false;
 	}

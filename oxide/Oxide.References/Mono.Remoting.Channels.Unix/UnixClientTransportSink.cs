@@ -26,7 +26,7 @@ internal class UnixClientTransportSink : IClientChannelSink, IChannelSinkBase
 		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Expected O, but got Unknown
+		//IL_0020: Expected Obj, but got Unknown
 		UnixConnection unixConnection = null;
 		bool flag = RemotingServices.IsOneWay(((IMethodMessage)msg).MethodBase);
 		try
@@ -62,7 +62,7 @@ internal class UnixClientTransportSink : IClientChannelSink, IChannelSinkBase
 	private void ReadAsyncUnixMessage(object data)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Expected O, but got Unknown
+		//IL_0007: Expected Obj, but got Unknown
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		IClientChannelSinkStack val = (IClientChannelSinkStack)data;
 		UnixConnection unixConnection = (UnixConnection)val.Pop((IClientChannelSink)(object)this);
@@ -72,8 +72,7 @@ internal class UnixClientTransportSink : IClientChannelSink, IChannelSinkBase
 			{
 				throw new RemotingException("Unknown response message from server");
 			}
-			ITransportHeaders headers;
-			Stream stream = UnixMessageIO.ReceiveMessageStream(unixConnection.Stream, out headers, unixConnection.Buffer);
+			Stream stream = UnixMessageIO.ReceiveMessageStream(unixConnection.Stream, out var headers, unixConnection.Buffer);
 			unixConnection.Release();
 			unixConnection = null;
 			((IClientResponseChannelSinkStack)val).AsyncProcessResponse(headers, stream);
@@ -99,7 +98,7 @@ internal class UnixClientTransportSink : IClientChannelSink, IChannelSinkBase
 	{
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Expected O, but got Unknown
+		//IL_000f: Expected Obj, but got Unknown
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 		UnixConnection unixConnection = null;
 		try

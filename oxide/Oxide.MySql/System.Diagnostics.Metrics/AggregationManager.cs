@@ -74,7 +74,7 @@ internal sealed class AggregationManager
 		_observableInstrumentCallbackError = observableInstrumentCallbackError;
 		_listener = new MeterListener
 		{
-			InstrumentPublished = delegate(Instrument instrument, MeterListener listener)
+			InstrumentPublished = (Instrument instrument, MeterListener listener) =>
 			{
 				_instrumentPublished(instrument);
 				InstrumentState instrumentState = GetInstrumentState(instrument);
@@ -84,37 +84,37 @@ internal sealed class AggregationManager
 					listener.EnableMeasurementEvents(instrument, instrumentState);
 				}
 			},
-			MeasurementsCompleted = delegate(Instrument instrument, object cookie)
+			MeasurementsCompleted = (Instrument instrument, object cookie) =>
 			{
 				_endInstrumentMeasurements(instrument);
 				RemoveInstrumentState(instrument, (InstrumentState)cookie);
 			}
 		};
-		_listener.SetMeasurementEventCallback(delegate(Instrument i, double m, ReadOnlySpan<KeyValuePair<string, object>> l, object c)
+		_listener.SetMeasurementEventCallback((Instrument i, double m, ReadOnlySpan<KeyValuePair<string, object>> l, object c) =>
 		{
 			((InstrumentState)c).Update(m, l);
 		});
-		_listener.SetMeasurementEventCallback(delegate(Instrument i, float m, ReadOnlySpan<KeyValuePair<string, object>> l, object c)
+		_listener.SetMeasurementEventCallback((Instrument i, float m, ReadOnlySpan<KeyValuePair<string, object>> l, object c) =>
 		{
 			((InstrumentState)c).Update(m, l);
 		});
-		_listener.SetMeasurementEventCallback(delegate(Instrument i, long m, ReadOnlySpan<KeyValuePair<string, object>> l, object c)
+		_listener.SetMeasurementEventCallback((Instrument i, long m, ReadOnlySpan<KeyValuePair<string, object>> l, object c) =>
 		{
 			((InstrumentState)c).Update(m, l);
 		});
-		_listener.SetMeasurementEventCallback(delegate(Instrument i, int m, ReadOnlySpan<KeyValuePair<string, object>> l, object c)
+		_listener.SetMeasurementEventCallback((Instrument i, int m, ReadOnlySpan<KeyValuePair<string, object>> l, object c) =>
 		{
 			((InstrumentState)c).Update(m, l);
 		});
-		_listener.SetMeasurementEventCallback(delegate(Instrument i, short m, ReadOnlySpan<KeyValuePair<string, object>> l, object c)
+		_listener.SetMeasurementEventCallback((Instrument i, short m, ReadOnlySpan<KeyValuePair<string, object>> l, object c) =>
 		{
 			((InstrumentState)c).Update(m, l);
 		});
-		_listener.SetMeasurementEventCallback(delegate(Instrument i, byte m, ReadOnlySpan<KeyValuePair<string, object>> l, object c)
+		_listener.SetMeasurementEventCallback((Instrument i, byte m, ReadOnlySpan<KeyValuePair<string, object>> l, object c) =>
 		{
 			((InstrumentState)c).Update((int)m, l);
 		});
-		_listener.SetMeasurementEventCallback(delegate(Instrument i, decimal m, ReadOnlySpan<KeyValuePair<string, object>> l, object c)
+		_listener.SetMeasurementEventCallback((Instrument i, decimal m, ReadOnlySpan<KeyValuePair<string, object>> l, object c) =>
 		{
 			((InstrumentState)c).Update((double)m, l);
 		});
@@ -149,7 +149,7 @@ internal sealed class AggregationManager
 
 	public void Start()
 	{
-		_collectThread = new Thread((ThreadStart)delegate
+		_collectThread = new Thread(() =>
 		{
 			CollectWorker(_cts.Token);
 		});
@@ -260,7 +260,7 @@ internal sealed class AggregationManager
 		type2 = (type.IsGenericType ? type.GetGenericTypeDefinition() : null);
 		if (type2 == typeof(Counter<>))
 		{
-			return delegate
+			return () =>
 			{
 				lock (this)
 				{
@@ -270,7 +270,7 @@ internal sealed class AggregationManager
 		}
 		if (type2 == typeof(ObservableCounter<>))
 		{
-			return delegate
+			return () =>
 			{
 				lock (this)
 				{
@@ -280,7 +280,7 @@ internal sealed class AggregationManager
 		}
 		if (type2 == typeof(ObservableGauge<>))
 		{
-			return delegate
+			return () =>
 			{
 				lock (this)
 				{
@@ -290,7 +290,7 @@ internal sealed class AggregationManager
 		}
 		if (type2 == typeof(Histogram<>))
 		{
-			return delegate
+			return () =>
 			{
 				lock (this)
 				{
@@ -345,7 +345,7 @@ internal sealed class AggregationManager
 		}
 		foreach (KeyValuePair<Instrument, InstrumentState> kv in _instrumentStates)
 		{
-			kv.Value.Collect(kv.Key, delegate(LabeledAggregationStatistics labeledAggStats)
+			kv.Value.Collect(kv.Key, (LabeledAggregationStatistics labeledAggStats) =>
 			{
 				_collectMeasurement(kv.Key, labeledAggStats);
 			});

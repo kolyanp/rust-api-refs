@@ -29,6 +29,7 @@ public class ComputerStation : BaseMountable
 
 	public ComputerMenu computerMenu;
 
+	[NonSerialized]
 	public EntityRef currentlyControllingEnt;
 
 	private EntityRef<IOEntity> spawnedIo;

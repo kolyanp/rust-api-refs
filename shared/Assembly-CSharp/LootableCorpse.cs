@@ -9,7 +9,7 @@ using ProtoBuf;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-public class LootableCorpse : BaseCorpse, LootPanel.IHasLootPanel, IInventoryProvider
+public class LootableCorpse : BaseCorpse, IHasLootPanel, IInventoryProvider
 {
 	public string lootPanelName = "generic";
 

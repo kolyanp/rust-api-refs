@@ -9,43 +9,43 @@ internal sealed class MySqlConnectionStringValueOption<T> : MySqlConnectionStrin
 {
 	private readonly T m_defaultValue;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 0, 0 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 0, 0 })]
 	private readonly Func<T, T> m_coerce;
 
-	public MySqlConnectionStringValueOption([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] IReadOnlyList<string> keys, T defaultValue, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 0, 0 })] Func<T, T> coerce = null)
+	public MySqlConnectionStringValueOption([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] IReadOnlyList<string> keys, T defaultValue, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 0, 0 })] Func<T, T> coerce = null)
 		: base(keys)
 	{
 		m_defaultValue = defaultValue;
 		m_coerce = coerce;
 	}
 
-	public T GetValue([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] MySqlConnectionStringBuilder builder)
+	public T GetValue([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] MySqlConnectionStringBuilder builder)
 	{
-		if (!builder.TryGetValue(base.Key, out var value))
+		if (!builder.TryGetValue(Key, out var value))
 		{
 			return m_defaultValue;
 		}
 		return ChangeType(value);
 	}
 
-	public void SetValue([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] MySqlConnectionStringBuilder builder, T value)
+	public void SetValue([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] MySqlConnectionStringBuilder builder, T value)
 	{
-		builder.DoSetValue(base.Key, (m_coerce == null) ? value : m_coerce(value));
+		builder.DoSetValue(Key, (m_coerce == null) ? value : m_coerce(value));
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public override object GetObject(MySqlConnectionStringBuilder builder)
 	{
 		return GetValue(builder);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 	public override void SetObject(MySqlConnectionStringBuilder builder, object value)
 	{
 		SetValue(builder, ChangeType(value));
 	}
 
-	private T ChangeType([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] object objectValue)
+	private T ChangeType([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] object objectValue)
 	{
 		if (typeof(T) == typeof(bool) && objectValue is string a)
 		{
@@ -75,7 +75,7 @@ internal sealed class MySqlConnectionStringValueOption<T> : MySqlConnectionStrin
 		}
 		catch (Exception innerException)
 		{
-			throw new ArgumentException(FormattableString.Invariant($"Invalid value '{objectValue}' for '{base.Key}' connection string option."), innerException);
+			throw new ArgumentException(FormattableString.Invariant($"Invalid value '{objectValue}' for '{Key}' connection string option."), innerException);
 		}
 	}
 }

@@ -220,7 +220,7 @@ public class CommunityInternal : Community
 		});
 		Logger.Log("Carbon " + Analytics.Version + " [" + Analytics.Protocol + "] " + Build.Git.HashShort + " on " + Analytics.Platform.ToCamelCase());
 		Logger.Log("       " + Build.Git.Author + " on " + Build.Git.Branch + " (" + Build.Git.Date + ")");
-		Logger.Log("Rust   " + BuildInfo.Current.Build.Number + "/" + Protocol.printable + " on " + BuildInfo.Current.Scm.Branch + " (" + BuildInfo.Current.Scm.Date + ") " + BuildInfo.Current.Scm.ChangeId);
+		Logger.Log("Rust   " + BuildInfo.Current.Scm.ChangeId + "/" + Protocol.printable + " on " + BuildInfo.Current.Scm.Branch + " (" + BuildInfo.Current.Scm.Date + ")");
 		Interface.Initialize();
 		IsInitialized = true;
 		Events.Trigger(CarbonEvent.CarbonStartupComplete, EventArgs.Empty);

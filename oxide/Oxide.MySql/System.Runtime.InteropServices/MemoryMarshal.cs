@@ -8,9 +8,7 @@ internal static class MemoryMarshal
 {
 	public static bool TryGetArray<T>(ReadOnlyMemory<T> memory, out ArraySegment<T> segment)
 	{
-		int start;
-		int length;
-		object objectStartLength = memory.GetObjectStartLength(out start, out length);
+		object objectStartLength = memory.GetObjectStartLength(out var start, out var length);
 		if (start < 0)
 		{
 			if (((MemoryManager<T>)objectStartLength).TryGetArray(out var segment2))
@@ -26,18 +24,16 @@ internal static class MemoryMarshal
 		}
 		if ((length & 0x7FFFFFFF) == 0)
 		{
-			segment = new ArraySegment<T>(System.SpanHelpers.PerTypeValues<T>.EmptyArray);
+			segment = new ArraySegment<T>(SpanHelpers.PerTypeValues<T>.EmptyArray);
 			return true;
 		}
-		segment = default(ArraySegment<T>);
+		segment = default;
 		return false;
 	}
 
 	public static bool TryGetMemoryManager<T, TManager>(ReadOnlyMemory<T> memory, out TManager manager) where TManager : MemoryManager<T>
 	{
-		int start;
-		int length;
-		TManager val = (manager = memory.GetObjectStartLength(out start, out length) as TManager);
+		TManager val = (manager = memory.GetObjectStartLength(out var _, out var _) as TManager);
 		return manager != null;
 	}
 
@@ -80,13 +76,13 @@ internal static class MemoryMarshal
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static T Read<T>(ReadOnlySpan<byte> source) where T : struct
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<T>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<T>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
 		}
 		if (Unsafe.SizeOf<T>() > source.Length)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.length);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.length);
 		}
 		return Unsafe.ReadUnaligned<T>(ref GetReference(source));
 	}
@@ -94,13 +90,13 @@ internal static class MemoryMarshal
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool TryRead<T>(ReadOnlySpan<byte> source, out T value) where T : struct
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<T>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<T>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
 		}
 		if (Unsafe.SizeOf<T>() > (uint)source.Length)
 		{
-			value = default(T);
+			value = default;
 			return false;
 		}
 		value = Unsafe.ReadUnaligned<T>(ref GetReference(source));
@@ -110,13 +106,13 @@ internal static class MemoryMarshal
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static void Write<T>(Span<byte> destination, ref T value) where T : struct
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<T>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<T>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
 		}
 		if ((uint)Unsafe.SizeOf<T>() > (uint)destination.Length)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.length);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.length);
 		}
 		Unsafe.WriteUnaligned(ref GetReference(destination), value);
 	}
@@ -124,9 +120,9 @@ internal static class MemoryMarshal
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool TryWrite<T>(Span<byte> destination, ref T value) where T : struct
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<T>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<T>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
 		}
 		if (Unsafe.SizeOf<T>() > (uint)destination.Length)
 		{
@@ -143,17 +139,17 @@ internal static class MemoryMarshal
 		{
 			if (start != 0 || length != 0)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 			}
-			return default(Memory<T>);
+			return default;
 		}
 		if (default(T) == null && array.GetType() != typeof(T[]))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArrayTypeMismatchException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArrayTypeMismatchException();
 		}
 		if ((uint)start > (uint)array.Length || (uint)length > (uint)(array.Length - start))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 		}
 		return new Memory<T>((object)array, start, length | int.MinValue);
 	}
@@ -161,9 +157,9 @@ internal static class MemoryMarshal
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Span<byte> AsBytes<T>(Span<T> span) where T : struct
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<T>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<T>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
 		}
 		int length = checked(span.Length * Unsafe.SizeOf<T>());
 		return new Span<byte>(Unsafe.As<Pinnable<byte>>(span.Pinnable), span.ByteOffset, length);
@@ -172,9 +168,9 @@ internal static class MemoryMarshal
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static ReadOnlySpan<byte> AsBytes<T>(ReadOnlySpan<T> span) where T : struct
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<T>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<T>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(T));
 		}
 		int length = checked(span.Length * Unsafe.SizeOf<T>());
 		return new ReadOnlySpan<byte>(Unsafe.As<Pinnable<byte>>(span.Pinnable), span.ByteOffset, length);
@@ -205,13 +201,13 @@ internal static class MemoryMarshal
 
 	public static Span<TTo> Cast<TFrom, TTo>(Span<TFrom> span) where TFrom : struct where TTo : struct
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<TFrom>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<TFrom>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(TFrom));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(TFrom));
 		}
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<TTo>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<TTo>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(TTo));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(TTo));
 		}
 		checked
 		{
@@ -222,13 +218,13 @@ internal static class MemoryMarshal
 
 	public static ReadOnlySpan<TTo> Cast<TFrom, TTo>(ReadOnlySpan<TFrom> span) where TFrom : struct where TTo : struct
 	{
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<TFrom>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<TFrom>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(TFrom));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(TFrom));
 		}
-		if (System.SpanHelpers.IsReferenceOrContainsReferences<TTo>())
+		if (SpanHelpers.IsReferenceOrContainsReferences<TTo>())
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(TTo));
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentException_InvalidTypeWithPointersNotSupported(typeof(TTo));
 		}
 		checked
 		{

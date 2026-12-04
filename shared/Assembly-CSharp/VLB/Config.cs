@@ -1,4 +1,3 @@
-using Rust.RenderPipeline.Runtime;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -13,16 +12,16 @@ public class Config : ScriptableObject
 
 	public int geometryRenderQueue = 3000;
 
-	public bool forceSinglePass = RustRenderPipeline.IsActive();
+	public bool forceSinglePass = true;
 
-	[HighlightNull]
 	[SerializeField]
+	[HighlightNull]
 	private Shader beamShader1Pass;
 
 	[FormerlySerializedAs("BeamShader")]
+	[FormerlySerializedAs("beamShader")]
 	[SerializeField]
 	[HighlightNull]
-	[FormerlySerializedAs("beamShader")]
 	private Shader beamShader2Pass;
 
 	public int sharedMeshSides = 24;
@@ -120,7 +119,7 @@ public class Config : ScriptableObject
 
 	public Config()
 	{
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

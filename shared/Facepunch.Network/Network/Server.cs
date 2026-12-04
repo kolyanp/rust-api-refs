@@ -50,6 +50,8 @@ public abstract class Server : BaseNetwork
 
 	public int port = 5678;
 
+	public int maxConnections = 1024;
+
 	public bool compressionEnabled;
 
 	public bool logging;
@@ -137,6 +139,25 @@ public abstract class Server : BaseNetwork
 		{
 			SendBatches();
 		}
+	}
+
+	public void SetEncryptionLevel(Connection connection, uint level)
+	{
+		if (BaseNetwork.Multithreading)
+		{
+			EnqueueWrite(PendingWrite.SetEncryptionLevel(connection, level));
+		}
+		else
+		{
+			ApplyEncryptionLevel(connection, level);
+		}
+	}
+
+	protected override void ApplyEncryptionLevel(Connection connection, uint level)
+	{
+		SendBatch(ref connection.orderedBatch, connection);
+		SendBatch(ref connection.unorderedBatch, connection);
+		base.ApplyEncryptionLevel(connection, level);
 	}
 
 	protected abstract int SendWrite(NetWrite write, Connection connection);

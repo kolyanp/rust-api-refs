@@ -17,9 +17,11 @@ public struct CheckInsideMeshHitsJob : IJobFor
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		RaycastHit val = Hits[index];
-		Results[index] = val.colliderInstanceID != 0 && Vector3.Dot(Vector3.up, val.normal) > 0f;
+		Results[index] = val.colliderEntityId != EntityId.None && Vector3.Dot(Vector3.up, val.normal) > 0f;
 	}
 }

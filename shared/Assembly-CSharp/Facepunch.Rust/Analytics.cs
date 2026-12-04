@@ -340,8 +340,6 @@ public static class Analytics
 
 			public const string ApartmentBreakIn = "apartment_breakin";
 
-			public const string ApartmentBreakInEnd = "apartment_breakin_end";
-
 			public const string ApartmentEvicted = "apartment_evicted";
 
 			public const string ApartmentContents = "apartment_contents";
@@ -403,6 +401,12 @@ public static class Analytics
 			public const string BlockRotate = "block_rotate";
 
 			public const string BlockFlip = "block_flip";
+
+			public const string TattooSessionStarted = "tattoo_session_started";
+
+			public const string TattooSessionEnded = "tattoo_session_ended";
+
+			public const string TattoosFaded = "tattoos_faded";
 		}
 
 		private struct SimpleItemAmount(Item item)
@@ -627,9 +631,21 @@ public static class Analytics
 			dictionary["changeset"] = ((current != null) ? current.Scm.ChangeId : null) ?? "editor";
 			BuildInfo current2 = BuildInfo.Current;
 			dictionary["branch"] = ((current2 != null) ? current2.Scm.Branch : null) ?? "editor";
-			dictionary["network_version"] = 2636.ToString();
-			dictionary["eos_sdk"] = ((object)VersionInterface.GetVersion())?.ToString() ?? "disabled";
+			dictionary["network_version"] = 2637.ToString();
+			dictionary["eos_sdk"] = GetEosSdkVersion();
 			return dictionary;
+		}
+
+		private static string GetEosSdkVersion()
+		{
+			try
+			{
+				return ((object)VersionInterface.GetVersion())?.ToString() ?? "disabled";
+			}
+			catch (DllNotFoundException)
+			{
+				return "disabled";
+			}
 		}
 
 		public static bool ShouldLogRPC(string rpc)
@@ -996,8 +1012,8 @@ public static class Analytics
 					.AddField("ip_convar", Net.sv.ip)
 					.AddField("port_convar", Net.sv.port)
 					.AddField("net_protocol", Net.sv.ProtocolId)
-					.AddField("protocol_network", 2636)
-					.AddField("protocol_save", 290);
+					.AddField("protocol_network", 2637)
+					.AddField("protocol_save", 291);
 				BuildInfo current = BuildInfo.Current;
 				EventRecord eventRecord2 = eventRecord.AddField("changeset", ((current != null) ? current.Scm.ChangeId : null) ?? "0").AddField("unity_version", Application.unityVersion);
 				BuildInfo current2 = BuildInfo.Current;
@@ -1754,7 +1770,7 @@ public static class Analytics
 					.AddField("message", message);
 				if (BuildInfo.Current != null)
 				{
-					eventRecord.AddField("changeset", BuildInfo.Current.Scm.ChangeId).AddField("network", 2636);
+					eventRecord.AddField("changeset", BuildInfo.Current.Scm.ChangeId).AddField("network", 2637);
 				}
 				switch (type)
 				{
@@ -3355,26 +3371,6 @@ public static class Analytics
 			}
 		}
 
-		public static void OnApartmentBreakInEnd(ApartmentRoom room, ulong intruderId)
-		{
-			if (!GameplayAnalytics)
-			{
-				return;
-			}
-			try
-			{
-				EventRecord point = EventRecord.New("apartment_breakin_end").AddField("player_steamid", intruderId.ToString()).AddObject("apartment_owners", room.Owners)
-					.AddField("apartment_number", room.RoomNumber)
-					.AddField("apartment_size", (int)room.Size);
-				AddApartmentContents(point, room);
-				SubmitPoint(point);
-			}
-			catch (Exception ex)
-			{
-				Debug.LogException(ex);
-			}
-		}
-
 		public static void OnApartmentEvicted(ApartmentRoom room)
 		{
 			if (!GameplayAnalytics)
@@ -3918,6 +3914,60 @@ public static class Analytics
 				Debug.LogException(ex);
 			}
 		}
+
+		public static void OnTattooSessionStarted(BasePlayer artist, BasePlayer target, bool hadTattoos)
+		{
+			if (!GameplayAnalytics)
+			{
+				return;
+			}
+			try
+			{
+				SubmitPoint(EventRecord.New("tattoo_session_started").AddField("artist", (BaseNetworkable)artist).AddField("target", (BaseNetworkable)target)
+					.AddField("had_tattoos", hadTattoos));
+			}
+			catch (Exception ex)
+			{
+				Debug.LogException(ex);
+			}
+		}
+
+		public static void OnTattooSessionEnded(BasePlayer artist, BasePlayer target, string reason, float duration, bool applied, int headLength, int bodyLength)
+		{
+			if (!GameplayAnalytics)
+			{
+				return;
+			}
+			try
+			{
+				SubmitPoint(EventRecord.New("tattoo_session_ended").AddField("artist", (BaseNetworkable)artist).AddField("target", (BaseNetworkable)target)
+					.AddField("reason", reason)
+					.AddField("duration", duration)
+					.AddField("applied", applied)
+					.AddField("head_length", headLength)
+					.AddField("body_length", bodyLength));
+			}
+			catch (Exception ex)
+			{
+				Debug.LogException(ex);
+			}
+		}
+
+		public static void OnTattoosFaded(BasePlayer player)
+		{
+			if (!GameplayAnalytics)
+			{
+				return;
+			}
+			try
+			{
+				SubmitPoint(EventRecord.New("tattoos_faded").AddField("player", (BaseNetworkable)player));
+			}
+			catch (Exception ex)
+			{
+				Debug.LogException(ex);
+			}
+		}
 	}
 
 	private const int ShutdownTimeoutMs = 10000;
@@ -3928,16 +3978,16 @@ public static class Analytics
 
 	private const string DryRunDocs = "Executes entire flow without actually sending out anything";
 
-	[ConsoleVar(Clientside = true, Serverside = true, ServerAdmin = true, Help = "Executes entire flow without actually sending out anything")]
+	[ConsoleVar(Clientside = true, Serverside = true, ServerAdmin = true, RconOnly = true, Help = "Executes entire flow without actually sending out anything")]
 	public static bool DryRun;
 
-	[ConsoleVar(Clientside = true, Serverside = true, ServerAdmin = true)]
+	[ConsoleVar(Clientside = true, Serverside = true, ServerAdmin = true, RconOnly = true)]
 	public static bool Log;
 
-	public static string ClientAnalyticsUrl { get; set; } = "https://gw.facepunch.com/analytics/rust/client";
+	public static string ClientAnalyticsUrl { get; set; } = "https://api.facepunch.com/analytics/rust/client";
 
 	[RconVar(Name = "server_analytics_url")]
-	public static string ServerAnalyticsUrl { get; set; } = "https://gw.facepunch.com/analytics/rust/server";
+	public static string ServerAnalyticsUrl { get; set; } = "https://api.facepunch.com/analytics/rust/server";
 
 	[RconVar(Name = "analytics_header", Saved = true, Help = "Header key of secret when uploading analytics")]
 	public static string AnalyticsHeader { get; set; } = "X-API-KEY";

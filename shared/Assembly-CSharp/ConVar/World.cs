@@ -15,8 +15,8 @@ public class World : ConsoleSystem
 	[ClientVar(Help = "(Generated) When enabled, world assets are streamed in and out based on proximity; disable to force all world data to stay loaded at once")]
 	public static bool streaming = true;
 
-	[ClientVar(Help = "Cross-checks every topology radius query against a flat scan and logs mismatches; slow, for validating the topology hierarchy")]
 	[ServerVar]
+	[ClientVar(Help = "Cross-checks every topology radius query against a flat scan and logs mismatches; slow, for validating the topology hierarchy")]
 	public static bool topology_hierarchy_validate = false;
 
 	[ServerVar(Help = "(Generated) World generation config string passed directly to the procedural map generator; overrides the config file if set")]
@@ -48,7 +48,7 @@ public class World : ConsoleSystem
 				{
 					monument.Type.ToString(),
 					monument.displayPhrase.translated,
-					((Object)monument).name,
+					monument.PrefabName,
 					((object)((Component)monument).transform.position/*cast due to constrained. prefix*/).ToString()
 				});
 			}

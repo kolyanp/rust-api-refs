@@ -9,7 +9,7 @@ namespace AntiHackJobs;
 [BurstCompile]
 public struct AdjustDistBasedOnNormalsJob : IJob
 {
-	public NativeArray<(float Dist, float Budget)> DistAndBudget;
+	public NativeArray<float> Distances;
 
 	public ReadOnly<Vector3> Start;
 
@@ -34,14 +34,14 @@ public struct AdjustDistBasedOnNormalsJob : IJob
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		Span<(float, float)> span = NativeArray<(float, float)>.op_Implicit(ref DistAndBudget);
+		Span<float> span = NativeArray<float>.op_Implicit(ref Distances);
 		for (int i = 0; i < Indices.Length; i++)
 		{
 			int num = Indices[i];
 			Vector3 val = End[num] - Start[num];
 			float num2 = Mathf.Max(0f, Vector3.Dot(Vector3Ex.XZ3D(Normals[num]), Vector3Ex.XZ3D(val))) * SlopeSpeed * DeltaTime[num];
-			ref(float, float) reference = ref span[num];
-			reference.Item1 = Mathf.Max(0f, reference.Item1 - num2);
+			ref float reference = ref span[num];
+			reference = Mathf.Max(0f, reference - num2);
 		}
 	}
 }

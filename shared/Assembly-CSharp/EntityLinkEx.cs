@@ -24,6 +24,11 @@ public static class EntityLinkEx
 
 	public static void AddLinks(this List<EntityLink> links, BaseEntity entity, Socket_Base[] sockets)
 	{
+		int num = links.Count + sockets.Length;
+		if (links.Capacity < num)
+		{
+			links.Capacity = num;
+		}
 		foreach (Socket_Base socket in sockets)
 		{
 			EntityLink entityLink = Pool.Get<EntityLink>();

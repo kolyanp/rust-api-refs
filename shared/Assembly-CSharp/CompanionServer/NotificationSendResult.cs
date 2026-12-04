@@ -9,5 +9,6 @@ public enum NotificationSendResult
 	RateLimited,
 	ServerError,
 	NoTargetsFound,
-	TooManySubscribers
+	TooManySubscribers,
+	PhoneUnavailable
 }

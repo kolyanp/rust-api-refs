@@ -149,7 +149,7 @@ internal class JPropertyKeyedCollection : Collection<JToken>
 
 	protected override void RemoveItem(int index)
 	{
-		string keyForItem = GetKeyForItem(base.Items[index]);
+		string keyForItem = GetKeyForItem(Items[index]);
 		RemoveKey(keyForItem);
 		base.RemoveItem(index);
 	}
@@ -165,7 +165,7 @@ internal class JPropertyKeyedCollection : Collection<JToken>
 	protected override void SetItem(int index, JToken item)
 	{
 		string keyForItem = GetKeyForItem(item);
-		string keyForItem2 = GetKeyForItem(base.Items[index]);
+		string keyForItem2 = GetKeyForItem(Items[index]);
 		if (Comparer.Equals(keyForItem2, keyForItem))
 		{
 			if (_dictionary != null)
@@ -196,7 +196,7 @@ internal class JPropertyKeyedCollection : Collection<JToken>
 
 	public int IndexOfReference(JToken t)
 	{
-		return ((List<JToken>)base.Items).IndexOfReference(t);
+		return ((List<JToken>)Items).IndexOfReference(t);
 	}
 
 	public bool Compare(JPropertyKeyedCollection other)

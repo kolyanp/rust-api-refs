@@ -7,7 +7,7 @@ internal class XDeclarationWrapper : XObjectWrapper, IXmlDeclaration, IXmlNode
 {
 	internal XDeclaration Declaration { get; private set; }
 
-	public override XmlNodeType NodeType => (XmlNodeType)17;
+	public override XmlNodeType NodeType => XmlNodeType.XmlDeclaration;
 
 	public string Version => Declaration.Version;
 

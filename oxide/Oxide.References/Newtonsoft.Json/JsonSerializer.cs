@@ -929,6 +929,6 @@ public class JsonSerializer
 
 	internal void OnError(Newtonsoft.Json.Serialization.ErrorEventArgs e)
 	{
-		this.Error?.Invoke(this, e);
+		Error?.Invoke(this, e);
 	}
 }

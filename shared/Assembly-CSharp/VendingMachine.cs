@@ -78,6 +78,7 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 
 	public string customerPanel = "";
 
+	[NonSerialized]
 	public SellOrderContainer sellOrders;
 
 	public SoundPlayer buySound;
@@ -539,43 +540,6 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 				}
 				return true;
 			}
-			if (rpc == 2947824655u && (Object)(object)player != (Object)null)
-			{
-				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
-				if (Global.developer > 2)
-				{
-					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - RPC_OpenShopNoLOS"));
-				}
-				using (TimeWarning.New("RPC_OpenShopNoLOS"))
-				{
-					using (TimeWarning.New("Conditions"))
-					{
-						if (!RPC_Server.MaxDistance.Test(2947824655u, "RPC_OpenShopNoLOS", this, player, 3f))
-						{
-							return true;
-						}
-					}
-					try
-					{
-						using (TimeWarning.New("Call"))
-						{
-							RPCMessage msg9 = new RPCMessage
-							{
-								connection = msg.connection,
-								player = player,
-								read = msg.read
-							};
-							RPC_OpenShopNoLOS(msg9);
-						}
-					}
-					catch (Exception ex10)
-					{
-						Debug.LogException(ex10);
-						player.Kick("RPC Error in RPC_OpenShopNoLOS");
-					}
-				}
-				return true;
-			}
 			if (rpc == 3346513099u && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
@@ -600,18 +564,18 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg10 = new RPCMessage
+							RPCMessage msg9 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RPC_RotateVM(msg10);
+							RPC_RotateVM(msg9);
 						}
 					}
-					catch (Exception ex11)
+					catch (Exception ex10)
 					{
-						Debug.LogException(ex11);
+						Debug.LogException(ex10);
 						player.Kick("RPC Error in RPC_RotateVM");
 					}
 				}
@@ -641,18 +605,18 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg11 = new RPCMessage
+							RPCMessage msg10 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RPC_SetSkinMode(msg11);
+							RPC_SetSkinMode(msg10);
 						}
 					}
-					catch (Exception ex12)
+					catch (Exception ex11)
 					{
-						Debug.LogException(ex12);
+						Debug.LogException(ex11);
 						player.Kick("RPC Error in RPC_SetSkinMode");
 					}
 				}
@@ -682,18 +646,18 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg12 = new RPCMessage
+							RPCMessage msg11 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RPC_UpdateShopName(msg12);
+							RPC_UpdateShopName(msg11);
 						}
 					}
-					catch (Exception ex13)
+					catch (Exception ex12)
 					{
-						Debug.LogException(ex13);
+						Debug.LogException(ex12);
 						player.Kick("RPC Error in RPC_UpdateShopName");
 					}
 				}
@@ -723,18 +687,18 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg13 = new RPCMessage
+							RPCMessage msg12 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							SV_RequestLongTermData(msg13);
+							SV_RequestLongTermData(msg12);
 						}
 					}
-					catch (Exception ex14)
+					catch (Exception ex13)
 					{
-						Debug.LogException(ex14);
+						Debug.LogException(ex13);
 						player.Kick("RPC Error in SV_RequestLongTermData");
 					}
 				}
@@ -764,18 +728,18 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg14 = new RPCMessage
+							RPCMessage msg13 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							SV_RequestPurchaseData(msg14);
+							SV_RequestPurchaseData(msg13);
 						}
 					}
-					catch (Exception ex15)
+					catch (Exception ex14)
 					{
-						Debug.LogException(ex15);
+						Debug.LogException(ex14);
 						player.Kick("RPC Error in SV_RequestPurchaseData");
 					}
 				}
@@ -810,9 +774,9 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 							TransactionStart(rpc4);
 						}
 					}
-					catch (Exception ex16)
+					catch (Exception ex15)
 					{
-						Debug.LogException(ex16);
+						Debug.LogException(ex15);
 						player.Kick("RPC Error in TransactionStart");
 					}
 				}
@@ -848,9 +812,9 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 		}
 	}
 
-	[RPC_Server.CallsPerSecond(5uL)]
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public void SV_RequestLongTermData(RPCMessage msg)
 	{
 		if (CanPlayerAdmin(msg.player))
@@ -867,9 +831,9 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 		}
 	}
 
-	[RPC_Server.CallsPerSecond(5uL)]
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public void SV_RequestPurchaseData(RPCMessage msg)
 	{
 		if (CanPlayerAdmin(msg.player))
@@ -1626,10 +1590,10 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03dc: Unknown result type (might be due to invalid IL or missing references)
 		if (sellOrderId < 0 || sellOrderId >= sellOrders.sellOrders.Count)
 		{
 			return false;
@@ -1934,17 +1898,7 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 	}
 
 	[RPC_Server]
-	[RPC_Server.MaxDistance(3f)]
-	public void RPC_OpenShopNoLOS(RPCMessage msg)
-	{
-		if (OccupiedCheck(msg.player))
-		{
-			OpenShop(msg.player, customerPanel);
-		}
-	}
-
 	[RPC_Server.IsVisible(3f)]
-	[RPC_Server]
 	public void RPC_OpenShop(RPCMessage msg)
 	{
 		if (OccupiedCheck(msg.player) && Interface.CallHook("OnVendingShopOpen", this, msg.player) == null)
@@ -2055,9 +2009,9 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 		return ((Component)this).transform.TransformPoint(localDropPosition);
 	}
 
-	[RPC_Server.CallsPerSecond(5uL)]
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public void RPC_DeleteSellOrder(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;
@@ -2078,8 +2032,8 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	[RPC_Server.CallsPerSecond(5uL)]
 	public void RPC_DeleteAllSellOrders(RPCMessage msg)
 	{
@@ -2099,9 +2053,9 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 		SendSellOrders(player);
 	}
 
-	[RPC_Server.CallsPerSecond(5uL)]
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public void RPC_MoveSellOrder(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;
@@ -2351,10 +2305,15 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 
 	public bool CanSellOrBuyItem(int itemToSellID, int currencyID)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		ItemDefinition itemDefinition = ItemManager.FindItemDefinition(itemToSellID);
-		if (ItemManager.FindItemDefinition(currencyID).IsAllowed(CurrentEraRestriction))
+		ItemDefinition itemDefinition2 = ItemManager.FindItemDefinition(currencyID);
+		if ((Object)(object)itemDefinition == (Object)null || (Object)(object)itemDefinition2 == (Object)null)
+		{
+			return false;
+		}
+		if (itemDefinition2.IsAllowed(CurrentEraRestriction))
 		{
 			return itemDefinition.IsAllowed(CurrentEraRestriction);
 		}

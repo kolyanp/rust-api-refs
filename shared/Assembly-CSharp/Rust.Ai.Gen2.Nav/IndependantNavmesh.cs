@@ -32,15 +32,10 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 	{
 		get
 		{
-			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return Matrix4x4.identity;
-			}
+			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 			if (!canMove)
 			{
 				return Matrix4x4.identity;
@@ -53,15 +48,10 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 	{
 		get
 		{
-			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return Matrix4x4.identity;
-			}
+			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 			if (!canMove)
 			{
 				return Matrix4x4.identity;
@@ -82,7 +72,7 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	private void OnEnable()
 	{
-		if (!AI.useUnityNavmesh && buildOnEnable && (Object)(object)RustNavigation.Instance != (Object)null)
+		if (buildOnEnable && (Object)(object)RustNavigation.Instance != (Object)null)
 		{
 			RustNavigation.Instance.AddNavmesh(this);
 		}
@@ -90,31 +80,28 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	private void OnDisable()
 	{
-		if (!AI.useUnityNavmesh)
+		navmeshLookup.Remove(this);
+		if ((Object)(object)RustNavigation.Instance != (Object)null)
 		{
-			navmeshLookup.Remove(this);
-			if ((Object)(object)RustNavigation.Instance != (Object)null)
-			{
-				RustNavigation.Instance.RemoveNavmesh(this);
-			}
-			if (Navmesh != null)
-			{
-				Navmesh.Dispose();
-				Navmesh = null;
-			}
+			RustNavigation.Instance.RemoveNavmesh(this);
+		}
+		if (Navmesh != null)
+		{
+			Navmesh.Dispose();
+			Navmesh = null;
 		}
 	}
 
 	private void LateUpdate()
 	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (!AI.useUnityNavmesh && canMove && Navmesh != null)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		if (canMove && Navmesh != null)
 		{
 			Bounds bounds = GetBounds();
 			if (bounds != lastBounds)
@@ -128,16 +115,12 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public void Rebuild(BackgroundTileBuilder tileBuilder, bool synchronous = false)
 	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			return;
-		}
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
 		buildTimeTransform = ((Component)this).transform.localToWorldMatrix;
 		RustNavmesh rustNavmesh = new RustNavmesh(tileBuilder, null, null, GetBounds(), shouldBuild: true, synchronous, forceHiRes, cullTilesFarFromShore: false, canMove ? this : null);
 		if (rustNavmesh == null || !rustNavmesh.IsValid())
@@ -162,8 +145,8 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public void RebuildTilesInBounds(Bounds bounds, bool synchronous = false)
 	{
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh() || Navmesh == null || !Navmesh.IsValid())
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		if (Navmesh == null || !Navmesh.IsValid())
 		{
 			return;
 		}
@@ -184,15 +167,15 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public NavVector3 TransformPointFromWorldSpaceToNavSpace(Vector3 worldPoint)
 	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh() || !canMove)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		if (!canMove)
 		{
 			return new NavVector3(worldPoint);
 		}
@@ -203,17 +186,17 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public Vector3 TransformPointFromNavSpaceToWorldSpace(NavVector3 navSpacePoint)
 	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh() || !canMove)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		if (!canMove)
 		{
 			return navSpacePoint.Value;
 		}
@@ -225,17 +208,17 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public Vector3 TransformDirectionFromNavSpaceToWorldSpace(NavVector3 navSpaceDirection)
 	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh() || !canMove)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		if (!canMove)
 		{
 			return navSpaceDirection.Value;
 		}
@@ -247,15 +230,15 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public NavVector3 TransformDirectionFromWorldSpaceToNavSpace(Vector3 worldSpaceDirection)
 	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh() || !canMove)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		if (!canMove)
 		{
 			return new NavVector3(worldSpaceDirection);
 		}
@@ -266,21 +249,21 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public bool FillDebugDrawProto(NavMeshData navMeshData, Bounds bounds)
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh() || Navmesh == null || !Navmesh.IsValid())
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		if (Navmesh == null || !Navmesh.IsValid())
 		{
 			return false;
 		}
@@ -298,16 +281,12 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public static IndependantNavmesh FindNavmeshAtPosition(Vector3 worldPosition)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			return null;
-		}
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		PooledHashSet<IndependantNavmesh> val = Pool.Get<PooledHashSet<IndependantNavmesh>>();
 		try
 		{
@@ -333,11 +312,7 @@ public class IndependantNavmesh : MonoBehaviour, IServerComponent
 
 	public static void FindNavmeshesInBounds(Bounds bounds, List<IndependantNavmesh> results)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			return;
-		}
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		PooledHashSet<IndependantNavmesh> val = Pool.Get<PooledHashSet<IndependantNavmesh>>();
 		try
 		{

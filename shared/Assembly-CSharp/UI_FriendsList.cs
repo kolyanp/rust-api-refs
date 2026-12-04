@@ -42,7 +42,7 @@ public class UI_FriendsList : UI_FriendsListBase
 
 	public GameObject LinkDiscordSection;
 
-	public UIChat Chat;
+	public UIChatUGui Chat;
 
 	public UI_FriendsListContextMenu ContextMenu;
 

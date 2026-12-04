@@ -38,18 +38,27 @@ public class Underwear : ScriptableObject
 		return replacementsFemale.Length != 0;
 	}
 
+	public bool HasParts(bool female)
+	{
+		if (!female)
+		{
+			return HasMaleParts();
+		}
+		return HasFemaleParts();
+	}
+
 	public bool ValidForPlayer(BasePlayer player)
 	{
 		if (HasMaleParts() && HasFemaleParts())
 		{
 			return true;
 		}
-		bool isFemale = player.IsFemale;
-		if (isFemale && HasFemaleParts())
+		bool flag = (player.isServer ? player.IsFemale : IsFemale(player));
+		if (flag && HasFemaleParts())
 		{
 			return true;
 		}
-		if (!isFemale && HasMaleParts())
+		if (!flag && HasMaleParts())
 		{
 			return true;
 		}
@@ -58,20 +67,14 @@ public class Underwear : ScriptableObject
 
 	public static bool IsFemale(BasePlayer player)
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		ulong num = player.userID.Get();
-		long num2 = 4332L;
-		State state = Random.state;
-		Random.InitState((int)(num2 + (long)num));
-		float num3 = Random.Range(0f, 1f);
-		Random.state = state;
-		if (!(num3 > 0.5f))
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		ulong steamid = player.userID.Get();
+		if (player.isServer)
 		{
-			return false;
+			return CharacterAppearanceGame.ResolveIsFemale(steamid, player.Appearance);
 		}
-		return true;
+		return CharacterAppearanceGame.DeriveIsFemale(steamid);
 	}
 
 	public static bool Validate(Underwear underwear, BasePlayer player)

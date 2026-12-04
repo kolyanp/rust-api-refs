@@ -8,9 +8,9 @@ namespace FIMSpace.GroundFitter;
 public abstract class FGroundFitter_Base : MonoBehaviour
 {
 	[Header("> Main Variables <", order = 0)]
+	[Space(4f, order = 1)]
 	[Tooltip("How quick rotation should be corrected to target")]
 	[Range(1f, 30f)]
-	[Space(4f, order = 1)]
 	public float FittingSpeed = 6f;
 
 	[Tooltip("Smoothing whole rotation motion")]
@@ -26,10 +26,10 @@ public abstract class FGroundFitter_Base : MonoBehaviour
 	[Tooltip("If you want this script only to change your object's rotation and do nothing with position, untoggle this")]
 	public bool GlueToGround;
 
-	[Tooltip("If forward/pitch rotation value should go in lighter value than real normal hit direction")]
 	[Header("> Tweaking Settings <", order = 0)]
 	[Space(4f, order = 1)]
 	[Range(0f, 1f)]
+	[Tooltip("If forward/pitch rotation value should go in lighter value than real normal hit direction")]
 	public float MildForwardValue;
 
 	[Tooltip("Maximum rotation angle in rotation of x/pitch axis, so rotating forward - degrees value of maximum rotation")]
@@ -45,9 +45,9 @@ public abstract class FGroundFitter_Base : MonoBehaviour
 	[Range(0f, 90f)]
 	public float MaxHorizontalRotation = 90f;
 
+	[Header("> Advanced settings <", order = 0)]
 	[Space(4f, order = 1)]
 	[Tooltip("We should cast raycast from position little higher than foots of your game object")]
-	[Header("> Advanced settings <", order = 0)]
 	public float RaycastHeightOffset = 0.5f;
 
 	[Tooltip("How far ray should cast to check if ground is under feet")]
@@ -63,8 +63,8 @@ public abstract class FGroundFitter_Base : MonoBehaviour
 	[HideInInspector]
 	public float UpOffset;
 
-	[Tooltip("What collision layers should be included by algorithm")]
 	[Space(8f)]
+	[Tooltip("What collision layers should be included by algorithm")]
 	public LayerMask GroundLayerMask = LayerMask.op_Implicit(1);
 
 	[Tooltip("When casting down vector should adjust with transform's rotation")]
@@ -75,8 +75,8 @@ public abstract class FGroundFitter_Base : MonoBehaviour
 
 	internal Vector3 WorldUp = Vector3.up;
 
-	[Tooltip("Casting more raycsts under object to detect ground more precisely, then we use average from all casts to set new rotation")]
 	[Space(8f)]
+	[Tooltip("Casting more raycsts under object to detect ground more precisely, then we use average from all casts to set new rotation")]
 	public bool ZoneCast;
 
 	public Vector2 ZoneCastDimensions = new Vector2(0.3f, 0.5f);
@@ -86,8 +86,8 @@ public abstract class FGroundFitter_Base : MonoBehaviour
 	[Range(0f, 10f)]
 	public float ZoneCastBias;
 
-	[Tooltip("More precision = more raycasts = lower performance")]
 	[Range(0f, 1f)]
+	[Tooltip("More precision = more raycasts = lower performance")]
 	public float ZoneCastPrecision = 0.25f;
 
 	[NonSerialized]

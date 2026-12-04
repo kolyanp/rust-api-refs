@@ -59,21 +59,31 @@ public static class MapImageRenderer
 
 	public static byte[] Render(out int imageWidth, out int imageHeight, out Color background, float scale = 0.5f, bool lossy = true, bool transparent = false, int oceanMargin = 500)
 	{
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
 		if (lossy & transparent)
 		{
 			throw new ArgumentException("Rendering a transparent map is not possible when using lossy compression (JPG)");
 		}
+		Color[] array = RenderPixels(out imageWidth, out imageHeight, out background, scale, transparent, oceanMargin);
+		if (array == null)
+		{
+			return null;
+		}
+		return EncodeToFile(imageWidth, imageHeight, array, lossy);
+	}
+
+	public static Color[] RenderPixels(out int imageWidth, out int imageHeight, out Color background, float scale = 0.5f, bool transparent = false, int oceanMargin = 500)
+	{
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
 		imageWidth = 0;
 		imageHeight = 0;
 		background = Color.op_Implicit(OffShoreColor);
@@ -218,7 +228,7 @@ public static class MapImageRenderer
 			}
 		});
 		background = output[0, 0];
-		return EncodeToFile(imageWidth, imageHeight, array, lossy);
+		return array;
 		float GetHeight(float x, float y)
 		{
 			return terrainHeightMap.GetHeight(x, y);

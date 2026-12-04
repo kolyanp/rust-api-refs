@@ -4,7 +4,7 @@ namespace Newtonsoft.Json.Converters;
 
 internal class XProcessingInstructionWrapper : XObjectWrapper
 {
-	private XProcessingInstruction ProcessingInstruction => (XProcessingInstruction)base.WrappedNode;
+	private XProcessingInstruction ProcessingInstruction => (XProcessingInstruction)WrappedNode;
 
 	public override string LocalName => ProcessingInstruction.Target;
 
@@ -21,7 +21,7 @@ internal class XProcessingInstructionWrapper : XObjectWrapper
 	}
 
 	public XProcessingInstructionWrapper(XProcessingInstruction processingInstruction)
-		: base((XObject)(object)processingInstruction)
+		: base(processingInstruction)
 	{
 	}
 }

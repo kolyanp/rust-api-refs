@@ -187,7 +187,7 @@ public class ClanChangeTracker : IClanChangeSink
 		if (_clanManager.TryGetClanMemberConnections(data.ClanId, out var connections) && connections.Count > 0)
 		{
 			string nameColor = Chat.GetNameColor(data.Message.SteamId);
-			ConsoleNetwork.SendClientCommand(connections, "chat.add2", 5, data.Message.SteamId, data.Message.Message, data.Message.Name, nameColor, 1f);
+			ConsoleNetwork.SendClientCommand(connections, "chat.add2", 5, data.Message.SteamId, data.Message.Message, data.Message.Name, nameColor, 1f, "", PremiumSubscription.IsSubscribed(data.Message.SteamId));
 		}
 		AppBroadcast val = Pool.Get<AppBroadcast>();
 		try

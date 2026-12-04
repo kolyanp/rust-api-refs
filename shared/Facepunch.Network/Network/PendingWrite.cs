@@ -10,6 +10,10 @@ internal readonly struct PendingWrite
 
 	public readonly PendingWriteFlags Flags;
 
+	public readonly Connection Connection;
+
+	public readonly uint? EncryptionLevel;
+
 	public bool IsStartBatching => (Flags & PendingWriteFlags.StartBatching) != 0;
 
 	public bool IsStopBatching => (Flags & PendingWriteFlags.StopBatching) != 0;
@@ -30,5 +34,20 @@ internal readonly struct PendingWrite
 	{
 		Write = write;
 		Flags = flags;
+		Connection = null;
+		EncryptionLevel = null;
+	}
+
+	private PendingWrite(Connection connection, uint encryptionLevel)
+	{
+		Write = null;
+		Flags = PendingWriteFlags.None;
+		Connection = connection;
+		EncryptionLevel = encryptionLevel;
+	}
+
+	public static PendingWrite SetEncryptionLevel(Connection connection, uint level)
+	{
+		return new PendingWrite(connection, level);
 	}
 }

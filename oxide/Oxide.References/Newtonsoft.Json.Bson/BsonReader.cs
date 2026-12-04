@@ -181,7 +181,7 @@ public class BsonReader : JsonReader
 	public override void Close()
 	{
 		base.Close();
-		if (base.CloseInput && _reader != null)
+		if (CloseInput && _reader != null)
 		{
 			_reader.Close();
 		}
@@ -202,7 +202,7 @@ public class BsonReader : JsonReader
 			return true;
 		case BsonReaderState.CodeWScopeScope:
 		{
-			if (base.CurrentState == State.PostValue)
+			if (CurrentState == State.PostValue)
 			{
 				SetToken(JsonToken.PropertyName, "$scope");
 				return true;
@@ -216,12 +216,12 @@ public class BsonReader : JsonReader
 		}
 		case BsonReaderState.CodeWScopeScopeObject:
 		{
-			bool num = ReadNormal();
-			if (num && TokenType == JsonToken.EndObject)
+			bool flag = ReadNormal();
+			if (flag && TokenType == JsonToken.EndObject)
 			{
 				_bsonReaderState = BsonReaderState.CodeWScopeScopeEnd;
 			}
-			return num;
+			return flag;
 		}
 		case BsonReaderState.CodeWScopeScopeEnd:
 			SetToken(JsonToken.EndObject);
@@ -234,7 +234,7 @@ public class BsonReader : JsonReader
 
 	private bool ReadReference()
 	{
-		switch (base.CurrentState)
+		switch (CurrentState)
 		{
 		case State.ObjectStart:
 			SetToken(JsonToken.PropertyName, "$ref");
@@ -267,13 +267,13 @@ public class BsonReader : JsonReader
 			}
 			throw JsonReaderException.Create(this, "Unexpected state when reading BSON reference: " + _bsonReaderState);
 		default:
-			throw JsonReaderException.Create(this, "Unexpected state when reading BSON reference: " + base.CurrentState);
+			throw JsonReaderException.Create(this, "Unexpected state when reading BSON reference: " + CurrentState);
 		}
 	}
 
 	private bool ReadNormal()
 	{
-		switch (base.CurrentState)
+		switch (CurrentState)
 		{
 		case State.Start:
 		{
@@ -403,8 +403,7 @@ public class BsonReader : JsonReader
 		}
 		case BsonType.Binary:
 		{
-			BsonBinaryType binaryType;
-			byte[] array = ReadBinary(out binaryType);
+			byte[] array = ReadBinary(out var binaryType);
 			object value3 = ((binaryType != BsonBinaryType.Uuid) ? array : ((object)new Guid(array)));
 			SetToken(JsonToken.Bytes, value3);
 			break;

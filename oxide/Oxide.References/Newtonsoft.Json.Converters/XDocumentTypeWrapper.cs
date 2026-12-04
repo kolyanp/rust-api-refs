@@ -17,7 +17,7 @@ internal class XDocumentTypeWrapper : XObjectWrapper, IXmlDocumentType, IXmlNode
 	public override string LocalName => "DOCTYPE";
 
 	public XDocumentTypeWrapper(XDocumentType documentType)
-		: base((XObject)(object)documentType)
+		: base(documentType)
 	{
 		_documentType = documentType;
 	}

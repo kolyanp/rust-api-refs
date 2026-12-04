@@ -52,6 +52,10 @@ public class UI_Store : UI_Page
 
 	public UI_StoreCheckoutResultPage checkoutResultPagePrefab;
 
+	public UI_StoreCheckoutResultPage premiumCheckoutResultPagePrefab;
+
+	public UI_PremiumCrateOpening premiumCrateOpeningPrefab;
+
 	public static int CurrentWeekID;
 
 	private const string CART_KEY = "STORE_CART_ITEMS";

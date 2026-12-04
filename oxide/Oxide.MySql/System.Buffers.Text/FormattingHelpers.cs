@@ -16,7 +16,7 @@ internal static class FormattingHelpers
 	internal const string HexTableUpper = "0123456789ABCDEF";
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static char GetSymbolOrDefault([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref StandardFormat format, char defaultSymbol)
+	public static char GetSymbolOrDefault([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref StandardFormat format, char defaultSymbol)
 	{
 		char c = format.Symbol;
 		if (c == '\0' && format.Precision == 0)
@@ -138,8 +138,7 @@ internal static class FormattingHelpers
 		{
 			while (true)
 			{
-				uint modulo;
-				uint num2 = DivMod(value, 10u, out modulo);
+				uint num2 = DivMod(value, 10u, out var modulo);
 				if (modulo != 0)
 				{
 					break;
@@ -176,7 +175,26 @@ internal static class FormattingHelpers
 		}
 		if (num2 >= 10)
 		{
-			num = ((num2 < 100) ? (num + 1) : ((num2 < 1000) ? (num + 2) : ((num2 < 10000) ? (num + 3) : ((num2 < 100000) ? (num + 4) : ((num2 >= 1000000) ? (num + 6) : (num + 5))))));
+			if (num2 < 100)
+			{
+				num++;
+			}
+			else if (num2 < 1000)
+			{
+				num += 2;
+			}
+			else if (num2 < 10000)
+			{
+				num += 3;
+			}
+			else if (num2 < 100000)
+			{
+				num += 4;
+			}
+			else
+			{
+				num = ((num2 >= 1000000) ? (num + 6) : (num + 5));
+			}
 		}
 		return num;
 	}
@@ -192,7 +210,18 @@ internal static class FormattingHelpers
 		}
 		if (value >= 10)
 		{
-			num = ((value < 100) ? (num + 1) : ((value < 1000) ? (num + 2) : ((value >= 10000) ? (num + 4) : (num + 3))));
+			if (value < 100)
+			{
+				num++;
+			}
+			else if (value < 1000)
+			{
+				num += 2;
+			}
+			else
+			{
+				num = ((value >= 10000) ? (num + 4) : (num + 3));
+			}
 		}
 		return num;
 	}

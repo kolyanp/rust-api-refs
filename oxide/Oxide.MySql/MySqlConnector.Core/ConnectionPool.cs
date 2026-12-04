@@ -14,11 +14,11 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector.Core;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 internal sealed class ConnectionPool : IDisposable
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private sealed class LeastConnectionsLoadBalancer(Dictionary<string, int> hostSessions) : ILoadBalancer
 	{
 		public IReadOnlyList<string> LoadBalance(IReadOnlyList<string> hosts)
@@ -32,41 +32,41 @@ internal sealed class ConnectionPool : IDisposable
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-	private sealed class ConnectionStringPool(string connectionString, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ConnectionPool pool)
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+	private sealed class ConnectionStringPool(string connectionString, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ConnectionPool pool)
 	{
 		public string ConnectionString { get; } = connectionString;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-		[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+		[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 		public ConnectionPool Pool
 		{
-			[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+			[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 			get;
 		} = pool;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly ConcurrentDictionary<string, ConnectionPool> s_pools;
 
 	private static readonly List<ConnectionPool> s_allPools;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, Exception> s_createdNewSession;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, Exception> s_createdToReachMinimumPoolSize;
 
 	private static int s_poolId;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private static ConnectionStringPool s_mruCache;
 
 	private readonly ILogger m_logger;
 
 	private readonly ILogger m_connectionLogger;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 	private readonly KeyValuePair<string, object>[] m_stateTagList;
 
 	private readonly SemaphoreSlim m_cleanSemaphore;
@@ -77,10 +77,10 @@ internal sealed class ConnectionPool : IDisposable
 
 	private readonly Dictionary<string, ServerSession> m_leasedSessions;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private readonly ILoadBalancer m_loadBalancer;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 	private readonly Dictionary<string, int> m_hostSessions;
 
 	private int m_generation;
@@ -89,22 +89,22 @@ internal sealed class ConnectionPool : IDisposable
 
 	private int m_lastSessionId;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 2 })]
 	private Dictionary<string, CachedProcedure> m_procedureCache;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private Timer m_dnsCheckTimer;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private Timer m_reaperTimer;
 
 	public int Id { get; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public string Name
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
 	}
 
@@ -112,38 +112,38 @@ internal sealed class ConnectionPool : IDisposable
 
 	internal bool IsEmpty => m_sessionSemaphore.CurrentCount == 0;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 0, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 0, 1, 2 })]
 	public ReadOnlySpan<KeyValuePair<string, object>> IdleStateTagList
 	{
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 0, 1, 2 })]
 		get
 		{
 			return MemoryExtensions.AsSpan(m_stateTagList, 0, 2);
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 0, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 0, 1, 2 })]
 	public ReadOnlySpan<KeyValuePair<string, object>> UsedStateTagList
 	{
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 0, 1, 2 })]
 		get
 		{
 			return MemoryExtensions.AsSpan(m_stateTagList, 1, 2);
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 0, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 0, 1, 2 })]
 	public ReadOnlySpan<KeyValuePair<string, object>> PoolNameTagList
 	{
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 0, 1, 2 })]
 		get
 		{
 			return MemoryExtensions.AsSpan(m_stateTagList, 1, 1);
 		}
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
-	public async ValueTask<ServerSession> GetSessionAsync(MySqlConnection connection, long startingTimestamp, int timeoutMilliseconds, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
+	public async ValueTask<ServerSession> GetSessionAsync(MySqlConnection connection, long startingTimestamp, int timeoutMilliseconds, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		cancellationToken.ThrowIfCancellationRequested();
 		if (IsEmpty && (uint)(Environment.TickCount - (int)m_lastRecoveryTime) >= 1000u)
@@ -323,7 +323,7 @@ internal sealed class ConnectionPool : IDisposable
 		await CleanPoolAsync(ioBehavior, (ServerSession session) => Utility.GetElapsedMilliseconds(session.LastReturnedTimestamp) / 1000 >= ConnectionSettings.ConnectionIdleTimeout, respectMinPoolSize: true, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	public Dictionary<string, CachedProcedure> GetProcedureCache()
 	{
 		Dictionary<string, CachedProcedure> dictionary = m_procedureCache;
@@ -507,8 +507,8 @@ internal sealed class ConnectionPool : IDisposable
 		}
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
-	private async ValueTask<ServerSession> ConnectSessionAsync(MySqlConnection connection, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })] Action<ILogger, int, string, Exception> logMessage, long startingTimestamp, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
+	private async ValueTask<ServerSession> ConnectSessionAsync(MySqlConnection connection, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })] Action<ILogger, int, string, Exception> logMessage, long startingTimestamp, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		ServerSession session = new ServerSession(m_connectionLogger, this, m_generation, Interlocked.Increment(ref m_lastSessionId));
 		if (m_logger.IsEnabled(LogLevel.Debug))
@@ -522,7 +522,7 @@ internal sealed class ConnectionPool : IDisposable
 		}
 		catch (Exception)
 		{
-			await session.DisposeAsync(ioBehavior, default(CancellationToken)).ConfigureAwait(continueOnCapturedContext: false);
+			await session.DisposeAsync(ioBehavior, default).ConfigureAwait(continueOnCapturedContext: false);
 			throw;
 		}
 		Exception redirectionException = null;
@@ -580,8 +580,8 @@ internal sealed class ConnectionPool : IDisposable
 		return session;
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	public static ConnectionPool CreatePool(string connectionString, MySqlConnectorLoggingConfiguration loggingConfiguration, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string name)
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	public static ConnectionPool CreatePool(string connectionString, MySqlConnectorLoggingConfiguration loggingConfiguration, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string name)
 	{
 		MySqlConnectionStringBuilder mySqlConnectionStringBuilder = new MySqlConnectionStringBuilder(connectionString);
 		if (!mySqlConnectionStringBuilder.Pooling)
@@ -599,8 +599,8 @@ internal sealed class ConnectionPool : IDisposable
 		return connectionPool;
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	public static ConnectionPool GetPool([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] string connectionString, MySqlConnectorLoggingConfiguration loggingConfiguration, bool createIfNotFound = true)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	public static ConnectionPool GetPool([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] string connectionString, MySqlConnectorLoggingConfiguration loggingConfiguration, bool createIfNotFound = true)
 	{
 		ConnectionStringPool connectionStringPool = s_mruCache;
 		if (connectionStringPool?.ConnectionString == connectionString)
@@ -746,7 +746,7 @@ internal sealed class ConnectionPool : IDisposable
 			return;
 		}
 		TimeSpan reaperInterval = TimeSpan.FromSeconds((double)Math.Max(1, Math.Min(60, ConnectionSettings.ConnectionIdleTimeout / 2)));
-		m_reaperTimer = new Timer([_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)] (object t) =>
+		m_reaperTimer = new Timer([_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)] (object t) =>
 		{
 			Stopwatch stopwatch = Stopwatch.StartNew();
 			try
@@ -772,7 +772,7 @@ internal sealed class ConnectionPool : IDisposable
 		IReadOnlyList<string> hostNames = ConnectionSettings.HostNames;
 		IPAddress[][] hostAddresses = new IPAddress[hostNames.Count][];
 		int interval = Math.Min(2147483, ConnectionSettings.DnsCheckInterval) * 1000;
-		m_dnsCheckTimer = new Timer([_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)] (object t) =>
+		m_dnsCheckTimer = new Timer([_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)] (object t) =>
 		{
 			Log.CheckingForDnsChanges(m_logger, Id);
 			bool flag = false;
@@ -836,7 +836,7 @@ internal sealed class ConnectionPool : IDisposable
 		AppDomain.CurrentDomain.ProcessExit += OnAppDomainShutDown;
 	}
 
-	private static void OnAppDomainShutDown([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] object sender, EventArgs e)
+	private static void OnAppDomainShutDown([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] object sender, EventArgs e)
 	{
 		ClearPoolsAsync(IOBehavior.Synchronous, CancellationToken.None).GetAwaiter().GetResult();
 	}

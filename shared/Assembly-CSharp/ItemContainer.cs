@@ -50,7 +50,7 @@ public sealed class ItemContainer : IAmmoContainer, IPooled
 		CannotAcceptRightNow
 	}
 
-	public const int BackpackSlotIndex = 7;
+	public const int BackpackWearSlotIndex = 7;
 
 	public Flag flags;
 
@@ -94,7 +94,7 @@ public sealed class ItemContainer : IAmmoContainer, IPooled
 
 	public Action<Item, int, int, BasePlayer> onItemPositionChanged;
 
-	public Action<Item, bool, BasePlayer> onItemContentsChanged;
+	public Action<Item, ItemContainer, bool, BasePlayer> onItemContentsChanged;
 
 	public Action<Item, int, BasePlayer> onItemAddedToStack;
 
@@ -582,7 +582,7 @@ public sealed class ItemContainer : IAmmoContainer, IPooled
 		ItemContainer itemContainer = parent?.parent;
 		if (itemContainer != null && itemContainer.onItemContentsChanged != null)
 		{
-			itemContainer.onItemContentsChanged(item, arg2: true, sourcePlayer);
+			itemContainer.onItemContentsChanged(item, this, arg3: true, sourcePlayer);
 		}
 		Interface.CallHook("OnItemAddedToContainer", this, item, sourcePlayer);
 		return true;
@@ -772,7 +772,7 @@ public sealed class ItemContainer : IAmmoContainer, IPooled
 		ItemContainer itemContainer = parent?.parent;
 		if (itemContainer != null && itemContainer.onItemContentsChanged != null)
 		{
-			itemContainer.onItemContentsChanged(item, arg2: false, sourcePlayer);
+			itemContainer.onItemContentsChanged(item, this, arg3: false, sourcePlayer);
 		}
 		MarkDirty();
 		Interface.CallHook("OnItemRemovedFromContainer", this, item, sourcePlayer);
@@ -810,7 +810,7 @@ public sealed class ItemContainer : IAmmoContainer, IPooled
 			ItemContainer itemContainer = parent?.parent;
 			if (itemContainer != null && itemContainer.onItemContentsChanged != null)
 			{
-				itemContainer.onItemContentsChanged(item, arg2: false, null);
+				itemContainer.onItemContentsChanged(item, this, arg3: false, null);
 			}
 		}
 		itemList.Clear();
@@ -1639,9 +1639,10 @@ public sealed class ItemContainer : IAmmoContainer, IPooled
 			}
 			for (int j = 0; j < slot.contents.capacity; j++)
 			{
-				if (slot.contents.GetSlot(j) != null)
+				Item slot2 = slot.contents.GetSlot(j);
+				if (slot2 != null)
 				{
-					num = CRC.Compute32(num, slot.info.itemid);
+					num = CRC.Compute32(num, slot2.info.itemid);
 				}
 			}
 		}

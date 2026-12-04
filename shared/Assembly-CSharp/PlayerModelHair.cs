@@ -68,10 +68,11 @@ public class PlayerModelHair : MonoBehaviour
 			dye = hairDyeCollection.Get(dyeNum);
 		}
 		hairSetEntry.HairSet.Process(this, hairDyeCollection, dye, block);
+		CharacterCreatorManifest.Get()?.ApplyHairColour(dye, block);
 		hairSetEntry.HairSet.ProcessMorphs(((Component)this).gameObject, blendShapeIndex);
 	}
 
-	public void Setup(SkinSetCollection skin, float hairNum, float meshNum, float dyeNum, float meshSubNumber, MaterialPropertyBlock block)
+	public void Setup(SkinSetCollection skin, float hairNum, float meshNum, float dyeNum, float meshSubNumber, MaterialPropertyBlock block, float typeNumOverride = -1f)
 	{
 		int index = skin.GetIndex(meshNum);
 		SkinSet skinSet = skin.Get(meshNum, meshSubNumber);
@@ -83,6 +84,10 @@ public class PlayerModelHair : MonoBehaviour
 		{
 			int typeIndex = (int)type;
 			GetRandomVariation(hairNum, typeIndex, dyeNum, out var typeNum, out var dyeNum2);
+			if (typeNumOverride >= 0f)
+			{
+				typeNum = typeNumOverride;
+			}
 			Setup(type, skinSet.HairCollection, index, typeNum, dyeNum2, block);
 		}
 	}

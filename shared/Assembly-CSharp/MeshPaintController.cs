@@ -19,6 +19,14 @@ public class MeshPaintController : MonoBehaviour, IClientComponent
 		Random
 	}
 
+	public enum DialogType
+	{
+		Standard,
+		Neon,
+		Pumpkin,
+		Tattoo
+	}
+
 	public Camera pickerCamera;
 
 	public Tool currentTool;
@@ -28,6 +36,8 @@ public class MeshPaintController : MonoBehaviour, IClientComponent
 	public Vector2 brushScale = new Vector2(8f, 8f);
 
 	public Color brushColor = Color.white;
+
+	public Action onBrushColorChanged;
 
 	public float brushSpacing = 2f;
 
@@ -39,7 +49,13 @@ public class MeshPaintController : MonoBehaviour, IClientComponent
 
 	public Texture2D stampTexture;
 
+	[Tooltip("Stamp in the stamp texture's own colours instead of tinting it with the brush colour")]
+	public bool stampInTextureColors;
+
 	public RotateMode brushRotation;
+
+	[Tooltip("Degrees the brush is turned by while brushRotation is None")]
+	public float fixedRotation;
 
 	public bool applyDefaults;
 
@@ -60,6 +76,8 @@ public class MeshPaintController : MonoBehaviour, IClientComponent
 	public GameObject BackgroundBlocker;
 
 	public FlexibleColorPicker ColourPicker;
+
+	public DialogType dialogType;
 
 	[NonSerialized]
 	public bool usingLineTool;

@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using ConVar;
 using Facepunch;
 using Network;
 using Rust.Ai.Gen2.Nav;
@@ -53,10 +52,7 @@ public class JunkPile : BaseEntity
 		StartTimeout();
 		((MonoBehaviour)this).StartCoroutine(SpawnInitialCoroutine());
 		isSinking = false;
-		if (!AI.useUnityNavmesh)
-		{
-			RustNavigation.Instance.RebuildTilesUnder(this);
-		}
+		RustNavigation.Instance.RebuildTilesUnder(this);
 	}
 
 	public override void Spawn()
@@ -100,10 +96,7 @@ public class JunkPile : BaseEntity
 		StabilityEntity.UpdateSurroundingsQueue updateSurroundingsQueue = StabilityEntity.updateSurroundingsQueue;
 		OBB val = WorldSpaceBounds();
 		((ObjectWorkQueue<Bounds>)updateSurroundingsQueue).Add(val.ToBounds());
-		if (!AI.useUnityNavmesh)
-		{
-			RustNavigation.Instance.RebuildTilesUnder(this);
-		}
+		RustNavigation.Instance.RebuildTilesUnder(this);
 	}
 
 	private IEnumerator SpawnInitialCoroutine()

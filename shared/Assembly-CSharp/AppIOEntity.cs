@@ -202,9 +202,9 @@ public abstract class AppIOEntity : IOEntity
 		return new EntityTarget(net.ID);
 	}
 
-	[RPC_Server.CallsPerSecond(5uL)]
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public async void PairWithApp(RPCMessage msg)
 	{
 		try
@@ -220,14 +220,15 @@ public abstract class AppIOEntity : IOEntity
 			dictionary.Add("entityType", ((int)Type).ToString("G", CultureInfo.InvariantCulture));
 			dictionary.Add("entityName", GetDisplayName().translated);
 			NotificationSendResult notificationSendResult = await CompanionServer.Util.SendPairNotification("entity", player, GetDisplayName().translated, "Tap to pair with this device.", dictionary);
-			if (notificationSendResult == NotificationSendResult.Sent)
+			if (notificationSendResult == NotificationSendResult.Sent || notificationSendResult == NotificationSendResult.PhoneUnavailable)
 			{
-				OnPairedWithPlayer(msg.player);
+				OnPairedWithPlayer(player);
+				if (notificationSendResult == NotificationSendResult.Sent || !IsPairedWith(player.userID))
+				{
+					return;
+				}
 			}
-			else
-			{
-				player.ClientRPC(RpcTarget.Player("HandleCompanionPairingResult", player), (int)notificationSendResult);
-			}
+			player.ClientRPC(RpcTarget.Player("HandleCompanionPairingResult", player), (int)notificationSendResult);
 		}
 		catch (Exception ex)
 		{
@@ -243,9 +244,9 @@ public abstract class AppIOEntity : IOEntity
 		}
 	}
 
-	[RPC_Server.CallsPerSecond(5uL)]
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	private void ClearPairedPlayers(RPCMessage msg)
 	{
 		if (!((Object)(object)msg.player == (Object)null) && msg.player.CanBuild())

@@ -238,13 +238,11 @@ public class MetaType : ISerializerProxy
 	{
 		get
 		{
-			BasicList.NodeEnumerator enumerator = fields.GetEnumerator();
-			while (enumerator.MoveNext())
+			foreach (ValueMember field in fields)
 			{
-				ValueMember valueMember = (ValueMember)enumerator.Current;
-				if (valueMember.FieldNumber == fieldNumber)
+				if (field.FieldNumber == fieldNumber)
 				{
-					return valueMember;
+					return field;
 				}
 			}
 			return null;
@@ -259,13 +257,11 @@ public class MetaType : ISerializerProxy
 			{
 				return null;
 			}
-			BasicList.NodeEnumerator enumerator = fields.GetEnumerator();
-			while (enumerator.MoveNext())
+			foreach (ValueMember field in fields)
 			{
-				ValueMember valueMember = (ValueMember)enumerator.Current;
-				if ((object)valueMember.Member == member)
+				if ((object)field.Member == member)
 				{
-					return valueMember;
+					return field;
 				}
 			}
 			return null;
@@ -544,8 +540,7 @@ public class MetaType : ISerializerProxy
 		}
 		if (IsAutoTuple)
 		{
-			MemberInfo[] mappedMembers;
-			ConstructorInfo constructorInfo = ResolveTupleConstructor(type, out mappedMembers);
+			ConstructorInfo constructorInfo = ResolveTupleConstructor(type, out var mappedMembers);
 			if ((object)constructorInfo == null)
 			{
 				throw new InvalidOperationException();
@@ -560,10 +555,8 @@ public class MetaType : ISerializerProxy
 		int num2 = 0;
 		if (num != 0)
 		{
-			BasicList.NodeEnumerator enumerator = subTypes.GetEnumerator();
-			while (enumerator.MoveNext())
+			foreach (SubType subType in subTypes)
 			{
-				SubType subType = (SubType)enumerator.Current;
 				if (!subType.DerivedType.IgnoreListHandling && model.MapType(ienumerable).IsAssignableFrom(subType.DerivedType.Type))
 				{
 					throw new ArgumentException("Repeated data (a list, collection, etc) has inbuilt behaviour and cannot be used as a subclass");
@@ -574,12 +567,10 @@ public class MetaType : ISerializerProxy
 		}
 		if (count != 0)
 		{
-			BasicList.NodeEnumerator enumerator2 = fields.GetEnumerator();
-			while (enumerator2.MoveNext())
+			foreach (ValueMember field in fields)
 			{
-				ValueMember valueMember2 = (ValueMember)enumerator2.Current;
-				array[num2] = valueMember2.FieldNumber;
-				array2[num2++] = valueMember2.Serializer;
+				array[num2] = field.FieldNumber;
+				array2[num2++] = field.Serializer;
 			}
 		}
 		BasicList basicList = null;
@@ -1133,24 +1124,22 @@ public class MetaType : ISerializerProxy
 			}
 			if (!flag && partialMembers != null)
 			{
-				BasicList.NodeEnumerator enumerator = partialMembers.GetEnumerator();
-				while (enumerator.MoveNext())
+				foreach (AttributeMap partialMember in partialMembers)
 				{
-					AttributeMap attributeMap = (AttributeMap)enumerator.Current;
-					if (attributeMap.TryGet("MemberName", out var value10) && (string)value10 == member.Name)
+					if (partialMember.TryGet("MemberName", out var value10) && (string)value10 == member.Name)
 					{
-						GetFieldNumber(ref value, attributeMap, "Tag");
-						GetFieldName(ref text, attributeMap, "Name");
-						GetFieldBoolean(ref value3, attributeMap, "IsRequired");
-						GetFieldBoolean(ref value2, attributeMap, "IsPacked");
+						GetFieldNumber(ref value, partialMember, "Tag");
+						GetFieldName(ref text, partialMember, "Name");
+						GetFieldBoolean(ref value3, partialMember, "IsRequired");
+						GetFieldBoolean(ref value2, partialMember, "IsPacked");
 						GetFieldBoolean(ref value7, attribute, "OverwriteList");
-						GetDataFormat(ref value8, attributeMap, "DataFormat");
+						GetDataFormat(ref value8, partialMember, "DataFormat");
 						GetFieldBoolean(ref value5, attribute, "AsReferenceHasValue", publicOnly: false);
 						if (value5)
 						{
-							value5 = GetFieldBoolean(ref value4, attributeMap, "AsReference", publicOnly: true);
+							value5 = GetFieldBoolean(ref value4, partialMember, "AsReference", publicOnly: true);
 						}
-						GetFieldBoolean(ref value6, attributeMap, "DynamicType");
+						GetFieldBoolean(ref value6, partialMember, "DynamicType");
 						if (flag = (tagIsPinned = value > 0))
 						{
 							break;
@@ -1462,21 +1451,17 @@ public class MetaType : ISerializerProxy
 	private int GetNextFieldNumber()
 	{
 		int num = 0;
-		BasicList.NodeEnumerator enumerator = fields.GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (ValueMember field in fields)
 		{
-			ValueMember valueMember = (ValueMember)enumerator.Current;
-			if (valueMember.FieldNumber > num)
+			if (field.FieldNumber > num)
 			{
-				num = valueMember.FieldNumber;
+				num = field.FieldNumber;
 			}
 		}
 		if (subTypes != null)
 		{
-			BasicList.NodeEnumerator enumerator2 = subTypes.GetEnumerator();
-			while (enumerator2.MoveNext())
+			foreach (SubType subType in subTypes)
 			{
-				SubType subType = (SubType)enumerator2.Current;
 				if (subType.FieldNumber > num)
 				{
 					num = subType.FieldNumber;
@@ -1645,11 +1630,9 @@ public class MetaType : ISerializerProxy
 
 	internal bool IsDefined(int fieldNumber)
 	{
-		BasicList.NodeEnumerator enumerator = fields.GetEnumerator();
-		while (enumerator.MoveNext())
+		foreach (ValueMember field in fields)
 		{
-			ValueMember valueMember = (ValueMember)enumerator.Current;
-			if (valueMember.FieldNumber == fieldNumber)
+			if (field.FieldNumber == fieldNumber)
 			{
 				return true;
 			}
@@ -1697,7 +1680,7 @@ public class MetaType : ISerializerProxy
 		}
 		else
 		{
-			flags = (byte)(flags & ~flag);
+			flags &= (byte)(~flag);
 		}
 	}
 
@@ -1828,7 +1811,15 @@ public class MetaType : ISerializerProxy
 		ValueMember[] array4 = array;
 		foreach (ValueMember valueMember2 in array4)
 		{
-			string value = (((object)valueMember2.ItemType != null) ? "repeated" : (valueMember2.IsRequired ? "required" : "optional"));
+			string value;
+			if ((object)valueMember2.ItemType != null)
+			{
+				value = "repeated";
+			}
+			else
+			{
+				value = (valueMember2.IsRequired ? "required" : "optional");
+			}
 			NewLine(builder, indent + 1).Append(value).Append(' ');
 			if (valueMember2.DataFormat == DataFormat.Group)
 			{

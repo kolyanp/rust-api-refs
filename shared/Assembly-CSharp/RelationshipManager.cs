@@ -408,11 +408,14 @@ public class RelationshipManager : BaseEntity
 
 		void IPooled.EnterPool()
 		{
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 			teamID = 0uL;
 			teamName = string.Empty;
 			teamLeader = 0uL;
 			teamStartTime = 0f;
 			joinKey = null;
+			firstSpawnLocation = default;
+			usePartySpawn = false;
 			members.Clear();
 			invites.Clear();
 			onlineMemberConnections.Clear();
@@ -434,6 +437,7 @@ public class RelationshipManager : BaseEntity
 
 	private const float MugshotMaxDistance = 50f;
 
+	[NonSerialized]
 	public Dictionary<ulong, PlayerRelationships> relationships = new Dictionary<ulong, PlayerRelationships>();
 
 	private int lastReputationUpdateIndex;
@@ -460,10 +464,13 @@ public class RelationshipManager : BaseEntity
 
 	public static int maxTeamSize_Internal = 8;
 
+	[NonSerialized]
 	public Dictionary<ulong, BasePlayer> cachedPlayers = new Dictionary<ulong, BasePlayer>();
 
+	[NonSerialized]
 	public Dictionary<ulong, PlayerTeam> playerToTeam = new Dictionary<ulong, PlayerTeam>();
 
+	[NonSerialized]
 	public Dictionary<ulong, PlayerTeam> teams = new Dictionary<ulong, PlayerTeam>();
 
 	[ServerVar(Help = "(Generated) Maximum number of players allowed in a single team; 0 = teams disabled; changing this at runtime updates all active teams")]
@@ -1226,7 +1233,7 @@ public class RelationshipManager : BaseEntity
 			{
 				Database?.Close();
 				Database = null;
-				string path = $"{ConVar.Server.rootFolder}/relationship.{290}.db";
+				string path = $"{ConVar.Server.rootFolder}/relationship.{291}.db";
 				Database = new RelationshipManagerDB();
 				Database.Open(path);
 				Database.Initialize();

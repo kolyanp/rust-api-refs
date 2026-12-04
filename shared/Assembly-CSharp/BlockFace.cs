@@ -10,7 +10,7 @@ public class BlockFace : IPooled
 {
 	public BaseEntity Entity;
 
-	public BlockFaceDefinition FacePrefab;
+	public BlockFaceDefinition FaceDefinition;
 
 	public ulong Key;
 
@@ -20,13 +20,13 @@ public class BlockFace : IPooled
 
 	public Room Room;
 
-	public Portal Portal;
+	public RoomDoorway Doorway;
 
 	public Vector3 WorldCenter;
 
 	public Vector3 WorldNormal;
 
-	public Dictionary<BlockFace, int> LinksPerFace = new Dictionary<BlockFace, int>();
+	public Dictionary<BlockFace, int> ConnectedFaces = new Dictionary<BlockFace, int>();
 
 	public List<EdgeLink> Edges = new List<EdgeLink>();
 
@@ -34,9 +34,9 @@ public class BlockFace : IPooled
 	{
 		get
 		{
-			if (!(FacePrefab == null))
+			if (!(FaceDefinition == null))
 			{
-				return FacePrefab.SealsRoom;
+				return FaceDefinition.SealsRoom;
 			}
 			return true;
 		}
@@ -44,17 +44,17 @@ public class BlockFace : IPooled
 
 	public static event Action<BlockFace> OnConnectionsChanged;
 
-	public void Init(BaseEntity entity, BlockFaceDefinition facePrefab)
+	public void Init(BaseEntity entity, BlockFaceDefinition faceDefinition)
 	{
 		Entity = entity;
 		BlockId = entity.net.ID.Value;
-		FacePrefab = facePrefab;
+		FaceDefinition = faceDefinition;
 		CaptureTransform();
-		BlockEdgeDefinition[] edges = facePrefab.edges;
-		foreach (BlockEdgeDefinition edgePrefab in edges)
+		BlockEdgeDefinition[] edges = faceDefinition.edges;
+		foreach (BlockEdgeDefinition edgeDefinition in edges)
 		{
 			EdgeLink edgeLink = Pool.Get<EdgeLink>();
-			edgeLink.Init(entity, this, edgePrefab);
+			edgeLink.Init(entity, this, edgeDefinition);
 			Edges.Add(edgeLink);
 		}
 	}
@@ -80,9 +80,102 @@ public class BlockFace : IPooled
 		if (!((Object)(object)Entity == (Object)null))
 		{
 			Transform transform = ((Component)Entity).transform;
-			WorldCenter = transform.TransformPoint(FacePrefab.LocalCenter);
-			WorldNormal = transform.TransformDirection(FacePrefab.LocalNormal);
+			WorldCenter = transform.TransformPoint(FaceDefinition.LocalCenter);
+			WorldNormal = transform.TransformDirection(FaceDefinition.LocalNormal);
 		}
+	}
+
+	public float SqrDistance(Vector3 position, out float sqrOverhang)
+	{
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		Vector3[] array = ((FaceDefinition == null) ? null : FaceDefinition.Outline);
+		sqrOverhang = 0f;
+		if ((Object)(object)Entity == (Object)null || array == null || array.Length < 3)
+		{
+			Vector3 val = position - WorldCenter;
+			return val.sqrMagnitude;
+		}
+		Vector3 val2 = ((Component)Entity).transform.InverseTransformPoint(position);
+		Vector3 val3 = Vector3.zero;
+		float num = float.MaxValue;
+		for (int i = 1; i < array.Length - 1; i++)
+		{
+			Triangle val4 = new Triangle(array[0], array[i], array[i + 1]);
+			Vector3 val5 = val2 - val4.ClosestPoint(val2);
+			if (!(val5.sqrMagnitude >= num))
+			{
+				val3 = val5;
+				num = val5.sqrMagnitude;
+			}
+		}
+		float num2 = Vector3.Dot(val3, FaceDefinition.LocalNormal);
+		sqrOverhang = Mathf.Max(0f, num - num2 * num2);
+		return num;
+	}
+
+	public bool Spans(OBB bounds)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		if (!RoomDoorway.SpansPlane(bounds, WorldCenter, WorldNormal))
+		{
+			return false;
+		}
+		if (Doorway == null && !ReachesPastBlock(bounds))
+		{
+			return false;
+		}
+		SqrDistance(bounds.position, out var sqrOverhang);
+		return sqrOverhang <= 0.010000001f;
+	}
+
+	private bool ReachesPastBlock(OBB bounds)
+	{
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		if ((Object)(object)Entity == (Object)null)
+		{
+			return false;
+		}
+		OBB val = Entity.WorldSpaceBounds();
+		float num = Vector3.Dot(val.position, WorldNormal) + RoomDoorway.ProjectedExtent(val, WorldNormal);
+		return Vector3.Dot(bounds.position, WorldNormal) + RoomDoorway.ProjectedExtent(bounds, WorldNormal) - num >= 0.1f;
 	}
 
 	void IPooled.EnterPool()
@@ -90,10 +183,10 @@ public class BlockFace : IPooled
 		Key = 0uL;
 		BlockId = 0uL;
 		Entity = null;
-		FacePrefab = null;
+		FaceDefinition = null;
 		Room = null;
-		Portal = null;
-		LinksPerFace.Clear();
+		Doorway = null;
+		ConnectedFaces.Clear();
 		Edges.Clear();
 	}
 
@@ -182,28 +275,28 @@ public class BlockFace : IPooled
 
 	public void ConnectFace(BlockFace face)
 	{
-		LinksPerFace.TryGetValue(face, out var value);
+		ConnectedFaces.TryGetValue(face, out var value);
 		value++;
-		LinksPerFace[face] = value;
+		ConnectedFaces[face] = value;
 		OnConnectionsChanged?.Invoke(this);
 	}
 
 	public void DisconnectFace(BlockFace face)
 	{
-		if (!LinksPerFace.TryGetValue(face, out var value))
+		if (!ConnectedFaces.TryGetValue(face, out var value))
 		{
-			Debug.LogError((object)("Removing face connection between '" + FacePrefab?.localName + "' and '" + face.FacePrefab?.localName + "' but it isn't in the dictionary (ref counting mess up?)"));
+			Debug.LogError((object)("Removing face connection between '" + FaceDefinition?.localName + "' and '" + face.FaceDefinition?.localName + "' but it isn't in the dictionary (ref counting mess up?)"));
 		}
 		else
 		{
 			value--;
 			if (value == 0)
 			{
-				LinksPerFace.Remove(face);
+				ConnectedFaces.Remove(face);
 			}
 			else
 			{
-				LinksPerFace[face] = value;
+				ConnectedFaces[face] = value;
 			}
 			OnConnectionsChanged?.Invoke(this);
 		}
@@ -244,19 +337,19 @@ public class BlockFace : IPooled
 		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
-		if (FacePrefab?.DebugPoints == null || (Object)(object)Entity == (Object)null)
+		if (FaceDefinition?.Outline == null || (Object)(object)Entity == (Object)null)
 		{
 			return;
 		}
-		Vector3[] debugPoints = FacePrefab.DebugPoints;
-		if (debugPoints.Length >= 2)
+		Vector3[] outline = FaceDefinition.Outline;
+		if (outline.Length >= 2)
 		{
 			Transform transform = ((Component)Entity).transform;
 			Vector3 val = WorldNormal * 0.2f;
-			Vector3 start = OutlinePoint(transform, debugPoints[^1], val, 0.12f);
-			for (int i = 0; i < debugPoints.Length; i++)
+			Vector3 start = OutlinePoint(transform, outline[^1], val, 0.12f);
+			for (int i = 0; i < outline.Length; i++)
 			{
-				Vector3 val2 = OutlinePoint(transform, debugPoints[i], val, 0.12f);
+				Vector3 val2 = OutlinePoint(transform, outline[i], val, 0.12f);
 				UnityEngine.DDraw.Line(player, start, val2, color, duration);
 				start = val2;
 			}

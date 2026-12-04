@@ -1,3 +1,3 @@
-public class UIBlackoutDeathOverlay : UIBlackoutOverlay
+public class UIBlackoutDeathOverlay : UIBlackoutOverlayUGui
 {
 }

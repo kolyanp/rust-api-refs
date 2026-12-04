@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,8 +11,10 @@ public class AIMovePoint : AIPoint
 		public AIMovePoint target;
 	}
 
+	[NonSerialized]
 	public ListDictionary<AIMovePoint, float> distances = new ListDictionary<AIMovePoint, float>();
 
+	[NonSerialized]
 	public ListDictionary<AICoverPoint, float> distancesToCover = new ListDictionary<AICoverPoint, float>();
 
 	public float radius = 1f;

@@ -443,7 +443,7 @@ public sealed class HttpListenerResponse : IDisposable
 			close(force: false);
 			return;
 		}
-		output.BeginWrite(responseEntity, 0, count, delegate(IAsyncResult ar)
+		output.BeginWrite(responseEntity, 0, count, (IAsyncResult ar) =>
 		{
 			output.EndWrite(ar);
 			close(force: false);

@@ -163,7 +163,7 @@ public abstract class PrefabAttribute : MonoBehaviour, IPrefabPreProcess
 	private EncryptedValue<uint> prefabIDValue = 0u;
 
 	[NonSerialized]
-	public int instanceID;
+	public EntityId instanceID;
 
 	[NonSerialized]
 	public Library prefabAttribute;
@@ -191,8 +191,8 @@ public abstract class PrefabAttribute : MonoBehaviour, IPrefabPreProcess
 	[FlattenIgnoreReference]
 	private Transform flattenedParent;
 
-	[HideInInspector]
 	[SerializeField]
+	[HideInInspector]
 	private Vector3 flattenedLocalPosition;
 
 	[SerializeField]
@@ -223,6 +223,8 @@ public abstract class PrefabAttribute : MonoBehaviour, IPrefabPreProcess
 
 	public virtual void PreProcess(IPrefabProcessor preProcess, GameObject rootObj, string name, bool serverside, bool clientside, bool bundling)
 	{
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
@@ -245,7 +247,7 @@ public abstract class PrefabAttribute : MonoBehaviour, IPrefabPreProcess
 		hierachyName = TransformEx.GetRecursiveName(((Component)this).transform);
 		localName = ((Object)((Component)this).gameObject).name;
 		prefabID = StringPool.Get(name);
-		instanceID = ((Object)this).GetInstanceID();
+		instanceID = ((Object)this).GetEntityId();
 		worldPosition = ((Component)this).transform.position;
 		worldRotation = ((Component)this).transform.rotation;
 		worldForward = ((Component)this).transform.forward;
@@ -318,7 +320,7 @@ public abstract class PrefabAttribute : MonoBehaviour, IPrefabPreProcess
 
 	public override int GetHashCode()
 	{
-		return instanceID;
+		return ((object)instanceID/*cast due to constrained. prefix*/).GetHashCode();
 	}
 
 	public static implicit operator bool(PrefabAttribute exists)
@@ -329,6 +331,8 @@ public abstract class PrefabAttribute : MonoBehaviour, IPrefabPreProcess
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static bool ComparePrefabAttribute(PrefabAttribute x, PrefabAttribute y)
 	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = (object)x == null;
 		bool flag2 = (object)y == null;
 		if (flag & flag2)

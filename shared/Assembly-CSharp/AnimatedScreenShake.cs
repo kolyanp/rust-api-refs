@@ -48,10 +48,6 @@ public class AnimatedScreenShake : BaseScreenShake
 		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
 		if (canPlay)
 		{
 			float num = rotX.Evaluate(delta);
@@ -71,8 +67,6 @@ public class AnimatedScreenShake : BaseScreenShake
 			if ((bool)vm)
 			{
 				vm.rotation = Quaternion.Euler(vm.rotation.eulerAngles + val);
-				ref Vector3 position2 = ref vm.position;
-				position2 += val2;
 			}
 		}
 	}

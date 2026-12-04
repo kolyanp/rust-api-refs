@@ -5,7 +5,7 @@ namespace Mono.Remoting.Channels.Unix;
 
 internal class ReusableUnixClient : UnixClient
 {
-	public bool IsAlive => !base.Client.Poll(0, SelectMode.SelectRead);
+	public bool IsAlive => !Client.Poll(0, SelectMode.SelectRead);
 
 	public ReusableUnixClient(string path)
 		: base(path)

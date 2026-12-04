@@ -5,6 +5,18 @@ public class NPCHumanoidAnimController : EntityComponent<BaseEntity>
 {
 	public Animator animator;
 
+	[Tooltip("Largest turn in degrees the spine takes to bring the weapon onto the look direction, the server never looks further than 90 from the body.")]
+	[SerializeField]
+	private float maxWeaponAimCorrection = 90f;
+
+	[Tooltip("Seconds the weapon aim correction takes to settle, long enough to keep the recoil kick of each shot.")]
+	[SerializeField]
+	private float weaponAimSmoothing = 0.15f;
+
+	[Tooltip("Seconds the weapon aim correction takes to blend in or out when aiming starts, stops or a reload plays.")]
+	[SerializeField]
+	private float weaponAimBlendTime = 0.25f;
+
 	public bool IsAiming
 	{
 		get

@@ -5,13 +5,13 @@ using System.Transactions;
 
 namespace MySqlConnector.Core;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 internal sealed class XaEnlistedTransaction : EnlistedTransactionBase
 {
 	private static int s_currentId;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private string m_xid;
 
 	public XaEnlistedTransaction(Transaction transaction, MySqlConnection connection)
@@ -22,7 +22,7 @@ internal sealed class XaEnlistedTransaction : EnlistedTransactionBase
 	protected override void OnStart()
 	{
 		int num = Interlocked.Increment(ref s_currentId);
-		m_xid = "'" + base.Transaction.TransactionInformation.LocalIdentifier + "', '" + num.ToString(CultureInfo.InvariantCulture) + "'";
+		m_xid = "'" + Transaction.TransactionInformation.LocalIdentifier + "', '" + num.ToString(CultureInfo.InvariantCulture) + "'";
 		ExecuteXaCommand("START");
 	}
 
@@ -41,7 +41,7 @@ internal sealed class XaEnlistedTransaction : EnlistedTransactionBase
 	{
 		try
 		{
-			if (!base.IsPrepared)
+			if (!IsPrepared)
 			{
 				ExecuteXaCommand("END");
 			}
@@ -54,7 +54,7 @@ internal sealed class XaEnlistedTransaction : EnlistedTransactionBase
 
 	private void ExecuteXaCommand(string statement)
 	{
-		using MySqlCommand mySqlCommand = base.Connection.CreateCommand();
+		using MySqlCommand mySqlCommand = Connection.CreateCommand();
 		mySqlCommand.CommandText = "XA " + statement + " " + m_xid;
 		mySqlCommand.ExecuteNonQuery();
 	}

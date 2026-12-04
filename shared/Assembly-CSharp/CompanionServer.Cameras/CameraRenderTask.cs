@@ -9,9 +9,11 @@ namespace CompanionServer.Cameras;
 
 public class CameraRenderTask : CustomYieldInstruction, IDisposable
 {
-	public const int MaxSamplesPerRender = 10000;
+	public const int MaxSamplesPerRender = 8192;
 
 	public const int MaxColliders = 512;
+
+	public const int MaxProbes = 128;
 
 	private static readonly Dictionary<(int, int), NativeArray<int2>> _samplePositions = new Dictionary<(int, int), NativeArray<int2>>();
 
@@ -19,23 +21,27 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 
 	private NativeArray<RaycastHit> _raycastHits;
 
-	private NativeArray<int> _colliderIds;
+	private NativeArray<EntityId> _colliderIds;
 
 	private NativeArray<byte> _colliderMaterials;
-
-	private NativeArray<int> _colliderHits;
 
 	private NativeArray<int> _raycastOutput;
 
 	private NativeArray<int> _foundCollidersLength;
 
-	private NativeArray<int> _foundColliders;
+	private NativeArray<EntityId> _foundColliders;
 
 	private NativeArray<int> _outputDataLength;
 
 	private NativeArray<byte> _outputData;
 
 	private NativeArray<int> _emptyTopology;
+
+	private NativeArray<RaycastCommand> _probeCommands;
+
+	private NativeArray<RaycastHit> _probeHits;
+
+	private int _probeCount;
 
 	private Nullable _pendingJob;
 
@@ -70,29 +76,32 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		_raycastCommands = new NativeArray<RaycastCommand>(10000, (Allocator)4, (NativeArrayOptions)1);
-		_raycastHits = new NativeArray<RaycastHit>(10000, (Allocator)4, (NativeArrayOptions)0);
-		_colliderIds = new NativeArray<int>(512, (Allocator)4, (NativeArrayOptions)0);
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		_raycastCommands = new NativeArray<RaycastCommand>(8192, (Allocator)4, (NativeArrayOptions)1);
+		_raycastHits = new NativeArray<RaycastHit>(8192, (Allocator)4, (NativeArrayOptions)0);
+		_colliderIds = new NativeArray<EntityId>(512, (Allocator)4, (NativeArrayOptions)0);
 		_colliderMaterials = new NativeArray<byte>(512, (Allocator)4, (NativeArrayOptions)0);
-		_colliderHits = new NativeArray<int>(512, (Allocator)4, (NativeArrayOptions)0);
-		_raycastOutput = new NativeArray<int>(10000, (Allocator)4, (NativeArrayOptions)0);
+		_raycastOutput = new NativeArray<int>(8192, (Allocator)4, (NativeArrayOptions)0);
 		_foundCollidersLength = new NativeArray<int>(1, (Allocator)4, (NativeArrayOptions)0);
-		_foundColliders = new NativeArray<int>(10000, (Allocator)4, (NativeArrayOptions)0);
+		_foundColliders = new NativeArray<EntityId>(8192, (Allocator)4, (NativeArrayOptions)0);
 		_outputDataLength = new NativeArray<int>(1, (Allocator)4, (NativeArrayOptions)0);
-		_outputData = new NativeArray<byte>(40000, (Allocator)4, (NativeArrayOptions)0);
+		_outputData = new NativeArray<byte>(32768, (Allocator)4, (NativeArrayOptions)0);
 		_emptyTopology = new NativeArray<int>(1, (Allocator)4, (NativeArrayOptions)1);
+		_probeCommands = new NativeArray<RaycastCommand>(128, (Allocator)4, (NativeArrayOptions)1);
+		_probeHits = new NativeArray<RaycastHit>(128, (Allocator)4, (NativeArrayOptions)0);
 	}
 
 	~CameraRenderTask()
@@ -113,13 +122,14 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 		_raycastHits.Dispose();
 		_colliderIds.Dispose();
 		_colliderMaterials.Dispose();
-		_colliderHits.Dispose();
 		_raycastOutput.Dispose();
 		_foundCollidersLength.Dispose();
 		_foundColliders.Dispose();
 		_outputDataLength.Dispose();
 		_outputData.Dispose();
 		_emptyTopology.Dispose();
+		_probeCommands.Dispose();
+		_probeHits.Dispose();
 	}
 
 	public void Reset()
@@ -140,110 +150,133 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 		}
 		_pendingJob = null;
 		_sampleCount = 0;
+		_probeCount = 0;
 	}
 
-	public int Start(int width, int height, float verticalFov, float nearPlane, float farPlane, int layerMask, in Matrix4x4 transf, int sampleCount, int sampleOffset, Dictionary<int, (byte MaterialIndex, int Age)> knownColliders)
+	public int Start(int width, int height, float verticalFov, float nearPlane, float farPlane, int layerMask, in Matrix4x4 transf, int sampleCount, int sampleOffset, float sampleJitter, uint jitterSeed, Dictionary<EntityId, (byte MaterialIndex, int Age)> knownColliders, List<Vector3> probeTargets = null)
 	{
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0215: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
 		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0272: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0270: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0283: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0306: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0325: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0354: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0368: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0381: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0386: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0410: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0415: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0422: Unknown result type (might be due to invalid IL or missing references)
-		//IL_042a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_042f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0304: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0315: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0323: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0333: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0338: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0348: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0361: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0394: Unknown result type (might be due to invalid IL or missing references)
+		//IL_039c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0427: Unknown result type (might be due to invalid IL or missing references)
+		//IL_042c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0434: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0439: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0441: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0446: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0450: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0456: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0458: Unknown result type (might be due to invalid IL or missing references)
 		//IL_045d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0468: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0476: Unknown result type (might be due to invalid IL or missing references)
-		//IL_047d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0467: Unknown result type (might be due to invalid IL or missing references)
+		//IL_046d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_046f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0474: Unknown result type (might be due to invalid IL or missing references)
 		//IL_047f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0484: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0490: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0495: Unknown result type (might be due to invalid IL or missing references)
-		//IL_049a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_049e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_048d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0494: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0496: Unknown result type (might be due to invalid IL or missing references)
+		//IL_049b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04a5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ac: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04b5: Unknown result type (might be due to invalid IL or missing references)
-		if (sampleCount <= 0 || sampleCount > 10000)
+		//IL_04b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0502: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0507: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0508: Unknown result type (might be due to invalid IL or missing references)
+		//IL_050d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0511: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0516: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0518: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0519: Unknown result type (might be due to invalid IL or missing references)
+		//IL_051d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0522: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0527: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0531: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0533: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0535: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0548: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0578: Unknown result type (might be due to invalid IL or missing references)
+		//IL_058a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0593: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0599: Unknown result type (might be due to invalid IL or missing references)
+		//IL_059b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05b0: Unknown result type (might be due to invalid IL or missing references)
+		if (sampleCount <= 0 || sampleCount > 8192)
 		{
 			throw new ArgumentOutOfRangeException("sampleCount");
 		}
@@ -266,7 +299,7 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 		_sampleCount = sampleCount;
 		_colliderLength = knownColliders.Count;
 		int num = 0;
-		foreach (KeyValuePair<int, (byte, int)> knownCollider in knownColliders)
+		foreach (KeyValuePair<EntityId, (byte, int)> knownCollider in knownColliders)
 		{
 			_colliderIds[num] = knownCollider.Key;
 			_colliderMaterials[num] = knownCollider.Value.Item1;
@@ -277,8 +310,7 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 		RaycastBufferSetupJob raycastBufferSetupJob = new RaycastBufferSetupJob
 		{
 			colliderIds = _colliderIds.GetSubArray(0, _colliderLength),
-			colliderMaterials = _colliderMaterials.GetSubArray(0, _colliderLength),
-			colliderHits = _colliderHits.GetSubArray(0, _colliderLength)
+			colliderMaterials = _colliderMaterials.GetSubArray(0, _colliderLength)
 		};
 		Vector3 position = transf.GetPosition();
 		Quaternion rotation = transf.rotation;
@@ -295,6 +327,8 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 			layerMask = layerMask,
 			samplePositions = samplePositions,
 			sampleOffset = sampleOffset % samplePositions.Length,
+			sampleJitter = sampleJitter,
+			jitterSeed = jitterSeed,
 			raycastCommands = _raycastCommands.GetSubArray(0, sampleCount)
 		};
 		float oceanLevel = WaterSystem.OceanLevel;
@@ -318,7 +352,6 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 			raycastHits = _raycastHits.GetSubArray(0, sampleCount),
 			colliderIds = _colliderIds.GetSubArray(0, _colliderLength),
 			colliderMaterials = _colliderMaterials.GetSubArray(0, _colliderLength),
-			colliderHits = _colliderHits.GetSubArray(0, _colliderLength),
 			outputs = _raycastOutput.GetSubArray(0, sampleCount),
 			foundCollidersIndex = _foundCollidersLength,
 			foundColliders = _foundColliders
@@ -328,8 +361,12 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 			foundCollidersLength = _foundCollidersLength,
 			foundColliders = _foundColliders
 		};
-		RaycastOutputCompressJob raycastOutputCompressJob = new RaycastOutputCompressJob
+		RaycastOutputRangeCodeJob raycastOutputRangeCodeJob = new RaycastOutputRangeCodeJob
 		{
+			sampleOffset = raycastRaySetupJob.sampleOffset,
+			cycleLength = samplePositions.Length,
+			tilesX = RaycastSamplePositionsJob.TilesX(width),
+			tilesPerPhase = RaycastSamplePositionsJob.TilesPerPhase(width, height),
 			rayOutputs = _raycastOutput.GetSubArray(0, sampleCount),
 			dataLength = _outputDataLength,
 			data = _outputData
@@ -339,18 +376,32 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 		JobHandle val4 = RaycastCommand.ScheduleBatch(_raycastCommands.GetSubArray(0, sampleCount), _raycastHits.GetSubArray(0, sampleCount), 100, val3);
 		JobHandle val5 = IJobParallelForExtensions.Schedule<RaycastRayProcessingJob>(raycastRayProcessingJob, sampleCount, 100, JobHandle.CombineDependencies(val2, val4));
 		JobHandle val6 = IJobExtensions.Schedule<RaycastColliderProcessingJob>(raycastColliderProcessingJob, val5);
-		JobHandle val7 = IJobExtensions.Schedule<RaycastOutputCompressJob>(raycastOutputCompressJob, val5);
+		JobHandle val7 = IJobExtensions.Schedule<RaycastOutputRangeCodeJob>(raycastOutputRangeCodeJob, val5);
 		_pendingJob = JobHandle.CombineDependencies(val7, val6);
+		_probeCount = Mathf.Min(probeTargets?.Count ?? 0, 128);
+		for (int i = 0; i < _probeCount; i++)
+		{
+			Vector3 val8 = probeTargets[i] - position;
+			Vector3 normalized = val8.normalized;
+			Vector3 val9 = position + normalized * nearPlane;
+			_probeCommands[i] = new RaycastCommand(val9, normalized, Vector3.Distance(val9, probeTargets[i]), layerMask, 1);
+		}
+		if (_probeCount > 0)
+		{
+			JobHandle val10 = RaycastCommand.ScheduleBatch(_probeCommands.GetSubArray(0, _probeCount), _probeHits.GetSubArray(0, _probeCount), 32, default(JobHandle));
+			_pendingJob = JobHandle.CombineDependencies(_pendingJob.Value, val10);
+		}
 		return (sampleOffset + sampleCount) % samplePositions.Length;
 	}
 
-	public int ExtractRayData(byte[] buffer, List<int> hitColliderIds = null, List<int> foundColliderIds = null)
+	public int ExtractRayData(byte[] buffer, List<EntityId> foundColliderIds = null)
 	{
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 		if (buffer == null)
 		{
 			throw new ArgumentNullException("buffer");
@@ -373,40 +424,44 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 		value.Complete();
 		int num2 = _outputDataLength[0];
 		NativeArray<byte>.Copy(_outputData.GetSubArray(0, num2), buffer, num2);
-		if (hitColliderIds != null)
-		{
-			hitColliderIds.Clear();
-			for (int i = 0; i < _colliderLength; i++)
-			{
-				if (_colliderHits[i] > 0)
-				{
-					hitColliderIds.Add(_colliderIds[i]);
-				}
-			}
-		}
 		if (foundColliderIds != null)
 		{
 			foundColliderIds.Clear();
 			int num3 = _foundCollidersLength[0];
-			for (int j = 0; j < num3; j++)
+			for (int i = 0; i < num3; i++)
 			{
-				foundColliderIds.Add(_foundColliders[j]);
+				foundColliderIds.Add(_foundColliders[i]);
 			}
 		}
 		return num2;
 	}
 
+	public bool GetProbeHit(int index, out EntityId colliderId)
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		if (index < 0 || index >= _probeCount)
+		{
+			throw new ArgumentOutOfRangeException("index");
+		}
+		RaycastHit val = _probeHits[index];
+		colliderId = val.colliderEntityId;
+		return colliderId != EntityId.None;
+	}
+
 	private static NativeArray<int2> GetSamplePositions(int width, int height)
 	{
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		if (width <= 0)
 		{
@@ -421,11 +476,10 @@ public class CameraRenderTask : CustomYieldInstruction, IDisposable
 		{
 			return value;
 		}
-		value = new NativeArray<int2>(width * height, (Allocator)4, (NativeArrayOptions)0);
+		value = new NativeArray<int2>(RaycastSamplePositionsJob.TilesPerPhase(width, height) * 20, (Allocator)4, (NativeArrayOptions)0);
 		IJobExtensions.Run<RaycastSamplePositionsJob>(new RaycastSamplePositionsJob
 		{
 			res = new int2(width, height),
-			random = new Random(1337u),
 			positions = value
 		});
 		_samplePositions.Add(key, value);

@@ -1,3 +1,4 @@
+using CompanionServer.Cameras;
 using ProtoBuf;
 
 namespace CompanionServer;
@@ -15,6 +16,12 @@ public interface IConnection
 	ulong ControllingSteamId { get; }
 
 	InputState InputState { get; set; }
+
+	CameraTrees.Viewer TreeCells { get; }
+
+	uint CameraViewVersion { get; set; }
+
+	bool SkipCameraRays { get; set; }
 
 	void Send(AppResponse response);
 

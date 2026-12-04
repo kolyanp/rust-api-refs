@@ -141,26 +141,26 @@ public abstract class CSharpPlugin : CSPlugin
 
 	public virtual bool SetPluginInfo(string name, string path)
 	{
-		base.Name = name;
-		base.Filename = path;
+		Name = name;
+		Filename = path;
 		object[] customAttributes = GetType().GetCustomAttributes(typeof(InfoAttribute), inherit: true);
 		if (customAttributes.Length != 0)
 		{
 			InfoAttribute infoAttribute = customAttributes[0] as InfoAttribute;
-			base.Title = infoAttribute.Title;
-			base.Author = infoAttribute.Author;
-			base.Version = infoAttribute.Version;
-			base.ResourceId = infoAttribute.ResourceId;
+			Title = infoAttribute.Title;
+			Author = infoAttribute.Author;
+			Version = infoAttribute.Version;
+			ResourceId = infoAttribute.ResourceId;
 			object[] customAttributes2 = GetType().GetCustomAttributes(typeof(DescriptionAttribute), inherit: true);
 			if (customAttributes2.Length != 0)
 			{
 				DescriptionAttribute descriptionAttribute = customAttributes2[0] as DescriptionAttribute;
-				base.Description = descriptionAttribute.Description;
+				Description = descriptionAttribute.Description;
 			}
 			MethodInfo method = GetType().GetMethod("LoadDefaultConfig", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			base.HasConfig = method.DeclaringType != typeof(Plugin);
+			HasConfig = method.DeclaringType != typeof(Plugin);
 			MethodInfo method2 = GetType().GetMethod("LoadDefaultMessages", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			base.HasMessages = method2.DeclaringType != typeof(Plugin);
+			HasMessages = method2.DeclaringType != typeof(Plugin);
 			return true;
 		}
 		Interface.Oxide.LogWarning("Failed to load " + name + ": Info attribute missing");
@@ -170,12 +170,12 @@ public abstract class CSharpPlugin : CSPlugin
 	public override void HandleAddedToManager(PluginManager manager)
 	{
 		base.HandleAddedToManager(manager);
-		if (base.Filename != null)
+		if (Filename != null)
 		{
-			Watcher.AddMapping(base.Name);
+			Watcher.AddMapping(Name);
 		}
-		base.Manager.OnPluginAdded += OnPluginLoaded;
-		base.Manager.OnPluginRemoved += OnPluginUnloaded;
+		Manager.OnPluginAdded += OnPluginLoaded;
+		Manager.OnPluginRemoved += OnPluginUnloaded;
 		foreach (KeyValuePair<string, MemberInfo> pluginReferenceMember in pluginReferenceMembers)
 		{
 			if (pluginReferenceMember.Value.MemberType == MemberTypes.Property)
@@ -193,20 +193,20 @@ public abstract class CSharpPlugin : CSPlugin
 		}
 		catch (Exception ex)
 		{
-			Interface.Oxide.LogException($"Failed to initialize plugin '{base.Name} v{base.Version}'", ex);
-			base.Loader.PluginErrors[base.Name] = ex.Message;
+			Interface.Oxide.LogException($"Failed to initialize plugin '{Name} v{Version}'", ex);
+			Loader.PluginErrors[Name] = ex.Message;
 		}
 	}
 
 	public override void HandleRemovedFromManager(PluginManager manager)
 	{
-		if (base.IsLoaded)
+		if (IsLoaded)
 		{
 			CallHook("Unload", null);
 		}
-		Watcher.RemoveMapping(base.Name);
-		base.Manager.OnPluginAdded -= OnPluginLoaded;
-		base.Manager.OnPluginRemoved -= OnPluginUnloaded;
+		Watcher.RemoveMapping(Name);
+		Manager.OnPluginAdded -= OnPluginLoaded;
+		Manager.OnPluginRemoved -= OnPluginUnloaded;
 		foreach (KeyValuePair<string, MemberInfo> pluginReferenceMember in pluginReferenceMembers)
 		{
 			if (pluginReferenceMember.Value.MemberType == MemberTypes.Property)
@@ -258,17 +258,17 @@ public abstract class CSharpPlugin : CSPlugin
 				{
 					return ret;
 				}
-				Interface.Oxide.RootLogger.WriteDebug(LogType.Error, LogEvent.HookCall, base.Name, "DirectCallHook method is not patched, falling back to reflection based dispatch.");
+				Interface.Oxide.RootLogger.WriteDebug(LogType.Error, LogEvent.HookCall, Name, "DirectCallHook method is not patched, falling back to reflection based dispatch.");
 				hookDispatchFallback = true;
 			}
 			catch (InvalidProgramException ex)
 			{
 				Interface.Oxide.LogError("Hook dispatch failure detected, falling back to reflection based dispatch. " + ex);
-				CompilablePlugin compilablePlugin = CSharpPluginLoader.GetCompilablePlugin(Interface.Oxide.PluginDirectory, base.Name);
+				CompilablePlugin compilablePlugin = CSharpPluginLoader.GetCompilablePlugin(Interface.Oxide.PluginDirectory, Name);
 				if (compilablePlugin?.CompiledAssembly != null)
 				{
-					File.WriteAllBytes(Interface.Oxide.PluginDirectory + "\\" + base.Name + ".dump", compilablePlugin.CompiledAssembly.RawAssembly);
-					Interface.Oxide.LogWarning("The invalid raw assembly has been dumped to Plugins/" + base.Name + ".dump");
+					File.WriteAllBytes(Interface.Oxide.PluginDirectory + "\\" + Name + ".dump", compilablePlugin.CompiledAssembly.RawAssembly);
+					Interface.Oxide.LogWarning("The invalid raw assembly has been dumped to Plugins/" + Name + ".dump");
 				}
 				hookDispatchFallback = true;
 			}
@@ -313,17 +313,17 @@ public abstract class CSharpPlugin : CSPlugin
 
 	protected void Puts(string format, params object[] args)
 	{
-		Interface.Oxide.LogInfo("[{0}] {1}", base.Title, (args.Length != 0) ? string.Format(format, args) : format);
+		Interface.Oxide.LogInfo("[{0}] {1}", Title, (args.Length != 0) ? string.Format(format, args) : format);
 	}
 
 	protected void PrintWarning(string format, params object[] args)
 	{
-		Interface.Oxide.LogWarning("[{0}] {1}", base.Title, (args.Length != 0) ? string.Format(format, args) : format);
+		Interface.Oxide.LogWarning("[{0}] {1}", Title, (args.Length != 0) ? string.Format(format, args) : format);
 	}
 
 	protected void PrintError(string format, params object[] args)
 	{
-		Interface.Oxide.LogError("[{0}] {1}", base.Title, (args.Length != 0) ? string.Format(format, args) : format);
+		Interface.Oxide.LogError("[{0}] {1}", Title, (args.Length != 0) ? string.Format(format, args) : format);
 	}
 
 	protected void LogToFile(string filename, string text, Plugin plugin, bool datedFilename = true, bool timestampPrefix = false)
@@ -354,7 +354,7 @@ public abstract class CSharpPlugin : CSPlugin
 
 	protected void QueueWorkerThread(Action<object> callback)
 	{
-		ThreadPool.QueueUserWorkItem(delegate(object context)
+		ThreadPool.QueueUserWorkItem((object context) =>
 		{
 			try
 			{
@@ -362,7 +362,7 @@ public abstract class CSharpPlugin : CSPlugin
 			}
 			catch (Exception arg)
 			{
-				RaiseError($"Exception in '{base.Name} v{base.Version}' plugin worker thread: {arg}");
+				RaiseError($"Exception in '{Name} v{Version}' plugin worker thread: {arg}");
 			}
 		});
 	}

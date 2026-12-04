@@ -6,7 +6,7 @@ namespace System.Buffers;
 internal static class BuffersExtensions
 {
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static SequencePosition? PositionOf<T>([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] this ref ReadOnlySequence<T> source, T value) where T : IEquatable<T>
+	public static SequencePosition? PositionOf<T>([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] this ref ReadOnlySequence<T> source, T value) where T : IEquatable<T>
 	{
 		if (source.IsSingleSegment)
 		{
@@ -20,7 +20,7 @@ internal static class BuffersExtensions
 		return PositionOfMultiSegment(ref source, value);
 	}
 
-	private static SequencePosition? PositionOfMultiSegment<T>([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref ReadOnlySequence<T> source, T value) where T : IEquatable<T>
+	private static SequencePosition? PositionOfMultiSegment<T>([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref ReadOnlySequence<T> source, T value) where T : IEquatable<T>
 	{
 		SequencePosition position = source.Start;
 		SequencePosition origin = position;
@@ -42,11 +42,11 @@ internal static class BuffersExtensions
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static void CopyTo<T>([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] this ref ReadOnlySequence<T> source, Span<T> destination)
+	public static void CopyTo<T>([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] this ref ReadOnlySequence<T> source, Span<T> destination)
 	{
 		if (source.Length > destination.Length)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.destination);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.destination);
 		}
 		if (source.IsSingleSegment)
 		{
@@ -58,7 +58,7 @@ internal static class BuffersExtensions
 		}
 	}
 
-	private static void CopyToMultiSegment<T>([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref ReadOnlySequence<T> sequence, Span<T> destination)
+	private static void CopyToMultiSegment<T>([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref ReadOnlySequence<T> sequence, Span<T> destination)
 	{
 		SequencePosition position = sequence.Start;
 		ReadOnlyMemory<T> memory;
@@ -75,7 +75,7 @@ internal static class BuffersExtensions
 		}
 	}
 
-	public static T[] ToArray<T>([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] this ref ReadOnlySequence<T> sequence)
+	public static T[] ToArray<T>([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] this ref ReadOnlySequence<T> sequence)
 	{
 		T[] array = new T[sequence.Length];
 		sequence.CopyTo(array);
@@ -97,7 +97,7 @@ internal static class BuffersExtensions
 		}
 	}
 
-	private static void WriteMultiSegment<T>(IBufferWriter<T> writer, [In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref ReadOnlySpan<T> source, Span<T> destination)
+	private static void WriteMultiSegment<T>(IBufferWriter<T> writer, [In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref ReadOnlySpan<T> source, Span<T> destination)
 	{
 		ReadOnlySpan<T> readOnlySpan = source;
 		while (true)

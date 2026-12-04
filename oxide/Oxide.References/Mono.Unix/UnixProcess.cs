@@ -105,8 +105,7 @@ public sealed class UnixProcess
 
 	private int GetProcessStatus()
 	{
-		int status;
-		int num = Syscall.waitpid(pid, out status, WaitOptions.WNOHANG | WaitOptions.WUNTRACED);
+		int num = Syscall.waitpid(pid, out var _, WaitOptions.WNOHANG | WaitOptions.WUNTRACED);
 		UnixMarshal.ThrowExceptionForLastErrorIf(num);
 		return num;
 	}

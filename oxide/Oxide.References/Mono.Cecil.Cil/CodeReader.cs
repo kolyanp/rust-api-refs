@@ -281,8 +281,8 @@ internal sealed class CodeReader : ByteBuffer
 	private void ReadSection()
 	{
 		Align(4);
-		byte num = ReadByte();
-		if ((num & 0x40) == 0)
+		byte b = ReadByte();
+		if ((b & 0x40) == 0)
 		{
 			ReadSmallSection();
 		}
@@ -290,7 +290,7 @@ internal sealed class CodeReader : ByteBuffer
 		{
 			ReadFatSection();
 		}
-		if ((num & 0x80) != 0)
+		if ((b & 0x80) != 0)
 		{
 			ReadSection();
 		}
@@ -307,7 +307,7 @@ internal sealed class CodeReader : ByteBuffer
 	{
 		position--;
 		int count = (ReadInt32() >> 8) / 24;
-		ReadExceptionHandlers(count, base.ReadInt32, base.ReadInt32);
+		ReadExceptionHandlers(count, ReadInt32, ReadInt32);
 	}
 
 	private void ReadExceptionHandlers(int count, Func<int> read_entry, Func<int> read_length)

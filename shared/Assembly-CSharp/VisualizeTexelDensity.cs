@@ -1,15 +1,9 @@
-using System;
 using UnityEngine;
 
 [ExecuteInEditMode]
-[ImageEffectAllowedInSceneView]
 [AddComponentMenu("Rendering/Visualize Texture Density")]
 public class VisualizeTexelDensity : MonoBehaviour
 {
-	public Shader shader;
-
-	public string shaderTag = "RenderType";
-
 	[Range(1f, 1024f)]
 	public int texelsPerMeter = 256;
 
@@ -18,21 +12,9 @@ public class VisualizeTexelDensity : MonoBehaviour
 
 	public bool showHUD = true;
 
-	private Camera mainCamera;
-
 	private bool initialized;
 
-	private int screenWidth;
-
-	private int screenHeight;
-
-	private Camera texelDensityCamera;
-
-	private RenderTexture texelDensityRT;
-
 	private Texture texelDensityGradTex;
-
-	private Material texelDensityOverlayMat;
 
 	private static VisualizeTexelDensity instance;
 
@@ -43,160 +25,26 @@ public class VisualizeTexelDensity : MonoBehaviour
 	private void Awake()
 	{
 		instance = this;
-		mainCamera = ((Component)this).GetComponent<Camera>();
 	}
 
 	private void OnEnable()
 	{
-		mainCamera = ((Component)this).GetComponent<Camera>();
-		screenWidth = Screen.width;
-		screenHeight = Screen.height;
-		LoadResources();
-		initialized = true;
-	}
-
-	private void OnDisable()
-	{
-		SafeDestroyViewTexelDensity();
-		SafeDestroyViewTexelDensityRT();
-		initialized = false;
-	}
-
-	private void LoadResources()
-	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Expected Obj, but got Unknown
 		if ((Object)(object)texelDensityGradTex == (Object)null)
 		{
 			Object val = Resources.Load("TexelDensityGrad");
 			texelDensityGradTex = (Texture)(object)((val is Texture) ? val : null);
 		}
-		if ((Object)(object)texelDensityOverlayMat == (Object)null)
-		{
-			texelDensityOverlayMat = new Material(Shader.Find("Hidden/TexelDensityOverlay"))
-			{
-				hideFlags = (HideFlags)52
-			};
-		}
+		initialized = true;
 	}
 
-	private void SafeDestroyViewTexelDensity()
+	private void OnDisable()
 	{
-		if ((Object)(object)texelDensityCamera != (Object)null)
-		{
-			Object.DestroyImmediate((Object)(object)((Component)texelDensityCamera).gameObject);
-			texelDensityCamera = null;
-		}
 		if ((Object)(object)texelDensityGradTex != (Object)null)
 		{
 			Resources.UnloadAsset((Object)(object)texelDensityGradTex);
 			texelDensityGradTex = null;
 		}
-		if ((Object)(object)texelDensityOverlayMat != (Object)null)
-		{
-			Object.DestroyImmediate((Object)(object)texelDensityOverlayMat);
-			texelDensityOverlayMat = null;
-		}
-	}
-
-	private void SafeDestroyViewTexelDensityRT()
-	{
-		if ((Object)(object)texelDensityRT != (Object)null)
-		{
-			Graphics.SetRenderTarget((RenderTexture)null);
-			texelDensityRT.Release();
-			Object.DestroyImmediate((Object)(object)texelDensityRT);
-			texelDensityRT = null;
-		}
-	}
-
-	private void UpdateViewTexelDensity(bool screenResized)
-	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Expected Obj, but got Unknown
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Expected Obj, but got Unknown
-		if ((Object)(object)texelDensityCamera == (Object)null)
-		{
-			GameObject val = new GameObject("Texel Density Camera", new Type[1] { typeof(Camera) })
-			{
-				hideFlags = (HideFlags)61
-			};
-			val.transform.parent = ((Component)mainCamera).transform;
-			val.transform.localPosition = Vector3.zero;
-			val.transform.localRotation = Quaternion.identity;
-			texelDensityCamera = val.GetComponent<Camera>();
-			texelDensityCamera.CopyFrom(mainCamera);
-			texelDensityCamera.renderingPath = (RenderingPath)1;
-			texelDensityCamera.allowMSAA = false;
-			texelDensityCamera.allowHDR = false;
-			texelDensityCamera.clearFlags = (CameraClearFlags)1;
-			texelDensityCamera.depthTextureMode = (DepthTextureMode)0;
-			texelDensityCamera.SetReplacementShader(shader, shaderTag);
-			((Behaviour)texelDensityCamera).enabled = false;
-		}
-		if ((((Object)(object)texelDensityRT == (Object)null) | screenResized) || !texelDensityRT.IsCreated())
-		{
-			texelDensityCamera.targetTexture = null;
-			SafeDestroyViewTexelDensityRT();
-			texelDensityRT = new RenderTexture(screenWidth, screenHeight, 24, (RenderTextureFormat)0)
-			{
-				hideFlags = (HideFlags)52
-			};
-			((Object)texelDensityRT).name = "TexelDensityRT";
-			((Texture)texelDensityRT).filterMode = (FilterMode)0;
-			((Texture)texelDensityRT).wrapMode = (TextureWrapMode)1;
-			texelDensityRT.Create();
-		}
-		if ((Object)(object)texelDensityCamera.targetTexture != (Object)(object)texelDensityRT)
-		{
-			texelDensityCamera.targetTexture = texelDensityRT;
-		}
-		Shader.SetGlobalFloat("global_TexelsPerMeter", (float)texelsPerMeter);
-		Shader.SetGlobalTexture("global_TexelDensityGrad", texelDensityGradTex);
-		texelDensityCamera.fieldOfView = mainCamera.fieldOfView;
-		texelDensityCamera.nearClipPlane = mainCamera.nearClipPlane;
-		texelDensityCamera.farClipPlane = mainCamera.farClipPlane;
-		texelDensityCamera.cullingMask = mainCamera.cullingMask;
-	}
-
-	private bool CheckScreenResized(int width, int height)
-	{
-		if (screenWidth != width || screenHeight != height)
-		{
-			screenWidth = width;
-			screenHeight = height;
-			return true;
-		}
-		return false;
-	}
-
-	private void OnPreCull()
-	{
-		if ((Object)(object)texelDensityCamera != (Object)null)
-		{
-			texelDensityCamera.Render();
-		}
-	}
-
-	private void OnRenderImage(RenderTexture source, RenderTexture destination)
-	{
-		if (initialized)
-		{
-			UpdateViewTexelDensity(CheckScreenResized(((Texture)source).width, ((Texture)source).height));
-			texelDensityOverlayMat.SetTexture("_TexelDensityMap", (Texture)(object)texelDensityRT);
-			texelDensityOverlayMat.SetFloat("_Opacity", overlayOpacity);
-			Graphics.Blit((Texture)(object)source, destination, texelDensityOverlayMat, 0);
-		}
-		else
-		{
-			Graphics.Blit((Texture)(object)source, destination);
-		}
+		initialized = false;
 	}
 
 	private void DrawGUIText(float x, float y, Vector2 size, string text, GUIStyle fontStyle)

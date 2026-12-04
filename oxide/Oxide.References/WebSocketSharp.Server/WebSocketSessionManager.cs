@@ -205,7 +205,7 @@ public class WebSocketSessionManager
 
 	private void broadcastAsync(Opcode opcode, byte[] data, Action completed)
 	{
-		ThreadPool.QueueUserWorkItem(delegate
+		ThreadPool.QueueUserWorkItem((object state) =>
 		{
 			broadcast(opcode, data, completed);
 		});
@@ -213,7 +213,7 @@ public class WebSocketSessionManager
 
 	private void broadcastAsync(Opcode opcode, Stream stream, Action completed)
 	{
-		ThreadPool.QueueUserWorkItem(delegate
+		ThreadPool.QueueUserWorkItem((object state) =>
 		{
 			broadcast(opcode, stream, completed);
 		});
@@ -227,7 +227,7 @@ public class WebSocketSessionManager
 	private void setSweepTimer(double interval)
 	{
 		_sweepTimer = new System.Timers.Timer(interval);
-		_sweepTimer.Elapsed += delegate
+		_sweepTimer.Elapsed += (object sender, ElapsedEventArgs e) =>
 		{
 			Sweep();
 		};
@@ -410,7 +410,7 @@ public class WebSocketSessionManager
 			_logger.Error(text);
 			return;
 		}
-		stream.ReadBytesAsync(length, delegate(byte[] data)
+		stream.ReadBytesAsync(length, (byte[] data) =>
 		{
 			int num = data.Length;
 			if (num == 0)
@@ -432,7 +432,7 @@ public class WebSocketSessionManager
 					broadcast(Opcode.Binary, new MemoryStream(data), completed);
 				}
 			}
-		}, delegate(Exception ex)
+		}, (Exception ex) =>
 		{
 			_logger.Fatal(ex.ToString());
 		});

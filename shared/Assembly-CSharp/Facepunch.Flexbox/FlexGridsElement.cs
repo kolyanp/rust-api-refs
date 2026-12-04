@@ -6,9 +6,9 @@ using UnityEngine.Serialization;
 
 namespace Facepunch.Flexbox;
 
-[DisallowMultipleComponent]
-[RequireComponent(typeof(RectTransform))]
 [ExecuteAlways]
+[RequireComponent(typeof(RectTransform))]
+[DisallowMultipleComponent]
 public class FlexGridsElement : FlexElementBase
 {
 	private struct GridSlot
@@ -31,13 +31,17 @@ public class FlexGridsElement : FlexElementBase
 	[Tooltip("Spacing to add between each child flex item.")]
 	public float Gap;
 
-	[Tooltip("The number of columns to use when using a fixed number of columns.")]
+	[Min(0f)]
+	[Tooltip("Spacing to add between rows on top of the gap.")]
+	public float ExtraRowGap;
+
 	[Min(1f)]
+	[Tooltip("The number of columns to use when using a fixed number of columns.")]
 	public int ColumnCount = 1;
 
 	[Min(1f)]
-	[FormerlySerializedAs("ColumnWidth")]
 	[Tooltip("The minimum width of each column when not using a fixed number of columns.")]
+	[FormerlySerializedAs("ColumnWidth")]
 	public int ColumnMinWidth = 100;
 
 	public bool FixedRowCount;
@@ -55,6 +59,8 @@ public class FlexGridsElement : FlexElementBase
 	private int _gridMapColumns = 32;
 
 	private int _gridMapRows = 32;
+
+	public float RowGap => Gap + ExtraRowGap;
 
 	public bool[,] GridMapBuffer => _gridMapBuffer;
 
@@ -119,7 +125,7 @@ public class FlexGridsElement : FlexElementBase
 			FlexLength minWidth = child.MinWidth;
 			int num6 = Mathf.Clamp(Mathf.CeilToInt(FlexElementBase.CalculateLengthValue(ref minWidth, num, 0f) / (num3 + Gap)), 1, ColumnCount);
 			minWidth = child.MinHeight;
-			int num7 = Mathf.Clamp(Mathf.CeilToInt(FlexElementBase.CalculateLengthValue(ref minWidth, num2, 0f) / (num4 + Gap)), 1, num5);
+			int num7 = Mathf.Clamp(Mathf.CeilToInt(FlexElementBase.CalculateLengthValue(ref minWidth, num2, 0f) / (num4 + RowGap)), 1, num5);
 			bool flag = false;
 			for (int i = 0; i < num5; i++)
 			{
@@ -150,9 +156,9 @@ public class FlexGridsElement : FlexElementBase
 		{
 			RectTransform transform = item.Child.Transform;
 			float num8 = Padding.left + (float)item.X * (num3 + Gap);
-			float num9 = Padding.top + (float)item.Y * (num4 + Gap);
+			float num9 = Padding.top + (float)item.Y * (num4 + RowGap);
 			float num10 = (float)item.SpanX * num3 + (float)(item.SpanX - 1) * Gap;
-			float num11 = (float)item.SpanY * num4 + (float)(item.SpanY - 1) * Gap;
+			float num11 = (float)item.SpanY * num4 + (float)(item.SpanY - 1) * RowGap;
 			item.Child.LayoutHorizontal(num10, float.PositiveInfinity);
 			item.Child.LayoutVertical(float.PositiveInfinity, num11);
 			transform.anchoredPosition = new Vector2(num8, 0f - num9);
@@ -206,7 +212,7 @@ public class FlexGridsElement : FlexElementBase
 			float num7 = FlexElementBase.CalculateLengthValue(ref minWidth, float.PositiveInfinity, 0f);
 			float num8 = Mathf.Clamp((float)RowMinHeight, num7, float.PositiveInfinity);
 			int spanX = Mathf.Clamp(Mathf.CeilToInt((num6 + Gap) / (columnWidth + Gap)), 1, ColumnCount);
-			int spanY = Mathf.Clamp(Mathf.CeilToInt((num8 + Gap) / ((float)RowMinHeight + Gap)), 1, 64);
+			int spanY = Mathf.Clamp(Mathf.CeilToInt((num8 + RowGap) / ((float)RowMinHeight + RowGap)), 1, 64);
 			return new GridSlot
 			{
 				Child = child,
@@ -257,7 +263,7 @@ public class FlexGridsElement : FlexElementBase
 		float num;
 		if (FixedRowCount)
 		{
-			num = (float)(RowCount * RowMinHeight) + (float)Mathf.Max(RowCount - 1, 0) * Gap;
+			num = (float)(RowCount * RowMinHeight) + (float)Mathf.Max(RowCount - 1, 0) * RowGap;
 		}
 		else
 		{
@@ -274,7 +280,7 @@ public class FlexGridsElement : FlexElementBase
 				minWidth = child.MinHeight;
 				float num4 = FlexElementBase.CalculateLengthValue(ref minWidth, 0f, 0f);
 				int num5 = Mathf.Clamp(Mathf.CeilToInt((num3 + Gap) / ((float)ColumnMinWidth + Gap)), 1, ColumnCount);
-				int num6 = Mathf.Clamp(Mathf.CeilToInt((num4 + Gap) / ((float)RowMinHeight + Gap)), 1, 64);
+				int num6 = Mathf.Clamp(Mathf.CeilToInt((num4 + RowGap) / ((float)RowMinHeight + RowGap)), 1, 64);
 				int num7 = -1;
 				int num8 = int.MaxValue;
 				for (int i = 0; i <= ColumnCount - num5; i++)
@@ -299,7 +305,7 @@ public class FlexGridsElement : FlexElementBase
 					num2 = Mathf.Max(num2, num8 + num6);
 				}
 			}
-			num = (float)(num2 * RowMinHeight) + (float)Mathf.Max(num2 - 1, 0) * Gap;
+			num = (float)(num2 * RowMinHeight) + (float)Mathf.Max(num2 - 1, 0) * RowGap;
 		}
 		float num10 = ((base.Basis.HasValue && (int)base.Basis.Unit == 0) ? base.Basis.Value : 0f);
 		float num11 = ((base.MinHeight.HasValue && (int)base.MinHeight.Unit == 0) ? base.MinHeight.Value : 0f);

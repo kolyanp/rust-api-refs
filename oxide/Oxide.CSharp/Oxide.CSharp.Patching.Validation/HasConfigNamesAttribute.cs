@@ -13,7 +13,7 @@ public class HasConfigNamesAttribute : HasNameAttribute
 	{
 		foreach (string ignoredPublicizerReference in Interface.Oxide.Config.Compiler.IgnoredPublicizerReferences)
 		{
-			base.ValidationRule = ignoredPublicizerReference;
+			ValidationRule = ignoredPublicizerReference;
 			if (base.IsValid(item))
 			{
 				return true;

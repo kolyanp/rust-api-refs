@@ -33,7 +33,7 @@ public class Syscall
 
 	public static int open(string pathname, OpenFlags flags)
 	{
-		if ((flags & OpenFlags.O_CREAT) != OpenFlags.O_RDONLY)
+		if ((flags & OpenFlags.O_CREAT) != 0)
 		{
 			throw new ArgumentException("If you pass O_CREAT, you must call the method with the mode flag");
 		}
@@ -276,20 +276,7 @@ public class Syscall
 
 	private static int stat2(string filename, bool dereference, out Stat stat)
 	{
-		int device;
-		int inode;
-		int mode;
-		int nlinks;
-		int uid;
-		int gid;
-		int rdev;
-		long size;
-		long blksize;
-		long blocks;
-		long atime;
-		long mtime;
-		long ctime;
-		int num = helper_Mono_Posix_Stat(filename, dereference, out device, out inode, out mode, out nlinks, out uid, out gid, out rdev, out size, out blksize, out blocks, out atime, out mtime, out ctime);
+		int num = helper_Mono_Posix_Stat(filename, dereference, out var device, out var inode, out var mode, out var nlinks, out var uid, out var gid, out var rdev, out var size, out var blksize, out var blocks, out var atime, out var mtime, out var ctime);
 		stat = new Stat(device, inode, mode, nlinks, uid, gid, rdev, size, blksize, blocks, atime, mtime, ctime);
 		if (num != 0)
 		{

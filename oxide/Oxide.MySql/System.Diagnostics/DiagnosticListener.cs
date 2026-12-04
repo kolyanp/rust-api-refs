@@ -5,8 +5,8 @@ using System.Threading;
 
 namespace System.Diagnostics;
 
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
 internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<string, object>>, IDisposable
 {
 	private sealed class DiagnosticSubscription : IDisposable
@@ -157,7 +157,7 @@ internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<s
 
 	public string Name { get; private set; }
 
-	public override void OnActivityImport(Activity activity, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object payload)
+	public override void OnActivityImport(Activity activity, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object payload)
 	{
 		for (DiagnosticSubscription diagnosticSubscription = _subscriptions; diagnosticSubscription != null; diagnosticSubscription = diagnosticSubscription.Next)
 		{
@@ -165,7 +165,7 @@ internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<s
 		}
 	}
 
-	public override void OnActivityExport(Activity activity, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object payload)
+	public override void OnActivityExport(Activity activity, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object payload)
 	{
 		for (DiagnosticSubscription diagnosticSubscription = _subscriptions; diagnosticSubscription != null; diagnosticSubscription = diagnosticSubscription.Next)
 		{
@@ -173,7 +173,7 @@ internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<s
 		}
 	}
 
-	public virtual IDisposable Subscribe([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })] IObserver<KeyValuePair<string, object>> observer, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 2, 2 })] Func<string, object, object, bool> isEnabled, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 2 })] Action<Activity, object> onActivityImport = null, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 2 })] Action<Activity, object> onActivityExport = null)
+	public virtual IDisposable Subscribe([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })] IObserver<KeyValuePair<string, object>> observer, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 2, 2 })] Func<string, object, object, bool> isEnabled, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 2 })] Action<Activity, object> onActivityImport = null, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 2 })] Action<Activity, object> onActivityExport = null)
 	{
 		if (isEnabled != null)
 		{
@@ -182,7 +182,7 @@ internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<s
 		return SubscribeInternal(observer, null, null, onActivityImport, onActivityExport);
 	}
 
-	public virtual IDisposable Subscribe([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })] IObserver<KeyValuePair<string, object>> observer, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1 })] Predicate<string> isEnabled)
+	public virtual IDisposable Subscribe([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })] IObserver<KeyValuePair<string, object>> observer, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1 })] Predicate<string> isEnabled)
 	{
 		if (isEnabled == null)
 		{
@@ -192,7 +192,7 @@ internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<s
 		return SubscribeInternal(observer, isEnabled, (string name, object arg1, object arg2) => localIsEnabled(name), null, null);
 	}
 
-	public virtual IDisposable Subscribe([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })] IObserver<KeyValuePair<string, object>> observer, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 2, 2 })] Func<string, object, object, bool> isEnabled)
+	public virtual IDisposable Subscribe([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })] IObserver<KeyValuePair<string, object>> observer, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 2, 2 })] Func<string, object, object, bool> isEnabled)
 	{
 		if (isEnabled != null)
 		{
@@ -201,7 +201,7 @@ internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<s
 		return SubscribeInternal(observer, null, null, null, null);
 	}
 
-	public virtual IDisposable Subscribe([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })] IObserver<KeyValuePair<string, object>> observer)
+	public virtual IDisposable Subscribe([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })] IObserver<KeyValuePair<string, object>> observer)
 	{
 		return SubscribeInternal(observer, null, null, null, null);
 	}
@@ -275,8 +275,8 @@ internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<s
 		return false;
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
-	public override bool IsEnabled([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, object arg1, object arg2 = null)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
+	public override bool IsEnabled([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, object arg1, object arg2 = null)
 	{
 		for (DiagnosticSubscription diagnosticSubscription = _subscriptions; diagnosticSubscription != null; diagnosticSubscription = diagnosticSubscription.Next)
 		{
@@ -289,7 +289,7 @@ internal class DiagnosticListener : DiagnosticSource, IObservable<KeyValuePair<s
 	}
 
 	[RequiresUnreferencedCode("The type of object being written to DiagnosticSource cannot be discovered statically.")]
-	public override void Write(string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object value)
+	public override void Write(string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object value)
 	{
 		for (DiagnosticSubscription diagnosticSubscription = _subscriptions; diagnosticSubscription != null; diagnosticSubscription = diagnosticSubscription.Next)
 		{

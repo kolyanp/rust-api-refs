@@ -28,7 +28,7 @@ internal sealed class FixedSizeLabelNameDictionary<TStringSequence, TObjectSeque
 		}
 	}
 
-	public ConcurrentDictionary<TObjectSequence, TAggregator> GetValuesDictionary([In][_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly] ref TStringSequence names)
+	public ConcurrentDictionary<TObjectSequence, TAggregator> GetValuesDictionary([In][_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly] ref TStringSequence names)
 	{
 		return GetOrAdd(names, (TStringSequence _) => new ConcurrentDictionary<TObjectSequence, TAggregator>());
 	}

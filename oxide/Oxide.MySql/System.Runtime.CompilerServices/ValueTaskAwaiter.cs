@@ -4,14 +4,14 @@ using System.Threading.Tasks.Sources;
 
 namespace System.Runtime.CompilerServices;
 
-[_003Cd1319d0b_002D8e9a_002D4832_002D93a5_002D07396d9c0bfd_003EIsReadOnly]
+[_003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnly]
 internal struct ValueTaskAwaiter : ICriticalNotifyCompletion, INotifyCompletion
 {
-	internal static readonly Action<object> s_invokeActionDelegate = delegate(object state)
+	internal static readonly Action<object> s_invokeActionDelegate = (object state) =>
 	{
 		if (!(state is Action action))
 		{
-			_003Cf9b47b20_002Df8fc_002D4539_002Db746_002D9c209e9728ac_003EThrowHelper.ThrowArgumentOutOfRangeException(System.ExceptionArgument.state);
+			_003Cffb85a24_002D4b61_002D4c7e_002Da86f_002D4f875777576c_003EThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument.state);
 		}
 		else
 		{
@@ -77,7 +77,7 @@ internal struct ValueTaskAwaiter : ICriticalNotifyCompletion, INotifyCompletion
 		}
 	}
 }
-[_003Cd1319d0b_002D8e9a_002D4832_002D93a5_002D07396d9c0bfd_003EIsReadOnly]
+[_003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnly]
 internal struct ValueTaskAwaiter<TResult> : ICriticalNotifyCompletion, INotifyCompletion
 {
 	private readonly ValueTask<TResult> _value;

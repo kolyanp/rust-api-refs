@@ -8,40 +8,23 @@ using UnityEngine.Video;
 
 public class UI_MenuBackgroundVideo : SingletonComponent<UI_MenuBackgroundVideo>
 {
-	[ClientVar(Help = "(Generated) When enabled, MP4 video files are not used for the main menu background, falling back to WebM; use to work around MP4 codec issues")]
-	public static bool RestrictMP4 = true;
-
 	private int index;
 
 	private bool errored;
 
-	private string[] mp4Videos;
-
 	private string[] webmVideos;
 
-	private bool forceWebmOnly;
+	private bool skipWhatsNew;
 
 	private VideoPlayer _videoPlayer;
 
 	protected override void Awake()
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Invalid comparison between Unknown and I4
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Invalid comparison between Unknown and I4
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Expected Obj, but got Unknown
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Expected Obj, but got Unknown
 		base.Awake();
-		if (RestrictMP4)
-		{
-			forceWebmOnly = true;
-		}
 		_videoPlayer = ((Component)this).GetComponent<VideoPlayer>();
 		_videoPlayer.source = (VideoSource)1;
-		if ((int)Application.platform == 13 || (int)Application.platform == 16)
-		{
-			forceWebmOnly = true;
-		}
 		_videoPlayer.errorReceived += OnVideoError;
 		LoadVideoList();
 		NextVideo();
@@ -50,29 +33,17 @@ public class UI_MenuBackgroundVideo : SingletonComponent<UI_MenuBackgroundVideo>
 	private void OnVideoError(VideoPlayer source, string message)
 	{
 		errored = true;
-		forceWebmOnly = true;
+		skipWhatsNew = true;
 		_videoPlayer.Stop();
 		NextVideo();
 	}
 
 	public void LoadVideoList()
 	{
-		string path = Path.Combine(Application.streamingAssetsPath, "MenuVideo");
-		string path2 = Path.Combine(path, "mp4");
-		string path3 = Path.Combine(path, "webm");
-		if (Directory.Exists(path2))
+		string path = Path.Combine(Path.Combine(Application.streamingAssetsPath, "MenuVideo"), "webm");
+		if (Directory.Exists(path))
 		{
-			mp4Videos = (from x in Directory.EnumerateFiles(path2, "*.mp4")
-				orderby Guid.NewGuid()
-				select x).ToArray();
-		}
-		else
-		{
-			mp4Videos = Array.Empty<string>();
-		}
-		if (Directory.Exists(path3))
-		{
-			webmVideos = (from x in Directory.EnumerateFiles(path3, "*.webm")
+			webmVideos = (from x in Directory.EnumerateFiles(path, "*.webm")
 				orderby Guid.NewGuid()
 				select x).ToArray();
 		}
@@ -89,16 +60,16 @@ public class UI_MenuBackgroundVideo : SingletonComponent<UI_MenuBackgroundVideo>
 			return;
 		}
 		errored = false;
-		string[] array = (forceWebmOnly ? webmVideos : mp4Videos);
+		string[] array = webmVideos;
 		if (array.Length == 0)
 		{
 			Debug.LogWarning((object)"[MenuBackgroundVideo] No available videos to play.");
 			return;
 		}
 		string text = array[index++ % array.Length];
-		if (!forceWebmOnly && Global.LaunchCountThisVersion <= 3)
+		if (!skipWhatsNew && Global.LaunchCountThisVersion <= 3)
 		{
-			string text2 = mp4Videos.FirstOrDefault((string x) => x.EndsWith("whatsnew.mp4", StringComparison.OrdinalIgnoreCase));
+			string text2 = webmVideos.FirstOrDefault((string x) => x.EndsWith("whatsnew.webm", StringComparison.OrdinalIgnoreCase));
 			if (!string.IsNullOrEmpty(text2))
 			{
 				text = text2;

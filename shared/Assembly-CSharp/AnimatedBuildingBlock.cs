@@ -15,6 +15,8 @@ public class AnimatedBuildingBlock : StabilityEntity
 
 	private static readonly int Open = Animator.StringToHash("open");
 
+	public override bool ValidateMeleeColliderAntihack => !HasRecentlyAnimated();
+
 	public override void ServerInit()
 	{
 		base.ServerInit();
@@ -35,13 +37,18 @@ public class AnimatedBuildingBlock : StabilityEntity
 		return true;
 	}
 
-	public override bool ShouldUseCastNoClipChecks()
+	public bool HasRecentlyAnimated()
 	{
 		if (!isAnimating)
 		{
 			return Time.time - lastAnimationStateChange <= 10f;
 		}
 		return true;
+	}
+
+	public override bool ShouldUseCastNoClipChecks()
+	{
+		return HasRecentlyAnimated();
 	}
 
 	public override void OnFlagsChanged(Flags old, Flags next)

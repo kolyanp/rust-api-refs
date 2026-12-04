@@ -18,7 +18,8 @@ public class EnumerableVectorConverter<T> : JsonConverter
 		{
 			writer.WriteNull();
 		}
-		T[] array = (value as IEnumerable<T>)?.ToArray();
+		IEnumerable<T> obj = value as IEnumerable<T>;
+		T[] array = ((obj != null) ? obj.ToArray() : null);
 		if (array == null)
 		{
 			writer.WriteNull();

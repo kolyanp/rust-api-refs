@@ -74,7 +74,20 @@ internal sealed class HttpUtility
 	private static int getInt(byte b)
 	{
 		char c = (char)b;
-		return (c >= '0' && c <= '9') ? (c - 48) : ((c >= 'a' && c <= 'f') ? (c - 97 + 10) : ((c >= 'A' && c <= 'F') ? (c - 65 + 10) : (-1)));
+		int result;
+		if (c >= '0' && c <= '9')
+		{
+			result = c - 48;
+		}
+		else if (c >= 'a' && c <= 'f')
+		{
+			result = c - 97 + 10;
+		}
+		else
+		{
+			result = ((c >= 'A' && c <= 'F') ? (c - 65 + 10) : (-1));
+		}
+		return result;
 	}
 
 	private static void initEntities()
@@ -444,7 +457,7 @@ internal sealed class HttpUtility
 		}
 		else if (requestUri.MaybeUri())
 		{
-			if (!Uri.TryCreate(requestUri, UriKind.Absolute, out Uri result) || ((!(text = result.Scheme).StartsWith("http") || websocketRequest) && !(text.StartsWith("ws") && websocketRequest)))
+			if (!Uri.TryCreate(requestUri, UriKind.Absolute, out Uri result) || ((!(text = result.Scheme).StartsWith("http") || websocketRequest) && !(text.StartsWith("ws") & websocketRequest)))
 			{
 				return null;
 			}
@@ -981,8 +994,17 @@ internal sealed class HttpUtility
 
 	public static string UrlDecode(byte[] bytes, Encoding encoding)
 	{
-		int count;
-		return (bytes == null) ? null : (((count = bytes.Length) == 0) ? string.Empty : InternalUrlDecode(bytes, 0, count, encoding ?? Encoding.UTF8));
+		string result;
+		if (bytes == null)
+		{
+			result = null;
+		}
+		else
+		{
+			int count;
+			result = (((count = bytes.Length) == 0) ? string.Empty : InternalUrlDecode(bytes, 0, count, encoding ?? Encoding.UTF8));
+		}
+		return result;
 	}
 
 	public static string UrlDecode(byte[] bytes, int offset, int count, Encoding encoding)
@@ -1056,8 +1078,17 @@ internal sealed class HttpUtility
 
 	public static string UrlEncode(byte[] bytes)
 	{
-		int count;
-		return (bytes == null) ? null : (((count = bytes.Length) == 0) ? string.Empty : Encoding.ASCII.GetString(InternalUrlEncodeToBytes(bytes, 0, count)));
+		string result;
+		if (bytes == null)
+		{
+			result = null;
+		}
+		else
+		{
+			int count;
+			result = (((count = bytes.Length) == 0) ? string.Empty : Encoding.ASCII.GetString(InternalUrlEncodeToBytes(bytes, 0, count)));
+		}
+		return result;
 	}
 
 	public static string UrlEncode(string s)
@@ -1097,7 +1128,16 @@ internal sealed class HttpUtility
 	public static string UrlEncode(byte[] bytes, int offset, int count)
 	{
 		byte[] array = UrlEncodeToBytes(bytes, offset, count);
-		return (array == null) ? null : ((array.Length == 0) ? string.Empty : Encoding.ASCII.GetString(array));
+		string result;
+		if (array == null)
+		{
+			result = null;
+		}
+		else
+		{
+			result = ((array.Length == 0) ? string.Empty : Encoding.ASCII.GetString(array));
+		}
+		return result;
 	}
 
 	public static byte[] UrlEncodeToBytes(byte[] bytes)
@@ -1154,7 +1194,16 @@ internal sealed class HttpUtility
 
 	public static byte[] UrlEncodeUnicodeToBytes(string s)
 	{
-		return (s == null) ? null : ((s.Length == 0) ? new byte[0] : InternalUrlEncodeUnicodeToBytes(s));
+		byte[] result;
+		if (s == null)
+		{
+			result = null;
+		}
+		else
+		{
+			result = ((s.Length == 0) ? new byte[0] : InternalUrlEncodeUnicodeToBytes(s));
+		}
+		return result;
 	}
 
 	public static string UrlPathEncode(string s)

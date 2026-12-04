@@ -34,11 +34,11 @@ public class QuaternionConverter : JsonConverter
 		writer.WritePropertyName("eulerAngles");
 		writer.WriteStartObject();
 		writer.WritePropertyName("x");
-		writer.WriteValue(((Quaternion)(ref val)).eulerAngles.x);
+		writer.WriteValue(val.eulerAngles.x);
 		writer.WritePropertyName("y");
-		writer.WriteValue(((Quaternion)(ref val)).eulerAngles.y);
+		writer.WriteValue(val.eulerAngles.y);
 		writer.WritePropertyName("z");
-		writer.WriteValue(((Quaternion)(ref val)).eulerAngles.z);
+		writer.WriteValue(val.eulerAngles.z);
 		writer.WriteEndObject();
 		writer.WriteEndObject();
 	}
@@ -56,7 +56,7 @@ public class QuaternionConverter : JsonConverter
 		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
 		JObject jObject = JObject.Load(reader);
 		List<JProperty> source = jObject.Properties().ToList();
-		Quaternion val = default(Quaternion);
+		Quaternion val = default;
 		if (source.Any((JProperty p) => p.Name == "w"))
 		{
 			val.w = (float)jObject["w"];
@@ -76,7 +76,7 @@ public class QuaternionConverter : JsonConverter
 		if (source.Any((JProperty p) => p.Name == "eulerAngles"))
 		{
 			JToken jToken = jObject["eulerAngles"];
-			((Quaternion)(ref val)).eulerAngles = new Vector3
+			val.eulerAngles = new Vector3
 			{
 				x = (float)jToken["x"],
 				y = (float)jToken["y"],

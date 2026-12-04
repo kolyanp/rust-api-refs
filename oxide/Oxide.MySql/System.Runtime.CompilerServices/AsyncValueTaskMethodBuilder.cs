@@ -19,7 +19,7 @@ internal struct AsyncValueTaskMethodBuilder
 		{
 			if (_haveResult)
 			{
-				return default(ValueTask);
+				return default;
 			}
 			_useBuilder = true;
 			return new ValueTask(_methodBuilder.Task);
@@ -28,7 +28,7 @@ internal struct AsyncValueTaskMethodBuilder
 
 	public static AsyncValueTaskMethodBuilder Create()
 	{
-		return default(AsyncValueTaskMethodBuilder);
+		return default;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -98,7 +98,7 @@ internal struct AsyncValueTaskMethodBuilder<TResult>
 
 	public static AsyncValueTaskMethodBuilder<TResult> Create()
 	{
-		return default(AsyncValueTaskMethodBuilder<TResult>);
+		return default;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]

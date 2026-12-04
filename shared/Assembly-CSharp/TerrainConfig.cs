@@ -156,15 +156,15 @@ public class TerrainConfig : BaseScriptableObject
 
 	private List<string> stoneyMatNames;
 
-	private int snowMatID;
+	private EntityId snowMatID;
 
-	private int grassMatID;
+	private EntityId grassMatID;
 
-	private int sandMatID;
+	private EntityId sandMatID;
 
-	private List<int> dirtMatIds;
+	private List<EntityId> dirtMatIds;
 
-	private List<int> stoneyMatIds;
+	private List<EntityId> stoneyMatIds;
 
 	public Texture AlbedoArray => LoadTextureArray(AlbedoArrays, loadedAlbedoArrays);
 
@@ -299,36 +299,58 @@ public class TerrainConfig : BaseScriptableObject
 
 	public GroundType GetCurrentGroundTypeNoAlloc(bool isGrounded, RaycastHit hit)
 	{
-		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0233: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("TerrainConfig.GetCurrentGroundTypeNoAlloc"))
 		{
-			if (grassMatID == 0)
+			if (grassMatID == EntityId.None)
 			{
-				dirtMatIds = new List<int>();
-				stoneyMatIds = new List<int>();
+				dirtMatIds = new List<EntityId>();
+				stoneyMatIds = new List<EntityId>();
 				SplatType[] splats = Splats;
 				foreach (SplatType obj in splats)
 				{
-					int instanceID = ((Object)obj.Material).GetInstanceID();
+					EntityId entityId = ((Object)obj.Material).GetEntityId();
 					switch (obj.Name.ToLower())
 					{
 					case "grass":
-						grassMatID = instanceID;
+						grassMatID = entityId;
 						break;
 					case "snow":
-						snowMatID = instanceID;
+						snowMatID = entityId;
 						break;
 					case "sand":
-						sandMatID = instanceID;
+						sandMatID = entityId;
 						break;
 					case "dirt":
 					case "forest":
 					case "tundra":
-						dirtMatIds.Add(instanceID);
+						dirtMatIds.Add(entityId);
 						break;
 					case "stones":
 					case "gravel":
-						stoneyMatIds.Add(instanceID);
+						stoneyMatIds.Add(entityId);
 						break;
 					}
 				}
@@ -346,24 +368,24 @@ public class TerrainConfig : BaseScriptableObject
 			{
 				return GroundType.HardSurface;
 			}
-			int instanceID2 = ((Object)materialAt).GetInstanceID();
-			if (instanceID2 == grassMatID)
+			EntityId entityId2 = ((Object)materialAt).GetEntityId();
+			if (entityId2 == grassMatID)
 			{
 				return GroundType.Grass;
 			}
-			if (instanceID2 == sandMatID)
+			if (entityId2 == sandMatID)
 			{
 				return GroundType.Sand;
 			}
-			if (instanceID2 == snowMatID)
+			if (entityId2 == snowMatID)
 			{
 				return GroundType.Snow;
 			}
-			if (dirtMatIds.Contains(instanceID2))
+			if (dirtMatIds.Contains(entityId2))
 			{
 				return GroundType.Dirt;
 			}
-			if (stoneyMatIds.Contains(instanceID2))
+			if (stoneyMatIds.Contains(entityId2))
 			{
 				return GroundType.Gravel;
 			}

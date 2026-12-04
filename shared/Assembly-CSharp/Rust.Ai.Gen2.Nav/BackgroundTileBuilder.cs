@@ -178,7 +178,7 @@ public class BackgroundTileBuilder : IDisposable
 	{
 		public NavMeshBuildSourceShape shape;
 
-		public int sourceObjectID;
+		public EntityId sourceObjectID;
 
 		public Matrix4x4 transform;
 
@@ -218,7 +218,7 @@ public class BackgroundTileBuilder : IDisposable
 
 		public readonly List<Collider> colliders = new List<Collider>();
 
-		public readonly HashSet<int> seenColliders = new HashSet<int>();
+		public readonly HashSet<EntityId> seenColliders = new HashSet<EntityId>();
 
 		public readonly List<Collider> found = new List<Collider>();
 
@@ -251,7 +251,7 @@ public class BackgroundTileBuilder : IDisposable
 
 	public const int GeometryLayerMask = 1092714753;
 
-	private static readonly Dictionary<int, ColliderFacts> colliderFacts = new Dictionary<int, ColliderFacts>();
+	private static readonly Dictionary<EntityId, ColliderFacts> colliderFacts = new Dictionary<EntityId, ColliderFacts>();
 
 	private static readonly Dictionary<BaseEntity, List<Collider>> cachedCollidersByEntity = new Dictionary<BaseEntity, List<Collider>>();
 
@@ -499,13 +499,14 @@ public class BackgroundTileBuilder : IDisposable
 
 	public static void ForgetCollidersOf(BaseEntity entity)
 	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		if (!cachedCollidersByEntity.Remove(entity, out var value))
 		{
 			return;
 		}
 		foreach (Collider item in value)
 		{
-			colliderFacts.Remove(((Object)item).GetInstanceID());
+			colliderFacts.Remove(((Object)item).GetEntityId());
 		}
 		Pool.FreeUnmanaged<Collider>(ref value);
 	}
@@ -528,8 +529,9 @@ public class BackgroundTileBuilder : IDisposable
 		cachedCollidersByEntity.EnsureCapacity((int)(num * 5000f));
 	}
 
-	private static void RememberColliderFacts(Collider col, int colliderId, in ColliderFacts facts)
+	private static void RememberColliderFacts(Collider col, EntityId colliderId, in ColliderFacts facts)
 	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		colliderFacts[colliderId] = facts;
 		if (!((Object)(object)facts.entity == (Object)null))
 		{
@@ -548,6 +550,7 @@ public class BackgroundTileBuilder : IDisposable
 
 	private static void ForgetDestroyedColliders(List<Collider> colliders)
 	{
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		int num = 0;
 		for (int i = 0; i < colliders.Count; i++)
 		{
@@ -557,7 +560,7 @@ public class BackgroundTileBuilder : IDisposable
 			}
 			else
 			{
-				colliderFacts.Remove(((Object)colliders[i]).GetInstanceID());
+				colliderFacts.Remove(((Object)colliders[i]).GetEntityId());
 			}
 		}
 		colliders.RemoveRange(num, colliders.Count - num);
@@ -790,6 +793,7 @@ public class BackgroundTileBuilder : IDisposable
 		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
 		long num = BakeStats.Timestamp();
 		Bounds tileBounds = collect.tileBounds;
 		Vector3 val = tileBounds.center;
@@ -814,7 +818,7 @@ public class BackgroundTileBuilder : IDisposable
 		}
 		foreach (Collider item in found)
 		{
-			if (collect.seenColliders.Add(((Object)item).GetInstanceID()))
+			if (collect.seenColliders.Add(((Object)item).GetEntityId()))
 			{
 				collect.colliders.Add(item);
 			}
@@ -824,63 +828,72 @@ public class BackgroundTileBuilder : IDisposable
 
 	private void ProcessCollider(TileCollect collect, Collider col, bool moving, in Matrix4x4 worldToNav)
 	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0234: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0272: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0286: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0342: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0347: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0351: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0333: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0338: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0230: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0233: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0238: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0282: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0391: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0300: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0343: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0346: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0350: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0355: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0323: Unknown result type (might be due to invalid IL or missing references)
 		try
 		{
 			if (moving && !((Component)col).transform.IsChildOf(collect.movingRoot))
 			{
 				return;
 			}
-			int instanceID = ((Object)col).GetInstanceID();
-			if (!colliderFacts.TryGetValue(instanceID, out var value))
+			EntityId entityId = ((Object)col).GetEntityId();
+			if (!colliderFacts.TryGetValue(entityId, out var value))
 			{
 				value.entity = GameObjectEx.ToBaseEntity(col, allowDestroyed: true);
 				if ((Object)(object)value.entity == (Object)null || (value.entity.isServer && !value.entity.IsDestroyed))
 				{
-					RememberColliderFacts(col, instanceID, in value);
+					RememberColliderFacts(col, entityId, in value);
 				}
 			}
 			BaseEntity entity = value.entity;
@@ -896,7 +909,7 @@ public class BackgroundTileBuilder : IDisposable
 			ThreadSafeNavMeshBuildSource item = new ThreadSafeNavMeshBuildSource
 			{
 				shape = (NavMeshBuildSourceShape)0,
-				sourceObjectID = 0,
+				sourceObjectID = EntityId.None,
 				transform = val,
 				size = Vector3.zero,
 				area = collect.area
@@ -948,7 +961,7 @@ public class BackgroundTileBuilder : IDisposable
 					return;
 				}
 				item.shape = (NavMeshBuildSourceShape)0;
-				item.sourceObjectID = ((Object)castedUnityObject4.sharedMesh).GetInstanceID();
+				item.sourceObjectID = ((Object)castedUnityObject4.sharedMesh).GetEntityId();
 				MeshCache.Get(castedUnityObject4.sharedMesh);
 			}
 			else if (BaseNetworkableEx.Is<BoxCollider>((Object)(object)col, out castedUnityObject5))
@@ -992,7 +1005,7 @@ public class BackgroundTileBuilder : IDisposable
 			if (collect.anyModifierVolumes && !value.forceUnwalkable.HasValue)
 			{
 				value.forceUnwalkable = (Object)(object)((Component)col).GetComponentInParent<RustNavmeshModifierVolume>() != (Object)null;
-				colliderFacts[instanceID] = value;
+				colliderFacts[entityId] = value;
 			}
 			item.forceUnwalkable = collect.anyModifierVolumes && value.forceUnwalkable == true;
 			collect.sources.Add(item);
@@ -1177,46 +1190,49 @@ public class BackgroundTileBuilder : IDisposable
 		//IL_0201: Invalid comparison between Unknown and I4
 		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
 		//IL_021e: Invalid comparison between Unknown and I4
-		//IL_0522: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0527: Unknown result type (might be due to invalid IL or missing references)
 		//IL_052c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0531: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0549: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0555: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0561: Unknown result type (might be due to invalid IL or missing references)
-		//IL_056d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0620: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0536: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0553: Unknown result type (might be due to invalid IL or missing references)
+		//IL_055f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_056b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0577: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0338: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_062a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
 		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
 		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0381: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0386: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0390: Unknown result type (might be due to invalid IL or missing references)
 		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_06c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06d0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_06de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06f1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_06ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0397: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_076a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_076c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0709: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0774: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0776: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_042c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0431: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0434: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0436: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043e: Unknown result type (might be due to invalid IL or missing references)
 		if (globalInterruptToken.IsCancellationRequested || buildRequest.cancellation.IsCancellationRequested)
 		{
 			FreeTileVolumes(ref buildRequest);
@@ -1314,7 +1330,7 @@ public class BackgroundTileBuilder : IDisposable
 						((IDisposable)val)?.Dispose();
 					}
 				}
-				else if (source2.sourceObjectID != 0)
+				else if (source2.sourceObjectID != EntityId.None)
 				{
 					if (!MeshCache.TryGet(source2.sourceObjectID, out var data))
 					{

@@ -19,7 +19,7 @@ public class JsonPropertyCollection : KeyedCollection<string, JsonProperty>
 	{
 		ValidationUtils.ArgumentNotNull(type, "type");
 		_type = type;
-		_list = (List<JsonProperty>)base.Items;
+		_list = (List<JsonProperty>)Items;
 	}
 
 	protected override string GetKeyForItem(JsonProperty item)
@@ -44,12 +44,12 @@ public class JsonPropertyCollection : KeyedCollection<string, JsonProperty>
 			}
 			else if ((object)property.DeclaringType != null && (object)jsonProperty.DeclaringType != null)
 			{
-				if (property.DeclaringType.IsSubclassOf(jsonProperty.DeclaringType) || (jsonProperty.DeclaringType.IsInterface() && property.DeclaringType.ImplementInterface(jsonProperty.DeclaringType)))
+				if (property.DeclaringType.IsSubclassOf(jsonProperty.DeclaringType) || (TypeExtensions.IsInterface(jsonProperty.DeclaringType) && property.DeclaringType.ImplementInterface(jsonProperty.DeclaringType)))
 				{
 					Remove(jsonProperty);
 					flag = false;
 				}
-				if (jsonProperty.DeclaringType.IsSubclassOf(property.DeclaringType) || (property.DeclaringType.IsInterface() && jsonProperty.DeclaringType.ImplementInterface(property.DeclaringType)))
+				if (jsonProperty.DeclaringType.IsSubclassOf(property.DeclaringType) || (TypeExtensions.IsInterface(property.DeclaringType) && jsonProperty.DeclaringType.ImplementInterface(property.DeclaringType)))
 				{
 					return;
 				}
@@ -74,12 +74,12 @@ public class JsonPropertyCollection : KeyedCollection<string, JsonProperty>
 
 	private new bool TryGetValue(string key, out JsonProperty item)
 	{
-		if (base.Dictionary == null)
+		if (Dictionary == null)
 		{
 			item = null;
 			return false;
 		}
-		return base.Dictionary.TryGetValue(key, out item);
+		return Dictionary.TryGetValue(key, out item);
 	}
 
 	public JsonProperty GetProperty(string propertyName, StringComparison comparisonType)

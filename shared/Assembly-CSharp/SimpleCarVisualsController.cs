@@ -23,6 +23,7 @@ public class SimpleCarVisualsController
 
 	public RotationAxis steerAxis;
 
+	[NonSerialized]
 	public TimeSince timeSinceUpdated;
 
 	public void Updated()

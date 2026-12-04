@@ -4,7 +4,7 @@ namespace Newtonsoft.Json.Converters;
 
 internal class XAttributeWrapper : XObjectWrapper
 {
-	private XAttribute Attribute => (XAttribute)base.WrappedNode;
+	private XAttribute Attribute => (XAttribute)WrappedNode;
 
 	public override string Value
 	{
@@ -26,16 +26,16 @@ internal class XAttributeWrapper : XObjectWrapper
 	{
 		get
 		{
-			if (((XObject)Attribute).Parent == null)
+			if (Attribute.Parent == null)
 			{
 				return null;
 			}
-			return XContainerWrapper.WrapNode((XObject)(object)((XObject)Attribute).Parent);
+			return XContainerWrapper.WrapNode(Attribute.Parent);
 		}
 	}
 
 	public XAttributeWrapper(XAttribute attribute)
-		: base((XObject)(object)attribute)
+		: base(attribute)
 	{
 	}
 }

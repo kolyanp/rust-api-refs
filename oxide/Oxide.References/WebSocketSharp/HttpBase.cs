@@ -58,14 +58,23 @@ internal abstract class HttpBase
 		{
 			throw new ArgumentOutOfRangeException("length", "Less than zero.");
 		}
-		return (result > 1024) ? stream.ReadBytes(result, 1024) : ((result > 0) ? stream.ReadBytes((int)result) : null);
+		byte[] result2;
+		if (result > 1024)
+		{
+			result2 = stream.ReadBytes(result, 1024);
+		}
+		else
+		{
+			result2 = ((result > 0) ? stream.ReadBytes((int)result) : null);
+		}
+		return result2;
 	}
 
 	private static string[] readHeaders(Stream stream, int maxLength)
 	{
 		List<byte> buff = new List<byte>();
 		int cnt = 0;
-		Action<int> action = delegate(int i)
+		Action<int> action = (int i) =>
 		{
 			if (i == -1)
 			{
@@ -94,7 +103,7 @@ internal abstract class HttpBase
 	protected static T Read<T>(Stream stream, Func<string[], T> parser, int millisecondsTimeout) where T : HttpBase
 	{
 		bool timeout = false;
-		Timer timer = new Timer(delegate
+		Timer timer = new Timer((object state) =>
 		{
 			timeout = true;
 			stream.Close();
@@ -119,7 +128,15 @@ internal abstract class HttpBase
 			timer.Change(-1, -1);
 			timer.Dispose();
 		}
-		string text2 = (timeout ? "A timeout has occurred while reading an HTTP request/response." : ((ex != null) ? "An exception has occurred while reading an HTTP request/response." : null));
+		string text2;
+		if (timeout)
+		{
+			text2 = "A timeout has occurred while reading an HTTP request/response.";
+		}
+		else
+		{
+			text2 = ((ex != null) ? "An exception has occurred while reading an HTTP request/response." : null);
+		}
 		if (text2 != null)
 		{
 			throw new WebSocketException(text2, ex);

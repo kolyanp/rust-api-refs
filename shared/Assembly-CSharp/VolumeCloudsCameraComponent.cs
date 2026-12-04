@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Camera))]
 [ExecuteAlways]
+[RequireComponent(typeof(Camera))]
 [RequireComponent(typeof(CommandBufferManager))]
 public class VolumeCloudsCameraComponent : MonoBehaviour
 {

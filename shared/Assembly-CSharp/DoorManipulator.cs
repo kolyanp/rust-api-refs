@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Facepunch;
 using UnityEngine;
@@ -11,6 +12,7 @@ public class DoorManipulator : IOEntity
 		Toggle
 	}
 
+	[NonSerialized]
 	public EntityRef entityRef;
 
 	public Door targetDoor;

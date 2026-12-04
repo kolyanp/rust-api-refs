@@ -524,21 +524,23 @@ public class TerrainSplatMap : TerrainMap<byte>
 		SetSplat(x, z, id, splat, Mathf.Clamp01(splat + d));
 	}
 
-	public void SetSplat(Vector3 worldPos, int id, float opacity, float radius, float fade = 0f)
+	public void SetSplat(Vector3 worldPos, int id, float opacity, float radius, float fade = 0f, int topologyNot = 0)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		float normX = TerrainMeta.NormalizeX(worldPos.x);
 		float normZ = TerrainMeta.NormalizeZ(worldPos.z);
-		SetSplat(normX, normZ, id, opacity, radius, fade);
+		SetSplat(normX, normZ, id, opacity, radius, fade, topologyNot);
 	}
 
-	public void SetSplat(float normX, float normZ, int id, float opacity, float radius, float fade = 0f)
+	public void SetSplat(float normX, float normZ, int id, float opacity, float radius, float fade = 0f, int topologyNot = 0)
 	{
 		int idx = TerrainSplat.TypeToIndex(id);
+		TerrainTopologyMap topologymap = TerrainMeta.TopologyMap;
+		bool checkTopology = topologyNot != 0 && Object.op_Implicit((Object)(object)topologymap);
 		Action<int, int, float> action = (int x, int z, float lerp) =>
 		{
-			if (lerp > 0f)
+			if (lerp > 0f && (!checkTopology || !topologymap.GetTopology(Coordinate(x), Coordinate(z), topologyNot)))
 			{
 				float num = BitUtility.Byte2Float((int)dst[(idx * res + z) * res + x]);
 				float new_val = Mathf.Lerp(num, 1f, lerp * opacity);

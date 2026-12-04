@@ -103,9 +103,9 @@ public class PlaceMonumentsRoadside : ProceduralComponent
 		//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_093b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0942: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0949: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0961: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0968: Unknown result type (might be due to invalid IL or missing references)
+		//IL_096f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
 		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
@@ -197,15 +197,18 @@ public class PlaceMonumentsRoadside : ProceduralComponent
 		//IL_07ee: Unknown result type (might be due to invalid IL or missing references)
 		//IL_07f3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_07fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_082e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0835: Unknown result type (might be due to invalid IL or missing references)
-		//IL_083c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_084c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0853: Unknown result type (might be due to invalid IL or missing references)
-		//IL_085a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_086a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0871: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0878: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0830: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0837: Unknown result type (might be due to invalid IL or missing references)
+		//IL_083e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0854: Unknown result type (might be due to invalid IL or missing references)
+		//IL_085b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0862: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0872: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0879: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0880: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0890: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0897: Unknown result type (might be due to invalid IL or missing references)
+		//IL_089e: Unknown result type (might be due to invalid IL or missing references)
 		string[] array = Array.Empty<string>();
 		if (!string.IsNullOrEmpty(ResourceFolder))
 		{
@@ -463,7 +466,7 @@ public class PlaceMonumentsRoadside : ProceduralComponent
 								continue;
 							}
 						}
-						if (prefab4.ApplyTerrainChecks(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale, Filter) && prefab4.ApplyWaterChecks(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale) && prefab4.ApplyEnvironmentVolumeChecks(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale) && !prefab4.CheckEnvironmentVolumes(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale, EnvironmentType.Underground | EnvironmentType.TrainTunnels))
+						if (!prefab4.HeightBlendOverlapsTopology(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale, 16384) && prefab4.ApplyTerrainChecks(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale, Filter) && prefab4.ApplyWaterChecks(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale) && prefab4.ApplyEnvironmentVolumeChecks(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale) && !prefab4.CheckEnvironmentVolumes(spawnInfo.position, spawnInfo.rotation, spawnInfo.scale, EnvironmentType.Underground | EnvironmentType.TrainTunnels))
 						{
 							num21 = num23;
 							item3 = spawnInfo;

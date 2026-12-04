@@ -32,7 +32,22 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 
 	internal int ExtendedPayloadLengthCount => (_payloadLength >= 126) ? ((_payloadLength == 126) ? 2 : 8) : 0;
 
-	internal ulong FullPayloadLength => (_payloadLength < 126) ? _payloadLength : ((_payloadLength == 126) ? _extPayloadLength.ToUInt16(ByteOrder.Big) : _extPayloadLength.ToUInt64(ByteOrder.Big));
+	internal ulong FullPayloadLength
+	{
+		get
+		{
+			ulong result;
+			if (_payloadLength < 126)
+			{
+				result = _payloadLength;
+			}
+			else
+			{
+				result = ((_payloadLength == 126) ? _extPayloadLength.ToUInt16(ByteOrder.Big) : _extPayloadLength.ToUInt64(ByteOrder.Big));
+			}
+			return result;
+		}
+	}
 
 	public byte[] ExtendedPayloadLength => _extPayloadLength;
 
@@ -102,7 +117,7 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 	internal WebSocketFrame(Fin fin, Opcode opcode, PayloadData payloadData, bool compressed, bool mask)
 	{
 		_fin = fin;
-		_rsv1 = ((opcode.IsData() && compressed) ? Rsv.On : Rsv.Off);
+		_rsv1 = ((opcode.IsData() & compressed) ? Rsv.On : Rsv.Off);
 		_rsv2 = Rsv.Off;
 		_rsv3 = Rsv.Off;
 		_opcode = opcode;
@@ -175,10 +190,10 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 		string lineFmt = $"{arg}|{{1,8}} {{2,8}} {{3,8}} {{4,8}}|\n";
 		string format2 = $"{arg2}+--------+--------+--------+--------+";
 		StringBuilder output = new StringBuilder(64);
-		Func<Action<string, string, string, string>> func = delegate
+		Func<Action<string, string, string, string>> func = () =>
 		{
 			long lineCnt = 0L;
-			return delegate(string text, string text2, string text3, string text4)
+			return (string text, string text2, string text3, string text4) =>
 			{
 				output.AppendFormat(lineFmt, new object[5]
 				{
@@ -214,7 +229,22 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 		byte payloadLength = frame._payloadLength;
 		string text = ((payloadLength > 125) ? frame.FullPayloadLength.ToString() : string.Empty);
 		string text2 = BitConverter.ToString(frame._maskingKey);
-		string text3 = ((payloadLength == 0) ? string.Empty : ((payloadLength > 125) ? "---" : ((frame.IsText && !frame.IsFragment && !frame.IsMasked && !frame.IsCompressed) ? frame._payloadData.ApplicationData.UTF8Decode() : frame._payloadData.ToString())));
+		string text3;
+		if (payloadLength != 0)
+		{
+			if (payloadLength > 125)
+			{
+				text3 = "---";
+			}
+			else
+			{
+				text3 = ((frame.IsText && !frame.IsFragment && !frame.IsMasked && !frame.IsCompressed) ? frame._payloadData.ApplicationData.UTF8Decode() : frame._payloadData.ToString());
+			}
+		}
+		else
+		{
+			text3 = string.Empty;
+		}
 		string format = "\r\n                    FIN: {0}\r\n                   RSV1: {1}\r\n                   RSV2: {2}\r\n                   RSV3: {3}\r\n                 Opcode: {4}\r\n                   MASK: {5}\r\n         Payload Length: {6}\r\nExtended Payload Length: {7}\r\n            Masking Key: {8}\r\n           Payload Data: {9}";
 		return string.Format(format, new object[10] { frame._fin, frame._rsv1, frame._rsv2, frame._rsv3, frame._opcode, frame._mask, payloadLength, text, text2, text3 });
 	}
@@ -232,7 +262,26 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 		byte opcode = (byte)(header[0] & 0xF);
 		Mask mask = (((header[1] & 0x80) == 128) ? Mask.On : Mask.Off);
 		byte b = (byte)(header[1] & 0x7F);
-		string text = ((!opcode.IsSupported()) ? "An unsupported opcode." : ((!opcode.IsData() && rsv == Rsv.On) ? "A non data frame is compressed." : ((opcode.IsControl() && fin == Fin.More) ? "A control frame is fragmented." : ((opcode.IsControl() && b > 125) ? "A control frame has a long payload length." : null))));
+		string text;
+		if (opcode.IsSupported())
+		{
+			if (!opcode.IsData() && rsv == Rsv.On)
+			{
+				text = "A non data frame is compressed.";
+			}
+			else if (opcode.IsControl() && fin == Fin.More)
+			{
+				text = "A control frame is fragmented.";
+			}
+			else
+			{
+				text = ((opcode.IsControl() && b > 125) ? "A control frame has a long payload length." : null);
+			}
+		}
+		else
+		{
+			text = "An unsupported opcode.";
+		}
 		if (text != null)
 		{
 			throw new WebSocketException(CloseStatusCode.ProtocolError, text);
@@ -274,7 +323,7 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 			completed(frame);
 			return;
 		}
-		stream.ReadBytesAsync(len, delegate(byte[] bytes)
+		stream.ReadBytesAsync(len, (byte[] bytes) =>
 		{
 			if (bytes.Length != len)
 			{
@@ -292,7 +341,7 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 
 	private static void readHeaderAsync(Stream stream, Action<WebSocketFrame> completed, Action<Exception> error)
 	{
-		stream.ReadBytesAsync(2, delegate(byte[] bytes)
+		stream.ReadBytesAsync(2, (byte[] bytes) =>
 		{
 			completed(processHeader(bytes));
 		}, error);
@@ -324,7 +373,7 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 			completed(frame);
 			return;
 		}
-		stream.ReadBytesAsync(len, delegate(byte[] bytes)
+		stream.ReadBytesAsync(len, (byte[] bytes) =>
 		{
 			if (bytes.Length != len)
 			{
@@ -371,7 +420,7 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 			throw new WebSocketException(CloseStatusCode.TooBig, "A frame has a long payload length.");
 		}
 		long llen = (long)fullPayloadLength;
-		Action<byte[]> completed2 = delegate(byte[] bytes)
+		Action<byte[]> completed2 = (byte[] bytes) =>
 		{
 			if (bytes.LongLength != llen)
 			{
@@ -420,13 +469,13 @@ internal class WebSocketFrame : IEnumerable<byte>, IEnumerable
 
 	internal static void ReadFrameAsync(Stream stream, bool unmask, Action<WebSocketFrame> completed, Action<Exception> error)
 	{
-		readHeaderAsync(stream, delegate(WebSocketFrame frame)
+		readHeaderAsync(stream, (WebSocketFrame frame) =>
 		{
-			readExtendedPayloadLengthAsync(stream, frame, delegate(WebSocketFrame frame2)
+			readExtendedPayloadLengthAsync(stream, frame, (WebSocketFrame frame2) =>
 			{
-				readMaskingKeyAsync(stream, frame2, delegate(WebSocketFrame frame3)
+				readMaskingKeyAsync(stream, frame2, (WebSocketFrame frame3) =>
 				{
-					readPayloadDataAsync(stream, frame3, delegate(WebSocketFrame webSocketFrame)
+					readPayloadDataAsync(stream, frame3, (WebSocketFrame webSocketFrame) =>
 					{
 						if (unmask)
 						{

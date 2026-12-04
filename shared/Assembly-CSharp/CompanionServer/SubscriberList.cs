@@ -75,23 +75,8 @@ public class SubscriberList<TKey, TMessage> where TKey : IEquatable<TKey>
 
 	public void Send<TState>(TKey key, TMessage message, TState filterState, Func<TState, Connection, bool> filter)
 	{
-		double realtimeSinceStartup = TimeEx.realtimeSinceStartup;
-		List<Connection> list;
-		lock (_syncRoot)
-		{
-			if (!_subscriptions.TryGetValue(key, out var value))
-			{
-				return;
-			}
-			list = Pool.Get<List<Connection>>();
-			foreach (KeyValuePair<Connection, double> item in value)
-			{
-				if (!_timeoutSeconds.HasValue || realtimeSinceStartup - item.Value < _timeoutSeconds.Value)
-				{
-					list.Add(item.Key);
-				}
-			}
-		}
+		List<Connection> list = Pool.Get<List<Connection>>();
+		GetSubscribers(key, list);
 		if (filter != null)
 		{
 			for (int num = list.Count - 1; num >= 0; num--)
@@ -102,8 +87,30 @@ public class SubscriberList<TKey, TMessage> where TKey : IEquatable<TKey>
 				}
 			}
 		}
-		_sender.BroadcastTo(list, message);
+		if (list.Count > 0)
+		{
+			_sender.BroadcastTo(list, message);
+		}
 		Pool.FreeUnmanaged<Connection>(ref list);
+	}
+
+	public void GetSubscribers(TKey key, List<Connection> into)
+	{
+		double realtimeSinceStartup = TimeEx.realtimeSinceStartup;
+		lock (_syncRoot)
+		{
+			if (!_subscriptions.TryGetValue(key, out var value))
+			{
+				return;
+			}
+			foreach (KeyValuePair<Connection, double> item in value)
+			{
+				if (IsLive(item.Value, realtimeSinceStartup))
+				{
+					into.Add(item.Key);
+				}
+			}
+		}
 	}
 
 	public bool HasAnySubscribers(TKey key)
@@ -117,13 +124,22 @@ public class SubscriberList<TKey, TMessage> where TKey : IEquatable<TKey>
 			}
 			foreach (KeyValuePair<Connection, double> item in value)
 			{
-				if (!_timeoutSeconds.HasValue || realtimeSinceStartup - item.Value < _timeoutSeconds.Value)
+				if (IsLive(item.Value, realtimeSinceStartup))
 				{
 					return true;
 				}
 			}
 		}
 		return false;
+	}
+
+	private bool IsLive(double subscribedAt, double now)
+	{
+		if (_timeoutSeconds.HasValue)
+		{
+			return now - subscribedAt < _timeoutSeconds.Value;
+		}
+		return true;
 	}
 
 	public bool HasSubscriber(TKey key, Connection target)
@@ -135,7 +151,7 @@ public class SubscriberList<TKey, TMessage> where TKey : IEquatable<TKey>
 			{
 				return false;
 			}
-			if (!_timeoutSeconds.HasValue || realtimeSinceStartup - value2 < _timeoutSeconds.Value)
+			if (IsLive(value2, realtimeSinceStartup))
 			{
 				return true;
 			}

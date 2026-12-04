@@ -2,6 +2,7 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
+using UnityEngine;
 
 namespace CompanionServer.Cameras;
 
@@ -10,11 +11,16 @@ public struct RaycastColliderProcessingJob : IJob
 {
 	public NativeArray<int> foundCollidersLength;
 
-	public NativeArray<int> foundColliders;
+	public NativeArray<EntityId> foundColliders;
 
 	public void Execute()
 	{
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		int num = math.min(foundCollidersLength[0], foundColliders.Length);
 		if (num <= 1)
 		{
@@ -26,24 +32,33 @@ public struct RaycastColliderProcessingJob : IJob
 		int i = 0;
 		while (i < num)
 		{
-			int num3 = foundColliders[i];
-			int num4 = 1;
-			for (; i < num && foundColliders[i] == num3; i++)
+			EntityId val = foundColliders[i];
+			int num3 = 0;
+			for (; i < num && foundColliders[i] == val; i++)
 			{
-				num4++;
+				num3++;
 			}
-			foundColliders[num2] = num3;
-			counts[num2] = num4;
+			foundColliders[num2] = val;
+			counts[num2] = num3;
 			num2++;
 		}
 		SortByDescending(ref foundColliders, ref counts, 0, num2 - 1);
 		counts.Dispose();
-		int num5 = math.min(num2, 512);
-		foundCollidersLength[0] = num5;
+		foundCollidersLength[0] = num2;
 	}
 
-	private static void SortByDescending(ref NativeArray<int> colliders, ref NativeArray<int> counts, int leftIndex, int rightIndex)
+	private static void SortByDescending(ref NativeArray<EntityId> colliders, ref NativeArray<int> counts, int leftIndex, int rightIndex)
 	{
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		int i = leftIndex;
 		int num = rightIndex;
 		int num2 = counts[leftIndex];
@@ -59,19 +74,17 @@ public struct RaycastColliderProcessingJob : IJob
 			if (i <= num)
 			{
 				int num3 = i;
-				ref NativeArray<int> reference = ref colliders;
 				int num4 = num;
-				int num5 = colliders[num];
-				int num6 = colliders[i];
-				int num7 = (colliders[num3] = num5);
-				num7 = (reference[num4] = num6);
+				EntityId val = colliders[num];
+				EntityId val2 = colliders[i];
+				EntityId val3 = (colliders[num3] = val);
+				val3 = (colliders[num4] = val2);
 				num4 = i;
-				reference = ref counts;
 				num3 = num;
-				num6 = counts[num];
-				num5 = counts[i];
-				num7 = (counts[num4] = num6);
-				num7 = (reference[num3] = num5);
+				int num5 = counts[num];
+				int num6 = counts[i];
+				int num7 = (counts[num4] = num5);
+				num7 = (counts[num3] = num6);
 				i++;
 				num--;
 			}
@@ -86,39 +99,70 @@ public struct RaycastColliderProcessingJob : IJob
 		}
 	}
 
-	private static void SortAscending(ref NativeArray<int> array, int leftIndex, int rightIndex)
+	private static void SortAscending(ref NativeArray<EntityId> array, int leftIndex, int rightIndex)
 	{
-		int i = leftIndex;
-		int num = rightIndex;
-		int num2 = array[leftIndex];
-		while (i <= num)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		int num = leftIndex;
+		int num2 = rightIndex;
+		EntityId val = array[leftIndex];
+		while (num <= num2)
 		{
-			for (; array[i] < num2; i++)
+			EntityId val2;
+			while (true)
 			{
+				val2 = array[num];
+				if (val2.CompareTo(val) < 0)
+				{
+					num++;
+					continue;
+				}
+				break;
 			}
-			while (array[num] > num2)
+			while (true)
 			{
-				num--;
+				val2 = array[num2];
+				if (val2.CompareTo(val) <= 0)
+				{
+					break;
+				}
+				num2--;
 			}
-			if (i <= num)
+			if (num <= num2)
 			{
-				int num3 = i;
-				int num4 = num;
-				int num5 = array[num];
-				int num6 = array[i];
-				int num7 = (array[num3] = num5);
-				num7 = (array[num4] = num6);
-				i++;
-				num--;
+				int num3 = num;
+				int num4 = num2;
+				val2 = array[num2];
+				EntityId val3 = array[num];
+				EntityId val4 = (array[num3] = val2);
+				val4 = (array[num4] = val3);
+				num++;
+				num2--;
 			}
 		}
-		if (leftIndex < num)
+		if (leftIndex < num2)
 		{
-			SortAscending(ref array, leftIndex, num);
+			SortAscending(ref array, leftIndex, num2);
 		}
-		if (i < rightIndex)
+		if (num < rightIndex)
 		{
-			SortAscending(ref array, i, rightIndex);
+			SortAscending(ref array, num, rightIndex);
 		}
 	}
 }

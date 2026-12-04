@@ -17,7 +17,7 @@ public class RoomSolver : IPooled
 
 	public List<Room> Rooms = new List<Room>();
 
-	private int nextRoomId = 1;
+	private int nextCreationOrder = 1;
 
 	public List<Room> Dissolved = new List<Room>();
 
@@ -37,12 +37,12 @@ public class RoomSolver : IPooled
 
 	public bool HasEmptiedRooms => emptied.Count > 0;
 
-	public int NextRoomId => nextRoomId;
+	public int NextCreationOrder => nextCreationOrder;
 
 	void IPooled.EnterPool()
 	{
 		Clear();
-		nextRoomId = 1;
+		nextCreationOrder = 1;
 	}
 
 	void IPooled.LeavePool()
@@ -139,9 +139,9 @@ public class RoomSolver : IPooled
 			{
 				AddFace(blockFace, CreateRoom());
 			}
-			foreach (KeyValuePair<BlockFace, int> item in blockFace.LinksPerFace)
+			foreach (KeyValuePair<BlockFace, int> connectedFace in blockFace.ConnectedFaces)
 			{
-				BlockFace key = item.Key;
+				BlockFace key = connectedFace.Key;
 				if (key.Room == null)
 				{
 					AddFace(key, blockFace.Room);
@@ -271,9 +271,9 @@ public class RoomSolver : IPooled
 			num++;
 			BlockFace blockFace = search.Frontier[search.Frontier.Count - 1];
 			search.Frontier.RemoveAt(search.Frontier.Count - 1);
-			foreach (KeyValuePair<BlockFace, int> item in blockFace.LinksPerFace)
+			foreach (KeyValuePair<BlockFace, int> connectedFace in blockFace.ConnectedFaces)
 			{
-				BlockFace key = item.Key;
+				BlockFace key = connectedFace.Key;
 				int num2 = Find(i);
 				if (!searchOf.TryGetValue(key, out var value))
 				{
@@ -427,7 +427,7 @@ public class RoomSolver : IPooled
 	private Room NewRoom()
 	{
 		Room room = Pool.Get<Room>();
-		room.Id = nextRoomId++;
+		room.CreationOrder = nextCreationOrder++;
 		room.Solver = this;
 		room.SolverIndex = Rooms.Count;
 		Rooms.Add(room);
@@ -460,9 +460,9 @@ public class RoomSolver : IPooled
 		room.Faces.Add(seed);
 		while (floodStack.Count > 0)
 		{
-			foreach (KeyValuePair<BlockFace, int> item in floodStack.Pop().LinksPerFace)
+			foreach (KeyValuePair<BlockFace, int> connectedFace in floodStack.Pop().ConnectedFaces)
 			{
-				BlockFace key = item.Key;
+				BlockFace key = connectedFace.Key;
 				if (key.Room == null)
 				{
 					key.Room = room;

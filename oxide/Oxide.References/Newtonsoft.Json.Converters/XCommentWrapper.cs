@@ -4,7 +4,7 @@ namespace Newtonsoft.Json.Converters;
 
 internal class XCommentWrapper : XObjectWrapper
 {
-	private XComment Text => (XComment)base.WrappedNode;
+	private XComment Text => (XComment)WrappedNode;
 
 	public override string Value
 	{
@@ -22,16 +22,16 @@ internal class XCommentWrapper : XObjectWrapper
 	{
 		get
 		{
-			if (((XObject)Text).Parent == null)
+			if (Text.Parent == null)
 			{
 				return null;
 			}
-			return XContainerWrapper.WrapNode((XObject)(object)((XObject)Text).Parent);
+			return XContainerWrapper.WrapNode(Text.Parent);
 		}
 	}
 
 	public XCommentWrapper(XComment text)
-		: base((XObject)(object)text)
+		: base(text)
 	{
 	}
 }

@@ -17,7 +17,7 @@ public sealed class UnityLogger : Logger
 	{
 		if (Thread.CurrentThread != mainThread)
 		{
-			Interface.Oxide.NextTick(delegate
+			Interface.Oxide.NextTick(() =>
 			{
 				ProcessMessage(message);
 			});

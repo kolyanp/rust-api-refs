@@ -11,9 +11,7 @@ public struct UnixPipes(UnixStream reading, UnixStream writing) : IEquatable<Uni
 
 	public static UnixPipes CreatePipes()
 	{
-		int reading;
-		int writing;
-		int retval = Syscall.pipe(out reading, out writing);
+		int retval = Syscall.pipe(out var reading, out var writing);
 		UnixMarshal.ThrowExceptionForLastErrorIf(retval);
 		return new UnixPipes(new UnixStream(reading), new UnixStream(writing));
 	}

@@ -6,8 +6,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(Camera))]
-[ResetStaticFields]
 [RequireComponent(typeof(Camera))]
+[ResetStaticFields]
 [RequireComponent(typeof(Camera))]
 public class CoverageQueries : MonoBehaviour
 {
@@ -101,22 +101,6 @@ public class CoverageQueries : MonoBehaviour
 			{
 				inputTexture.SetPixels(inputData);
 				inputTexture.Apply();
-			}
-		}
-
-		public void Dispatch(int count)
-		{
-			//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-			if (inputData.Length != 0)
-			{
-				RenderBuffer activeColorBuffer = Graphics.activeColorBuffer;
-				RenderBuffer activeDepthBuffer = Graphics.activeDepthBuffer;
-				coverageMat.SetTexture("_Input", (Texture)(object)inputTexture);
-				Graphics.Blit((Texture)(object)inputTexture, resultTexture, coverageMat, 0);
-				Graphics.SetRenderTarget(activeColorBuffer, activeDepthBuffer);
 			}
 		}
 

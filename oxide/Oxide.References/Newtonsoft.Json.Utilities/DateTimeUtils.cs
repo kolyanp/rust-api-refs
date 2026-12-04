@@ -49,13 +49,13 @@ internal static class DateTimeUtils
 
 	public static XmlDateTimeSerializationMode ToSerializationMode(DateTimeKind kind)
 	{
-		return (XmlDateTimeSerializationMode)(kind switch
+		return kind switch
 		{
-			DateTimeKind.Local => 0, 
-			DateTimeKind.Unspecified => 2, 
-			DateTimeKind.Utc => 1, 
+			DateTimeKind.Local => XmlDateTimeSerializationMode.Local, 
+			DateTimeKind.Unspecified => XmlDateTimeSerializationMode.Unspecified, 
+			DateTimeKind.Utc => XmlDateTimeSerializationMode.Utc, 
 			_ => throw MiscellaneousUtils.CreateArgumentOutOfRangeException("kind", kind, "Unexpected DateTimeKind value."), 
-		});
+		};
 	}
 
 	internal static DateTime EnsureDateTime(DateTime value, DateTimeZoneHandling timeZone)
@@ -155,10 +155,10 @@ internal static class DateTimeUtils
 
 	internal static bool TryParseDateTimeIso(StringReference text, DateTimeZoneHandling dateTimeZoneHandling, out DateTime dt)
 	{
-		DateTimeParser dateTimeParser = default(DateTimeParser);
+		DateTimeParser dateTimeParser = default;
 		if (!dateTimeParser.Parse(text.Chars, text.StartIndex, text.Length))
 		{
-			dt = default(DateTime);
+			dt = default;
 			return false;
 		}
 		DateTime dateTime = CreateDateTime(dateTimeParser);
@@ -218,10 +218,10 @@ internal static class DateTimeUtils
 
 	internal static bool TryParseDateTimeOffsetIso(StringReference text, out DateTimeOffset dt)
 	{
-		DateTimeParser dateTimeParser = default(DateTimeParser);
+		DateTimeParser dateTimeParser = default;
 		if (!dateTimeParser.Parse(text.Chars, text.StartIndex, text.Length))
 		{
-			dt = default(DateTimeOffset);
+			dt = default;
 			return false;
 		}
 		DateTime dateTime = CreateDateTime(dateTimeParser);
@@ -235,7 +235,7 @@ internal static class DateTimeUtils
 		long num = dateTime.Ticks - offset.Ticks;
 		if (num < 0 || num > 3155378975999999999L)
 		{
-			dt = default(DateTimeOffset);
+			dt = default;
 			return false;
 		}
 		dt = new DateTimeOffset(dateTime, offset);
@@ -283,7 +283,7 @@ internal static class DateTimeUtils
 				return true;
 			}
 		}
-		dt = default(DateTime);
+		dt = default;
 		return false;
 	}
 
@@ -308,7 +308,7 @@ internal static class DateTimeUtils
 				return true;
 			}
 		}
-		dt = default(DateTime);
+		dt = default;
 		return false;
 	}
 
@@ -333,7 +333,7 @@ internal static class DateTimeUtils
 				return true;
 			}
 		}
-		dt = default(DateTimeOffset);
+		dt = default;
 		return false;
 	}
 
@@ -357,7 +357,7 @@ internal static class DateTimeUtils
 				return true;
 			}
 		}
-		dt = default(DateTimeOffset);
+		dt = default;
 		return false;
 	}
 
@@ -390,7 +390,7 @@ internal static class DateTimeUtils
 	{
 		if (!TryParseMicrosoftDate(text, out var ticks, out var _, out var kind))
 		{
-			dt = default(DateTime);
+			dt = default;
 			return false;
 		}
 		DateTime dateTime = ConvertJavaScriptTicksToDateTime(ticks);
@@ -418,7 +418,7 @@ internal static class DateTimeUtils
 			dt = result;
 			return true;
 		}
-		dt = default(DateTime);
+		dt = default;
 		return false;
 	}
 
@@ -440,7 +440,7 @@ internal static class DateTimeUtils
 			dt = result;
 			return true;
 		}
-		dt = default(DateTimeOffset);
+		dt = default;
 		return false;
 	}
 
@@ -449,13 +449,13 @@ internal static class DateTimeUtils
 		bool flag = offsetText[startIndex] == '-';
 		if (ConvertUtils.Int32TryParse(offsetText.Chars, startIndex + 1, 2, out var value) != ParseResult.Success)
 		{
-			offset = default(TimeSpan);
+			offset = default;
 			return false;
 		}
 		int value2 = 0;
 		if (offsetText.Length - startIndex > 5 && ConvertUtils.Int32TryParse(offsetText.Chars, startIndex + 3, 2, out value2) != ParseResult.Success)
 		{
-			offset = default(TimeSpan);
+			offset = default;
 			return false;
 		}
 		offset = TimeSpan.FromHours((double)value) + TimeSpan.FromMinutes((double)value2);

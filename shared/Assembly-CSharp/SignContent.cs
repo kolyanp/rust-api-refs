@@ -4,7 +4,7 @@ using Facepunch;
 using Oxide.Core;
 using ProtoBuf;
 
-public class SignContent : ImageStorageEntity, IUGCBrowserEntity
+public class SignContent : ImageStorageEntity, IUGCBrowserEntity, ICensorableContent
 {
 	private uint imageCrc;
 
@@ -56,25 +56,37 @@ public class SignContent : ImageStorageEntity, IUGCBrowserEntity
 
 	public void CopyInfoFromSign(ISignage s, IUGCBrowserEntity b)
 	{
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 		editHistory.Clear();
 		foreach (ulong item in b.EditingHistory)
 		{
 			editHistory.Add(item);
 		}
+		bool num = b.UgcEntity is BaseEntity baseEntity && baseEntity.HasFlag(Flags.Reserved15);
 		FileStorage.server.Reassign(s.NetworkID, net.ID);
 		imageCrc = FileStorage.server.GetCrc(net.ID, 0uL);
+		if (num)
+		{
+			using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.Local);
+			flagsUpdateScope.Set(Flags.Reserved15, b: true);
+		}
 		SendNetworkUpdate();
 	}
 
 	public void CopyInfoToSign(ISignage s, IUGCBrowserEntity b)
 	{
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = HasFlag(Flags.Reserved15);
 		FileStorage.server.Reassign(net.ID, s.NetworkID);
 		s.RefreshFileCrcs();
+		if (flag && b.UgcEntity is BaseEntity baseEntity)
+		{
+			using FlagsUpdateScope flagsUpdateScope = baseEntity.StartSetFlags(FlagsUpdateMode.SendNetworkUpdate_Flags);
+			flagsUpdateScope.Set(Flags.Reserved15, b: true);
+		}
 		b.EditingHistory.Clear();
 		foreach (ulong item in editHistory)
 		{

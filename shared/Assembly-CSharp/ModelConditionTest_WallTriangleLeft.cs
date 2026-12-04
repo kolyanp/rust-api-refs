@@ -18,10 +18,10 @@ public class ModelConditionTest_WallTriangleLeft : ModelConditionTest
 
 	public static bool CheckCondition(BaseEntity ent)
 	{
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
 		if (CheckSocketOccupied(ent, "wall/sockets/wall-female"))
 		{
 			return false;
@@ -51,7 +51,7 @@ public class ModelConditionTest_WallTriangleLeft : ModelConditionTest
 		{
 			return false;
 		}
-		for (int i = 0; i < entityLink.connections.Count; i++)
+		for (int i = 0; i < entityLink.connections.Length; i++)
 		{
 			BuildingBlock buildingBlock = entityLink.connections[i].owner as BuildingBlock;
 			if (!((Object)(object)buildingBlock == (Object)null))

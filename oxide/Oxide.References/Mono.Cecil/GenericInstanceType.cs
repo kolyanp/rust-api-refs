@@ -17,7 +17,7 @@ public sealed class GenericInstanceType : TypeSpecification, IGenericInstance, I
 	{
 		get
 		{
-			return base.ElementType.DeclaringType;
+			return ElementType.DeclaringType;
 		}
 		set
 		{
@@ -42,7 +42,7 @@ public sealed class GenericInstanceType : TypeSpecification, IGenericInstance, I
 	{
 		get
 		{
-			if (!this.ContainsGenericParameter())
+			if (!Mixin.ContainsGenericParameter(this))
 			{
 				return base.ContainsGenericParameter;
 			}
@@ -50,7 +50,7 @@ public sealed class GenericInstanceType : TypeSpecification, IGenericInstance, I
 		}
 	}
 
-	IGenericParameterProvider IGenericContext.Type => base.ElementType;
+	IGenericParameterProvider IGenericContext.Type => ElementType;
 
 	public GenericInstanceType(TypeReference type)
 		: base(type)

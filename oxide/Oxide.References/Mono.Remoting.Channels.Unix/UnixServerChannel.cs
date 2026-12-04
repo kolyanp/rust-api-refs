@@ -89,7 +89,7 @@ public class UnixServerChannel : IChannel, IChannelReceiver
 	private void Init(IServerChannelSinkProvider serverSinkProvider)
 	{
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Expected O, but got Unknown
+		//IL_0019: Expected Obj, but got Unknown
 		if (serverSinkProvider == null)
 		{
 			serverSinkProvider = (IServerChannelSinkProvider)(object)new UnixBinaryServerFormatterSinkProvider();

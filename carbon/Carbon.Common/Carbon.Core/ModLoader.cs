@@ -714,6 +714,14 @@ public static class ModLoader
 		}
 	}
 
+	private static void OnCommandVarChanged(BaseHookable hookable, CommandVarAttribute cmdVar)
+	{
+		if (cmdVar is CarbonAutoVar && hookable is CorePlugin corePlugin)
+		{
+			corePlugin.RefreshAutoHooks();
+		}
+	}
+
 	public static void ProcessCommands(Type type, BaseHookable hookable = null, BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic, string prefix = null, bool hidden = false)
 	{
 		MethodInfo[] methods = type.GetMethods(flags);
@@ -1058,6 +1066,7 @@ public static class ModLoader
 							value = args.GetULong(0, 0uL);
 						}
 						field.SetValue(hookable, value);
+						OnCommandVarChanged(hookable, cmdVar);
 					}
 					catch
 					{
@@ -1203,6 +1212,7 @@ public static class ModLoader
 							value = args.GetULong(0, 0uL);
 						}
 						property.SetValue(hookable, value);
+						OnCommandVarChanged(hookable, cmdVar2);
 					}
 					catch
 					{

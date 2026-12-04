@@ -8,8 +8,8 @@ using System.Runtime.CompilerServices;
 
 namespace MySqlConnector.Utilities;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 internal static class ActivitySourceHelper
 {
 	public const string DatabaseConnectionIdTagName = "db.connection_id";
@@ -50,10 +50,10 @@ internal static class ActivitySourceHelper
 
 	private static ActivitySource ActivitySource { get; } = new ActivitySource("MySqlConnector", GetVersion());
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	public static Activity StartActivity(string name, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> activityTags = null)
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	public static Activity StartActivity(string name, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> activityTags = null)
 	{
-		Activity activity = ActivitySource.StartActivity(name, ActivityKind.Client, default(ActivityContext), activityTags);
+		Activity activity = ActivitySource.StartActivity(name, ActivityKind.Client, default(ActivityContext), activityTags, (IEnumerable<ActivityLink>)null, default(DateTimeOffset));
 		if (activity != null && activity.IsAllDataRequested)
 		{
 			activity.SetTag("thread.id", Environment.CurrentManagedThreadId.ToString(CultureInfo.InvariantCulture));
@@ -77,11 +77,11 @@ internal static class ActivitySourceHelper
 				exception.ToString()
 			}
 		};
-		activity.AddEvent(new ActivityEvent("exception", default(DateTimeOffset), tags));
+		activity.AddEvent(new ActivityEvent("exception", default, tags));
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	public static void CopyTags([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags, Activity activity)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	public static void CopyTags([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags, Activity activity)
 	{
 		if (activity == null || !activity.IsAllDataRequested)
 		{

@@ -43,8 +43,8 @@ public class BirdFlockFSM : FSMComponent
 		[SerializeField]
 		private float turnSpeed = 0.4f;
 
-		[SerializeField]
 		[Tooltip("How quickly the flock climbs or sinks towards its altitude.")]
+		[SerializeField]
 		private float altitudeEaseRate = 0.5f;
 
 		[Tooltip("Fastest the flock climbs or sinks, in metres per second. Kept below what the birds can climb, or the anchor leaves them behind.")]
@@ -221,12 +221,12 @@ public class BirdFlockFSM : FSMComponent
 		[SerializeField]
 		private Vector2 altitudeRange = new Vector2(25f, 45f);
 
-		[SerializeField]
 		[Tooltip("How close counts as arrived. The flock steers rather than paths, so it never lands exactly on the point.")]
+		[SerializeField]
 		private float arriveDistance = 15f;
 
-		[SerializeField]
 		[Tooltip("How long a single leg can take before the flock gives up and picks another.")]
+		[SerializeField]
 		private float legTimeout = 120f;
 
 		private Nullable homePosition;
@@ -373,8 +373,8 @@ public class BirdFlockFSM : FSMComponent
 		[SerializeField]
 		private float travelAltitude = 35f;
 
-		[SerializeField]
 		[Tooltip("Added to the height every interest point asks this flock to circle at, in metres.")]
+		[SerializeField]
 		private float extraCircleHeight;
 
 		private const float circleClearance = 10f;
@@ -468,8 +468,8 @@ public class BirdFlockFSM : FSMComponent
 		[SerializeField]
 		private float fleeAltitude = 60f;
 
-		[SerializeField]
 		[Tooltip("How long after fleeing the flock ignores interest points, in seconds. Stops crows going straight back to the bodies they were scared off.")]
+		[SerializeField]
 		private float interestCooldown = 120f;
 
 		[NonSerialized]

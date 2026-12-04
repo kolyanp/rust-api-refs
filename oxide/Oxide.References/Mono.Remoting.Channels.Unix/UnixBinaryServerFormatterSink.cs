@@ -39,7 +39,7 @@ internal class UnixBinaryServerFormatterSink : IServerChannelSink, IChannelSinkB
 	public void AsyncProcessResponse(IServerResponseChannelSinkStack sinkStack, object state, IMessage message, ITransportHeaders headers, Stream stream)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Expected O, but got Unknown
+		//IL_0006: Expected Obj, but got Unknown
 		ITransportHeaders val = (ITransportHeaders)new TransportHeaders();
 		if (sinkStack != null)
 		{
@@ -65,37 +65,37 @@ internal class UnixBinaryServerFormatterSink : IServerChannelSink, IChannelSinkB
 	public ServerProcessing ProcessMessage(IServerChannelSinkStack sinkStack, IMessage requestMsg, ITransportHeaders requestHeaders, Stream requestStream, out IMessage responseMsg, out ITransportHeaders responseHeaders, out Stream responseStream)
 	{
 		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Expected O, but got Unknown
+		//IL_0088: Expected Obj, but got Unknown
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Expected O, but got Unknown
+		//IL_0089: Expected Obj, but got Unknown
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Expected O, but got Unknown
+		//IL_0113: Expected Obj, but got Unknown
 		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0114: Expected O, but got Unknown
+		//IL_0114: Expected Obj, but got Unknown
 		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Expected O, but got Unknown
+		//IL_0055: Expected Obj, but got Unknown
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Expected O, but got Unknown
+		//IL_005c: Expected Obj, but got Unknown
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Expected O, but got Unknown
+		//IL_00b2: Expected Obj, but got Unknown
 		sinkStack.Push((IServerChannelSink)(object)this, (object)null);
 		ServerProcessing val;
 		try
 		{
 			string text = (string)requestHeaders[(object)"__RequestUri"];
-			string text2 = default(string);
+			string text2 = default;
 			((IChannel)receiver).Parse(text, ref text2);
 			if (text2 == null)
 			{
 				text2 = text;
 			}
 			MethodCallHeaderHandler methodCallHeaderHandler = new MethodCallHeaderHandler(text2);
-			requestMsg = (IMessage)_binaryCore.Deserializer.Deserialize(requestStream, new HeaderHandler(methodCallHeaderHandler.HandleHeaders));
+			requestMsg = (IMessage)_binaryCore.Deserializer.Deserialize(requestStream, (HeaderHandler)methodCallHeaderHandler.HandleHeaders);
 			val = next_sink.ProcessMessage(sinkStack, requestMsg, requestHeaders, (Stream)null, ref responseMsg, ref responseHeaders, ref responseStream);
 		}
 		catch (Exception ex)

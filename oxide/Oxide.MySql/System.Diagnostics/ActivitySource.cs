@@ -4,8 +4,8 @@ using System.Threading;
 
 namespace System.Diagnostics;
 
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 internal sealed class ActivitySource : IDisposable
 {
 	internal delegate void Function<T, TParent>(T item, ref ActivityCreationOptions<TParent> data, ref ActivitySamplingResult samplingResult, ref ActivityCreationOptions<ActivityContext> dataWithContext);
@@ -16,24 +16,24 @@ internal sealed class ActivitySource : IDisposable
 
 	private SynchronizedList<ActivityListener> _listeners;
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)]
 	public string Name
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 		get;
 	}
 
 	public string Version { get; }
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	public ActivitySource(string name, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string version = "")
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	public ActivitySource(string name, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string version = "")
 	{
 		Name = name ?? throw new ArgumentNullException("name");
 		Version = version;
 		s_activeSources.Add(this);
 		if (s_allListeners.Count > 0)
 		{
-			s_allListeners.EnumWithAction(delegate(ActivityListener listener, object source)
+			s_allListeners.EnumWithAction((ActivityListener listener, object source) =>
 			{
 				Func<ActivitySource, bool> shouldListenTo = listener.ShouldListenTo;
 				if (shouldListenTo != null)
@@ -59,41 +59,41 @@ internal sealed class ActivitySource : IDisposable
 		return false;
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public Activity CreateActivity(string name, ActivityKind kind)
 	{
-		return CreateActivity(name, kind, default(ActivityContext), null, null, null, default(DateTimeOffset), startIt: false);
+		return CreateActivity(name, kind, default, null, null, null, default, startIt: false);
 	}
 
-	public Activity CreateActivity([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, ActivityKind kind, ActivityContext parentContext, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, ActivityIdFormat idFormat = ActivityIdFormat.Unknown)
+	public Activity CreateActivity([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, ActivityKind kind, ActivityContext parentContext, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, ActivityIdFormat idFormat = ActivityIdFormat.Unknown)
 	{
-		return CreateActivity(name, kind, parentContext, null, tags, links, default(DateTimeOffset), startIt: false, idFormat);
+		return CreateActivity(name, kind, parentContext, null, tags, links, default, startIt: false, idFormat);
 	}
 
-	public Activity CreateActivity([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, ActivityKind kind, string parentId, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, ActivityIdFormat idFormat = ActivityIdFormat.Unknown)
+	public Activity CreateActivity([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, ActivityKind kind, string parentId, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, ActivityIdFormat idFormat = ActivityIdFormat.Unknown)
 	{
-		return CreateActivity(name, kind, default(ActivityContext), parentId, tags, links, default(DateTimeOffset), startIt: false, idFormat);
+		return CreateActivity(name, kind, default, parentId, tags, links, default, startIt: false, idFormat);
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public Activity StartActivity([CallerMemberName] string name = "", ActivityKind kind = ActivityKind.Internal)
 	{
-		return CreateActivity(name, kind, default(ActivityContext), null, null, null, default(DateTimeOffset));
+		return CreateActivity(name, kind, default, null, null, null, default);
 	}
 
-	public Activity StartActivity([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, ActivityKind kind, ActivityContext parentContext, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, DateTimeOffset startTime = default(DateTimeOffset))
+	public Activity StartActivity([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, ActivityKind kind, ActivityContext parentContext, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, DateTimeOffset startTime = default(DateTimeOffset))
 	{
 		return CreateActivity(name, kind, parentContext, null, tags, links, startTime);
 	}
 
-	public Activity StartActivity([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name, ActivityKind kind, string parentId, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, DateTimeOffset startTime = default(DateTimeOffset))
+	public Activity StartActivity([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name, ActivityKind kind, string parentId, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, DateTimeOffset startTime = default(DateTimeOffset))
 	{
-		return CreateActivity(name, kind, default(ActivityContext), parentId, tags, links, startTime);
+		return CreateActivity(name, kind, default, parentId, tags, links, startTime);
 	}
 
-	public Activity StartActivity(ActivityKind kind, ActivityContext parentContext = default(ActivityContext), [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, DateTimeOffset startTime = default(DateTimeOffset), [CallerMemberName][_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(1)] string name = "")
+	public Activity StartActivity(ActivityKind kind, ActivityContext parentContext = default(ActivityContext), [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0, 1, 2 })] IEnumerable<KeyValuePair<string, object>> tags = null, IEnumerable<ActivityLink> links = null, DateTimeOffset startTime = default(DateTimeOffset), [CallerMemberName][_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(1)] string name = "")
 	{
 		return CreateActivity(name, kind, parentContext, null, tags, links, startTime);
 	}
@@ -111,8 +111,8 @@ internal sealed class ActivitySource : IDisposable
 		string traceState;
 		if (parentId != null)
 		{
-			ActivityCreationOptions<string> activityCreationOptions = default(ActivityCreationOptions<string>);
-			ActivityCreationOptions<ActivityContext> dataWithContext = default(ActivityCreationOptions<ActivityContext>);
+			ActivityCreationOptions<string> activityCreationOptions = default;
+			ActivityCreationOptions<ActivityContext> dataWithContext = default;
 			activityCreationOptions = new ActivityCreationOptions<string>(this, name, parentId, kind, tags, links, idFormat);
 			if (activityCreationOptions.IdFormat == ActivityIdFormat.W3C)
 			{
@@ -213,7 +213,7 @@ internal sealed class ActivitySource : IDisposable
 		s_activeSources.Remove(this);
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
 	public static void AddActivityListener(ActivityListener listener)
 	{
 		if (listener == null)
@@ -224,7 +224,7 @@ internal sealed class ActivitySource : IDisposable
 		{
 			return;
 		}
-		s_activeSources.EnumWithAction(delegate(ActivitySource source, object obj)
+		s_activeSources.EnumWithAction((ActivitySource source, object obj) =>
 		{
 			Func<ActivitySource, bool> shouldListenTo = ((ActivityListener)obj).ShouldListenTo;
 			if (shouldListenTo != null && shouldListenTo(source))
@@ -246,7 +246,7 @@ internal sealed class ActivitySource : IDisposable
 	internal static void DetachListener(ActivityListener listener)
 	{
 		s_allListeners.Remove(listener);
-		s_activeSources.EnumWithAction(delegate(ActivitySource source, object obj)
+		s_activeSources.EnumWithAction((ActivitySource source, object obj) =>
 		{
 			source._listeners?.Remove((ActivityListener)obj);
 		}, listener);
@@ -257,7 +257,7 @@ internal sealed class ActivitySource : IDisposable
 		SynchronizedList<ActivityListener> listeners = _listeners;
 		if (listeners != null && listeners.Count > 0)
 		{
-			listeners.EnumWithAction(delegate(ActivityListener listener, object obj)
+			listeners.EnumWithAction((ActivityListener listener, object obj) =>
 			{
 				listener.ActivityStarted?.Invoke((Activity)obj);
 			}, activity);
@@ -269,7 +269,7 @@ internal sealed class ActivitySource : IDisposable
 		SynchronizedList<ActivityListener> listeners = _listeners;
 		if (listeners != null && listeners.Count > 0)
 		{
-			listeners.EnumWithAction(delegate(ActivityListener listener, object obj)
+			listeners.EnumWithAction((ActivityListener listener, object obj) =>
 			{
 				listener.ActivityStopped?.Invoke((Activity)obj);
 			}, activity);

@@ -56,7 +56,7 @@ public class Publicizer : TraversePatch
 	{
 		bool num = property.GetMethod != null && OnMethodDefinition(property.GetMethod);
 		bool flag = property.SetMethod != null && OnMethodDefinition(property.SetMethod);
-		return num || flag;
+		return num | flag;
 	}
 
 	protected override bool OnMethodDefinition(MethodDefinition method)

@@ -31,12 +31,12 @@ using MySqlConnector.Utilities;
 
 namespace MySqlConnector.Core;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 internal sealed class ServerSession
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	internal sealed class SslClientAuthenticationOptions
 	{
 		public X509RevocationMode CertificateRevocationCheckMode { get; set; }
@@ -48,7 +48,7 @@ internal sealed class ServerSession
 		public string TargetHost { get; set; }
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	private enum State
 	{
 		Created,
@@ -62,7 +62,7 @@ internal sealed class ServerSession
 		Failed
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private sealed class DelimiterSqlParser(IMySqlCommand command) : SqlParser(new StatementPreparer(command.CommandText, null, command.CreateStatementPreparerOptions()))
 	{
 		public bool HasDelimiter { get; private set; }
@@ -71,7 +71,7 @@ internal sealed class ServerSession
 
 		protected override void OnStatementBegin(int index)
 		{
-			if (index + 10 < Sql.Length && MemoryExtensions.Equals(MemoryExtensions.AsSpan(Sql, index, 10), MemoryExtensions.AsSpan("delimiter "), StringComparison.OrdinalIgnoreCase))
+			if (index + 10 < Sql.Length && MemoryExtensions.Equals(MemoryExtensions.AsSpan(Sql, index, 10), "delimiter ", StringComparison.OrdinalIgnoreCase))
 			{
 				HasDelimiter = true;
 			}
@@ -80,7 +80,7 @@ internal sealed class ServerSession
 
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private readonly struct __ExpectedSessionState6Struct(string sessionId, State expectedState1, State expectedState2, State expectedState3, State expectedState4, State expectedState5, State expectedState6, State sessionState) : IReadOnlyList<KeyValuePair<string, object>>, IReadOnlyCollection<KeyValuePair<string, object>>, IEnumerable<KeyValuePair<string, object>>, IEnumerable
 	{
 		private readonly string _sessionId = sessionId;
@@ -99,15 +99,15 @@ internal sealed class ServerSession
 
 		private readonly State _sessionState = sessionState;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2, 1 })]
-		public static readonly Func<__ExpectedSessionState6Struct, Exception, string> Format = (__ExpectedSessionState6Struct state, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Exception ex) => state.ToString();
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2, 1 })]
+		public static readonly Func<__ExpectedSessionState6Struct, Exception, string> Format = (__ExpectedSessionState6Struct state, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Exception ex) => state.ToString();
 
 		public int Count => 9;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 		public KeyValuePair<string, object> this[int index]
 		{
-			[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+			[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 			get
 			{
 				return index switch
@@ -139,7 +139,7 @@ internal sealed class ServerSession
 			return string.Format("Session {0} should have state {1} or {2} or {3} or {4} or {5} or {6} but was {7}", new object[8] { sessionId, expectedState, expectedState2, expectedState3, expectedState4, expectedState5, expectedState6, sessionState });
 		}
 
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
 		{
 			for (int i = 0; i < 9; i++)
@@ -182,22 +182,22 @@ internal sealed class ServerSession
 
 	private State m_state;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private TcpClient m_tcpClient;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private Socket m_socket;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private Stream m_stream;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private SslStream m_sslStream;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private X509Certificate2 m_clientCertificate;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private IPayloadHandler m_payloadHandler;
 
 	private bool m_useCompression;
@@ -212,20 +212,20 @@ internal sealed class ServerSession
 
 	private PayloadData m_setNamesPayload;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private byte[] m_pipelinedResetConnectionBytes;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 1 })]
 	private Dictionary<string, PreparedStatements> m_preparedStatements;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, State, Exception> __CannotExecuteNewCommandInStateCallback = LoggerMessage.Define<string, State>(LogLevel.Error, new EventId(2200, "CannotExecuteNewCommandInState"), "Session {SessionId} can't execute new command when in state {SessionState}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, State, Exception> __EnteringFinishQueryingCallback = LoggerMessage.Define<string, State>(LogLevel.Trace, new EventId(2201, "EnteringFinishQuerying"), "Session {SessionId} entering FinishQuerying; state is {SessionState}", new LogDefineOptions
 	{
@@ -233,7 +233,7 @@ internal sealed class ServerSession
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, State, State, Exception> __ExpectedSessionState1Callback = LoggerMessage.Define<string, State, State>(LogLevel.Error, new EventId(2011, "ExpectedSessionState1"), "Session {SessionId} should have state {ExpectedState1} but was {SessionState}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
@@ -261,23 +261,23 @@ internal sealed class ServerSession
 
 	public int ConnectionId { get; set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public byte[] AuthPluginData
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		set;
 	}
 
 	public long CreatedTimestamp { get; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public ConnectionPool Pool
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
 	}
 
@@ -287,45 +287,45 @@ internal sealed class ServerSession
 
 	public long LastReturnedTimestamp { get; private set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public string DatabaseOverride
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		set;
 	}
 
 	public string HostName { get; private set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public IPEndPoint IPEndPoint
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get
 		{
 			return m_tcpClient?.Client.RemoteEndPoint as IPEndPoint;
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public string UserID
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		private set;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 	public WeakReference<MySqlConnection> OwningConnection
 	{
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 		get;
-		[param: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+		[param: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 		set;
 	}
 
@@ -339,10 +339,10 @@ internal sealed class ServerSession
 
 	public bool ProcAccessDenied { get; set; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 	public ICollection<KeyValuePair<string, object>> ActivityTags
 	{
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		get
 		{
 			return m_activityTags;
@@ -379,7 +379,7 @@ internal sealed class ServerSession
 	{
 	}
 
-	public ServerSession(ILogger logger, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ConnectionPool pool, int poolGeneration, int id)
+	public ServerSession(ILogger logger, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ConnectionPool pool, int poolGeneration, int id)
 	{
 		m_logger = logger;
 		m_lock = new object();
@@ -395,14 +395,14 @@ internal sealed class ServerSession
 		Log.CreatedNewSession(m_logger, Id);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	public ValueTask ReturnToPoolAsync(IOBehavior ioBehavior, MySqlConnection owningConnection)
 	{
 		Log.ReturningToPool(m_logger, Id, Pool?.Id ?? 0);
 		LastReturnedTimestamp = Stopwatch.GetTimestamp();
 		if (Pool == null)
 		{
-			return default(ValueTask);
+			return default;
 		}
 		MetricsReporter.RecordUseTime(Pool, Utility.GetElapsedSeconds(LastLeasedTimestamp, LastReturnedTimestamp));
 		LastLeasedTimestamp = 0L;
@@ -557,7 +557,7 @@ internal sealed class ServerSession
 		m_preparedStatements.Add(commandText, new PreparedStatements(preparedStatements, parsedStatements));
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public PreparedStatements TryGetPreparedStatement(string commandText)
 	{
 		if (m_preparedStatements == null || !m_preparedStatements.TryGetValue(commandText, out var value))
@@ -623,8 +623,8 @@ internal sealed class ServerSession
 		m_payloadHandler.ByteHandler.RemainingTimeout = timeoutMilliseconds;
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-	public Activity StartActivity([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] string name, string tagName1 = null, object tagValue1 = null)
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+	public Activity StartActivity([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] string name, string tagName1 = null, object tagValue1 = null)
 	{
 		Activity activity = ActivitySourceHelper.StartActivity(name, m_activityTags);
 		if (activity != null && activity.IsAllDataRequested)
@@ -685,8 +685,8 @@ internal sealed class ServerSession
 		}
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2 })]
-	public async Task<string> ConnectAsync(ConnectionSettings cs, MySqlConnection connection, long startingTimestamp, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ILoadBalancer loadBalancer, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2 })]
+	public async Task<string> ConnectAsync(ConnectionSettings cs, MySqlConnection connection, long startingTimestamp, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ILoadBalancer loadBalancer, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		_ = 10;
 		try
@@ -712,13 +712,13 @@ internal sealed class ServerSession
 					activity.SetTag("db.name", cs.Database);
 				}
 			}
-			if (cs.ConnectionProtocol switch
+			if (!(cs.ConnectionProtocol switch
 			{
-				MySqlConnectionProtocol.Sockets => (await OpenTcpSocketAsync(cs, loadBalancer ?? throw new ArgumentNullException("loadBalancer"), activity, ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false)) ? 1 : 0, 
-				MySqlConnectionProtocol.UnixSocket => (await OpenUnixSocketAsync(cs, activity, ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false)) ? 1 : 0, 
-				MySqlConnectionProtocol.Pipe => (await OpenNamedPipeAsync(cs, startingTimestamp, activity, ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false)) ? 1 : 0, 
-				_ => 0, 
-			} == 0)
+				MySqlConnectionProtocol.Sockets => await OpenTcpSocketAsync(cs, loadBalancer ?? throw new ArgumentNullException("loadBalancer"), activity, ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false), 
+				MySqlConnectionProtocol.UnixSocket => await OpenUnixSocketAsync(cs, activity, ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false), 
+				MySqlConnectionProtocol.Pipe => await OpenNamedPipeAsync(cs, startingTimestamp, activity, ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false), 
+				_ => false, 
+			}))
 			{
 				lock (m_lock)
 				{
@@ -745,7 +745,15 @@ internal sealed class ServerSession
 			}
 			m_payloadHandler = new StandardPayloadHandler(byteHandler3);
 			InitialHandshakePayload initialHandshake = InitialHandshakePayload.Create((await ReceiveAsync(ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false)).Span);
-			string text = (((initialHandshake.ProtocolCapabilities & ProtocolCapabilities.PluginAuth) != ProtocolCapabilities.None) ? initialHandshake.AuthPluginName : (((initialHandshake.ProtocolCapabilities & ProtocolCapabilities.SecureConnection) == ProtocolCapabilities.None) ? "mysql_old_password" : "mysql_native_password"));
+			string text;
+			if ((initialHandshake.ProtocolCapabilities & ProtocolCapabilities.PluginAuth) != ProtocolCapabilities.None)
+			{
+				text = initialHandshake.AuthPluginName;
+			}
+			else
+			{
+				text = (((initialHandshake.ProtocolCapabilities & ProtocolCapabilities.SecureConnection) == ProtocolCapabilities.None) ? "mysql_old_password" : "mysql_native_password");
+			}
 			Log.ServerSentAuthPluginName(m_logger, Id, text);
 			switch (text)
 			{
@@ -775,7 +783,17 @@ internal sealed class ServerSession
 				SupportsSessionTrack = (initialHandshake.ProtocolCapabilities & ProtocolCapabilities.SessionTrack) != 0;
 				bool flag = (initialHandshake.ProtocolCapabilities & ProtocolCapabilities.Ssl) != 0;
 				m_characterSet = ((ServerVersion.Version >= ServerVersions.SupportsUtf8Mb4) ? CharacterSet.Utf8Mb4GeneralCaseInsensitive : CharacterSet.Utf8Mb3GeneralCaseInsensitive);
-				m_setNamesPayload = ((!(ServerVersion.Version >= ServerVersions.SupportsUtf8Mb4)) ? (SupportsQueryAttributes ? s_setNamesUtf8WithAttributesPayload : s_setNamesUtf8NoAttributesPayload) : (SupportsQueryAttributes ? s_setNamesUtf8mb4WithAttributesPayload : s_setNamesUtf8mb4NoAttributesPayload));
+				ref PayloadData setNamesPayload = ref m_setNamesPayload;
+				PayloadData payloadData;
+				if (ServerVersion.Version >= ServerVersions.SupportsUtf8Mb4)
+				{
+					payloadData = (SupportsQueryAttributes ? s_setNamesUtf8mb4WithAttributesPayload : s_setNamesUtf8mb4NoAttributesPayload);
+				}
+				else
+				{
+					payloadData = (SupportsQueryAttributes ? s_setNamesUtf8WithAttributesPayload : s_setNamesUtf8NoAttributesPayload);
+				}
+				setNamesPayload = payloadData;
 				if (!cs.Pipelining.HasValue && ServerVersion.Version.Major == 5 && ServerVersion.Version.Minor == 7 && HostName.EndsWith(".rds.amazonaws.com", StringComparison.OrdinalIgnoreCase))
 				{
 					Log.AutoDetectedAurora57(m_logger, Id, HostName);
@@ -796,7 +814,7 @@ internal sealed class ServerSession
 					}
 				}
 				Log.SessionMadeConnection(m_logger, Id, ServerVersion.OriginalString, ConnectionId, m_useCompression, m_supportsConnectionAttributes, SupportsDeprecateEof, SupportsCachedPreparedMetadata, flag, SupportsSessionTrack, m_supportsPipelining, SupportsQueryAttributes);
-				if (cs.SslMode != MySqlSslMode.None && (cs.SslMode != MySqlSslMode.Preferred || flag))
+				if (cs.SslMode != MySqlSslMode.None && ((cs.SslMode != MySqlSslMode.Preferred) | flag))
 				{
 					if (!flag)
 					{
@@ -1046,7 +1064,7 @@ internal sealed class ServerSession
 		throw new MySqlException(MySqlErrorCode.UnableToConnectToHost, "Authentication method '" + switchRequestName + "' failed. Either use a secure connection, specify the server's RSA public key with ServerRSAPublicKeyFile, or set AllowPublicKeyRetrieval=True.");
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	public async ValueTask<bool> TryPingAsync(bool logInfo, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		VerifyState(State.Connected);
@@ -1080,14 +1098,14 @@ internal sealed class ServerSession
 		return SendReplyAsync(payload, ioBehavior, cancellationToken);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	public ValueTask<PayloadData> ReceiveAsync(IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		m_payloadHandler.StartNewConversation();
 		return ReceiveReplyAsync(ioBehavior, cancellationToken);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	public async ValueTask<PayloadData> ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		InvalidOperationException ex = CreateExceptionForInvalidState();
@@ -1118,7 +1136,7 @@ internal sealed class ServerSession
 		throw CreateExceptionForErrorPayload(result.Span);
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	public ValueTask<PayloadData> ReceiveReplyAsync(int expectedSequenceNumber, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		m_payloadHandler.SetNextSequenceNumber(expectedSequenceNumber);
@@ -1144,7 +1162,7 @@ internal sealed class ServerSession
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
 	public async ValueTask SendRawAsync(ReadOnlyMemory<byte> data, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		InvalidOperationException ex = CreateExceptionForInvalidState();
@@ -1182,7 +1200,7 @@ internal sealed class ServerSession
 		}
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 	private InvalidOperationException CreateExceptionForInvalidState()
 	{
 		lock (m_lock)
@@ -1203,7 +1221,7 @@ internal sealed class ServerSession
 		}
 	}
 
-	private async Task<bool> OpenTcpSocketAsync(ConnectionSettings cs, ILoadBalancer loadBalancer, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
+	private async Task<bool> OpenTcpSocketAsync(ConnectionSettings cs, ILoadBalancer loadBalancer, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		m_activityTags.Add("net.transport", "ip_tcp");
 		string text = ((cs.Port == 3306) ? null : cs.Port.ToString(CultureInfo.InvariantCulture));
@@ -1220,7 +1238,7 @@ internal sealed class ServerSession
 			}
 		}
 		IReadOnlyList<string> hostNames = loadBalancer.LoadBalance(cs.HostNames);
-		bool flag = default(bool);
+		bool flag = default;
 		for (int hostNameIndex = 0; hostNameIndex < hostNames.Count; hostNameIndex++)
 		{
 			string hostName = hostNames[hostNameIndex];
@@ -1265,7 +1283,7 @@ internal sealed class ServerSession
 				try
 				{
 					tcpClient = new TcpClient(iPAddress.AddressFamily);
-					using (cancellationToken.Register(delegate
+					using (cancellationToken.Register(() =>
 					{
 						tcpClient?.Client?.Dispose();
 					}))
@@ -1365,7 +1383,7 @@ internal sealed class ServerSession
 		return false;
 	}
 
-	private async Task<bool> OpenUnixSocketAsync(ConnectionSettings cs, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
+	private async Task<bool> OpenUnixSocketAsync(ConnectionSettings cs, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		Log.ConnectingToUnixSocket(m_logger, Id, cs.UnixSocket);
 		m_activityTags.Add("net.transport", "unix");
@@ -1415,7 +1433,7 @@ internal sealed class ServerSession
 		return false;
 	}
 
-	private async Task<bool> OpenNamedPipeAsync(ConnectionSettings cs, long startingTimestamp, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
+	private async Task<bool> OpenNamedPipeAsync(ConnectionSettings cs, long startingTimestamp, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken)
 	{
 		Log.ConnectingToNamedPipe(m_logger, Id, cs.PipeName, cs.HostNames[0]);
 		string value = "\\\\" + cs.HostNames[0] + "\\pipe\\" + cs.PipeName;
@@ -1741,19 +1759,19 @@ internal sealed class ServerSession
 				throw new MySqlException("Could not load the client key from " + sslCertificateFile, ex10);
 			}
 		}
-		static X509Certificate ValidateLocalCertificate(object lcbSender, string lcbTargetHost, X509CertificateCollection lcbLocalCertificates, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] X509Certificate lcbRemoteCertificate, string[] lcbAcceptableIssuers)
+		static X509Certificate ValidateLocalCertificate(object lcbSender, string lcbTargetHost, X509CertificateCollection lcbLocalCertificates, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] X509Certificate lcbRemoteCertificate, string[] lcbAcceptableIssuers)
 		{
 			return lcbLocalCertificates[0];
 		}
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-		bool ValidateRemoteCertificate([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] object rcbSender, X509Certificate rcbCertificate, X509Chain rcbChain, SslPolicyErrors rcbPolicyErrors)
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+		bool ValidateRemoteCertificate([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] object rcbSender, X509Certificate rcbCertificate, X509Chain rcbChain, SslPolicyErrors rcbPolicyErrors)
 		{
 			MySqlSslMode sslMode2 = cs.SslMode;
 			if ((uint)(sslMode2 - 1) <= 1u)
 			{
 				return true;
 			}
-			if ((rcbPolicyErrors & SslPolicyErrors.RemoteCertificateChainErrors) != SslPolicyErrors.None && rcbChain != null && caCertificateChain != null)
+			if ((rcbPolicyErrors & SslPolicyErrors.RemoteCertificateChainErrors) != 0 && rcbChain != null && caCertificateChain != null)
 			{
 				X509Chain x509Chain2 = caCertificateChain;
 				X509ChainElementCollection chainElements = rcbChain.ChainElements;
@@ -1849,8 +1867,8 @@ internal sealed class ServerSession
 		{
 			Log.FailedToGetConnectionId(m_logger, exception, Id);
 		}
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
-		static void ReadRow(ReadOnlySpan<byte> span, out int? reference, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] out ServerVersion reference2)
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
+		static void ReadRow(ReadOnlySpan<byte> span, out int? reference, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] out ServerVersion reference2)
 		{
 			ByteArrayReader byteArrayReader = new ByteArrayReader(span);
 			int num = byteArrayReader.ReadLengthEncodedIntegerOrNull();
@@ -1871,7 +1889,7 @@ internal sealed class ServerSession
 		m_activityTags.Clear();
 	}
 
-	private static void SafeDispose<T>([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] ref T disposable) where T : class, IDisposable
+	private static void SafeDispose<T>([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] ref T disposable) where T : class, IDisposable
 	{
 		if (disposable != null)
 		{
@@ -1920,7 +1938,7 @@ internal sealed class ServerSession
 		}
 	}
 
-	private byte[] CreateConnectionAttributes([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string programName)
+	private byte[] CreateConnectionAttributes([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string programName)
 	{
 		Log.CreatingConnectionAttributes(m_logger, Id);
 		ByteBufferWriter byteBufferWriter = new ByteBufferWriter();
@@ -1968,8 +1986,8 @@ internal sealed class ServerSession
 		return payloadData2.Memory.ToArray();
 	}
 
-	[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)]
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	private MySqlException CreateExceptionForErrorPayload(ReadOnlySpan<byte> span)
 	{
 		ErrorPayload errorPayload = ErrorPayload.Create(span);

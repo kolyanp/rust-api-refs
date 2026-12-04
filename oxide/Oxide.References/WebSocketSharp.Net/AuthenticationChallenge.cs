@@ -44,7 +44,16 @@ internal class AuthenticationChallenge : AuthenticationBase
 			return null;
 		}
 		string text = array[0].ToLower();
-		return (text == "basic") ? new AuthenticationChallenge(AuthenticationSchemes.Basic, AuthenticationBase.ParseParameters(array[1])) : ((text == "digest") ? new AuthenticationChallenge(AuthenticationSchemes.Digest, AuthenticationBase.ParseParameters(array[1])) : null);
+		AuthenticationChallenge result;
+		if (text == "basic")
+		{
+			result = new AuthenticationChallenge(AuthenticationSchemes.Basic, AuthenticationBase.ParseParameters(array[1]));
+		}
+		else
+		{
+			result = ((text == "digest") ? new AuthenticationChallenge(AuthenticationSchemes.Digest, AuthenticationBase.ParseParameters(array[1])) : null);
+		}
+		return result;
 	}
 
 	internal override string ToBasicString()

@@ -81,7 +81,7 @@ public sealed class UnixStream : Stream, IDisposable
 		}
 		set
 		{
-			value = (FilePermissions)((uint)value & 0xFFFF0FFFu);
+			value &= ~FilePermissions.S_IFMT;
 			int retval = Syscall.fchmod(fileDescriptor, value);
 			UnixMarshal.ThrowExceptionForLastErrorIf(retval);
 		}

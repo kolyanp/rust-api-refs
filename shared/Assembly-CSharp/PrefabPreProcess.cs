@@ -9,23 +9,19 @@ using Rust;
 using Rust.RenderPipeline.Runtime;
 using Rust.UI;
 using TMPro;
-using Unity.AI.Navigation;
 using UnityEngine;
-using UnityEngine.AI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
-using UnityStandardAssets.ImageEffects;
 using VLB;
 
 public class PrefabPreProcess : IPrefabProcessor
 {
-	public static Type[] clientsideOnlyTypes = new Type[43]
+	public static Type[] clientsideOnlyTypes = new Type[38]
 	{
 		typeof(IClientComponent),
 		typeof(SkeletonSkinLod),
 		typeof(SkeletonSkin),
-		typeof(ImageEffectLayer),
 		typeof(NGSS_Directional),
 		typeof(VolumetricDustParticles),
 		typeof(VolumetricLightBeam),
@@ -50,10 +46,6 @@ public class PrefabPreProcess : IPrefabProcessor
 		typeof(VoiceProcessor),
 		typeof(PlayerVoiceRecorder),
 		typeof(ParticleScaler),
-		typeof(PostEffectsBase),
-		typeof(TOD_ImageEffect),
-		typeof(TOD_Scattering),
-		typeof(TOD_Rays),
 		typeof(Tree),
 		typeof(Projector),
 		typeof(HttpImage),
@@ -67,14 +59,7 @@ public class PrefabPreProcess : IPrefabProcessor
 		typeof(BurstClothConstraint)
 	};
 
-	public static Type[] serversideOnlyTypes = new Type[5]
-	{
-		typeof(IServerComponent),
-		typeof(NavMeshLink),
-		typeof(NavMeshSurface),
-		typeof(NavMeshObstacle),
-		typeof(NavMeshModifierVolume)
-	};
+	public static Type[] serversideOnlyTypes = new Type[1] { typeof(IServerComponent) };
 
 	public bool isClientside;
 

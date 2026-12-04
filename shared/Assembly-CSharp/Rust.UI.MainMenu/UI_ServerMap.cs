@@ -1,11 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Rust.UI.MainMenu;
 
 public class UI_ServerMap : UI_Window
 {
-	[SerializeField]
 	[Header("References")]
+	[SerializeField]
 	private HttpImage _httpImage;
 
 	[SerializeField]
@@ -13,4 +14,7 @@ public class UI_ServerMap : UI_Window
 
 	[SerializeField]
 	private RustButton _gridButton;
+
+	[SerializeField]
+	private ScrollRect _scrollRect;
 }

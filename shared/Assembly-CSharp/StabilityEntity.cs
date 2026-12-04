@@ -99,11 +99,11 @@ public class StabilityEntity : DecayEntity
 		public StabilityEntity SupportEntity(StabilityEntity ignoreEntity = null)
 		{
 			StabilityEntity stabilityEntity = null;
-			for (int i = 0; i < link.connections.Count; i++)
+			for (int i = 0; i < link.connections.Length; i++)
 			{
 				StabilityEntity stabilityEntity2 = link.connections[i].owner as StabilityEntity;
 				Socket_Base socket = link.connections[i].socket;
-				if ((Object)(object)stabilityEntity2 == (Object)null || (Object)(object)stabilityEntity2 == (Object)(object)parent || (Object)(object)stabilityEntity2 == (Object)(object)ignoreEntity || stabilityEntity2.isClient || stabilityEntity2.IsDestroyed || socket is ConstructionSocket { femaleNoStability: not false })
+				if ((Object)(object)stabilityEntity2 == (Object)null || (Object)(object)stabilityEntity2 == (Object)(object)parent || (Object)(object)stabilityEntity2 == (Object)(object)ignoreEntity || stabilityEntity2.isClient || stabilityEntity2.IsDestroyed || socket.femaleNoStability)
 				{
 					continue;
 				}
@@ -473,7 +473,7 @@ public class StabilityEntity : DecayEntity
 			{
 				continue;
 			}
-			for (int j = 0; j < entityLink.connections.Count; j++)
+			for (int j = 0; j < entityLink.connections.Length; j++)
 			{
 				StabilityEntity stabilityEntity = entityLink.connections[j].owner as StabilityEntity;
 				if (!((Object)(object)stabilityEntity == (Object)null) && !stabilityEntity.isClient && !stabilityEntity.IsDestroyed)

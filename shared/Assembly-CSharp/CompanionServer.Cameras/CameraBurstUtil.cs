@@ -5,33 +5,17 @@ namespace CompanionServer.Cameras;
 
 internal static class CameraBurstUtil
 {
-	private struct RaycastHitPublic
-	{
-		public Vector3 m_Point;
-
-		public Vector3 m_Normal;
-
-		public uint m_FaceID;
-
-		public float m_Distance;
-
-		public Vector2 m_UV;
-
-		public int m_Collider;
-	}
-
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public static int GetColliderId(this RaycastHit hit)
+	public static EntityId GetColliderId(this RaycastHit hit)
 	{
-		return hit.colliderInstanceID;
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		return hit.colliderEntityId;
 	}
 
-	public unsafe static Collider GetCollider(int colliderInstanceId)
+	public static Collider GetCollider(EntityId colliderEntityId)
 	{
-		RaycastHitPublic raycastHitPublic = new RaycastHitPublic
-		{
-			m_Collider = colliderInstanceId
-		};
-		return ((RaycastHit)(&raycastHitPublic)).collider;
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		Object val = Resources.EntityIdToObject(colliderEntityId);
+		return (Collider)(object)((val is Collider) ? val : null);
 	}
 }

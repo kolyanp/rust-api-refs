@@ -199,7 +199,7 @@ public class PerformanceLogging
 				string text = command.GetOveride();
 				if (text != command.DefaultValue)
 				{
-					dictionary[command.FullName] = text;
+					dictionary[command.FullName] = (CommandLine.IsSensitive(command.FullName) ? "******" : text);
 				}
 			}
 		}

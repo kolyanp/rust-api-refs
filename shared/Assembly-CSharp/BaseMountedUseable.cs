@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class BaseMountedUseable : BaseVehicleSeat
 {
-	[SerializeField]
 	[Header("Mounted Gun")]
+	[SerializeField]
 	protected bool isMountedOnVehicle = true;
 
 	[SerializeField]

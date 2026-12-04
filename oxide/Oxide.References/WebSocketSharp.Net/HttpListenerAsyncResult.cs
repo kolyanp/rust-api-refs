@@ -94,7 +94,7 @@ internal class HttpListenerAsyncResult : IAsyncResult
 		{
 			return;
 		}
-		ThreadPool.QueueUserWorkItem(delegate
+		ThreadPool.QueueUserWorkItem((object state) =>
 		{
 			try
 			{

@@ -126,6 +126,7 @@ public class GranularAudioClip : MonoBehaviour
 
 	public int samplesUntilNextGrain;
 
+	[NonSerialized]
 	public List<Grain> grains = new List<Grain>();
 
 	private Random random = new Random();

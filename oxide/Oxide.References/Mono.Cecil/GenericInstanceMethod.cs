@@ -13,15 +13,15 @@ public sealed class GenericInstanceMethod : MethodSpecification, IGenericInstanc
 
 	public override bool IsGenericInstance => true;
 
-	IGenericParameterProvider IGenericContext.Method => base.ElementMethod;
+	IGenericParameterProvider IGenericContext.Method => ElementMethod;
 
-	IGenericParameterProvider IGenericContext.Type => base.ElementMethod.DeclaringType;
+	IGenericParameterProvider IGenericContext.Type => ElementMethod.DeclaringType;
 
 	public override bool ContainsGenericParameter
 	{
 		get
 		{
-			if (!this.ContainsGenericParameter())
+			if (!Mixin.ContainsGenericParameter(this))
 			{
 				return base.ContainsGenericParameter;
 			}
@@ -34,7 +34,7 @@ public sealed class GenericInstanceMethod : MethodSpecification, IGenericInstanc
 		get
 		{
 			StringBuilder stringBuilder = new StringBuilder();
-			MethodReference elementMethod = base.ElementMethod;
+			MethodReference elementMethod = ElementMethod;
 			stringBuilder.Append(elementMethod.ReturnType.FullName).Append(" ").Append(elementMethod.DeclaringType.FullName)
 				.Append("::")
 				.Append(elementMethod.Name);

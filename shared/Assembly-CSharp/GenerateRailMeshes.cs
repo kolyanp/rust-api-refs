@@ -20,17 +20,17 @@ public class GenerateRailMeshes : ProceduralComponent
 	{
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004f: Expected Obj, but got Unknown
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Expected Obj, but got Unknown
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Expected Obj, but got Unknown
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
 		if (RailMeshes == null || RailMeshes.Length == 0)
 		{
 			RailMeshes = new Mesh[1] { RailMesh };
@@ -38,7 +38,7 @@ public class GenerateRailMeshes : ProceduralComponent
 		foreach (PathList rail in TerrainMeta.Path.Rails)
 		{
 			GameObject val = new GameObject(rail.Name);
-			foreach (PathMeshTemplate item in rail.CreateMeshTemplates(RailMeshes, 0f, snapToTerrain: false, !rail.Path.Circular && !rail.Start, !rail.Path.Circular && !rail.End))
+			foreach (PathMeshTemplate item in rail.CreateMeshTemplates(RailMeshes, 0f, snapToTerrain: false, !rail.Path.Circular && !rail.Start, !rail.Path.Circular && !rail.End, scaleWidthWithLength: false, topAligned: false, 0, pivotAligned: true))
 			{
 				GameObject val2 = new GameObject("Rail Mesh");
 				val2.transform.position = item.Position;

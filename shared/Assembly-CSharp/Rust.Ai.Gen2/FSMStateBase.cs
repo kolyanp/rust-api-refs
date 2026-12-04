@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Rust.Ai.Gen2;
 
+[Serializable]
 public abstract class FSMStateBase
 {
 	[NonSerialized]
@@ -18,9 +19,17 @@ public abstract class FSMStateBase
 	[NonSerialized]
 	public List<FSMStateBase> children = new List<FSMStateBase>();
 
+	[NonSerialized]
 	public List<(FSMTransitionBase transition, FSMStateBase dstState)> transitions = new List<(FSMTransitionBase, FSMStateBase)>();
 
+	[NonSerialized]
 	public List<(FSMTransitionBase transition, FSMStateBase dstState, EFSMStateStatus status)> endTransitions = new List<(FSMTransitionBase, FSMStateBase, EFSMStateStatus)>();
+
+	private (FSMTransitionBase transition, FSMStateBase dstState)[] tickTransitionArray;
+
+	private (FSMTransitionBase transition, FSMStateBase dstState, EFSMStateStatus status)[] endTransitionArray;
+
+	private FSMComponent fsm;
 
 	private SenseComponent _senses;
 
@@ -29,6 +38,8 @@ public abstract class FSMStateBase
 	private RootMotionPlayer _animPlayer;
 
 	private BlackboardComponent _blackboard;
+
+	private FSMStateBase[] ancestry;
 
 	public string Name
 	{
@@ -46,6 +57,12 @@ public abstract class FSMStateBase
 		}
 	}
 
+	public (FSMTransitionBase transition, FSMStateBase dstState)[] TickTransitions => tickTransitionArray ?? (tickTransitionArray = transitions.ToArray());
+
+	public (FSMTransitionBase transition, FSMStateBase dstState, EFSMStateStatus status)[] EndTransitions => endTransitionArray ?? (endTransitionArray = endTransitions.ToArray());
+
+	protected FSMComponent Fsm => fsm ?? (fsm = ((Component)Owner).GetComponent<FSMComponent>());
+
 	protected SenseComponent Senses => _senses ?? (_senses = ((Component)Owner).GetComponent<SenseComponent>());
 
 	protected RustNavMeshAgent Agent => _agent ?? (_agent = ((Component)Owner).GetComponent<RustNavMeshAgent>());
@@ -55,6 +72,8 @@ public abstract class FSMStateBase
 	protected RootMotionPlayer AnimPlayer => _animPlayer ?? (_animPlayer = ((Component)Owner).GetComponent<RootMotionPlayer>());
 
 	protected BlackboardComponent Blackboard => _blackboard ?? (_blackboard = ((Component)Owner).GetComponent<BlackboardComponent>());
+
+	public FSMStateBase[] Ancestry => ancestry ?? (ancestry = BuildAncestry());
 
 	public virtual EFSMStateStatus OnStateEnter(FSMPayload payload)
 	{
@@ -72,7 +91,7 @@ public abstract class FSMStateBase
 
 	protected T GetRootFSM<T>() where T : FSMComponent
 	{
-		return ((Component)Owner).GetComponent<T>();
+		return (Fsm as T) ?? ((Component)Owner).GetComponent<T>();
 	}
 
 	public virtual FSMStateBase Clone()
@@ -81,21 +100,28 @@ public abstract class FSMStateBase
 		fSMStateBase.transitions = new List<(FSMTransitionBase, FSMStateBase)>();
 		fSMStateBase.endTransitions = new List<(FSMTransitionBase, FSMStateBase, EFSMStateStatus)>();
 		fSMStateBase.children = new List<FSMStateBase>();
+		fSMStateBase.ancestry = null;
+		fSMStateBase.fsm = null;
+		fSMStateBase.tickTransitionArray = null;
+		fSMStateBase.endTransitionArray = null;
 		return fSMStateBase;
 	}
 
-	public void FindAncestry(List<FSMStateBase> ancestry)
+	private FSMStateBase[] BuildAncestry()
 	{
-		using (TimeWarning.New("FindAncestry"))
+		int num = 0;
+		for (FSMStateBase fSMStateBase = this; fSMStateBase != null; fSMStateBase = fSMStateBase.parent)
 		{
-			FindAncestryRecursive(ancestry);
+			num++;
 		}
-	}
-
-	private void FindAncestryRecursive(List<FSMStateBase> ancestry)
-	{
-		parent?.FindAncestryRecursive(ancestry);
-		ancestry.Add(this);
+		FSMStateBase[] array = new FSMStateBase[num];
+		FSMStateBase fSMStateBase2 = this;
+		for (int num2 = num - 1; num2 >= 0; num2--)
+		{
+			array[num2] = fSMStateBase2;
+			fSMStateBase2 = fSMStateBase2.parent;
+		}
+		return array;
 	}
 
 	public FSMStateBase AddEndTransition(FSMStateBase dstState, FSMTransitionBase transition = null)
@@ -105,6 +131,7 @@ public abstract class FSMStateBase
 			endTransitions = new List<(FSMTransitionBase, FSMStateBase, EFSMStateStatus)>();
 		}
 		endTransitions.Add((transition, dstState, EFSMStateStatus.Success | EFSMStateStatus.Failure));
+		endTransitionArray = null;
 		return this;
 	}
 
@@ -115,6 +142,7 @@ public abstract class FSMStateBase
 			endTransitions = new List<(FSMTransitionBase, FSMStateBase, EFSMStateStatus)>();
 		}
 		endTransitions.Add((transition, dstState, EFSMStateStatus.Failure));
+		endTransitionArray = null;
 		return this;
 	}
 
@@ -125,6 +153,7 @@ public abstract class FSMStateBase
 			endTransitions = new List<(FSMTransitionBase, FSMStateBase, EFSMStateStatus)>();
 		}
 		endTransitions.Add((transition, dstState, EFSMStateStatus.Success));
+		endTransitionArray = null;
 		return this;
 	}
 
@@ -135,6 +164,7 @@ public abstract class FSMStateBase
 			transitions = new List<(FSMTransitionBase, FSMStateBase)>();
 		}
 		transitions.Add((transition, dstState));
+		tickTransitionArray = null;
 		return this;
 	}
 
@@ -146,6 +176,7 @@ public abstract class FSMStateBase
 		}
 		transitions.Add((new Trans_And { sharedTransition, dstState2Trans }, dstState2));
 		transitions.Add((sharedTransition, dstState1));
+		tickTransitionArray = null;
 		return this;
 	}
 

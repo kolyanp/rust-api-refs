@@ -32,7 +32,7 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 		None = 0,
 		ActivityStart = 1,
 		ActivityStop = 2,
-		All = 3
+		All = ActivityStart | ActivityStop
 	}
 
 	internal sealed class FilterAndTransform
@@ -194,7 +194,7 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 			{
 				writeEvent = text switch
 				{
-					"Activity1Start" => _eventSource.Activity1Start, 
+					"Activity1Start" => (Action<string, string, IEnumerable<KeyValuePair<string, string>>>)_eventSource.Activity1Start, 
 					"Activity1Stop" => _eventSource.Activity1Stop, 
 					"Activity2Start" => _eventSource.Activity2Start, 
 					"Activity2Stop" => _eventSource.Activity2Stop, 
@@ -211,7 +211,7 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 			{
 				writeEvent = _eventSource.Event;
 			}
-			_diagnosticsListenersSubscription = DiagnosticListener.AllListeners.Subscribe(new CallbackObserver<DiagnosticListener>(delegate(DiagnosticListener newListener)
+			_diagnosticsListenersSubscription = DiagnosticListener.AllListeners.Subscribe(new CallbackObserver<DiagnosticListener>((DiagnosticListener newListener) =>
 			{
 				if (listenerNameFilter == null || listenerNameFilter == newListener.Name)
 				{
@@ -290,7 +290,7 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		internal static bool IsActivitySourceEntry(string filterAndPayloadSpec, int startIdx, int endIdx)
 		{
-			return MemoryExtensions.AsSpan(filterAndPayloadSpec, startIdx, endIdx - startIdx).StartsWith(MemoryExtensions.AsSpan("[AS]"), StringComparison.Ordinal);
+			return MemoryExtensions.AsSpan(filterAndPayloadSpec, startIdx, endIdx - startIdx).StartsWith("[AS]", StringComparison.Ordinal);
 		}
 
 		internal static void AddNewActivitySourceTransform(string filterAndPayloadSpec, int startIdx, int endIdx, DiagnosticSourceEventSource eventSource)
@@ -313,13 +313,13 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 					readOnlySpan2 = readOnlySpan2.Slice(num3 + 1).Trim();
 					if (readOnlySpan2.Length > 0)
 					{
-						if (MemoryExtensions.Equals(readOnlySpan2, MemoryExtensions.AsSpan("Propagate"), StringComparison.OrdinalIgnoreCase))
+						if (MemoryExtensions.Equals(readOnlySpan2, "Propagate", StringComparison.OrdinalIgnoreCase))
 						{
 							samplingResult = ActivitySamplingResult.PropagationData;
 						}
 						else
 						{
-							if (!MemoryExtensions.Equals(readOnlySpan2, MemoryExtensions.AsSpan("Record"), StringComparison.OrdinalIgnoreCase))
+							if (!MemoryExtensions.Equals(readOnlySpan2, "Record", StringComparison.OrdinalIgnoreCase))
 							{
 								return;
 							}
@@ -333,13 +333,13 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 				}
 				if (span2.Length > 0)
 				{
-					if (MemoryExtensions.Equals(span2, MemoryExtensions.AsSpan("Start"), StringComparison.OrdinalIgnoreCase))
+					if (MemoryExtensions.Equals(span2, "Start", StringComparison.OrdinalIgnoreCase))
 					{
 						events = ActivityEvents.ActivityStart;
 					}
 					else
 					{
-						if (!MemoryExtensions.Equals(span2, MemoryExtensions.AsSpan("Stop"), StringComparison.OrdinalIgnoreCase))
+						if (!MemoryExtensions.Equals(span2, "Stop", StringComparison.OrdinalIgnoreCase))
 						{
 							return;
 						}
@@ -413,7 +413,7 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 			{
 				return Sample(activityOptions.Source.Name, activityOptions.Name, eventSource);
 			};
-			eventSource._activityListener.ShouldListenTo = delegate(ActivitySource activitySource)
+			eventSource._activityListener.ShouldListenTo = (ActivitySource activitySource) =>
 			{
 				for (FilterAndTransform filterAndTransform = eventSource._activitySourceSpecs; filterAndTransform != null; filterAndTransform = filterAndTransform.Next)
 				{
@@ -424,11 +424,11 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 				}
 				return false;
 			};
-			eventSource._activityListener.ActivityStarted = delegate(Activity activity)
+			eventSource._activityListener.ActivityStarted = (Activity activity) =>
 			{
 				OnActivityStarted(eventSource, activity);
 			};
-			eventSource._activityListener.ActivityStopped = delegate(Activity activity)
+			eventSource._activityListener.ActivityStopped = (Activity activity) =>
 			{
 				OnActivityStopped(eventSource, activity);
 			};
@@ -446,7 +446,7 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 		{
 			for (FilterAndTransform filterAndTransform = eventSource._activitySourceSpecs; filterAndTransform != null; filterAndTransform = filterAndTransform.Next)
 			{
-				if ((filterAndTransform.Events & ActivityEvents.ActivityStart) != ActivityEvents.None && (activity.Source.Name == filterAndTransform.SourceName || filterAndTransform.SourceName == "*") && (filterAndTransform.ActivityName == null || filterAndTransform.ActivityName == activity.OperationName))
+				if ((filterAndTransform.Events & ActivityEvents.ActivityStart) != 0 && (activity.Source.Name == filterAndTransform.SourceName || filterAndTransform.SourceName == "*") && (filterAndTransform.ActivityName == null || filterAndTransform.ActivityName == activity.OperationName))
 				{
 					eventSource.ActivityStart(activity.Source.Name, activity.OperationName, filterAndTransform.Morph(activity));
 					break;
@@ -459,7 +459,7 @@ internal sealed class DiagnosticSourceEventSource : EventSource
 		{
 			for (FilterAndTransform filterAndTransform = eventSource._activitySourceSpecs; filterAndTransform != null; filterAndTransform = filterAndTransform.Next)
 			{
-				if ((filterAndTransform.Events & ActivityEvents.ActivityStop) != ActivityEvents.None && (activity.Source.Name == filterAndTransform.SourceName || filterAndTransform.SourceName == "*") && (filterAndTransform.ActivityName == null || filterAndTransform.ActivityName == activity.OperationName))
+				if ((filterAndTransform.Events & ActivityEvents.ActivityStop) != 0 && (activity.Source.Name == filterAndTransform.SourceName || filterAndTransform.SourceName == "*") && (filterAndTransform.ActivityName == null || filterAndTransform.ActivityName == activity.OperationName))
 				{
 					eventSource.ActivityStop(activity.Source.Name, activity.OperationName, filterAndTransform.Morph(activity));
 					break;

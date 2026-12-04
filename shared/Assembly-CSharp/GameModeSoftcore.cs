@@ -91,12 +91,16 @@ public class GameModeSoftcore : GameModeVanilla
 	public void UpdateRaidWindow()
 	{
 		CancelInvoke(UpdateRaidWindow);
-		bool b = Softcore.raidwindow_enabled && RaidWindow.IsWindowOpenNow();
-		RaidWindowNextChangeAt = (ulong)(Softcore.raidwindow_enabled ? RaidWindow.NextChangeUnixUtc() : 0);
-		SetFlagLocal(Flags.Reserved4, b);
-		SendNetworkUpdate();
-		BuildingPrivlidge.RefreshAllRaidStatus();
-		Invoke(UpdateRaidWindow, Mathf.Max(1f, (float)RaidWindow.SecondsUntilNextChange()));
+		bool flag = Softcore.raidwindow_enabled && RaidWindow.IsWindowOpenNow();
+		ulong num = (ulong)(Softcore.raidwindow_enabled ? RaidWindow.NextChangeUnixUtc() : 0);
+		if (flag != HasFlag(Flags.Reserved4) || num != RaidWindowNextChangeAt)
+		{
+			RaidWindowNextChangeAt = num;
+			SetFlagLocal(Flags.Reserved4, flag);
+			SendNetworkUpdate();
+			BuildingPrivlidge.RefreshAllRaidStatus();
+		}
+		Invoke(UpdateRaidWindow, Mathf.Clamp((float)RaidWindow.SecondsUntilNextChange(), 1f, 30f));
 	}
 
 	public void ReturnItemsTo(List<Item> source, ItemContainer itemContainer)

@@ -6,11 +6,11 @@ using System.Threading.Tasks.Sources;
 namespace System.Runtime.CompilerServices;
 
 [StructLayout(LayoutKind.Auto)]
-[_003Cd1319d0b_002D8e9a_002D4832_002D93a5_002D07396d9c0bfd_003EIsReadOnly]
+[_003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnly]
 internal struct ConfiguredValueTaskAwaitable
 {
 	[StructLayout(LayoutKind.Auto)]
-	[_003Cd1319d0b_002D8e9a_002D4832_002D93a5_002D07396d9c0bfd_003EIsReadOnly]
+	[_003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnly]
 	public struct ConfiguredValueTaskAwaiter : ICriticalNotifyCompletion, INotifyCompletion
 	{
 		private readonly ValueTask _value;
@@ -87,11 +87,11 @@ internal struct ConfiguredValueTaskAwaitable
 	}
 }
 [StructLayout(LayoutKind.Auto)]
-[_003Cd1319d0b_002D8e9a_002D4832_002D93a5_002D07396d9c0bfd_003EIsReadOnly]
+[_003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnly]
 internal struct ConfiguredValueTaskAwaitable<TResult>
 {
 	[StructLayout(LayoutKind.Auto)]
-	[_003Cd1319d0b_002D8e9a_002D4832_002D93a5_002D07396d9c0bfd_003EIsReadOnly]
+	[_003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnly]
 	public struct ConfiguredValueTaskAwaiter : ICriticalNotifyCompletion, INotifyCompletion
 	{
 		private readonly ValueTask<TResult> _value;

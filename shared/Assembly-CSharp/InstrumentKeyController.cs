@@ -75,6 +75,7 @@ public class InstrumentKeyController : MonoBehaviour
 
 	public NoteBindingCollection Bindings;
 
+	[NonSerialized]
 	public NoteBinding[] NoteBindings = new NoteBinding[0];
 
 	public Transform[] NoteSoundPositions;

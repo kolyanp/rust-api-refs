@@ -178,10 +178,13 @@ public class EngineAudioClip : MonoBehaviour, IClientComponent
 
 	public List<EngineCycle> accelerationCycles = new List<EngineCycle>();
 
+	[NonSerialized]
 	public List<EngineCycleBucket> cycleBuckets = new List<EngineCycleBucket>();
 
+	[NonSerialized]
 	public Dictionary<int, EngineCycleBucket> accelerationCyclesByRPM = new Dictionary<int, EngineCycleBucket>();
 
+	[NonSerialized]
 	public Dictionary<int, int> rpmBucketLookup = new Dictionary<int, int>();
 
 	public int sampleRate = 44100;
@@ -190,6 +193,7 @@ public class EngineAudioClip : MonoBehaviour, IClientComponent
 
 	public int lastCycleId;
 
+	[NonSerialized]
 	public List<Grain> grains = new List<Grain>();
 
 	public int currentRPM;

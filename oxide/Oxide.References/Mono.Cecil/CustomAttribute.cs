@@ -142,7 +142,7 @@ public sealed class CustomAttribute : ICustomAttribute
 		{
 			return;
 		}
-		Module.Read(this, delegate(CustomAttribute attribute, MetadataReader reader)
+		Module.Read(this, (CustomAttribute attribute, MetadataReader reader) =>
 		{
 			try
 			{

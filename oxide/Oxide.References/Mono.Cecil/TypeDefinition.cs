@@ -124,7 +124,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return interfaces.Count > 0;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(this, (TypeDefinition type, MetadataReader reader) => reader.HasInterfaces(type));
 			}
@@ -140,7 +140,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return interfaces;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(ref interfaces, this, (TypeDefinition type, MetadataReader reader) => reader.ReadInterfaces(type));
 			}
@@ -156,7 +156,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return nested_types.Count > 0;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(this, (TypeDefinition type, MetadataReader reader) => reader.HasNestedTypes(type));
 			}
@@ -172,7 +172,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return nested_types;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(ref nested_types, this, (TypeDefinition type, MetadataReader reader) => reader.ReadNestedTypes(type));
 			}
@@ -188,7 +188,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return methods.Count > 0;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return methods_range.Length != 0;
 			}
@@ -204,7 +204,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return methods;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(ref methods, this, (TypeDefinition type, MetadataReader reader) => reader.ReadMethods(type));
 			}
@@ -220,7 +220,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return fields.Count > 0;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return fields_range.Length != 0;
 			}
@@ -236,7 +236,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return fields;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(ref fields, this, (TypeDefinition type, MetadataReader reader) => reader.ReadFields(type));
 			}
@@ -252,7 +252,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return events.Count > 0;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(this, (TypeDefinition type, MetadataReader reader) => reader.HasEvents(type));
 			}
@@ -268,7 +268,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return events;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(ref events, this, (TypeDefinition type, MetadataReader reader) => reader.ReadEvents(type));
 			}
@@ -284,7 +284,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return properties.Count > 0;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(this, (TypeDefinition type, MetadataReader reader) => reader.HasProperties(type));
 			}
@@ -300,7 +300,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 			{
 				return properties;
 			}
-			if (base.HasImage)
+			if (HasImage)
 			{
 				return Module.Read(ref properties, this, (TypeDefinition type, MetadataReader reader) => reader.ReadProperties(type));
 			}
@@ -723,7 +723,7 @@ public sealed class TypeDefinition : TypeReference, IMemberDefinition, ICustomAt
 		{
 			return;
 		}
-		if (!base.HasImage)
+		if (!HasImage)
 		{
 			packing_size = -1;
 			class_size = -1;

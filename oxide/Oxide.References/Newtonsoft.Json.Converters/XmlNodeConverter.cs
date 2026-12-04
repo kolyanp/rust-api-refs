@@ -33,12 +33,8 @@ public class XmlNodeConverter : JsonConverter
 
 	public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Expected O, but got Unknown
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Expected O, but got Unknown
 		IXmlNode node = WrapXml(value);
-		XmlNamespaceManager manager = new XmlNamespaceManager((XmlNameTable)new NameTable());
+		XmlNamespaceManager manager = new XmlNamespaceManager(new NameTable());
 		PushParentNamespaces(node, manager);
 		if (!OmitRootObject)
 		{
@@ -53,10 +49,6 @@ public class XmlNodeConverter : JsonConverter
 
 	private IXmlNode WrapXml(object value)
 	{
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Expected O, but got Unknown
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Expected O, but got Unknown
 		if (value is XObject)
 		{
 			return XContainerWrapper.WrapNode((XObject)value);
@@ -70,13 +62,11 @@ public class XmlNodeConverter : JsonConverter
 
 	private void PushParentNamespaces(IXmlNode node, XmlNamespaceManager manager)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000d: Invalid comparison between Unknown and I4
 		List<IXmlNode> list = null;
 		IXmlNode xmlNode = node;
 		while ((xmlNode = xmlNode.ParentNode) != null)
 		{
-			if ((int)xmlNode.NodeType == 1)
+			if (xmlNode.NodeType == XmlNodeType.Element)
 			{
 				if (list == null)
 				{
@@ -115,42 +105,35 @@ public class XmlNodeConverter : JsonConverter
 
 	private string GetPropertyName(IXmlNode node, XmlNamespaceManager manager)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Expected I4, but got Unknown
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		XmlNodeType nodeType = node.NodeType;
-		switch (nodeType - 1)
+		switch (node.NodeType)
 		{
-		case 1:
+		case XmlNodeType.Attribute:
 			if (node.NamespaceUri == "http://james.newtonking.com/projects/json")
 			{
 				return "$" + node.LocalName;
 			}
 			return "@" + ResolveFullName(node, manager);
-		case 3:
+		case XmlNodeType.CDATA:
 			return "#cdata-section";
-		case 7:
+		case XmlNodeType.Comment:
 			return "#comment";
-		case 0:
+		case XmlNodeType.Element:
 			if (node.NamespaceUri == "http://james.newtonking.com/projects/json")
 			{
 				return "$" + node.LocalName;
 			}
 			return ResolveFullName(node, manager);
-		case 6:
+		case XmlNodeType.ProcessingInstruction:
 			return "?" + ResolveFullName(node, manager);
-		case 9:
+		case XmlNodeType.DocumentType:
 			return "!" + ResolveFullName(node, manager);
-		case 16:
+		case XmlNodeType.XmlDeclaration:
 			return "?xml";
-		case 13:
+		case XmlNodeType.SignificantWhitespace:
 			return "#significant-whitespace";
-		case 2:
+		case XmlNodeType.Text:
 			return "#text";
-		case 12:
+		case XmlNodeType.Whitespace:
 			return "#whitespace";
 		default:
 			throw new JsonSerializationException("Unexpected XmlNodeType when getting node name: " + node.NodeType);
@@ -210,22 +193,13 @@ public class XmlNodeConverter : JsonConverter
 
 	private void SerializeNode(JsonWriter writer, IXmlNode node, XmlNamespaceManager manager, bool writePropertyName)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Expected I4, but got Unknown
-		//IL_03bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0152: Invalid comparison between Unknown and I4
-		XmlNodeType nodeType = node.NodeType;
-		switch (nodeType - 1)
+		switch (node.NodeType)
 		{
-		case 8:
-		case 10:
+		case XmlNodeType.Document:
+		case XmlNodeType.DocumentFragment:
 			SerializeGroupedNodes(writer, node, manager, writePropertyName);
 			break;
-		case 0:
+		case XmlNodeType.Element:
 			if (IsArray(node) && AllSameName(node) && node.ChildNodes.Count > 0)
 			{
 				SerializeGroupedNodes(writer, node, manager, writePropertyName: false);
@@ -236,16 +210,16 @@ public class XmlNodeConverter : JsonConverter
 			{
 				if (attribute.NamespaceUri == "http://www.w3.org/2000/xmlns/")
 				{
-					string text = ((attribute.LocalName != "xmlns") ? XmlConvert.DecodeName(attribute.LocalName) : string.Empty);
+					string prefix = ((attribute.LocalName != "xmlns") ? XmlConvert.DecodeName(attribute.LocalName) : string.Empty);
 					string value = attribute.Value;
-					manager.AddNamespace(text, value);
+					manager.AddNamespace(prefix, value);
 				}
 			}
 			if (writePropertyName)
 			{
 				writer.WritePropertyName(GetPropertyName(node, manager));
 			}
-			if (!ValueAttributes(node.Attributes) && node.ChildNodes.Count == 1 && (int)node.ChildNodes[0].NodeType == 3)
+			if (!ValueAttributes(node.Attributes) && node.ChildNodes.Count == 1 && node.ChildNodes[0].NodeType == XmlNodeType.Text)
 			{
 				writer.WriteValue(node.ChildNodes[0].Value);
 			}
@@ -272,18 +246,18 @@ public class XmlNodeConverter : JsonConverter
 			}
 			manager.PopScope();
 			break;
-		case 7:
+		case XmlNodeType.Comment:
 			if (writePropertyName)
 			{
 				writer.WriteComment(node.Value);
 			}
 			break;
-		case 1:
-		case 2:
-		case 3:
-		case 6:
-		case 12:
-		case 13:
+		case XmlNodeType.Attribute:
+		case XmlNodeType.Text:
+		case XmlNodeType.CDATA:
+		case XmlNodeType.ProcessingInstruction:
+		case XmlNodeType.Whitespace:
+		case XmlNodeType.SignificantWhitespace:
 			if ((!(node.NamespaceUri == "http://www.w3.org/2000/xmlns/") || !(node.Value == "http://james.newtonking.com/projects/json")) && (!(node.NamespaceUri == "http://james.newtonking.com/projects/json") || !(node.LocalName == "Array")))
 			{
 				if (writePropertyName)
@@ -293,7 +267,7 @@ public class XmlNodeConverter : JsonConverter
 				writer.WriteValue(node.Value);
 			}
 			break;
-		case 16:
+		case XmlNodeType.XmlDeclaration:
 		{
 			IXmlDeclaration xmlDeclaration = (IXmlDeclaration)node;
 			writer.WritePropertyName(GetPropertyName(node, manager));
@@ -316,7 +290,7 @@ public class XmlNodeConverter : JsonConverter
 			writer.WriteEndObject();
 			break;
 		}
-		case 9:
+		case XmlNodeType.DocumentType:
 		{
 			IXmlDocumentType xmlDocumentType = (IXmlDocumentType)node;
 			writer.WritePropertyName(GetPropertyName(node, manager));
@@ -363,23 +337,11 @@ public class XmlNodeConverter : JsonConverter
 
 	public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
 	{
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Expected O, but got Unknown
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Expected O, but got Unknown
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Expected O, but got Unknown
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Expected O, but got Unknown
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011c: Expected O, but got Unknown
 		if (reader.TokenType == JsonToken.Null)
 		{
 			return null;
 		}
-		XmlNamespaceManager manager = new XmlNamespaceManager((XmlNameTable)new NameTable());
+		XmlNamespaceManager manager = new XmlNamespaceManager(new NameTable());
 		IXmlDocument xmlDocument = null;
 		IXmlNode xmlNode = null;
 		if (typeof(XObject).IsAssignableFrom(objectType))
@@ -422,9 +384,9 @@ public class XmlNodeConverter : JsonConverter
 		}
 		if ((object)objectType == typeof(XElement))
 		{
-			XElement val = (XElement)xmlDocument.DocumentElement.WrappedNode;
-			((XNode)val).Remove();
-			return (object)val;
+			XElement xElement = (XElement)xmlDocument.DocumentElement.WrappedNode;
+			xElement.Remove();
+			return xElement;
 		}
 		return xmlDocument.WrappedNode;
 	}
@@ -544,7 +506,6 @@ public class XmlNodeConverter : JsonConverter
 
 	private string ConvertTokenToXmlValue(JsonReader reader)
 	{
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
 		if (reader.TokenType == JsonToken.String)
 		{
 			if (reader.Value == null)
@@ -807,15 +768,13 @@ public class XmlNodeConverter : JsonConverter
 
 	private void DeserializeNode(JsonReader reader, IXmlDocument document, XmlNamespaceManager manager, IXmlNode currentNode)
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Invalid comparison between Unknown and I4
 		do
 		{
 			switch (reader.TokenType)
 			{
 			case JsonToken.PropertyName:
 			{
-				if ((int)currentNode.NodeType == 9 && document.DocumentElement != null)
+				if (currentNode.NodeType == XmlNodeType.Document && document.DocumentElement != null)
 				{
 					throw JsonSerializationException.Create(reader, "JSON root object has multiple properties. The root object must have a single property in order to create a valid XML document. Consider specifing a DeserializeRootElementName.");
 				}

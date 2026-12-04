@@ -8,14 +8,14 @@ using System.Runtime.CompilerServices;
 
 namespace MySqlConnector;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private string m_cachedConnectionString;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private string m_cachedConnectionStringWithoutPassword;
 
 	[DefaultValue("")]
@@ -28,7 +28,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.Server.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.Server.SetValue(this, value);
@@ -61,7 +61,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.UserID.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.UserID.SetValue(this, value);
@@ -78,7 +78,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.Password.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.Password.SetValue(this, value);
@@ -95,7 +95,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.Database.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.Database.SetValue(this, value);
@@ -144,7 +144,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.PipeName.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.PipeName.SetValue(this, value);
@@ -177,7 +177,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.CertificateFile.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.CertificateFile.SetValue(this, value);
@@ -194,7 +194,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.CertificatePassword.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.CertificatePassword.SetValue(this, value);
@@ -227,7 +227,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.CertificateThumbprint.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.CertificateThumbprint.SetValue(this, value);
@@ -244,7 +244,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.SslCert.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.SslCert.SetValue(this, value);
@@ -261,7 +261,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.SslKey.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.SslKey.SetValue(this, value);
@@ -278,7 +278,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.SslCa.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.SslCa.SetValue(this, value);
@@ -295,7 +295,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.SslCa.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.SslCa.SetValue(this, value);
@@ -312,7 +312,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.TlsVersion.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.TlsVersion.SetValue(this, value);
@@ -329,7 +329,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.TlsCipherSuites.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.TlsCipherSuites.SetValue(this, value);
@@ -554,7 +554,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.ApplicationName.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.ApplicationName.SetValue(this, value);
@@ -602,7 +602,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.CharacterSet.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.CharacterSet.SetValue(this, value);
@@ -858,7 +858,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.ServerRsaPublicKeyFile.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.ServerRsaPublicKeyFile.SetValue(this, value);
@@ -875,7 +875,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.ServerSPN.GetValue(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption.ServerSPN.SetValue(this, value);
@@ -956,7 +956,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		{
 			return MySqlConnectionStringOption.GetOptionForKey(key).GetObject(this);
 		}
-		[param: _003Cf1ae102e_002De29f_002D42d0_002Db906_002Dc0ed4b29cd99_003EAllowNull]
+		[param: _003Cb6efe14d_002D5cc8_002D4830_002Dac69_002D4842d9164727_003EAllowNull]
 		set
 		{
 			MySqlConnectionStringOption optionForKey = MySqlConnectionStringOption.GetOptionForKey(key);
@@ -977,7 +977,7 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 
 	public MySqlConnectionStringBuilder(string connectionString)
 	{
-		base.ConnectionString = connectionString;
+		ConnectionString = connectionString;
 	}
 
 	public override bool ContainsKey(string keyword)
@@ -1000,14 +1000,14 @@ public sealed class MySqlConnectionStringBuilder : DbConnectionStringBuilder
 		return false;
 	}
 
-	internal void DoSetValue(string key, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] object value)
+	internal void DoSetValue(string key, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] object value)
 	{
 		base[key] = value;
 	}
 
 	internal string GetConnectionString(bool includePassword)
 	{
-		string connectionString = base.ConnectionString;
+		string connectionString = ConnectionString;
 		if (includePassword)
 		{
 			return connectionString;

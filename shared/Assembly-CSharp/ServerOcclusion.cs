@@ -15,6 +15,19 @@ using UnityEngine;
 
 public static class ServerOcclusion
 {
+	public struct GridPath(SubGrid from, SubGrid to)
+	{
+		public SubGrid From = from;
+
+		public SubGrid To = to;
+
+		public void Deconstruct(out SubGrid from, out SubGrid to)
+		{
+			from = From;
+			to = To;
+		}
+	}
+
 	public class Group : ListHashSet<BaseNetworkable>, IPooled
 	{
 		void IPooled.EnterPool()
@@ -423,7 +436,7 @@ public static class ServerOcclusion
 		pathBlocked = returnHolder.Value;
 	}
 
-	public static JobHandle CalculatePathsBetweenGridsJob(ReadOnly<(SubGrid from, SubGrid to)> paths, NativeArray<bool> pathsBlocked)
+	public static JobHandle CalculatePathsBetweenGridsJob(ReadOnly<GridPath> paths, NativeArray<bool> pathsBlocked)
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
@@ -467,7 +480,6 @@ public static class ServerOcclusion
 		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 size = TerrainMeta.Size;
 		ChunkCountX = Mathf.Max(Mathf.CeilToInt(size.x / 16f), 1);
 		ChunkCountY = Mathf.Max(Mathf.CeilToInt((float)MaxY / 16f), 1);
@@ -493,7 +505,7 @@ public static class ServerOcclusion
 		{
 			if (OcclusionEnabled && allPlayer.SupportsServerOcclusion())
 			{
-				allPlayer.SubGrid = GetSubGrid(allPlayer.GetOcclusionOffset());
+				allPlayer.OcclusionRecalculateGrid();
 			}
 		}
 	}
@@ -1027,11 +1039,19 @@ public static class ServerOcclusion
 		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
 		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0273: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0358: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0287: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0371: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0376: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
 		int num = GridOffsets.Length;
 		NativeArray<Vector3> posi = new NativeArray<Vector3>(subGridCells.Length * num, (Allocator)3, (NativeArrayOptions)0);
 		NativeArray<Vector3> val = new NativeArray<Vector3>(GridOffsets, (Allocator)3);
@@ -1090,7 +1110,7 @@ public static class ServerOcclusion
 			NativeArray<Vector3> subArray = posi.GetSubArray(0, subGridCells.Length * num);
 			NativeArray<RaycastHit> hits = new NativeArray<RaycastHit>(subArray.Length, (Allocator)3, (NativeArrayOptions)0);
 			AntiHack.AreInsideMesh(subArray.AsReadOnly(), hits);
-			Span<int> span = stackalloc int[num];
+			Span<EntityId> span = stackalloc EntityId[num];
 			int num6 = 0;
 			for (int l = 0; l < subGridCells.Length; l++)
 			{
@@ -1098,8 +1118,8 @@ public static class ServerOcclusion
 				for (int m = 0; m < num; m++)
 				{
 					RaycastHit val4 = hits[l * num + m];
-					int colliderInstanceID = val4.colliderInstanceID;
-					flag2 &= colliderInstanceID != 0;
+					EntityId colliderEntityId = val4.colliderEntityId;
+					flag2 &= colliderEntityId != EntityId.None;
 					if (!flag2)
 					{
 						break;
@@ -1107,7 +1127,7 @@ public static class ServerOcclusion
 					bool flag3 = false;
 					for (int n = 0; n < num6; n++)
 					{
-						if (span[n] == colliderInstanceID)
+						if (span[n] == colliderEntityId)
 						{
 							flag3 = true;
 							break;
@@ -1121,7 +1141,7 @@ public static class ServerOcclusion
 						{
 							break;
 						}
-						span[num6++] = colliderInstanceID;
+						span[num6++] = colliderEntityId;
 					}
 				}
 				num6 = 0;

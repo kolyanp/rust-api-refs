@@ -147,6 +147,7 @@ public class TerrainHeightMap : TerrainMap<short>
 
 	private bool _generatedNormalTexture;
 
+	[NonSerialized]
 	public NativeArray<short> deepSeaHeights;
 
 	public ReadOnly<short> DeepSeaData
@@ -164,15 +165,9 @@ public class TerrainHeightMap : TerrainMap<short>
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Invalid comparison between Unknown and I4
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0194: Invalid comparison between Unknown and I4
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Invalid comparison between Unknown and I4
 		res = terrainData.heightmapResolution;
 		InitArrays(res * res);
 		deepSeaHeights = new NativeArray<short>(res * res, (Allocator)4, (NativeArrayOptions)1);
@@ -184,40 +179,7 @@ public class TerrainHeightMap : TerrainMap<short>
 		}
 		if (((Texture)HeightTexture).width == ((Texture)HeightTexture).height && ((Texture)HeightTexture).width == res)
 		{
-			if ((int)((Texture)HeightTexture).graphicsFormat != 22)
-			{
-				Color32[] pixels = HeightTexture.GetPixels32();
-				int i = 0;
-				int num = 0;
-				for (; i < res; i++)
-				{
-					int num2 = 0;
-					while (num2 < res)
-					{
-						Color32 val = pixels[num];
-						dst[i * res + num2] = BitUtility.DecodeShort(val);
-						num2++;
-						num++;
-					}
-				}
-			}
-			else
-			{
-				NativeArray<RG16> pixelData = HeightTexture.GetPixelData<RG16>(0);
-				int j = 0;
-				int num3 = 0;
-				for (; j < res; j++)
-				{
-					int num4 = 0;
-					while (num4 < res)
-					{
-						RG16 rG = pixelData[num3];
-						dst[j * res + num4] = BitUtility.Float2Short(BitUtility.UShort2Float(rG.r));
-						num4++;
-						num3++;
-					}
-				}
-			}
+			ReadHeightTexture(dst);
 			if ((int)((Texture)HeightTexture).graphicsFormat != 22)
 			{
 				ConvertHeightMapTexture();
@@ -226,6 +188,31 @@ public class TerrainHeightMap : TerrainMap<short>
 		else
 		{
 			Debug.LogError((object)("Invalid height texture: " + ((Object)HeightTexture).name));
+		}
+	}
+
+	public void ReadHeightTexture(NativeArray<short> heights)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Invalid comparison between Unknown and I4
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)((Texture)HeightTexture).graphicsFormat != 22)
+		{
+			Color32[] pixels = HeightTexture.GetPixels32();
+			for (int i = 0; i < pixels.Length; i++)
+			{
+				heights[i] = BitUtility.DecodeShort(pixels[i]);
+			}
+		}
+		else
+		{
+			NativeArray<RG16> pixelData = HeightTexture.GetPixelData<RG16>(0);
+			for (int j = 0; j < pixelData.Length; j++)
+			{
+				heights[j] = BitUtility.Float2Short(BitUtility.UShort2Float(pixelData[j].r));
+			}
 		}
 	}
 
@@ -1046,7 +1033,7 @@ public class TerrainHeightMap : TerrainMap<short>
 		SetHeight(x, z, height2);
 	}
 
-	public void SetHeight(Vector3 worldPos, float opacity, float radius, float fade = 0f)
+	public void SetHeight(Vector3 worldPos, float opacity, float radius, float fade = 0f, int topologyNot = 0, float topologyFade = 0f)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
@@ -1054,10 +1041,10 @@ public class TerrainHeightMap : TerrainMap<short>
 		float normX = TerrainMeta.NormalizeX(worldPos.x);
 		float normZ = TerrainMeta.NormalizeZ(worldPos.z);
 		float height = TerrainMeta.NormalizeY(worldPos.y);
-		SetHeight(normX, normZ, height, opacity, radius, fade);
+		SetHeight(normX, normZ, height, opacity, radius, fade, topologyNot, topologyFade);
 	}
 
-	public void SetHeight(float normX, float normZ, float height, float opacity, float radius, float fade = 0f)
+	public void SetHeight(float normX, float normZ, float height, float opacity, float radius, float fade = 0f, int topologyNot = 0, float topologyFade = 0f)
 	{
 		Action<int, int, float> action = (int x, int z, float lerp) =>
 		{
@@ -1066,10 +1053,10 @@ public class TerrainHeightMap : TerrainMap<short>
 				SetHeight(x, z, height, lerp * opacity);
 			}
 		};
-		ApplyFilter(normX, normZ, radius, fade, action);
+		ApplyFilter(normX, normZ, radius, fade, topologyNot, topologyFade, action);
 	}
 
-	public void LowerHeight(Vector3 worldPos, float opacity, float radius, float fade = 0f)
+	public void LowerHeight(Vector3 worldPos, float opacity, float radius, float fade = 0f, int topologyNot = 0, float topologyFade = 0f)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
@@ -1077,10 +1064,10 @@ public class TerrainHeightMap : TerrainMap<short>
 		float normX = TerrainMeta.NormalizeX(worldPos.x);
 		float normZ = TerrainMeta.NormalizeZ(worldPos.z);
 		float height = TerrainMeta.NormalizeY(worldPos.y);
-		LowerHeight(normX, normZ, height, opacity, radius, fade);
+		LowerHeight(normX, normZ, height, opacity, radius, fade, topologyNot, topologyFade);
 	}
 
-	public void LowerHeight(float normX, float normZ, float height, float opacity, float radius, float fade = 0f)
+	public void LowerHeight(float normX, float normZ, float height, float opacity, float radius, float fade = 0f, int topologyNot = 0, float topologyFade = 0f)
 	{
 		Action<int, int, float> action = (int x, int z, float lerp) =>
 		{
@@ -1089,10 +1076,10 @@ public class TerrainHeightMap : TerrainMap<short>
 				LowerHeight(x, z, height, lerp * opacity);
 			}
 		};
-		ApplyFilter(normX, normZ, radius, fade, action);
+		ApplyFilter(normX, normZ, radius, fade, topologyNot, topologyFade, action);
 	}
 
-	public void RaiseHeight(Vector3 worldPos, float opacity, float radius, float fade = 0f)
+	public void RaiseHeight(Vector3 worldPos, float opacity, float radius, float fade = 0f, int topologyNot = 0, float topologyFade = 0f)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
@@ -1100,10 +1087,10 @@ public class TerrainHeightMap : TerrainMap<short>
 		float normX = TerrainMeta.NormalizeX(worldPos.x);
 		float normZ = TerrainMeta.NormalizeZ(worldPos.z);
 		float height = TerrainMeta.NormalizeY(worldPos.y);
-		RaiseHeight(normX, normZ, height, opacity, radius, fade);
+		RaiseHeight(normX, normZ, height, opacity, radius, fade, topologyNot, topologyFade);
 	}
 
-	public void RaiseHeight(float normX, float normZ, float height, float opacity, float radius, float fade = 0f)
+	public void RaiseHeight(float normX, float normZ, float height, float opacity, float radius, float fade = 0f, int topologyNot = 0, float topologyFade = 0f)
 	{
 		Action<int, int, float> action = (int x, int z, float lerp) =>
 		{
@@ -1112,7 +1099,7 @@ public class TerrainHeightMap : TerrainMap<short>
 				RaiseHeight(x, z, height, lerp * opacity);
 			}
 		};
-		ApplyFilter(normX, normZ, radius, fade, action);
+		ApplyFilter(normX, normZ, radius, fade, topologyNot, topologyFade, action);
 	}
 
 	public void AddHeight(Vector3 worldPos, float delta, float radius, float fade = 0f)

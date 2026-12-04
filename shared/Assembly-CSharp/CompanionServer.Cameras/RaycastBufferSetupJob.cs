@@ -1,18 +1,16 @@
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
+using UnityEngine;
 
 namespace CompanionServer.Cameras;
 
 [BurstCompile]
 public struct RaycastBufferSetupJob : IJob
 {
-	public NativeArray<int> colliderIds;
+	public NativeArray<EntityId> colliderIds;
 
 	public NativeArray<byte> colliderMaterials;
-
-	[WriteOnly]
-	public NativeArray<int> colliderHits;
 
 	public void Execute()
 	{
@@ -20,51 +18,78 @@ public struct RaycastBufferSetupJob : IJob
 		{
 			SortByAscending(ref colliderIds, ref colliderMaterials, 0, colliderIds.Length - 1);
 		}
-		for (int i = 0; i < colliderHits.Length; i++)
-		{
-			colliderHits[i] = 0;
-		}
 	}
 
-	private static void SortByAscending(ref NativeArray<int> colliderIds, ref NativeArray<byte> colliderMaterials, int leftIndex, int rightIndex)
+	private static void SortByAscending(ref NativeArray<EntityId> colliderIds, ref NativeArray<byte> colliderMaterials, int leftIndex, int rightIndex)
 	{
-		int i = leftIndex;
-		int num = rightIndex;
-		int num2 = colliderIds[leftIndex];
-		while (i <= num)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		int num = leftIndex;
+		int num2 = rightIndex;
+		EntityId val = colliderIds[leftIndex];
+		while (num <= num2)
 		{
-			for (; colliderIds[i] < num2; i++)
+			EntityId val2;
+			while (true)
 			{
+				val2 = colliderIds[num];
+				if (val2.CompareTo(val) < 0)
+				{
+					num++;
+					continue;
+				}
+				break;
 			}
-			while (colliderIds[num] > num2)
+			while (true)
 			{
-				num--;
+				val2 = colliderIds[num2];
+				if (val2.CompareTo(val) <= 0)
+				{
+					break;
+				}
+				num2--;
 			}
-			if (i <= num)
+			if (num <= num2)
 			{
-				int num3 = i;
-				int num4 = num;
-				int num5 = colliderIds[num];
-				int num6 = colliderIds[i];
-				int num7 = (colliderIds[num3] = num5);
-				num7 = (colliderIds[num4] = num6);
-				num4 = i;
-				num3 = num;
-				byte b = colliderMaterials[num];
-				byte b2 = colliderMaterials[i];
+				int num3 = num;
+				int num4 = num2;
+				val2 = colliderIds[num2];
+				EntityId val3 = colliderIds[num];
+				EntityId val4 = (colliderIds[num3] = val2);
+				val4 = (colliderIds[num4] = val3);
+				num4 = num;
+				num3 = num2;
+				byte b = colliderMaterials[num2];
+				byte b2 = colliderMaterials[num];
 				byte b3 = (colliderMaterials[num4] = b);
 				b3 = (colliderMaterials[num3] = b2);
-				i++;
-				num--;
+				num++;
+				num2--;
 			}
 		}
-		if (leftIndex < num)
+		if (leftIndex < num2)
 		{
-			SortByAscending(ref colliderIds, ref colliderMaterials, leftIndex, num);
+			SortByAscending(ref colliderIds, ref colliderMaterials, leftIndex, num2);
 		}
-		if (i < rightIndex)
+		if (num < rightIndex)
 		{
-			SortByAscending(ref colliderIds, ref colliderMaterials, i, rightIndex);
+			SortByAscending(ref colliderIds, ref colliderMaterials, num, rightIndex);
 		}
 	}
 }

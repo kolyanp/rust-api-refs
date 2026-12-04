@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class FakeSteamItemStub : IPlayerItemDefinition, IEquatable<IPlayerItemDefinition>
 {
-	private readonly SteamInventoryItem _steamItemSource;
+	private readonly SteamInventoryAsset _steamItemSource;
 
 	private readonly IPlayerItemDefinition _itemSource;
 
@@ -45,6 +45,18 @@ public class FakeSteamItemStub : IPlayerItemDefinition, IEquatable<IPlayerItemDe
 	}
 
 	public string IconUrl => string.Empty;
+
+	public Sprite Icon
+	{
+		get
+		{
+			if (!((Object)(object)_steamItemSource != (Object)null))
+			{
+				return null;
+			}
+			return _steamItemSource.icon;
+		}
+	}
 
 	public int LocalPrice => 0;
 
@@ -86,7 +98,7 @@ public class FakeSteamItemStub : IPlayerItemDefinition, IEquatable<IPlayerItemDe
 
 	public DateTime Modified { get; }
 
-	public string ItemShortName => _steamItemSource.itemname;
+	public string ItemShortName => (_steamItemSource as SteamInventoryItem)?.itemname;
 
 	public ulong WorkshopId
 	{
@@ -102,6 +114,45 @@ public class FakeSteamItemStub : IPlayerItemDefinition, IEquatable<IPlayerItemDe
 
 	public ulong WorkshopDownload { get; }
 
+	public string BundleContents
+	{
+		get
+		{
+			IPlayerItemDefinition itemSource = _itemSource;
+			if (itemSource == null)
+			{
+				return null;
+			}
+			return itemSource.BundleContents;
+		}
+	}
+
+	public string StoreImages
+	{
+		get
+		{
+			IPlayerItemDefinition itemSource = _itemSource;
+			if (itemSource == null)
+			{
+				return null;
+			}
+			return itemSource.StoreImages;
+		}
+	}
+
+	public string StoreSubtitle
+	{
+		get
+		{
+			IPlayerItemDefinition itemSource = _itemSource;
+			if (itemSource == null)
+			{
+				return null;
+			}
+			return itemSource.StoreSubtitle;
+		}
+	}
+
 	public FakeSteamItemStub(ItemStoreTakeover backing, IPlayerItemDefinition itemDef)
 	{
 		if ((Object)(object)backing.Item != (Object)null)
@@ -112,9 +163,9 @@ public class FakeSteamItemStub : IPlayerItemDefinition, IEquatable<IPlayerItemDe
 		}
 	}
 
-	public FakeSteamItemStub(SteamInventoryItem steamInventoryItemSource, string tags = null)
+	public FakeSteamItemStub(SteamInventoryAsset steamInventoryAssetSource, string tags = null)
 	{
-		_steamItemSource = steamInventoryItemSource;
+		_steamItemSource = steamInventoryAssetSource;
 		this.tags = tags;
 	}
 

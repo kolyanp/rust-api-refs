@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using ProtoBuf;
 using SilentOrbit.ProtocolBuffers;
 using UnityEngine;
 
@@ -196,6 +197,8 @@ public class Connection
 	public Validation validate;
 
 	public ClientInfo info = new ClientInfo();
+
+	public PlayerAppearance characterAppearance;
 
 	public TimeSpan RecordTimeElapsed
 	{

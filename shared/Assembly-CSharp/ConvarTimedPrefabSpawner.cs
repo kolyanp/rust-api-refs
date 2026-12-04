@@ -30,8 +30,8 @@ public class ConvarTimedPrefabSpawner : BaseMonoBehaviour, IServerComponent
 	[ServerVar(Saved = true, Help = "Smallest random uniform scale applied to spawned prefabs")]
 	public static float prefab_spawn_scale_min = 1f;
 
-	[ServerVar(Saved = true, Help = "Largest random uniform scale applied to spawned prefabs")]
 	[HideInInspector]
+	[ServerVar(Saved = true, Help = "Largest random uniform scale applied to spawned prefabs")]
 	public static float prefab_spawn_scale_max = 1f;
 
 	private TimeSince timeSinceLastSpawn;

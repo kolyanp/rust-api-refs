@@ -5,17 +5,17 @@ using System.Runtime.InteropServices;
 namespace System.Buffers;
 
 [DebuggerDisplay("{ToString(),raw}")]
-[DebuggerTypeProxy(typeof(System.Buffers.ReadOnlySequenceDebugView<>))]
-[_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+[DebuggerTypeProxy(typeof(ReadOnlySequenceDebugView<>))]
+[_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 internal struct ReadOnlySequence<T>
 {
-	public struct Enumerator([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref ReadOnlySequence<T> sequence)
+	public struct Enumerator([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref ReadOnlySequence<T> sequence)
 	{
 		private readonly ReadOnlySequence<T> _sequence = sequence;
 
 		private SequencePosition _next = sequence.Start;
 
-		private ReadOnlyMemory<T> _currentMemory = default(ReadOnlyMemory<T>);
+		private ReadOnlyMemory<T> _currentMemory = default;
 
 		public ReadOnlyMemory<T> Current => _currentMemory;
 
@@ -42,7 +42,7 @@ internal struct ReadOnlySequence<T>
 
 	private readonly SequencePosition _sequenceEnd;
 
-	public static readonly ReadOnlySequence<T> Empty;
+	public static readonly ReadOnlySequence<T> Empty = new ReadOnlySequence<T>(SpanHelpers.PerTypeValues<T>.EmptyArray);
 
 	public long Length => GetLength();
 
@@ -74,30 +74,30 @@ internal struct ReadOnlySequence<T>
 	{
 		if (startSegment == null || endSegment == null || (startSegment != endSegment && startSegment.RunningIndex > endSegment.RunningIndex) || (uint)startSegment.Memory.Length < (uint)startIndex || (uint)endSegment.Memory.Length < (uint)endIndex || (startSegment == endSegment && endIndex < startIndex))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentValidationException(startSegment, startIndex, endSegment);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentValidationException(startSegment, startIndex, endSegment);
 		}
-		_sequenceStart = new SequencePosition(startSegment, System.Buffers.ReadOnlySequence.SegmentToSequenceStart(startIndex));
-		_sequenceEnd = new SequencePosition(endSegment, System.Buffers.ReadOnlySequence.SegmentToSequenceEnd(endIndex));
+		_sequenceStart = new SequencePosition(startSegment, ReadOnlySequence.SegmentToSequenceStart(startIndex));
+		_sequenceEnd = new SequencePosition(endSegment, ReadOnlySequence.SegmentToSequenceEnd(endIndex));
 	}
 
 	public ReadOnlySequence(T[] array)
 	{
 		if (array == null)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentNullException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.array);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentNullException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.array);
 		}
-		_sequenceStart = new SequencePosition(array, System.Buffers.ReadOnlySequence.ArrayToSequenceStart(0));
-		_sequenceEnd = new SequencePosition(array, System.Buffers.ReadOnlySequence.ArrayToSequenceEnd(array.Length));
+		_sequenceStart = new SequencePosition(array, ReadOnlySequence.ArrayToSequenceStart(0));
+		_sequenceEnd = new SequencePosition(array, ReadOnlySequence.ArrayToSequenceEnd(array.Length));
 	}
 
 	public ReadOnlySequence(T[] array, int start, int length)
 	{
 		if (array == null || (uint)start > (uint)array.Length || (uint)length > (uint)(array.Length - start))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentValidationException(array, start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentValidationException(array, start);
 		}
-		_sequenceStart = new SequencePosition(array, System.Buffers.ReadOnlySequence.ArrayToSequenceStart(start));
-		_sequenceEnd = new SequencePosition(array, System.Buffers.ReadOnlySequence.ArrayToSequenceEnd(start + length));
+		_sequenceStart = new SequencePosition(array, ReadOnlySequence.ArrayToSequenceStart(start));
+		_sequenceEnd = new SequencePosition(array, ReadOnlySequence.ArrayToSequenceEnd(start + length));
 	}
 
 	public ReadOnlySequence(ReadOnlyMemory<T> memory)
@@ -105,30 +105,30 @@ internal struct ReadOnlySequence<T>
 		ArraySegment<T> segment;
 		if (MemoryMarshal.TryGetMemoryManager<T, MemoryManager<T>>(memory, out var manager, out var start, out var length))
 		{
-			_sequenceStart = new SequencePosition(manager, System.Buffers.ReadOnlySequence.MemoryManagerToSequenceStart(start));
-			_sequenceEnd = new SequencePosition(manager, System.Buffers.ReadOnlySequence.MemoryManagerToSequenceEnd(start + length));
+			_sequenceStart = new SequencePosition(manager, ReadOnlySequence.MemoryManagerToSequenceStart(start));
+			_sequenceEnd = new SequencePosition(manager, ReadOnlySequence.MemoryManagerToSequenceEnd(start + length));
 		}
 		else if (MemoryMarshal.TryGetArray(memory, out segment))
 		{
 			T[] array = segment.Array;
 			int offset = segment.Offset;
-			_sequenceStart = new SequencePosition(array, System.Buffers.ReadOnlySequence.ArrayToSequenceStart(offset));
-			_sequenceEnd = new SequencePosition(array, System.Buffers.ReadOnlySequence.ArrayToSequenceEnd(offset + segment.Count));
+			_sequenceStart = new SequencePosition(array, ReadOnlySequence.ArrayToSequenceStart(offset));
+			_sequenceEnd = new SequencePosition(array, ReadOnlySequence.ArrayToSequenceEnd(offset + segment.Count));
 		}
 		else if (typeof(T) == typeof(char))
 		{
 			if (!MemoryMarshal.TryGetString((ReadOnlyMemory<char>)(object)memory, out var text, out var start2, out length))
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowInvalidOperationException();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowInvalidOperationException();
 			}
-			_sequenceStart = new SequencePosition(text, System.Buffers.ReadOnlySequence.StringToSequenceStart(start2));
-			_sequenceEnd = new SequencePosition(text, System.Buffers.ReadOnlySequence.StringToSequenceEnd(start2 + length));
+			_sequenceStart = new SequencePosition(text, ReadOnlySequence.StringToSequenceStart(start2));
+			_sequenceEnd = new SequencePosition(text, ReadOnlySequence.StringToSequenceEnd(start2 + length));
 		}
 		else
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowInvalidOperationException();
-			_sequenceStart = default(SequencePosition);
-			_sequenceEnd = default(SequencePosition);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowInvalidOperationException();
+			_sequenceStart = default;
+			_sequenceEnd = default;
 		}
 	}
 
@@ -136,7 +136,7 @@ internal struct ReadOnlySequence<T>
 	{
 		if (start < 0 || length < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(start);
 		}
 		int index = GetIndex(ref _sequenceStart);
 		int index2 = GetIndex(ref _sequenceEnd);
@@ -158,9 +158,9 @@ internal struct ReadOnlySequence<T>
 			{
 				if (num < 0)
 				{
-					_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+					_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 				}
-				position = SeekMultiSegment(readOnlySequenceSegment.Next, obj2, index2, start - num, _003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+				position = SeekMultiSegment(readOnlySequenceSegment.Next, obj2, index2, start - num, _003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 				int index3 = GetIndex(ref position);
 				object obj3 = position.GetObject();
 				if (obj3 != obj2)
@@ -171,7 +171,7 @@ internal struct ReadOnlySequence<T>
 				{
 					if (index2 - index3 < length)
 					{
-						_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
+						_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
 					}
 					end = new SequencePosition(obj3, index3 + (int)length);
 				}
@@ -181,13 +181,13 @@ internal struct ReadOnlySequence<T>
 		{
 			if (index2 - index < start)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(-1L);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(-1L);
 			}
 			index += (int)start;
 			position = new SequencePosition(obj, index);
 			if (index2 - index < length)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
 			}
 			end = new SequencePosition(obj, index + (int)length);
 		}
@@ -198,7 +198,7 @@ internal struct ReadOnlySequence<T>
 	{
 		if (start < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(start);
 		}
 		uint index = (uint)GetIndex(ref end);
 		object obj = end.GetObject();
@@ -210,11 +210,11 @@ internal struct ReadOnlySequence<T>
 		{
 			if (!InRange(index, index2, index3))
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 			}
 			if (index - index2 < start)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(-1L);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(-1L);
 			}
 		}
 		else
@@ -224,20 +224,20 @@ internal struct ReadOnlySequence<T>
 			ulong num2 = (ulong)(((ReadOnlySequenceSegment<T>)obj).RunningIndex + index);
 			if (!InRange(num2, num, (ulong)(((ReadOnlySequenceSegment<T>)obj3).RunningIndex + index3)))
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 			}
 			if ((ulong)((long)num + start) > num2)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 			}
 			int num3 = readOnlySequenceSegment.Memory.Length - (int)index2;
 			if (num3 <= start)
 			{
 				if (num3 < 0)
 				{
-					_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+					_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 				}
-				SequencePosition start2 = SeekMultiSegment(readOnlySequenceSegment.Next, obj, (int)index, start - num3, _003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+				SequencePosition start2 = SeekMultiSegment(readOnlySequenceSegment.Next, obj, (int)index, start - num3, _003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 				return SliceImpl(ref start2, ref end);
 			}
 		}
@@ -257,15 +257,15 @@ internal struct ReadOnlySequence<T>
 		{
 			if (!InRange(index, index2, index3))
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 			}
 			if (length < 0)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
 			}
 			if (index3 - index < length)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
 			}
 		}
 		else
@@ -276,24 +276,24 @@ internal struct ReadOnlySequence<T>
 			ulong num2 = (ulong)(((ReadOnlySequenceSegment<T>)obj3).RunningIndex + index3);
 			if (!InRange(num, start2, num2))
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 			}
 			if (length < 0)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(0L);
 			}
 			if ((ulong)((long)num + length) > num2)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.length);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.length);
 			}
 			int num3 = readOnlySequenceSegment.Memory.Length - (int)index;
 			if (num3 < length)
 			{
 				if (num3 < 0)
 				{
-					_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+					_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 				}
-				SequencePosition end = SeekMultiSegment(readOnlySequenceSegment.Next, obj3, (int)index3, length - num3, _003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.length);
+				SequencePosition end = SeekMultiSegment(readOnlySequenceSegment.Next, obj3, (int)index3, length - num3, _003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.length);
 				return SliceImpl(ref start, ref end);
 			}
 		}
@@ -334,13 +334,13 @@ internal struct ReadOnlySequence<T>
 	{
 		if (start < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowStartOrEndArgumentValidationException(start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowStartOrEndArgumentValidationException(start);
 		}
 		if (start == 0L)
 		{
 			return this;
 		}
-		SequencePosition start2 = Seek(ref _sequenceStart, ref _sequenceEnd, start, _003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+		SequencePosition start2 = Seek(ref _sequenceStart, ref _sequenceEnd, start, _003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 		return SliceImpl(ref start2, ref _sequenceEnd);
 	}
 
@@ -376,15 +376,14 @@ internal struct ReadOnlySequence<T>
 	{
 		if (offset < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_OffsetOutOfRange();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_OffsetOutOfRange();
 		}
-		return Seek(ref origin, ref _sequenceEnd, offset, _003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.offset);
+		return Seek(ref origin, ref _sequenceEnd, offset, _003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.offset);
 	}
 
 	public bool TryGet(ref SequencePosition position, out ReadOnlyMemory<T> memory, bool advance = true)
 	{
-		SequencePosition next;
-		bool result = TryGetBuffer(ref position, out memory, out next);
+		bool result = TryGetBuffer(ref position, out memory, out var next);
 		if (advance)
 		{
 			position = next;
@@ -393,13 +392,13 @@ internal struct ReadOnlySequence<T>
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	internal bool TryGetBuffer([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref SequencePosition position, out ReadOnlyMemory<T> memory, out SequencePosition next)
+	internal bool TryGetBuffer([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref SequencePosition position, out ReadOnlyMemory<T> memory, out SequencePosition next)
 	{
 		object obj = position.GetObject();
-		next = default(SequencePosition);
+		next = default;
 		if (obj == null)
 		{
-			memory = default(ReadOnlyMemory<T>);
+			memory = default;
 			return false;
 		}
 		SequenceType sequenceType = GetSequenceType();
@@ -414,7 +413,7 @@ internal struct ReadOnlySequence<T>
 				ReadOnlySequenceSegment<T> next2 = readOnlySequenceSegment.Next;
 				if (next2 == null)
 				{
-					_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowInvalidOperationException_EndPositionNotReached();
+					_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowInvalidOperationException_EndPositionNotReached();
 				}
 				next = new SequencePosition(next2, 0);
 				memory = readOnlySequenceSegment.Memory.Slice(index);
@@ -428,7 +427,7 @@ internal struct ReadOnlySequence<T>
 		{
 			if (obj != obj2)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowInvalidOperationException_EndPositionNotReached();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowInvalidOperationException_EndPositionNotReached();
 			}
 			if (sequenceType == SequenceType.Array)
 			{
@@ -452,7 +451,7 @@ internal struct ReadOnlySequence<T>
 		object obj = _sequenceStart.GetObject();
 		if (obj == null)
 		{
-			return default(ReadOnlyMemory<T>);
+			return default;
 		}
 		int integer = _sequenceStart.GetInteger();
 		int integer2 = _sequenceEnd.GetInteger();
@@ -470,13 +469,13 @@ internal struct ReadOnlySequence<T>
 			}
 			if (flag)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowInvalidOperationException_EndPositionNotReached();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowInvalidOperationException_EndPositionNotReached();
 			}
 			return new ReadOnlyMemory<T>((T[])obj, integer, (integer2 & 0x7FFFFFFF) - integer);
 		}
 		if (flag)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowInvalidOperationException_EndPositionNotReached();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowInvalidOperationException_EndPositionNotReached();
 		}
 		if (typeof(T) == typeof(char) && integer2 < 0)
 		{
@@ -487,7 +486,7 @@ internal struct ReadOnlySequence<T>
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private SequencePosition Seek([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref SequencePosition start, [In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref SequencePosition end, long offset, _003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument argument)
+	private SequencePosition Seek([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref SequencePosition start, [In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref SequencePosition end, long offset, _003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument argument)
 	{
 		int index = GetIndex(ref start);
 		int index2 = GetIndex(ref end);
@@ -501,20 +500,20 @@ internal struct ReadOnlySequence<T>
 			{
 				if (num < 0)
 				{
-					_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+					_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 				}
 				return SeekMultiSegment(readOnlySequenceSegment.Next, obj2, index2, offset - num, argument);
 			}
 		}
 		else if (index2 - index < offset)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(argument);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(argument);
 		}
 		return new SequencePosition(obj, index + (int)offset);
 	}
 
 	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static SequencePosition SeekMultiSegment(ReadOnlySequenceSegment<T> currentSegment, object endObject, int endIndex, long offset, _003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument argument)
+	private static SequencePosition SeekMultiSegment(ReadOnlySequenceSegment<T> currentSegment, object endObject, int endIndex, long offset, _003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument argument)
 	{
 		while (true)
 		{
@@ -531,14 +530,14 @@ internal struct ReadOnlySequence<T>
 			}
 			if (currentSegment == null || endIndex < offset)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(argument);
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(argument);
 			}
 			break;
 		}
 		return new SequencePosition(currentSegment, (int)offset);
 	}
 
-	private void BoundsCheck([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref SequencePosition position)
+	private void BoundsCheck([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref SequencePosition position)
 	{
 		uint index = (uint)GetIndex(ref position);
 		uint index2 = (uint)GetIndex(ref _sequenceStart);
@@ -549,14 +548,14 @@ internal struct ReadOnlySequence<T>
 		{
 			if (!InRange(index, index2, index3))
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 			}
 			return;
 		}
 		ulong start = (ulong)(((ReadOnlySequenceSegment<T>)obj).RunningIndex + index2);
 		if (!InRange((ulong)(((ReadOnlySequenceSegment<T>)position.GetObject()).RunningIndex + index), start, (ulong)(((ReadOnlySequenceSegment<T>)obj2).RunningIndex + index3)))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 		}
 	}
 
@@ -570,7 +569,7 @@ internal struct ReadOnlySequence<T>
 		{
 			if (sliceStartObject != sliceEndObject || sliceStartObject != obj || sliceStartIndex > sliceEndIndex || sliceStartIndex < index || sliceEndIndex > index2)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 			}
 			return;
 		}
@@ -578,11 +577,11 @@ internal struct ReadOnlySequence<T>
 		ulong num2 = (ulong)(((ReadOnlySequenceSegment<T>)sliceEndObject).RunningIndex + sliceEndIndex);
 		if (num > num2)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 		}
 		if (num < (ulong)(((ReadOnlySequenceSegment<T>)obj).RunningIndex + index) || num2 > (ulong)(((ReadOnlySequenceSegment<T>)obj2).RunningIndex + index2))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 		}
 	}
 
@@ -595,9 +594,9 @@ internal struct ReadOnlySequence<T>
 		}
 		if (num < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException_PositionOutOfRange();
 		}
-		return SeekMultiSegment(startSegment.Next, endObject, endIndex, length - num, _003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.length);
+		return SeekMultiSegment(startSegment.Next, endObject, endIndex, length - num, _003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.length);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -607,13 +606,13 @@ internal struct ReadOnlySequence<T>
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private static int GetIndex([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref SequencePosition position)
+	private static int GetIndex([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref SequencePosition position)
 	{
 		return position.GetInteger() & 0x7FFFFFFF;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private ReadOnlySequence<T> SliceImpl([In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref SequencePosition start, [In][_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly] ref SequencePosition end)
+	private ReadOnlySequence<T> SliceImpl([In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref SequencePosition start, [In][_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly] ref SequencePosition end)
 	{
 		return new ReadOnlySequence<T>(start.GetObject(), GetIndex(ref start) | (_sequenceStart.GetInteger() & int.MinValue), end.GetObject(), GetIndex(ref end) | (_sequenceEnd.GetInteger() & int.MinValue));
 	}
@@ -656,7 +655,7 @@ internal struct ReadOnlySequence<T>
 	{
 		if (GetSequenceType() != SequenceType.Array)
 		{
-			segment = default(ArraySegment<T>);
+			segment = default;
 			return false;
 		}
 		int index = GetIndex(ref _sequenceStart);
@@ -687,11 +686,6 @@ internal struct ReadOnlySequence<T>
 	private static bool InRange(ulong value, ulong start, ulong end)
 	{
 		return value - start <= end - start;
-	}
-
-	static ReadOnlySequence()
-	{
-		Empty = new ReadOnlySequence<T>(System.SpanHelpers.PerTypeValues<T>.EmptyArray);
 	}
 }
 internal static class ReadOnlySequence

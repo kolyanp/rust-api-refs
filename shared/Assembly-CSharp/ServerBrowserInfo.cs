@@ -1,3 +1,4 @@
+using System;
 using Rust.UI;
 using UnityEngine.UI;
 
@@ -15,6 +16,7 @@ public class ServerBrowserInfo : SingletonComponent<ServerBrowserInfo>
 
 	public Button refresh;
 
+	[NonSerialized]
 	public ServerInfo currentServer;
 
 	public HttpImage headerImage;

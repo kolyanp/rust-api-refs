@@ -3,22 +3,11 @@ using System.Collections.Generic;
 using Facepunch;
 using UnityEngine;
 
-public class MeshPaintableSource : MonoBehaviour, IClientComponent
+public class MeshPaintableSource : BaseMeshPaintableSource
 {
-	public Vector4 uvRange = new Vector4(0f, 0f, 1f, 1f);
-
-	public int texWidth = 256;
-
-	public int texHeight = 128;
-
-	public string replacementTextureName = "_DecalTexture";
-
 	public float cameraFOV = 60f;
 
 	public float cameraDistance = 2f;
-
-	[NonSerialized]
-	public Texture2D texture;
 
 	public GameObject sourceObject;
 
@@ -32,70 +21,50 @@ public class MeshPaintableSource : MonoBehaviour, IClientComponent
 
 	public Renderer[] extraRenderers;
 
-	public List<Renderer> ignoreRenderers;
-
 	public bool paint3D;
 
 	public bool applyToSkinRenderers = true;
 
 	public bool applyToFirstPersonLegs = true;
 
-	[NonSerialized]
-	public bool isSelected;
+	public List<Renderer> ignoreRenderers;
 
 	[NonSerialized]
 	public Renderer legRenderer;
 
-	private static MaterialPropertyBlock block;
-
-	public void Init()
+	public override Transform GetRendererTransform()
 	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Expected Obj, but got Unknown
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Expected Obj, but got Unknown
-		if ((Object)(object)texture == (Object)null)
-		{
-			texture = new Texture2D(texWidth, texHeight, (TextureFormat)5, false);
-			((Object)texture).name = "MeshPaintableSource_" + ((Object)((Component)this).gameObject).name;
-			((Texture)texture).wrapMode = (TextureWrapMode)1;
-			texture.Clear(Color32.op_Implicit(Color.clear));
-		}
-		if (block == null)
-		{
-			block = new MaterialPropertyBlock();
-		}
-		else
-		{
-			block.Clear();
-		}
-		UpdateMaterials(block, null, forEditing: false, isSelected);
-		ApplyPropertyBlockToAllRenderers();
-		((Component)this).gameObject.BroadcastRefresh();
-	}
-
-	private void ApplyPropertyBlockToAllRenderers()
-	{
-		List<Renderer> list = Pool.Get<List<Renderer>>();
-		Transform val = (applyToAllRenderers ? ((Component)this).transform.root : ((Component)this).transform);
 		if (applyToSkinRenderers)
 		{
 			BaseEntity componentInParent = ((Component)this).GetComponentInParent<BaseEntity>(true);
-			if ((Object)(object)componentInParent != (Object)null)
+			if (componentInParent != null)
 			{
-				val = ((Component)componentInParent).transform;
+				return ((Component)componentInParent).transform;
 			}
 		}
-		((Component)val).GetComponentsInChildren<Renderer>(true, list);
-		PlayerModelSkin playerModelSkin = default;
-		foreach (Renderer item in list)
+		if (!applyToAllRenderers)
 		{
-			if (!ignoreRenderers.Contains(item) && (applyToSkinRenderers || !((Component)item).TryGetComponent<PlayerModelSkin>(ref playerModelSkin)))
+			return base.GetRendererTransform();
+		}
+		return ((Component)this).transform.root;
+	}
+
+	public override void GetRenderers(List<Renderer> renderers)
+	{
+		base.GetRenderers(renderers);
+		PlayerModelSkin playerModelSkin = default;
+		for (int num = renderers.Count - 1; num >= 0; num--)
+		{
+			Renderer val = renderers[num];
+			if (!((Object)(object)val == (Object)null))
 			{
-				item.SetPropertyBlock(block);
+				List<Renderer> list = ignoreRenderers;
+				if ((list == null || !list.Contains(val)) && (applyToSkinRenderers || !((Component)val).TryGetComponent<PlayerModelSkin>(ref playerModelSkin)))
+				{
+					continue;
+				}
 			}
+			renderers.RemoveAt(num);
 		}
 		if (extraRenderers != null)
 		{
@@ -104,82 +73,69 @@ public class MeshPaintableSource : MonoBehaviour, IClientComponent
 			{
 				if ((Object)(object)val2 != (Object)null)
 				{
-					val2.SetPropertyBlock(block);
-					((Component)val2).gameObject.BroadcastRefresh();
+					renderers.Add(val2);
 				}
 			}
 		}
 		if (applyToFirstPersonLegs && (Object)(object)legRenderer != (Object)null)
 		{
-			legRenderer.SetPropertyBlock(block);
+			renderers.Add(legRenderer);
+		}
+	}
+
+	public override bool Init()
+	{
+		if (!base.Init())
+		{
+			return false;
+		}
+		RefreshExtraRenderers();
+		((Component)this).gameObject.BroadcastRefresh();
+		return true;
+	}
+
+	private void RefreshExtraRenderers()
+	{
+		if (extraRenderers != null)
+		{
+			Renderer[] array = extraRenderers;
+			foreach (Renderer val in array)
+			{
+				if ((Object)(object)val != (Object)null)
+				{
+					((Component)val).gameObject.BroadcastRefresh();
+				}
+			}
+		}
+		if (applyToFirstPersonLegs && (Object)(object)legRenderer != (Object)null)
+		{
 			((Component)legRenderer).gameObject.BroadcastRefresh();
 		}
-		Pool.FreeUnmanaged<Renderer>(ref list);
 	}
 
-	public void Free()
+	public override void Free()
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Expected Obj, but got Unknown
-		if (Object.op_Implicit((Object)(object)texture))
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Expected Obj, but got Unknown
+		base.Free();
+		if (BaseMeshPaintableSource.Block == null)
 		{
-			Object.Destroy((Object)(object)texture);
-			texture = null;
+			BaseMeshPaintableSource.Block = new MaterialPropertyBlock();
 		}
-		if (block != null)
+		BaseMeshPaintableSource.Block.Clear();
+		PooledList<Renderer> val = Pool.Get<PooledList<Renderer>>();
+		try
 		{
-			block.Clear();
+			GetRenderers((List<Renderer>)(object)val);
+			foreach (Renderer item in (List<Renderer>)(object)val)
+			{
+				item.SetPropertyBlock(BaseMeshPaintableSource.Block);
+			}
+			RefreshExtraRenderers();
 		}
-		else
+		finally
 		{
-			block = new MaterialPropertyBlock();
+			((IDisposable)val)?.Dispose();
 		}
-		ApplyPropertyBlockToAllRenderers();
-	}
-
-	public void OnDestroy()
-	{
-		Free();
-	}
-
-	public virtual void UpdateMaterials(MaterialPropertyBlock block, Texture2D textureOverride = null, bool forEditing = false, bool isSelected = false)
-	{
-		block.SetTexture(replacementTextureName, (Texture)(object)(textureOverride ?? texture));
-	}
-
-	public virtual Color32[] UpdateFrom(Texture2D input)
-	{
-		Init();
-		Color32[] pixels = input.GetPixels32();
-		texture.SetPixels32(pixels);
-		texture.Apply(true, false);
-		return pixels;
-	}
-
-	public void Load(byte[] data)
-	{
-		Init();
-		if (data != null)
-		{
-			ImageConversion.LoadImage(texture, data);
-			texture.Apply(true, false);
-		}
-	}
-
-	public void Clear()
-	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		if (!((Object)(object)texture == (Object)null))
-		{
-			texture.Clear(Color32.op_Implicit(new Color(0f, 0f, 0f, 0f)));
-			texture.Apply(true, false);
-		}
-	}
-
-	public MeshPaintableSource()
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

@@ -4,7 +4,7 @@ using ProtoBuf;
 using TMPro;
 using UnityEngine;
 
-public class ApartmentMailbox : Mailbox, LootPanel.IHasLootPanel
+public class ApartmentMailbox : Mailbox, IHasLootPanel
 {
 	[Header("Apartment Mailbox")]
 	public string RoomNumber;
@@ -16,7 +16,7 @@ public class ApartmentMailbox : Mailbox, LootPanel.IHasLootPanel
 
 	private static Phrase mailboxPanelTitlePhrase = new Phrase("apartment.mailbox.lootpanel.title", "Mailbox of room {0}");
 
-	Phrase LootPanel.IHasLootPanel.LootPanelTitle => Phrase.op_Implicit(string.Format(mailboxPanelTitlePhrase.translated, RoomNumber));
+	Phrase IHasLootPanel.LootPanelTitle => Phrase.op_Implicit(string.Format(mailboxPanelTitlePhrase.translated, RoomNumber));
 
 	public override bool PlayerIsOwner(BasePlayer player)
 	{

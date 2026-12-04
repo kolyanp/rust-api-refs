@@ -8,10 +8,9 @@ using Oxide.Core;
 using ProtoBuf;
 using Rust;
 using Rust.Ai.Gen2.Nav;
-using Unity.AI.Navigation;
 using UnityEngine;
-using UnityEngine.AI;
 using UnityEngine.Assertions;
+using UnityEngine.Serialization;
 
 public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 {
@@ -44,7 +43,8 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 
 	public bool isSecurityDoor;
 
-	public bool canReverseOpen;
+	[FormerlySerializedAs("canReverseOpen")]
+	public bool opensAwayFromPlayer;
 
 	public TriggerNotify[] vehiclePhysBoxes;
 
@@ -74,19 +74,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 
 	public const Flags ReverseOpen = Flags.Reserved1;
 
-	public NavMeshModifierVolume NavMeshVolumeAnimals;
-
-	public NavMeshModifierVolume NavMeshVolumeHumanoids;
-
 	public NPCDoorTriggerBox NpcTriggerBox;
-
-	public NavMeshLink NavMeshLink;
-
-	private static int nonWalkableArea = -1;
-
-	private static int animalAgentTypeId = -1;
-
-	private static int humanoidAgentTypeId = -1;
 
 	private float decayResetTimeLast = float.NegativeInfinity;
 
@@ -110,7 +98,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 
 	private bool navGateIsGate;
 
-	private static readonly Dictionary<uint, NavGateCacheEntry> navGateCacheByPrefab = new Dictionary<uint, NavGateCacheEntry>();
+	private static readonly Dictionary<(uint prefabID, bool opensAwayFromPlayer), NavGateCacheEntry> navGateCacheByPrefab = new Dictionary<(uint, bool), NavGateCacheEntry>();
 
 	private static readonly string[] NavGateLeafBoneNames = new string[7] { "hinge_L", "hinge_R", "hatch_L", "hatch_R", "gate_l", "gate_r", "gate_lock" };
 
@@ -463,10 +451,6 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		if (isServer)
 		{
 			decayResetTimeLast = float.NegativeInfinity;
-			if (isSecurityDoor && (Object)(object)NavMeshLink != (Object)null)
-			{
-				SetNavMeshLinkEnabled(wantsOn: false);
-			}
 			woundedCloses.Clear();
 			woundedOpens.Clear();
 		}
@@ -479,43 +463,16 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		info.msg.door.canNpcOpen = canNpcOpen;
 		info.msg.door.canHandOpen = canHandOpen;
 		info.msg.door.isSecurityDoor = isSecurityDoor;
+		info.msg.door.opensAwayFromPlayer = opensAwayFromPlayer;
 	}
 
 	public override void ServerInit()
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
 		InitializeNavGate();
 		base.ServerInit();
-		if (nonWalkableArea < 0)
-		{
-			nonWalkableArea = NavMesh.GetAreaFromName("Not Walkable");
-		}
-		if (animalAgentTypeId < 0)
-		{
-			NavMeshBuildSettings settingsByIndex = NavMesh.GetSettingsByIndex(1);
-			animalAgentTypeId = settingsByIndex.agentTypeID;
-		}
-		if ((Object)(object)NavMeshVolumeAnimals == (Object)null)
-		{
-			NavMeshVolumeAnimals = ((Component)this).gameObject.AddComponent<NavMeshModifierVolume>();
-			NavMeshVolumeAnimals.area = nonWalkableArea;
-			NavMeshVolumeAnimals.AddAgentType(animalAgentTypeId);
-			NavMeshVolumeAnimals.center = Vector3.zero;
-			NavMeshVolumeAnimals.size = Vector3.one;
-		}
 		if (!Application.isLoadingSave)
 		{
 			InitializeNpcInteraction();
-		}
-		AIInformationZone forPoint = AIInformationZone.GetForPoint(((Component)this).transform.position);
-		if ((Object)(object)forPoint != (Object)null && (Object)(object)NavMeshLink == (Object)null)
-		{
-			NavMeshLink = forPoint.GetClosestNavMeshLink(((Component)this).transform.position);
 		}
 		DisableVehiclePhysBox();
 		UpdateColliderStates();
@@ -524,47 +481,13 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 
 	private void InitializeNpcInteraction()
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		if (HasSlot(Slot.Lock))
 		{
 			canNpcOpen = false;
 		}
-		if (!canNpcOpen)
+		if (canNpcOpen && (Object)(object)NpcTriggerBox == (Object)null)
 		{
-			if (humanoidAgentTypeId < 0)
-			{
-				NavMeshBuildSettings settingsByIndex = NavMesh.GetSettingsByIndex(0);
-				humanoidAgentTypeId = settingsByIndex.agentTypeID;
-			}
-			if ((Object)(object)NavMeshVolumeHumanoids == (Object)null)
-			{
-				NavMeshVolumeHumanoids = ((Component)this).gameObject.AddComponent<NavMeshModifierVolume>();
-				NavMeshVolumeHumanoids.area = nonWalkableArea;
-				NavMeshVolumeHumanoids.AddAgentType(humanoidAgentTypeId);
-				NavMeshVolumeHumanoids.center = Vector3.zero;
-				NavMeshVolumeHumanoids.size = Vector3.one + Vector3.up + Vector3.forward;
-			}
-		}
-		else if ((Object)(object)NpcTriggerBox == (Object)null)
-		{
-			if (isSecurityDoor && AI.useUnityNavmesh)
-			{
-				NavMeshObstacle val = ((Component)this).gameObject.AddComponent<NavMeshObstacle>();
-				val.carving = true;
-				val.center = Vector3.zero;
-				val.size = Vector3.one;
-				val.shape = (NavMeshObstacleShape)1;
-			}
 			NpcTriggerBox = new GameObject("NpcTriggerBox").AddComponent<NPCDoorTriggerBox>();
 			NpcTriggerBox.Setup(this);
 		}
@@ -605,32 +528,33 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 
 	private void InitializeNavGate()
 	{
-		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0274: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0314: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0381: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0383: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0457: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0273: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0311: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0385: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0387: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0443: Unknown result type (might be due to invalid IL or missing references)
+		//IL_045b: Unknown result type (might be due to invalid IL or missing references)
 		navGateIsGate = false;
 		navGateMovingColliders = null;
 		navGateSwingRoots = null;
 		navGateLeafRestSlabs = null;
-		if (AI.useUnityNavmesh || !RustNavDoorGates.gatesEnabled || !AllowNavGate)
+		if (!RustNavDoorGates.gatesEnabled || !AllowNavGate)
 		{
 			return;
 		}
-		bool flag = navGateCacheByPrefab.TryGetValue(prefabID, out var value);
+		(uint, bool) key = (prefabID, opensAwayFromPlayer);
+		bool flag = navGateCacheByPrefab.TryGetValue(key, out var value);
 		if (flag && !value.isGate)
 		{
 			return;
@@ -745,7 +669,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 					navGateLeafRestSlabs = null;
 					if (!flag)
 					{
-						navGateCacheByPrefab[prefabID] = new NavGateCacheEntry
+						navGateCacheByPrefab[key] = new NavGateCacheEntry
 						{
 							isGate = false
 						};
@@ -790,7 +714,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 				navGateIsGate = true;
 				if (!flag && !flag3)
 				{
-					navGateCacheByPrefab[prefabID] = new NavGateCacheEntry
+					navGateCacheByPrefab[key] = new NavGateCacheEntry
 					{
 						isGate = true,
 						leafRestSlabs = navGateLeafRestSlabs,
@@ -824,13 +748,13 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		if (((Behaviour)val).isActiveAndEnabled)
 		{
 			val.SetBool(openHash, false);
-			if (canReverseOpen)
+			if (opensAwayFromPlayer)
 			{
 				val.SetBool(reverseOpenHash, false);
 			}
 			val.Update(0f);
 			val.Update(20f);
-			if (canReverseOpen)
+			if (opensAwayFromPlayer)
 			{
 				val.SetBool(reverseOpenHash, HasFlag(Flags.Reserved1));
 			}
@@ -858,7 +782,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		}
 		navGateLeafRestSlabs = new List<Bounds>();
 		val.SetBool(openHash, true);
-		if (canReverseOpen)
+		if (opensAwayFromPlayer)
 		{
 			val.SetBool(reverseOpenHash, false);
 		}
@@ -866,7 +790,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		val.Update(20f);
 		MeasureLeafRestSlabs();
 		navGateLeafReverseSlabStart = navGateLeafRestSlabs.Count;
-		if (canReverseOpen)
+		if (opensAwayFromPlayer)
 		{
 			val.SetBool(openHash, false);
 			val.Update(0f);
@@ -1180,7 +1104,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		}
 		int num;
 		int num2;
-		if (canReverseOpen && HasFlag(Flags.Reserved1))
+		if (opensAwayFromPlayer && HasFlag(Flags.Reserved1))
 		{
 			num = ((navGateLeafReverseSlabStart < navGateLeafRestSlabs.Count) ? 1 : 0);
 			if (num != 0)
@@ -1236,6 +1160,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 			canNpcOpen = info.msg.door.canNpcOpen;
 			canHandOpen = info.msg.door.canHandOpen;
 			isSecurityDoor = info.msg.door.isSecurityDoor;
+			opensAwayFromPlayer = info.msg.door.opensAwayFromPlayer;
 		}
 	}
 
@@ -1278,10 +1203,6 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		{
 			SendNetworkUpdateImmediate();
 		}
-		if (isSecurityDoor && (Object)(object)NavMeshLink != (Object)null)
-		{
-			SetNavMeshLinkEnabled(open);
-		}
 		if (!suppressBlockageChecks && (!open || checkPhysBoxesOnOpen))
 		{
 			StartCheckingForBlockages(open);
@@ -1305,30 +1226,13 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		return baseLock.GetPlayerLockPermission(player);
 	}
 
-	public void SetNavMeshLinkEnabled(bool wantsOn)
-	{
-		if ((Object)(object)NavMeshLink != (Object)null)
-		{
-			if (wantsOn)
-			{
-				((Component)NavMeshLink).gameObject.SetActive(true);
-				((Behaviour)NavMeshLink).enabled = true;
-			}
-			else
-			{
-				((Behaviour)NavMeshLink).enabled = false;
-				((Component)NavMeshLink).gameObject.SetActive(false);
-			}
-		}
-	}
-
 	protected virtual bool CanDoorBeOpened()
 	{
 		return true;
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	protected void RPC_OpenDoor(RPCMessage rpc)
 	{
 		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
@@ -1370,7 +1274,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 				decayResetTimeLast = Time.realtimeSinceStartup;
 			}
 		}
-		if (canReverseOpen)
+		if (opensAwayFromPlayer)
 		{
 			Vector3 val = ((Component)this).transform.InverseTransformPoint(((Component)rpc.player).transform.position);
 			SetFlagLocal(Flags.Reserved1, val.x > 0f);
@@ -1383,10 +1287,6 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		{
 			SetFlagLocal(Flags.Open, b: true);
 			SendNetworkUpdateImmediate();
-		}
-		if (isSecurityDoor && (Object)(object)NavMeshLink != (Object)null)
-		{
-			SetNavMeshLinkEnabled(wantsOn: true);
 		}
 		if (checkPhysBoxesOnOpen)
 		{
@@ -1450,8 +1350,8 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		}
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	protected void RPC_CloseDoor(RPCMessage rpc)
 	{
 		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
@@ -1472,10 +1372,6 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		{
 			SetFlagLocal(Flags.Open, b: false);
 			SendNetworkUpdateImmediate();
-			if (isSecurityDoor && (Object)(object)NavMeshLink != (Object)null)
-			{
-				SetNavMeshLinkEnabled(wantsOn: false);
-			}
 			Facepunch.Rust.Analytics.Azure.OnBaseInteract(rpc.player, this);
 			StartCheckingForBlockages(isOpening: false);
 			OnPlayerClosedDoor(rpc.player);
@@ -1512,8 +1408,8 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		Interface.CallHook("OnDoorKnocked", this, rpc.player);
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	private void RPC_ToggleHatch(RPCMessage rpc)
 	{
 		if (!rpc.player.CanInteract(usableWhileCrawling: true) || !hasHatch)
@@ -1556,8 +1452,8 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	private void Server_NotifyWoundedOpen(RPCMessage msg)
 	{
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
@@ -1810,7 +1706,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		}
 		bool flag2 = HasFlag(Flags.Open);
 		bool flag3 = HasFlag(Flags.Reserved1);
-		if (checkPhysBoxesOnOpen && !canReverseOpen && !IgnoreBlockageDotCheck)
+		if (checkPhysBoxesOnOpen && !opensAwayFromPlayer && !IgnoreBlockageDotCheck)
 		{
 			bool flag4 = true;
 			TriggerNotify[] array = vehiclePhysBoxes;
@@ -1843,7 +1739,7 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 	protected override void ApplySubAnimationParameters(bool init, Animator toAnimator)
 	{
 		base.ApplySubAnimationParameters(init, toAnimator);
-		if (canReverseOpen)
+		if (opensAwayFromPlayer)
 		{
 			toAnimator.SetBool(reverseOpenHash, HasFlag(Flags.Reserved1));
 		}
@@ -1865,9 +1761,9 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		{
 			ReparentDisabledExplosives();
 		}
-		if (isServer && ((old ^ next) & Flags.Open) != 0)
+		if (isServer && ((old ^ next) & (Flags.Open | Flags.Reserved3)) != 0)
 		{
-			RoomOcclusionManager.OnPortalStateChanged(this, (next & Flags.Open) != 0);
+			RoomOcclusionManager.OnDoorwayStateChanged(this, IsOpen() || IsDoorHatchOpen());
 		}
 		if (isServer && ((old ^ next) & Flags.Open) != 0)
 		{
@@ -1932,6 +1828,15 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 	public bool HasLock()
 	{
 		return (Object)(object)GetSlot(Slot.Lock) != (Object)null;
+	}
+
+	public bool IsDoorHatchOpen()
+	{
+		if (hasHatch)
+		{
+			return HasFlag(Flags.Reserved3);
+		}
+		return false;
 	}
 
 	public void DoUpgrade(BasePlayer player, ItemDefinition upgradeItem)

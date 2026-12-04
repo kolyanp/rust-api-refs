@@ -137,7 +137,7 @@ public class PlayerBelt
 		{
 			return false;
 		}
-		if (player.isMounted && !player.GetMounted().CanHoldItems())
+		if (player.isMounted && !player.GetMounted().CanHoldItems() && !player.IsRestrained)
 		{
 			return false;
 		}

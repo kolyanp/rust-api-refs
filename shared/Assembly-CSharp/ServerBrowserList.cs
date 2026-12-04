@@ -36,7 +36,7 @@ public class ServerBrowserList : ServerBrowserListBase, VirtualScroll.IDataSourc
 
 	public QueryType queryType;
 
-	public static string VersionTag = "v" + 2636;
+	public static string VersionTag = "v" + 2637;
 
 	public ServerKeyvalues[] keyValues = new ServerKeyvalues[0];
 
@@ -48,7 +48,7 @@ public class ServerBrowserList : ServerBrowserListBase, VirtualScroll.IDataSourc
 
 	public FlexVirtualScroll VirtualScrollFlex;
 
-	public bool prioritizePremiumServers;
+	public bool prioritizeVerifiedServers;
 
 	public bool prioritizeSecureServers;
 

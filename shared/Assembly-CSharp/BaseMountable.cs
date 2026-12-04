@@ -48,6 +48,8 @@ public class BaseMountable : BaseCombatEntity
 
 	public static Phrase dismountPhrase = new Phrase("dismount", "Dismount");
 
+	public static readonly Phrase DismountBlockedPhrase = new Phrase("dismount.blocked", "Can't dismount right now");
+
 	[Header("View")]
 	public Transform eyePositionOverride;
 
@@ -77,8 +79,8 @@ public class BaseMountable : BaseCombatEntity
 
 	public float mountLOSVertOffset = 0.5f;
 
-	[Tooltip("The speed of the posde animation for this mountable.")]
 	[Header("Mount Pose")]
+	[Tooltip("The speed of the posde animation for this mountable.")]
 	[Range(0f, 1f)]
 	public float mountedAnimationSpeed;
 
@@ -277,6 +279,11 @@ public class BaseMountable : BaseCombatEntity
 	public virtual bool CanHoldItems()
 	{
 		return canWieldItems;
+	}
+
+	public virtual bool ShowHolsteredItemsOnBack()
+	{
+		return true;
 	}
 
 	public virtual BasePlayer.CameraMode GetMountedCameraMode()
@@ -692,7 +699,11 @@ public class BaseMountable : BaseCombatEntity
 		BasePlayer player = msg.player;
 		if (!HasValidDismountPosition(player))
 		{
-			Interface.CallHook("OnPlayerDismountFailed", player, this);
+			if ((Object)(object)player != (Object)null)
+			{
+				Interface.CallHook("OnPlayerDismountFailed", player, this);
+				player.ShowToast(GameTip.Styles.Error, DismountBlockedPhrase, true);
+			}
 		}
 		else if (Interface.CallHook("OnPlayerWantsDismount", player, this) == null && (!((Object)(object)player != (Object)null) || !player.IsRestrained))
 		{
@@ -1592,5 +1603,7 @@ public class BaseMountable : BaseCombatEntity
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0014: Expected Obj, but got Unknown
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Expected Obj, but got Unknown
 	}
 }

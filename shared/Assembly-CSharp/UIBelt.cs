@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-
-public class UIBelt : SingletonComponent<UIBelt>
+public static class UIBelt
 {
-	public List<ItemIcon> ItemIcons;
 }

@@ -56,7 +56,7 @@ public class ItemModStudyBlueprint : ItemMod
 		}
 	}
 
-	private static bool IsBlueprintUnlocked(Item item, BasePlayer player, out ItemDefinition blueprintTargetDef, out ItemBlueprint blueprint)
+	public static bool IsBlueprintUnlocked(Item item, BasePlayer player, out ItemDefinition blueprintTargetDef, out ItemBlueprint blueprint)
 	{
 		blueprintTargetDef = item.blueprintTargetDef;
 		blueprint = blueprintTargetDef.Blueprint;

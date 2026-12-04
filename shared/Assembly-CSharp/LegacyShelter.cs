@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ConVar;
 using Facepunch;
@@ -25,6 +26,7 @@ public class LegacyShelter : DecayEntity
 
 	public GameObjectRef includedLockPrefab;
 
+	[NonSerialized]
 	public EntityRef<EntityPrivilege> entityPrivilege;
 
 	public static HashSet<LegacyShelter> SpawnedShelters = new HashSet<LegacyShelter>();

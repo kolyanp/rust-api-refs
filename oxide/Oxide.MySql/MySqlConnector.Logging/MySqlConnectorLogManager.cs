@@ -4,11 +4,11 @@ using Microsoft.Extensions.Logging;
 
 namespace MySqlConnector.Logging;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 public static class MySqlConnectorLogManager
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private sealed class MySqlConnectorLoggerFactory(IMySqlConnectorLoggerProvider loggerProvider) : ILoggerFactory, IDisposable
 	{
 		public void AddProvider(ILoggerProvider provider)
@@ -26,7 +26,7 @@ public static class MySqlConnectorLogManager
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private sealed class MySqlConnectorLogger(IMySqlConnectorLogger logger) : ILogger
 	{
 		public IDisposable BeginScope<TState>(TState state)
@@ -39,8 +39,8 @@ public static class MySqlConnectorLogManager
 			return logger.IsEnabled(ConvertLogLevel(logLevel));
 		}
 
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
-		public void Log<TState>(LogLevel logLevel, EventId eventId, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] TState state, Exception exception, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2, 1 })] Func<TState, Exception, string> formatter)
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
+		public void Log<TState>(LogLevel logLevel, EventId eventId, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] TState state, Exception exception, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2, 1 })] Func<TState, Exception, string> formatter)
 		{
 			logger.Log(ConvertLogLevel(logLevel), formatter(state, exception), null, exception);
 		}

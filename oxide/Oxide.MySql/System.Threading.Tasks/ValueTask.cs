@@ -8,37 +8,41 @@ namespace System.Threading.Tasks;
 
 [StructLayout(LayoutKind.Auto)]
 [AsyncMethodBuilder(typeof(AsyncValueTaskMethodBuilder))]
-[_003Cd1319d0b_002D8e9a_002D4832_002D93a5_002D07396d9c0bfd_003EIsReadOnly]
+[_003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnly]
 internal struct ValueTask : IEquatable<ValueTask>
 {
 	private sealed class ValueTaskSourceAsTask : TaskCompletionSource<bool>
 	{
-		private static readonly Action<object> s_completionAction = delegate(object state)
+		private static readonly Action<object> s_completionAction = (object state) =>
 		{
-			IValueTaskSource source;
-			if (!(state is ValueTaskSourceAsTask valueTaskSourceAsTask) || (source = valueTaskSourceAsTask._source) == null)
+			if (state is ValueTaskSourceAsTask { _source: var source } valueTaskSourceAsTask)
 			{
-				_003Cf9b47b20_002Df8fc_002D4539_002Db746_002D9c209e9728ac_003EThrowHelper.ThrowArgumentOutOfRangeException(System.ExceptionArgument.state);
-				return;
-			}
-			valueTaskSourceAsTask._source = null;
-			ValueTaskSourceStatus status = source.GetStatus(valueTaskSourceAsTask._token);
-			try
-			{
-				source.GetResult(valueTaskSourceAsTask._token);
-				valueTaskSourceAsTask.TrySetResult(result: false);
-			}
-			catch (Exception exception)
-			{
-				if (status == ValueTaskSourceStatus.Canceled)
+				IValueTaskSource valueTaskSource = source;
+				if (source != null)
 				{
-					valueTaskSourceAsTask.TrySetCanceled();
-				}
-				else
-				{
-					valueTaskSourceAsTask.TrySetException(exception);
+					valueTaskSourceAsTask._source = null;
+					ValueTaskSourceStatus status = valueTaskSource.GetStatus(valueTaskSourceAsTask._token);
+					try
+					{
+						valueTaskSource.GetResult(valueTaskSourceAsTask._token);
+						valueTaskSourceAsTask.TrySetResult(result: false);
+						return;
+					}
+					catch (Exception exception)
+					{
+						if (status == ValueTaskSourceStatus.Canceled)
+						{
+							valueTaskSourceAsTask.TrySetCanceled();
+						}
+						else
+						{
+							valueTaskSourceAsTask.TrySetException(exception);
+						}
+						return;
+					}
 				}
 			}
+			_003Cffb85a24_002D4b61_002D4c7e_002Da86f_002D4f875777576c_003EThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument.state);
 		};
 
 		private IValueTaskSource _source;
@@ -138,7 +142,7 @@ internal struct ValueTask : IEquatable<ValueTask>
 	{
 		if (task == null)
 		{
-			_003Cf9b47b20_002Df8fc_002D4539_002Db746_002D9c209e9728ac_003EThrowHelper.ThrowArgumentNullException(System.ExceptionArgument.task);
+			_003Cffb85a24_002D4b61_002D4c7e_002Da86f_002D4f875777576c_003EThrowHelper.ThrowArgumentNullException(ExceptionArgument.task);
 		}
 		_obj = task;
 		_continueOnCapturedContext = true;
@@ -150,7 +154,7 @@ internal struct ValueTask : IEquatable<ValueTask>
 	{
 		if (source == null)
 		{
-			_003Cf9b47b20_002Df8fc_002D4539_002Db746_002D9c209e9728ac_003EThrowHelper.ThrowArgumentNullException(System.ExceptionArgument.source);
+			_003Cffb85a24_002D4b61_002D4c7e_002Da86f_002D4f875777576c_003EThrowHelper.ThrowArgumentNullException(ExceptionArgument.source);
 		}
 		_obj = source;
 		_token = token;
@@ -281,37 +285,41 @@ internal struct ValueTask : IEquatable<ValueTask>
 	}
 }
 [StructLayout(LayoutKind.Auto)]
-[_003Cd1319d0b_002D8e9a_002D4832_002D93a5_002D07396d9c0bfd_003EIsReadOnly]
+[_003Cb19c729b_002Dfebf_002D4955_002Db103_002Db5b487e50756_003EIsReadOnly]
 [AsyncMethodBuilder(typeof(AsyncValueTaskMethodBuilder<>))]
 internal struct ValueTask<TResult> : IEquatable<ValueTask<TResult>>
 {
 	private sealed class ValueTaskSourceAsTask : TaskCompletionSource<TResult>
 	{
-		private static readonly Action<object> s_completionAction = delegate(object state)
+		private static readonly Action<object> s_completionAction = (object state) =>
 		{
-			IValueTaskSource<TResult> source;
-			if (!(state is ValueTaskSourceAsTask valueTaskSourceAsTask) || (source = valueTaskSourceAsTask._source) == null)
+			if (state is ValueTaskSourceAsTask { _source: var source } valueTaskSourceAsTask)
 			{
-				_003Cf9b47b20_002Df8fc_002D4539_002Db746_002D9c209e9728ac_003EThrowHelper.ThrowArgumentOutOfRangeException(System.ExceptionArgument.state);
-				return;
-			}
-			valueTaskSourceAsTask._source = null;
-			ValueTaskSourceStatus status = source.GetStatus(valueTaskSourceAsTask._token);
-			try
-			{
-				valueTaskSourceAsTask.TrySetResult(source.GetResult(valueTaskSourceAsTask._token));
-			}
-			catch (Exception exception)
-			{
-				if (status == ValueTaskSourceStatus.Canceled)
+				IValueTaskSource<TResult> valueTaskSource = source;
+				if (source != null)
 				{
-					valueTaskSourceAsTask.TrySetCanceled();
-				}
-				else
-				{
-					valueTaskSourceAsTask.TrySetException(exception);
+					valueTaskSourceAsTask._source = null;
+					ValueTaskSourceStatus status = valueTaskSource.GetStatus(valueTaskSourceAsTask._token);
+					try
+					{
+						valueTaskSourceAsTask.TrySetResult(valueTaskSource.GetResult(valueTaskSourceAsTask._token));
+						return;
+					}
+					catch (Exception exception)
+					{
+						if (status == ValueTaskSourceStatus.Canceled)
+						{
+							valueTaskSourceAsTask.TrySetCanceled();
+						}
+						else
+						{
+							valueTaskSourceAsTask.TrySetException(exception);
+						}
+						return;
+					}
 				}
 			}
+			_003Cffb85a24_002D4b61_002D4c7e_002Da86f_002D4f875777576c_003EThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument.state);
 		};
 
 		private IValueTaskSource<TResult> _source;
@@ -438,10 +446,10 @@ internal struct ValueTask<TResult> : IEquatable<ValueTask<TResult>>
 	{
 		if (task == null)
 		{
-			_003Cf9b47b20_002Df8fc_002D4539_002Db746_002D9c209e9728ac_003EThrowHelper.ThrowArgumentNullException(System.ExceptionArgument.task);
+			_003Cffb85a24_002D4b61_002D4c7e_002Da86f_002D4f875777576c_003EThrowHelper.ThrowArgumentNullException(ExceptionArgument.task);
 		}
 		_obj = task;
-		_result = default(TResult);
+		_result = default;
 		_continueOnCapturedContext = true;
 		_token = 0;
 	}
@@ -451,11 +459,11 @@ internal struct ValueTask<TResult> : IEquatable<ValueTask<TResult>>
 	{
 		if (source == null)
 		{
-			_003Cf9b47b20_002Df8fc_002D4539_002Db746_002D9c209e9728ac_003EThrowHelper.ThrowArgumentNullException(System.ExceptionArgument.source);
+			_003Cffb85a24_002D4b61_002D4c7e_002Da86f_002D4f875777576c_003EThrowHelper.ThrowArgumentNullException(ExceptionArgument.source);
 		}
 		_obj = source;
 		_token = token;
-		_result = default(TResult);
+		_result = default;
 		_continueOnCapturedContext = true;
 	}
 

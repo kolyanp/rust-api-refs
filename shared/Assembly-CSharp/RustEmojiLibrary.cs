@@ -103,6 +103,7 @@ public class RustEmojiLibrary : BaseScriptableObject
 	[HideInInspector]
 	public RustEmojiConfig[] Configs;
 
+	[NonSerialized]
 	public RenderTextureDescriptor RenderTextureDesc = new RenderTextureDescriptor(256, 256, (GraphicsFormat)8, 0);
 
 	public int InitialPoolSize = 10;
@@ -236,20 +237,20 @@ public class RustEmojiLibrary : BaseScriptableObject
 				}
 			}
 		}
-		foreach (ItemDefinition item in ItemManager.itemList)
+		foreach (ItemDefinition itemDefinition in ItemManager.GetItemDefinitions())
 		{
-			if (!((Object)(object)item.iconSprite == (Object)null) && (!item.Hidden() || item.vehicleItem))
+			if (!((Object)(object)itemDefinition.iconSprite == (Object)null) && (!itemDefinition.Hidden() || itemDefinition.vehicleItem))
 			{
 				all.Add(new EmojiSource
 				{
-					Name = item.shortname,
-					ItemDisplayPhrase = item.displayName,
+					Name = itemDefinition.shortname,
+					ItemDisplayPhrase = itemDefinition.displayName,
 					Type = EmojiType.Item,
 					Emoji = new EmojiResult[1]
 					{
 						new EmojiResult
 						{
-							Sprite = item.iconSprite
+							Sprite = itemDefinition.iconSprite
 						}
 					}
 				});

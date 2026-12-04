@@ -1,4 +1,5 @@
 using Rust.UI;
+using Rust.UI.MainMenu;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,8 @@ public class TechTreeDialog : UIDialog, IInventoryChanged
 	private TechTreeData[] dataOptions;
 
 	public RustButton[] tierButtons;
+
+	public UI_SettingsTabButton[] tierSearchResults;
 
 	public GameObjectRef entryPrefab;
 

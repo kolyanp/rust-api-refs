@@ -25,6 +25,7 @@ public class VineSwingingTree : TreeEntity
 
 	public Collider StumpCollider;
 
+	[NonSerialized]
 	public List<EntityRef<VineMountable>> SpawnedVines = new List<EntityRef<VineMountable>>();
 
 	public override bool IncludeInNavmesh => true;

@@ -53,6 +53,8 @@ public class NavStress : ConsoleSystem
 
 	private const string WolfPrefab = "assets/rust.ai/agents/wolf/wolf2.prefab";
 
+	private const string ScientistPrefab = "assets/rust.ai/agents/npcplayer/humannpc/scientist/gen2/scientist2.shotgun.prefab";
+
 	private static readonly List<GameObject> envObjects = new List<GameObject>();
 
 	private static readonly List<BaseEntity> dummyEntities = new List<BaseEntity>();
@@ -111,15 +113,7 @@ public class NavStress : ConsoleSystem
 
 	private static bool EnsureReady(Arg arg, bool needEnv, bool needDummies)
 	{
-		if (AI.useUnityNavmesh)
-		{
-			if ((Object)(object)SingletonComponent<DynamicNavMesh>.Instance == (Object)null)
-			{
-				arg.ReplyWith("navstress needs a DynamicNavMesh in the scene on the unity backend");
-				return false;
-			}
-		}
-		else if ((Object)(object)RustNavigation.Instance == (Object)null || !RustNavigation.Instance.IsDefaultNavmeshBuilt())
+		if ((Object)(object)RustNavigation.Instance == (Object)null || !RustNavigation.Instance.IsDefaultNavmeshBuilt())
 		{
 			arg.ReplyWith("navstress requires a built RustNav navmesh");
 			return false;
@@ -174,8 +168,7 @@ public class NavStress : ConsoleSystem
 		//IL_0309: Unknown result type (might be due to invalid IL or missing references)
 		//IL_030e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0332: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0367: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
@@ -233,13 +226,6 @@ public class NavStress : ConsoleSystem
 		}
 		Random.state = state;
 		Physics.SyncTransforms();
-		if (AI.useUnityNavmesh)
-		{
-			EnsureDriver();
-			((MonoBehaviour)driver).StartCoroutine(FinishUnityEnvBuild());
-			arg.ReplyWith($"navstress env building at {fieldCenter} (unity backend, async) - poll navstress.envreport");
-			return;
-		}
 		RebuildFieldTiles();
 		GatherDestinationPools();
 		envBuilt = groundPoints.Count > 50;
@@ -261,53 +247,20 @@ public class NavStress : ConsoleSystem
 		arg.ReplyWith(lastEnvReport);
 	}
 
-	private static IEnumerator FinishUnityEnvBuild()
+	private static void RebuildBounds(Bounds bounds)
 	{
-		yield return SingletonComponent<DynamicNavMesh>.Instance.RebuildNavMeshAndWait();
-		GatherDestinationPools();
-		envBuilt = groundPoints.Count > 50;
-		lastEnvReport = string.Format("navstress env built at {0} halfExtent {1} (unity): {2} objects, {3} ground points, {4} island points{5}", new object[6]
-		{
-			fieldCenter,
-			fieldHalfExtent,
-			envObjects.Count,
-			groundPoints.Count,
-			islandPoints.Count,
-			envBuilt ? "" : " (FAILED, too few points)"
-		});
-		Debug.Log((object)lastEnvReport);
-	}
-
-	private static void RebuildBoundsAnyBackend(Bounds bounds)
-	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			EnsureDriver();
-			((MonoBehaviour)driver).StartCoroutine(SingletonComponent<DynamicNavMesh>.Instance.RebuildNavMeshAndWait());
-		}
-		else
-		{
-			RustNavigation.Instance.RebuildTilesInBounds(bounds, synchronous: true);
-		}
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		RustNavigation.Instance.RebuildTilesInBounds(bounds, synchronous: true);
 	}
 
 	private static void RebuildFieldTiles()
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			EnsureDriver();
-			((MonoBehaviour)driver).StartCoroutine(SingletonComponent<DynamicNavMesh>.Instance.RebuildNavMeshAndWait());
-		}
-		else
-		{
-			Bounds rebuildBounds = new Bounds(fieldCenter, new Vector3(fieldHalfExtent * 2f + 40f, 80f, fieldHalfExtent * 2f + 40f));
-			RustNavigation.Instance.RebuildTilesInBounds(rebuildBounds, synchronous: true);
-		}
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		Bounds rebuildBounds = new Bounds(fieldCenter, new Vector3(fieldHalfExtent * 2f + 40f, 80f, fieldHalfExtent * 2f + 40f));
+		RustNavigation.Instance.RebuildTilesInBounds(rebuildBounds, synchronous: true);
 	}
 
 	private static void GatherDestinationPools()
@@ -365,16 +318,16 @@ public class NavStress : ConsoleSystem
 		Random.state = state;
 	}
 
-	[ServerVar(Help = "Spawn stripped wolves: args count mode(steering|normal) canSwim canOpenDoors")]
+	[ServerVar(Help = "Spawn stripped dummies: args count mode(steering|normal) canSwim canOpenDoors kind(wolf|scientist)")]
 	public static void spawn(Arg arg)
 	{
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
 		if (!EnsureReady(arg, needEnv: true, needDummies: false))
 		{
 			return;
@@ -384,6 +337,7 @@ public class NavStress : ConsoleSystem
 		string text = arg.GetString(1, "steering");
 		bool flag = arg.GetBool(2);
 		bool flag2 = arg.GetBool(3);
+		string strPrefab = ((arg.GetString(4, "wolf") == "scientist") ? "assets/rust.ai/agents/npcplayer/humannpc/scientist/gen2/scientist2.shotgun.prefab" : "assets/rust.ai/agents/wolf/wolf2.prefab");
 		State state = Random.state;
 		Random.InitState(777);
 		FSMComponent fSMComponent = default;
@@ -391,7 +345,7 @@ public class NavStress : ConsoleSystem
 		for (int i = 0; i < num; i++)
 		{
 			Vector3 pos = groundPoints[Random.Range(0, groundPoints.Count)];
-			BaseEntity baseEntity = GameManager.server.CreateEntity("assets/rust.ai/agents/wolf/wolf2.prefab", pos, Quaternion.identity);
+			BaseEntity baseEntity = GameManager.server.CreateEntity(strPrefab, pos, Quaternion.identity);
 			if ((Object)(object)baseEntity == (Object)null)
 			{
 				break;
@@ -425,6 +379,7 @@ public class NavStress : ConsoleSystem
 		bool flag = modeName != "normal";
 		agent.letUnityMoveAgentIfPossible = !flag;
 		agent.canSteer = flag;
+		agent.RowIsStale();
 	}
 
 	[ServerVar(Help = "Flip all dummies between steering and normal mode without respawning")]
@@ -476,6 +431,25 @@ public class NavStress : ConsoleSystem
 			}
 			arg.ReplyWith($"navstress chasing, target speed {chaseSpeed} m/s, SetDestination {num} Hz");
 		}
+	}
+
+	[ServerVar(Help = "Tell every dummy to face a direction of its own whatever it does, or to stop: args on(true|false)")]
+	public static void face(Arg arg)
+	{
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		if (!EnsureReady(arg, needEnv: false, needDummies: true))
+		{
+			return;
+		}
+		bool flag = arg.GetBool(0, def: true);
+		for (int i = 0; i < dummyAgents.Count; i++)
+		{
+			if ((Object)(object)dummyAgents[i] != (Object)null)
+			{
+				dummyAgents[i].overrideDirectionWS = (flag ? new Nullable(RandomFlatDir()) : ((Nullable)null));
+			}
+		}
+		arg.ReplyWith(flag ? "navstress dummies face a direction of their own" : "navstress dummies face the way they move");
 	}
 
 	[ServerVar(Help = "Stop giving destinations and reset paths")]
@@ -544,12 +518,9 @@ public class NavStress : ConsoleSystem
 
 	private static void RepairField()
 	{
-		if (!AI.useUnityNavmesh)
-		{
-			Physics.SyncTransforms();
-			RebuildFieldTiles();
-			GatherDestinationPools();
-		}
+		Physics.SyncTransforms();
+		RebuildFieldTiles();
+		GatherDestinationPools();
 	}
 
 	[ServerVar(Help = "Despawn dummies and remove the field")]
@@ -558,7 +529,7 @@ public class NavStress : ConsoleSystem
 		ClearDummies();
 		bool flag = envBuilt;
 		ClearEnvironment();
-		if (flag && (AI.useUnityNavmesh || ((Object)(object)RustNavigation.Instance != (Object)null && RustNavigation.Instance.IsDefaultNavmeshBuilt())))
+		if (flag && (Object)(object)RustNavigation.Instance != (Object)null && RustNavigation.Instance.IsDefaultNavmeshBuilt())
 		{
 			Physics.SyncTransforms();
 			RebuildFieldTiles();
@@ -617,47 +588,47 @@ public class NavStress : ConsoleSystem
 
 	internal static void DriverUpdate()
 	{
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0233: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0238: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0240: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0304: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0312: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0317: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0257: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0310: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
 		if (dummyAgents.Count == 0)
 		{
 			return;
 		}
 		float time = Time.time;
-		if (rebuildStormInterval > 0f && !AI.useUnityNavmesh && time >= nextRebuildTime)
+		if (rebuildStormInterval > 0f && time >= nextRebuildTime)
 		{
 			nextRebuildTime = time + rebuildStormInterval;
 			Vector3 val = fieldCenter + new Vector3(NextFloat(0f - fieldHalfExtent, fieldHalfExtent), 0f, NextFloat(0f - fieldHalfExtent, fieldHalfExtent));
@@ -790,7 +761,7 @@ public class NavStress : ConsoleSystem
 		pier.transform.position = pierCenter;
 		envObjects.Add(pier);
 		Physics.SyncTransforms();
-		RebuildBoundsAnyBackend(new Bounds(pierCenter, new Vector3(60f, 20f, 20f)));
+		RebuildBounds(new Bounds(pierCenter, new Vector3(60f, 20f, 20f)));
 		yield return CoroutineEx.waitForSeconds(1f);
 		List<RefLeg> legs = new List<RefLeg>();
 		try
@@ -809,7 +780,7 @@ public class NavStress : ConsoleSystem
 				Object.DestroyImmediate((Object)(object)pier);
 				envObjects.Remove(pier);
 				Physics.SyncTransforms();
-				RebuildBoundsAnyBackend(new Bounds(pierCenter, new Vector3(60f, 20f, 20f)));
+				RebuildBounds(new Bounds(pierCenter, new Vector3(60f, 20f, 20f)));
 			}
 			ocean.Restore();
 		}
@@ -937,6 +908,7 @@ public class NavStress : ConsoleSystem
 			leg.duration = -1f;
 		}
 		agent.canSwim = false;
+		agent.RowIsStale();
 	}
 
 	private static RefSample SampleOf(RustNavMeshAgent agent, float legStartTime)
@@ -1221,11 +1193,6 @@ public class NavStress : ConsoleSystem
 				details.Add("wander-unreach25 skipped: no unreachable island destinations");
 				continue;
 			}
-			if (s == 5 && AI.useUnityNavmesh)
-			{
-				details.Add("wander-storm skipped: tile rebuild storm is only implemented for RustNav");
-				continue;
-			}
 			SpawnForBench(agentCount);
 			yield return CoroutineEx.waitForSeconds(1f);
 			string name;
@@ -1274,7 +1241,7 @@ public class NavStress : ConsoleSystem
 		SetAllIdle();
 		double num = 0.0;
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendLine(string.Format("===== navstress bench, {0} agents, {1} =====", dummyAgents.Count, AI.useUnityNavmesh ? "Unity" : "RustNav"));
+		stringBuilder.AppendLine($"===== navstress bench, {dummyAgents.Count} agents =====");
 		stringBuilder.AppendLine("Managed tick plus driver only. Excludes native Unity navigation and RustNavigation.Tick.");
 		for (int i = 0; i < names.Count; i++)
 		{

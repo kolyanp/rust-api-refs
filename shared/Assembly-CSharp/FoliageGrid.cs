@@ -8,6 +8,10 @@ public class FoliageGrid : SingletonComponent<FoliageGrid>, IClientComponent
 
 	private const float FOLIAGE_CULL_RADIUS = 2f;
 
+	private const float PLACEMENT_JITTER = 0.5f;
+
+	private const float PADDING_BELOW = 0.5f;
+
 	private const int COMPUTE_CELL_DIM = 8;
 
 	private const int COMPUTE_TILE_DIM = 5;

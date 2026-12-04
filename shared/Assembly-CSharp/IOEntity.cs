@@ -36,6 +36,7 @@ public class IOEntity : DecayEntity
 	[Serializable]
 	public class IORef
 	{
+		[NonSerialized]
 		public EntityRef entityRef;
 
 		public IOEntity ioEnt;
@@ -106,6 +107,7 @@ public class IOEntity : DecayEntity
 
 		public Vector3[] linePoints;
 
+		[NonSerialized]
 		public LineAnchor[] lineAnchors;
 
 		public float[] slackLevels;
@@ -316,8 +318,8 @@ public class IOEntity : DecayEntity
 	[Help("How many milliseconds to budget for processing high priority electric io entities per server frame (monuments)")]
 	public static float frameBudgetElectricHighPriorityMs = 1f;
 
-	[Help("How many milliseconds to budget for processing low priority io entities per server frame (player placed)")]
 	[ServerVar]
+	[Help("How many milliseconds to budget for processing low priority io entities per server frame (player placed)")]
 	public static float frameBudgetElectricLowPriorityMs = 0.5f;
 
 	[ServerVar]
@@ -332,8 +334,8 @@ public class IOEntity : DecayEntity
 	[Help("How many milliseconds to budget for processing generic io entities per server frame (unused for now)")]
 	public static float frameBudgetGenericMs = 1f;
 
-	[Help("How many milliseconds to budget for processing industrial entities per server frame")]
 	[ServerVar]
+	[Help("How many milliseconds to budget for processing industrial entities per server frame")]
 	public static float frameBudgetIndustrialMs = 0.25f;
 
 	[ServerVar(Help = "(Generated) Minimum interval in seconds between IO entity logic updates; controls how quickly electrical signals propagate through the network")]
@@ -904,9 +906,9 @@ public class IOEntity : DecayEntity
 		return false;
 	}
 
-	[RPC_Server.CallsPerSecond(10uL)]
-	[RPC_Server.IsVisible(6f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(6f)]
+	[RPC_Server.CallsPerSecond(10uL)]
 	private void Server_RequestData(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;

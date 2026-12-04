@@ -7,12 +7,13 @@ namespace UtilityJobs;
 [BurstCompile]
 internal struct BakePhysicsMeshJob : IJob
 {
-	public int MeshId;
+	public EntityId MeshId;
 
 	public bool Convex;
 
 	public void Execute()
 	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		Physics.BakeMesh(MeshId, Convex);
 	}
 }

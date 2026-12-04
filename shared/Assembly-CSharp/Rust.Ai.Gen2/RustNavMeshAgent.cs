@@ -17,7 +17,7 @@ using UnityEngine.Jobs;
 
 namespace Rust.Ai.Gen2;
 
-public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
+public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent, ResettableFloat.IOwner
 {
 	public enum ArrivalOutcome
 	{
@@ -87,13 +87,69 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
-	internal struct PathFollowingUpdate
+	internal struct AgentRow
 	{
+		public NavVector3 positionNS;
+
+		public NavVector3 previousPositionNS;
+
+		public NavVector3 velocityNS;
+
+		public PathFollowingSpeed speed;
+
+		public byte settled;
+
+		public byte stepsFromRow;
+
+		public byte followingPath;
+
+		public byte followingCurve;
+
+		public byte isStopped;
+
+		public byte paused;
+
+		public byte hasOverrideDirection;
+
+		public byte lastArrival;
+
+		public byte stepFlags;
+
+		public byte stepPathFlags;
+
+		public byte opensDoors;
+
+		public byte hasSteeringForward;
+
+		public byte eyesLead;
+
+		public byte keepsOffWalls;
+
+		public byte faceInStep;
+
+		public byte facesOverride;
+
+		public byte updatesRotation;
+
+		public float angularSpeed;
+
+		public NavVector3 steeringForwardNS;
+
 		public IntPtr navmesh;
 
 		public IntPtr corridor;
 
-		public Vector3 position;
+		public ulong polyRef;
+
+		public NavVector3 corner0;
+
+		public NavVector3 corner1;
+
+		public NavVector3 lastCornerPullPositionNS;
+
+		public Quaternion rotation;
+
+		public Vector3 worldPosition;
 
 		public Vector3 waypoint;
 
@@ -103,9 +159,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 		public Vector3 forward;
 
-		public Vector3 velocity;
+		public Vector3 overrideDirectionWS;
 
-		public PathFollowingSpeed speed;
+		public float maxDegreesDelta;
 
 		public float deviation;
 
@@ -113,11 +169,88 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 		public float baseOffset;
 
+		public float dampVelocity;
+
+		public float remainingCornerTailDistance;
+
+		public float lastCornerPullTime;
+
+		public float stoppingDistanceOverride;
+
+		public int moved;
+
+		public int cornerCount;
+
+		public int checkedEpoch;
+
+		public int anchorCheckedTileDataVersion;
+
+		public uint lastCheckedFlagStamp;
+
+		public ushort space;
+
+		public byte flags;
+
+		public byte pathFlags;
+
+		public byte adjustment;
+
+		public byte outcome;
+
+		public byte cornersDirty;
+
+		public byte lastCornerIsEnd;
+
+		public byte lastCheckedNpcDoors;
+	}
+
+	internal struct SwimState
+	{
+		public float target;
+
+		public float floor;
+
+		public float sampledX;
+
+		public float sampledZ;
+
+		public byte swimming;
+	}
+
+	internal struct ArrivalState
+	{
+		public PoseCurve curve;
+
+		public NavVector3 standNS;
+
+		public NavVector3 forwardNS;
+
+		public float laneLength;
+
+		public float nextCurvePlan;
+
+		public float curveDistance;
+
+		public float curveSpeed;
+
+		public int curveReplansLeft;
+	}
+
+	private struct LandedStep
+	{
+		public RustNavMeshAgent agent;
+
+		public Vector3 forward;
+
+		public Vector3 worldPosition;
+
 		public int moved;
 
 		public byte flags;
 
 		public byte adjustment;
+
+		public byte outcome;
 	}
 
 	public enum Speeds
@@ -130,35 +263,23 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		FullSprint
 	}
 
-	internal struct MovementTransformUpdate
+	internal struct StepFrame
 	{
-		public Vector3 position;
+		public float deltaTime;
 
-		public Quaternion rotation;
+		public float time;
 
-		public float maxDegreesDelta;
-
-		public byte flags;
-
-		public ushort space;
-
-		public byte swimming;
-
-		public float swimTarget;
-
-		public float swimFloor;
-
-		public PathFollowingUpdate path;
+		public int navmeshEpoch;
 	}
 
 	[BurstCompile(CompileSynchronously = true)]
 	internal struct MovementTransformJob : IJobParallelForTransform
 	{
 		[NativeDisableParallelForRestriction]
-		public NativeArray<MovementTransformUpdate> updates;
+		public NativeArray<AgentRow> rows;
 
 		[ReadOnly]
-		public NativeArray<int> slotUpdates;
+		public NativeArray<byte> pending;
 
 		[ReadOnly]
 		[NativeDisableParallelForRestriction]
@@ -171,56 +292,56 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		[NativeDisableUnsafePtrRestriction]
 		public unsafe BodyWalls* bodies;
 
-		public float deltaTime;
+		[NativeDisableUnsafePtrRestriction]
+		public unsafe SwimState* swims;
+
+		public StepFrame frame;
 
 		[NativeSetThreadIndex]
 		private int threadIndex;
 
 		public unsafe void Execute(int index, TransformAccess transform)
 		{
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-			int num = slotUpdates[index] - 1;
-			if (num < 0 || num >= updates.Length)
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+			if (pending[index] == 0)
 			{
 				return;
 			}
-			MovementTransformUpdate update = updates[num];
-			if (update.flags == 0 || !transform.isValid)
+			ref AgentRow reference = ref UnsafeUtility.ArrayElementAsRef<AgentRow>(NativeArrayUnsafeUtility.GetUnsafePtr<AgentRow>(rows), index);
+			if (reference.flags == 0 || !transform.isValid)
 			{
 				return;
 			}
-			float4x4 navToWorld = ((update.space == 0) ? float4x4.identity : spaces[update.space - 1]);
-			bool flag = (update.flags & 0x88) != 0;
-			IntPtr query = (flag ? queries[threadIndex] : IntPtr.Zero);
-			float currentY = (((update.flags & 0x10) != 0) ? transform.position.y : 0f);
+			float4x4 navToWorld = ((reference.space == 0) ? float4x4.identity : spaces[reference.space - 1]);
+			IntPtr query = (((reference.flags & 0x88) != 0) ? queries[threadIndex] : IntPtr.Zero);
+			bool flag = (reference.flags & 0x10) != 0;
+			float currentY = (flag ? transform.position.y : 0f);
+			SwimState swim = ((flag && swims != null) ? swims[index] : default(SwimState));
 			BodyWalls* body = ((bodies != null) ? (bodies + index) : null);
-			Quaternion val = ResolveMovement(ref update, query, body, transform.rotation, currentY, in navToWorld, deltaTime);
-			if (flag)
+			Quaternion val = ResolveMovement(ref reference, query, body, in swim, transform.rotation, currentY, in navToWorld, in frame);
+			if ((reference.flags & 1) != 0)
 			{
-				updates[num] = update;
-			}
-			if ((update.flags & 1) != 0)
-			{
-				if ((update.flags & 2) != 0)
+				if ((reference.flags & 2) != 0)
 				{
-					transform.SetPositionAndRotation(update.position, val);
+					transform.SetPositionAndRotation(reference.worldPosition, val);
 				}
 				else
 				{
-					transform.position = update.position;
+					transform.position = reference.worldPosition;
 				}
 			}
-			else if ((update.flags & 2) != 0)
+			else if ((reference.flags & 2) != 0)
 			{
 				transform.rotation = val;
 			}
@@ -250,9 +371,22 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		public int tileVersion;
 
 		public uint stamp;
+
+		public TurnRound turnRound;
+	}
+
+	internal struct TurnRound
+	{
+		public float side;
+
+		public float share;
+
+		public float left;
 	}
 
 	public bool letUnityMoveAgentIfPossible = true;
+
+	public bool repairCorridorTrails;
 
 	private static ListHashSet<RustNavMeshAgent> enabledComponents = new ListHashSet<RustNavMeshAgent>();
 
@@ -262,25 +396,11 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private RustNavMeshPath CurPathNS = new RustNavMeshPath();
 
-	private NavMeshAgent _agent;
-
 	private Transform cachedTransform;
 
 	private BaseEntity cachedEntity;
 
-	private NavVector3 previousPositionNS;
-
 	private IntPtr corridor;
-
-	private bool followingPath;
-
-	private readonly List<NavVector3> corners = new List<NavVector3>();
-
-	private float remainingCornerTailDistance;
-
-	private bool lastCornerIsEnd;
-
-	private bool cornersDirty = true;
 
 	private const float CorridorOptimizationRange = 20f;
 
@@ -290,17 +410,13 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private const float SteeringCornerRepullMaxInterval = 0.25f;
 
-	private NavVector3 lastCornerPullPositionNS;
+	private static float tickTime;
 
-	private float lastCornerPullTime;
+	private static int seenNavmeshHandleEpoch;
 
-	private int lastSeenTileVersion = -1;
+	private static int seenTileDataEpoch;
 
-	private int anchorCheckedTileDataVersion = -1;
-
-	private uint lastCheckedFlagStamp;
-
-	private bool lastCheckedNpcDoors;
+	private bool steppedOffCorridor;
 
 	private RustNavmesh boundNavmesh;
 
@@ -323,8 +439,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private const float StraightPathEndSlack = 0.01f;
 
-	[SerializeField]
 	[Header("Base fields")]
+	[SerializeField]
 	private int _agentTypeID;
 
 	[SerializeField]
@@ -362,15 +478,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private ObstacleAvoidanceType _obstacleAvoidanceType;
 
-	private bool _isStopped;
-
-	private NavVector3 _velocityNS = NavVector3.zero;
-
-	private NavVector3 _nextPositionNS = NavVector3.zero;
-
-	[NonSerialized]
-	private float _stoppingDistanceOverride = -1f;
-
 	private const float FindClosestEdgeMaxRadius = 10f;
 
 	private const float MovingTargetPatchMaxDistance = 3f;
@@ -378,8 +485,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	private const float MovingTargetFullReplanInterval = 1f;
 
 	private float lastFullPlanTime = float.NegativeInfinity;
-
-	public Nullable overrideDirectionWS;
 
 	private const float CurvePlanningRange = 5f;
 
@@ -415,44 +520,58 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private const float SameArrival = 0.05f;
 
-	private bool followingCurve;
-
-	private NavVector3 arrivalStandNS;
-
-	private NavVector3 arrivalForwardNS;
-
-	private float arrivalLaneLength;
-
-	private float nextCurvePlan;
-
-	private PoseCurve curve;
-
-	private float curveDistance;
-
-	private float curveSpeed;
-
-	private int curveReplansLeft;
-
 	[Header("Doors")]
 	public bool canOpenDoors;
 
-	private const byte PathFollowingUpdateFlag = 8;
+	internal const byte PathFollowingUpdateFlag = 8;
 
-	private const byte PathSteering = 1;
+	internal const byte PathSteering = 1;
 
 	private const byte PathClampStep = 2;
 
-	private const byte PathAutoBraking = 4;
+	internal const byte PathAutoBraking = 4;
 
-	private const byte PathCachedForward = 8;
+	internal const byte PathCachedForward = 8;
 
-	private const byte PathOptimize = 16;
+	internal const byte PathOptimize = 16;
+
+	private const int CorridorSteppedOff = 2;
 
 	private const byte PathNpcDoorsWillOpen = 32;
+
+	internal const byte PathDecideInStep = 128;
+
+	internal const byte OutcomePathEnded = 1;
+
+	internal const byte OutcomePulledCorners = 2;
+
+	private const byte OutcomeCorridorInvalid = 4;
 
 	private static IntPtr[] movementQueries;
 
 	private HashSet<object> pausingSources = new HashSet<object>();
+
+	private static AgentRow[] rows;
+
+	private static byte[] slotPending;
+
+	private static SwimState[] slotSwims;
+
+	private static ArrivalState[] slotArrivals;
+
+	private static LandedStep[] landedSteps;
+
+	private static int slotGeneration;
+
+	[NonSerialized]
+	private AgentRow shadowRow = NewRow();
+
+	[NonSerialized]
+	private ArrivalState shadowArrival;
+
+	private const byte QueuedByTick = 1;
+
+	private const byte QueuedFromRow = 2;
 
 	[Header("Movement speed")]
 	public float sneakSpeed = 0.6f;
@@ -474,10 +593,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public float emergencyDeceleration = 10f;
 
-	private float currentSpeed;
-
-	private float dampVelocity;
-
 	private float _agentTypeRadius = -1f;
 
 	[NonSerialized]
@@ -488,13 +603,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	public bool canSteer = true;
 
 	public float maxTurnRadius = 2f;
-
-	[NonSerialized]
-	public float currentDeviation;
-
-	private NavVector3 cachedSteeringForwardNS;
-
-	private bool hasCachedSteeringForward;
 
 	private const float SteerToRestStep = 0.25f;
 
@@ -509,14 +617,16 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public ResettableFloat desiredSwimDepth = new ResettableFloat(0.7f);
 
+	private const float WaterResampleDistance = 0.5f;
+
 	[Header("Terrain Preferences")]
 	public Enum preferedTopology = (Enum)537002081;
 
 	public Enum preferedBiome = (Enum)15;
 
-	private const byte PositionUpdate = 1;
+	internal const byte PositionUpdate = 1;
 
-	private const byte RotationUpdate = 2;
+	internal const byte RotationUpdate = 2;
 
 	private const byte InterpolateRotation = 4;
 
@@ -536,27 +646,11 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private const int MinimumTransformBatch = 32;
 
-	private const int IdleTicksBeforeLeaving = 8;
-
 	private static TransformAccessArray movementTransforms;
-
-	private static MovementTransformUpdate[] movementUpdates;
-
-	private static RustNavMeshAgent[] pendingTransformAgents;
-
-	private static MovementTransformUpdate[] landingUpdates;
-
-	private static RustNavMeshAgent[] landingAgents;
 
 	private static RustNavMeshAgent[] residentAgents;
 
-	private static int[] slotUpdates;
-
-	private static int[] slotLastQueued;
-
 	private static int residentCount;
-
-	private static int movementTick;
 
 	private static IndependantNavmesh[] spaceNavmeshes;
 
@@ -577,7 +671,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	[Tooltip("Steers so the whole body, the entity's bounds, stays inside the navmesh walls rather than only its pivot.")]
 	public bool keepBodyOffWalls;
 
-	private const byte PathBodyOffWalls = 64;
+	internal const byte PathBodyOffWalls = 64;
 
 	private const int BodyWallSegments = 16;
 
@@ -609,6 +703,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private const int BodyTurnSamples = 16;
 
+	private const float BodyTurnRoundSampleDegrees = 15f;
+
 	private const float BoxOutlineSpacing = 0.1f;
 
 	private static BodyWalls[] slotBodies;
@@ -627,16 +723,14 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
+	private static bool TicksFromRows => true;
+
 	public IndependantNavmesh independantNavmesh { get; private set; }
 
 	public bool HasValidIndependantNavmesh
 	{
 		get
 		{
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return false;
-			}
 			if ((Object)(object)independantNavmesh != (Object)null && independantNavmesh.Navmesh != null)
 			{
 				return independantNavmesh.Navmesh.IsBuilt();
@@ -649,10 +743,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		get
 		{
-			if (!RustNavigation.EnsureNewNavmesh())
-			{
-				return false;
-			}
 			if (boundNavmesh == null || !boundNavmesh.IsValid())
 			{
 				TryBindNavmesh();
@@ -704,21 +794,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
-	public OffMeshLinkData currentOffMeshLinkData
-	{
-		get
-		{
-			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				return agent.currentOffMeshLinkData;
-			}
-			return default;
-		}
-	}
-
 	public int agentTypeID
 	{
 		get
@@ -728,10 +803,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		set
 		{
 			_agentTypeID = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.agentTypeID = value;
-			}
 		}
 	}
 
@@ -744,10 +815,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		set
 		{
 			_areaMask = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.areaMask = value;
-			}
 		}
 	}
 
@@ -759,11 +826,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 		set
 		{
-			_desiredSpeed = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.speed = value;
-			}
+			SetStepSetting(ref _desiredSpeed, value);
 		}
 	}
 
@@ -775,11 +838,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 		set
 		{
-			_angularSpeed = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.angularSpeed = value;
-			}
+			SetStepSetting(ref _angularSpeed, value);
 		}
 	}
 
@@ -796,10 +855,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			{
 				deceleration.Value = value;
 			}
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.acceleration = value;
-			}
 		}
 	}
 
@@ -812,10 +867,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		set
 		{
 			_updatePosition = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent) && letUnityMoveAgentIfPossible)
-			{
-				agent.updatePosition = value;
-			}
+			RowIsStale();
 		}
 	}
 
@@ -828,10 +880,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		set
 		{
 			_updateRotation = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent) && letUnityMoveAgentIfPossible)
-			{
-				agent.updateRotation = value;
-			}
+			RowIsStale();
 		}
 	}
 
@@ -843,11 +892,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 		set
 		{
-			_stoppingDistance = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.stoppingDistance = value;
-			}
+			SetStepSetting(ref _stoppingDistance, value);
 		}
 	}
 
@@ -872,10 +917,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		set
 		{
 			_height = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.height = value;
-			}
 		}
 	}
 
@@ -890,12 +931,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 			_obstacleAvoidanceType = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.obstacleAvoidanceType = value;
-			}
 		}
 	}
 
@@ -908,10 +944,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		set
 		{
 			_avoidancePriority = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.avoidancePriority = value;
-			}
 		}
 	}
 
@@ -923,10 +955,10 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 		set
 		{
-			_isStopped = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent) && letUnityMoveAgentIfPossible)
+			if (_isStopped != value)
 			{
-				agent.isStopped = value;
+				_isStopped = value;
+				RowIsStale();
 			}
 		}
 	}
@@ -939,10 +971,10 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 		set
 		{
-			_autoBraking = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
+			if (_autoBraking != value)
 			{
-				agent.autoBraking = value;
+				_autoBraking = value;
+				RowIsStale();
 			}
 		}
 	}
@@ -955,11 +987,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 		set
 		{
-			_baseOffset = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.baseOffset = value;
-			}
+			SetStepSetting(ref _baseOffset, value);
 		}
 	}
 
@@ -976,25 +1004,12 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		get
 		{
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh)
+			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+			if (currentPolyRef == 0L)
 			{
-				if (TryGetAgent(out var agent))
-				{
-					return new NavVector3(agent.nextPosition);
-				}
-				if (AI.logIssues)
-				{
-					Debug.LogError((object)"RustNavMeshAgent.nextPosition called with useUnityNavmesh enabled, but no NavMeshAgent was found on the entity.");
-				}
-				return _nextPositionNS;
+				return WorldToNavSpace(AgentTransform.position);
 			}
-			if (currentPolyRef != 0L)
-			{
-				return _nextPositionNS;
-			}
-			return WorldToNavSpace(AgentTransform.position);
+			return _nextPositionNS;
 		}
 	}
 
@@ -1002,16 +1017,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		get
 		{
-			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return (NavMeshPathStatus)2;
-				}
-				return agent.pathStatus;
-			}
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 			if (!hasPath)
 			{
 				return (NavMeshPathStatus)2;
@@ -1020,80 +1026,19 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
-	public bool isOnOffMeshLink
-	{
-		get
-		{
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				return agent.isOnOffMeshLink;
-			}
-			return false;
-		}
-	}
-
-	public bool pathPending
-	{
-		get
-		{
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				return agent.pathPending;
-			}
-			return false;
-		}
-	}
-
 	public NavVector3 steeringTarget
 	{
 		get
 		{
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return NavVector3.zero;
-				}
-				return new NavVector3(agent.steeringTarget);
-			}
-			if (corners.Count <= 0)
+			if (Row.cornerCount <= 0)
 			{
 				return _nextPositionNS;
 			}
-			return corners[0];
+			return Row.corner0;
 		}
 	}
 
-	public NavVector3 velocity
-	{
-		get
-		{
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return NavVector3.zero;
-				}
-				return new NavVector3(agent.velocity);
-			}
-			return _velocityNS;
-		}
-		set
-		{
-			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-			_velocityNS = value;
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				agent.velocity = value.Value;
-			}
-			if (!AI.useUnityNavmesh && AI.logIssues)
-			{
-				RustNavigation.LogError("Setting velocity on RustNavMeshAgent has no effect when not using Unity NavMesh. Use Move() to move the agent instead.");
-			}
-		}
-	}
+	public NavVector3 velocity => _velocityNS;
 
 	public Vector3 desiredVelocityWS
 	{
@@ -1104,35 +1049,12 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
-	public NavVector3 desiredVelocity
-	{
-		get
-		{
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return NavVector3.zero;
-				}
-				return new NavVector3(agent.desiredVelocity);
-			}
-			return velocity;
-		}
-	}
+	public NavVector3 desiredVelocity => velocity;
 
 	public bool hasPath
 	{
 		get
 		{
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return false;
-				}
-				return agent.hasPath;
-			}
 			if (!followingPath)
 			{
 				return followingCurve;
@@ -1154,15 +1076,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		get
 		{
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return NavVector3.zero;
-				}
-				return new NavVector3(agent.destination);
-			}
 			if (!hasPath)
 			{
 				return _nextPositionNS;
@@ -1171,18 +1084,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 		set
 		{
-			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-			if (AI.useUnityNavmesh)
-			{
-				if (TryGetAgent(out var agent))
-				{
-					agent.destination = value.Value;
-				}
-			}
-			else
-			{
-				SetDestination(value);
-			}
+			SetDestination(value);
 		}
 	}
 
@@ -1192,21 +1094,13 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			using (TimeWarning.New("RustNavMeshAgent.remainingDistance"))
 			{
-				if (AI.useUnityNavmesh)
-				{
-					if (!TryGetAgent(out var agent))
-					{
-						return 0f;
-					}
-					return agent.remainingDistance;
-				}
 				if (!hasPath)
 				{
 					return 0f;
 				}
-				if (corners.Count > 0)
+				if (Row.cornerCount > 0)
 				{
-					return RemainingDistanceAlongCorners();
+					return RemainingAlongCorners(in Row);
 				}
 				return CurPathNS.GetPathLength();
 			}
@@ -1219,14 +1113,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			using (TimeWarning.New("RustNavMeshAgent.isOnNavMesh"))
 			{
-				if (AI.useUnityNavmesh)
-				{
-					if (!TryGetAgent(out var agent))
-					{
-						return false;
-					}
-					return agent.isOnNavMesh;
-				}
 				ulong num = currentPolyRef;
 				if (num == 0L)
 				{
@@ -1260,23 +1146,13 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public RustNavmesh BoundNavmesh => boundNavmesh;
 
-	private ulong currentPolyRef
-	{
-		get
-		{
-			if (!(corridor != IntPtr.Zero))
-			{
-				return 0uL;
-			}
-			return RecastWrapper.CorridorGetFirstPoly(corridor);
-		}
-	}
+	private bool CorridorCheckIsDue => Row.checkedEpoch != RustNavmesh.ChangeEpoch;
 
 	private bool HasStaleAnchor
 	{
 		get
 		{
-			if (!followingPath || lastSeenTileVersion != boundNavmesh.TileChangeVersion)
+			if (!followingPath || CorridorCheckIsDue)
 			{
 				return !boundNavmesh.IsValidPolyRef(currentPolyRef);
 			}
@@ -1288,7 +1164,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		get
 		{
-			if (independantNavmesh != null && independantNavmesh.canMove)
+			if (OnNavmeshThatCanMove)
 			{
 				return HasValidIndependantNavmesh;
 			}
@@ -1296,21 +1172,33 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
-	public ArrivalOutcome LastArrival { get; private set; }
-
-	private bool hasArrival => LastArrival == ArrivalOutcome.Docking;
-
-	public bool CanArriveFacing
+	private bool OnNavmeshThatCanMove
 	{
 		get
 		{
-			if (!AI.useUnityNavmesh)
+			if (independantNavmesh != null)
 			{
-				return IsSteering;
+				return independantNavmesh.canMove;
 			}
 			return false;
 		}
 	}
+
+	public ArrivalOutcome LastArrival
+	{
+		get
+		{
+			return (ArrivalOutcome)Row.lastArrival;
+		}
+		private set
+		{
+			Row.lastArrival = (byte)value;
+		}
+	}
+
+	private bool hasArrival => LastArrival == ArrivalOutcome.Docking;
+
+	public bool CanArriveFacing => IsSteering;
 
 	private NavVector3 Heading => ((HasPendingTransform && hasCachedSteeringForward) ? cachedSteeringForwardNS : forward).Flat();
 
@@ -1331,7 +1219,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		get
 		{
-			if (pausingSources.Count == 0)
+			if (Row.paused == 0)
 			{
 				return false;
 			}
@@ -1359,6 +1247,190 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			return pausingSources.Count > 0;
 		}
 	}
+
+	private ref AgentRow Row
+	{
+		get
+		{
+			if (transformSlot < 0)
+			{
+				return ref shadowRow;
+			}
+			return ref rows[transformSlot];
+		}
+	}
+
+	private ref ArrivalState Arrival
+	{
+		get
+		{
+			if (transformSlot < 0)
+			{
+				return ref shadowArrival;
+			}
+			return ref slotArrivals[transformSlot];
+		}
+	}
+
+	private ref NavVector3 _nextPositionNS => ref Row.positionNS;
+
+	private ref NavVector3 previousPositionNS => ref Row.previousPositionNS;
+
+	private ref NavVector3 _velocityNS => ref Row.velocityNS;
+
+	private ref float currentSpeed => ref Row.speed.current;
+
+	private ref NavVector3 cachedSteeringForwardNS => ref Row.steeringForwardNS;
+
+	private ref int anchorCheckedTileDataVersion => ref Row.anchorCheckedTileDataVersion;
+
+	private ref uint lastCheckedFlagStamp => ref Row.lastCheckedFlagStamp;
+
+	private ref float _stoppingDistanceOverride => ref Row.stoppingDistanceOverride;
+
+	private bool hasCachedSteeringForward
+	{
+		get
+		{
+			return Row.hasSteeringForward != 0;
+		}
+		set
+		{
+			Row.hasSteeringForward = AsByte(value);
+		}
+	}
+
+	private bool followingPath
+	{
+		get
+		{
+			return Row.followingPath != 0;
+		}
+		set
+		{
+			Row.followingPath = AsByte(value);
+		}
+	}
+
+	private bool followingCurve
+	{
+		get
+		{
+			return Row.followingCurve != 0;
+		}
+		set
+		{
+			Row.followingCurve = AsByte(value);
+		}
+	}
+
+	private bool cornersDirty
+	{
+		get
+		{
+			return Row.cornersDirty != 0;
+		}
+		set
+		{
+			Row.cornersDirty = AsByte(value);
+		}
+	}
+
+	private bool lastCornerIsEnd
+	{
+		get
+		{
+			return Row.lastCornerIsEnd != 0;
+		}
+		set
+		{
+			Row.lastCornerIsEnd = AsByte(value);
+		}
+	}
+
+	private bool _isStopped
+	{
+		get
+		{
+			return Row.isStopped != 0;
+		}
+		set
+		{
+			Row.isStopped = AsByte(value);
+		}
+	}
+
+	public Nullable overrideDirectionWS
+	{
+		get
+		{
+			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+			if (Row.hasOverrideDirection == 0)
+			{
+				return null;
+			}
+			return Row.overrideDirectionWS;
+		}
+		set
+		{
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			ref AgentRow row = ref Row;
+			bool num;
+			if (!value.HasValue)
+			{
+				num = row.hasOverrideDirection == 0;
+			}
+			else
+			{
+				if (row.hasOverrideDirection == 0)
+				{
+					goto IL_0043;
+				}
+				num = row.overrideDirectionWS.Equals(value.Value);
+			}
+			if (num && !OnNavmeshThatCanMove)
+			{
+				return;
+			}
+			goto IL_0043;
+			IL_0043:
+			row.hasOverrideDirection = AsByte(value.HasValue);
+			row.overrideDirectionWS = value.GetValueOrDefault();
+			row.facesOverride = 0;
+		}
+	}
+
+	public float currentDeviation
+	{
+		get
+		{
+			return Row.deviation;
+		}
+		set
+		{
+			Row.deviation = value;
+		}
+	}
+
+	private ref NavVector3 arrivalStandNS => ref Arrival.standNS;
+
+	private ref NavVector3 arrivalForwardNS => ref Arrival.forwardNS;
+
+	private ref float arrivalLaneLength => ref Arrival.laneLength;
+
+	private ref float nextCurvePlan => ref Arrival.nextCurvePlan;
+
+	private ref PoseCurve curve => ref Arrival.curve;
+
+	private ref float curveDistance => ref Arrival.curveDistance;
+
+	private ref float curveSpeed => ref Arrival.curveSpeed;
+
+	private ref int curveReplansLeft => ref Arrival.curveReplansLeft;
+
+	private ulong currentPolyRef => Row.polyRef;
 
 	private float agentTypeRadius
 	{
@@ -1406,12 +1478,17 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		get
 		{
-			return baseEntity.HasFlag(BaseEntity.Flags.Reserved1);
+			return ((cachedEntity == null) ? baseEntity : cachedEntity).HasFlag(BaseEntity.Flags.Reserved1);
 		}
 		set
 		{
+			if (IsSwimming == value)
+			{
+				return;
+			}
 			using BaseEntity.FlagsUpdateScope flagsUpdateScope = baseEntity.StartSetFlags(BaseEntity.FlagsUpdateMode.SendNetworkUpdate);
 			flagsUpdateScope.Set(BaseEntity.Flags.Reserved1, value);
+			RowIsStale();
 		}
 	}
 
@@ -1421,13 +1498,18 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			if (transformSlot >= 0)
 			{
-				return slotUpdates[transformSlot] != 0;
+				return slotPending[transformSlot] != 0;
 			}
 			return false;
 		}
 	}
 
-	private ref MovementTransformUpdate PendingUpdate => ref movementUpdates[slotUpdates[transformSlot] - 1];
+	private static StepFrame FrameNow => new StepFrame
+	{
+		deltaTime = Time.deltaTime,
+		time = tickTime,
+		navmeshEpoch = RustNavmesh.ChangeEpoch
+	};
 
 	private ushort QueuedSpace
 	{
@@ -1460,7 +1542,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		get
 		{
-			if (keepBodyOffWalls && HasLiveEntity && boundNavmesh != null && boundNavmesh.IsValid() && corridor != IntPtr.Zero && !AI.useUnityNavmesh)
+			if (keepBodyOffWalls && HasLiveEntity && boundNavmesh != null && boundNavmesh.IsValid() && corridor != IntPtr.Zero)
 			{
 				return RecastWrapper.WallsAroundAvailable;
 			}
@@ -1468,44 +1550,11 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
-	private bool TryGetAgent(out NavMeshAgent agent)
-	{
-		agent = null;
-		if (!RustNavigation.EnsureUnityNavmesh())
-		{
-			return false;
-		}
-		if ((Object)(object)_agent == (Object)null)
-		{
-			_agent = ((Component)this).gameObject.GetComponent<NavMeshAgent>();
-		}
-		if ((Object)(object)_agent == (Object)null)
-		{
-			if (AI.logIssues)
-			{
-				BaseEntity baseEntity = base.baseEntity;
-				RustNavigation.LogError("Entity " + (((baseEntity != null) ? ((Object)baseEntity).name : null) ?? "unknown entity") + " has RustNavMeshAgent but no NavMeshAgent component. This component will not function correctly without a NavMeshAgent.");
-			}
-			return false;
-		}
-		agent = _agent;
-		return true;
-	}
-
 	public NavVector3 WorldToNavSpace(Vector3 positionWS)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			Matrix4x4 worldToNavMeshSpace = baseEntity.WorldToNavMeshSpace;
-			return new NavVector3(worldToNavMeshSpace.MultiplyPoint3x4(positionWS));
-		}
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		if (independantNavmesh == null)
 		{
 			return new NavVector3(positionWS);
@@ -1519,18 +1568,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public Vector3 NavToWorldSpace(NavVector3 positionNS)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			Matrix4x4 navMeshToWorldSpace = baseEntity.NavMeshToWorldSpace;
-			return navMeshToWorldSpace.MultiplyPoint3x4(positionNS.Value);
-		}
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		if (independantNavmesh == null)
 		{
 			return positionNS.Value;
@@ -1544,18 +1584,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public Vector3 NavToWorldDirection(NavVector3 directionNS)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			Matrix4x4 navMeshToWorldSpace = baseEntity.NavMeshToWorldSpace;
-			return navMeshToWorldSpace.MultiplyVector(directionNS.Value);
-		}
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		if (independantNavmesh == null)
 		{
 			return directionNS.Value;
@@ -1569,18 +1600,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public NavVector3 WorldToNavDirection(Vector3 directionWS)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			Matrix4x4 worldToNavMeshSpace = baseEntity.WorldToNavMeshSpace;
-			return new NavVector3(worldToNavMeshSpace.MultiplyVector(directionWS));
-		}
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		if (independantNavmesh == null)
 		{
 			return new NavVector3(directionWS);
@@ -1592,48 +1614,14 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		return new NavVector3(directionWS);
 	}
 
-	public void ApplySerializedSettingsToAgent(NavMeshAgent agent)
-	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		agent.baseOffset = _baseOffset;
-		agent.agentTypeID = agentTypeID;
-		agent.speed = _desiredSpeed;
-		agent.angularSpeed = _angularSpeed;
-		agent.acceleration = _acceleration.Value;
-		agent.autoBraking = _autoBraking;
-		agent.stoppingDistance = _stoppingDistance;
-		agent.height = _height;
-		agent.obstacleAvoidanceType = _obstacleAvoidanceType;
-		agent.avoidancePriority = _avoidancePriority;
-		agent.areaMask = _areaMask;
-		agent.updatePosition = _updatePosition;
-		agent.updateRotation = _updateRotation;
-		((Behaviour)agent).enabled = false;
-	}
-
 	private bool SamplePositionInternal(NavVector3 positionNS, out NavHit hitNS, float maxDistance, out ulong nearestPolyRef, bool includeGatedDoorPolys = false)
 	{
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.SamplePositionInternal"))
 		{
 			hitNS = default;
 			nearestPolyRef = 0uL;
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return false;
-				}
-				NavMeshHit unityHitNS = default;
-				if (!NavMesh.SamplePosition(positionNS.Value, ref unityHitNS, maxDistance, agent.areaMask))
-				{
-					return false;
-				}
-				hitNS = NavHit.FromUnity(in unityHitNS);
-				return true;
-			}
 			if (boundNavmesh != null)
 			{
 				return boundNavmesh.SamplePositionPoly(positionNS, out hitNS, maxDistance * Vector3.one, out nearestPolyRef, includeGatedDoorPolys, npcDoorsWillOpen);
@@ -1694,25 +1682,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private bool Raycast(ref ulong startRef, NavVector3 startNS, NavVector3 endNS, out NavHit hitNS)
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.Raycast"))
 		{
 			hitNS = default;
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return false;
-				}
-				NavMeshHit unityHitNS = default;
-				if (!NavMesh.Raycast(startNS.Value, endNS.Value, ref unityHitNS, agent.areaMask))
-				{
-					return false;
-				}
-				hitNS = NavHit.FromUnity(in unityHitNS);
-				return true;
-			}
 			if (boundNavmesh == null)
 			{
 				if (AI.logIssues)
@@ -1734,22 +1706,12 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private bool CalculatePath(ref ulong startRef, NavVector3 startNS, NavVector3 endNS, RustNavMeshPath pathNS)
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.CalculatePath"))
 		{
 			pathNS.Reset();
 			bool flag = false;
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return false;
-				}
-				flag = RustNavMeshHelpers.CalculatePath(startNS.Value, endNS.Value, agent.areaMask, pathNS);
-			}
-			else if (boundNavmesh != null)
+			if (boundNavmesh != null)
 			{
 				flag = boundNavmesh.CalculatePath(ref startRef, startNS, endNS, pathNS, npcDoorsWillOpen);
 			}
@@ -1868,29 +1830,24 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private void OnEnable()
 	{
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		enabledComponents.TryAdd(this);
 		inEnabledSet = true;
+		JoinMovementTransforms();
 		cachedEntity = baseEntity;
 		isScientist = BaseNetworkableEx.Is<ScientistNPC2>((Object)(object)baseEntity, out ScientistNPC2 _);
 		npcDoorsOpenForEntity = baseEntity.IsNpcPlayer();
 		((Component)this).TryGetComponent<SenseComponent>(ref senses);
-		if (AI.useUnityNavmesh)
+		RowIsStale();
+		if (corridor == IntPtr.Zero)
 		{
-			_nextPositionNS = WorldToNavSpace(AgentTransform.position);
-			if (SamplePositionPoly(_nextPositionNS, out var hitNS, 10f, out var _))
-			{
-				_nextPositionNS = hitNS.position;
-			}
+			corridor = RecastWrapper.CreateCorridor();
 		}
-		else
-		{
-			if (corridor == IntPtr.Zero)
-			{
-				corridor = RecastWrapper.CreateCorridor();
-			}
-			TryBindNavmesh();
-		}
+		_acceleration.SetOwner(this);
+		deceleration.SetOwner(this);
+		desiredSwimDepth.SetOwner(this);
+		Row.speed.acceleration = _acceleration.Value;
+		Row.speed.deceleration = deceleration.Value;
+		TryBindNavmesh();
 		previousPositionNS = _nextPositionNS;
 		TrySyncWorldPosWithNavPos();
 	}
@@ -1898,7 +1855,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	internal void TryBindNavmesh()
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		BindNavmeshAt(AgentTransform.position);
 		_nextPositionNS = WorldToNavSpace(AgentTransform.position);
 		if (SamplePositionPoly(_nextPositionNS, out var hitNS, 10f, out var nearestPolyRef, debugDraw: true, includeGatedDoorPolys: true))
@@ -1911,10 +1868,12 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private void BindNavmeshAt(Vector3 positionWS)
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		lastSeenTileVersion = -1;
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		Row.checkedEpoch = -1;
 		lastCheckedFlagStamp = 0u;
 		anchorCheckedTileDataVersion = -1;
+		RowIsStale();
+		ForgetBodyWalls();
 		independantNavmesh = IndependantNavmesh.FindNavmeshAtPosition(positionWS);
 		if (HasValidIndependantNavmesh)
 		{
@@ -1932,48 +1891,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			RecastWrapper.FreeCorridor(corridor);
 			corridor = IntPtr.Zero;
-		}
-	}
-
-	private void RefreshCorners()
-	{
-		cornersDirty = false;
-		lastCornerPullPositionNS = _nextPositionNS;
-		lastCornerPullTime = Time.time;
-		boundNavmesh.CorridorFindCorners(corridor, corners, 256, out lastCornerIsEnd);
-		remainingCornerTailDistance = 0f;
-		for (int i = 1; i < corners.Count; i++)
-		{
-			remainingCornerTailDistance += NavVector3.Distance(corners[i - 1], corners[i]);
-		}
-	}
-
-	private bool ShouldRepullSteeringCorners()
-	{
-		if (corners.Count == 0)
-		{
-			return true;
-		}
-		float num = _nextPositionNS.x - corners[0].x;
-		float num2 = _nextPositionNS.z - corners[0].z;
-		if (num * num + num2 * num2 <= 0.0625f)
-		{
-			return true;
-		}
-		float num3 = _nextPositionNS.x - lastCornerPullPositionNS.x;
-		num2 = _nextPositionNS.z - lastCornerPullPositionNS.z;
-		if (num3 * num3 + num2 * num2 >= 0.122499995f)
-		{
-			return true;
-		}
-		return Time.time - lastCornerPullTime >= 0.25f;
-	}
-
-	private float RemainingDistanceAlongCorners()
-	{
-		using (TimeWarning.New("Tick.RemainingAlongCorners"))
-		{
-			return (corners.Count == 0) ? 0f : (NavVector3.Distance(_nextPositionNS, corners[0]) + remainingCornerTailDistance);
+			RefreshPolyRef();
 		}
 	}
 
@@ -1991,14 +1909,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			{
 				DisposeTransformBatch();
 			}
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				((Behaviour)agent).enabled = false;
-			}
-			if (!AI.useUnityNavmesh)
-			{
-				ResetPath();
-			}
+			ResetPath();
 		}
 	}
 
@@ -2019,17 +1930,46 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	public static void TickEnabledComponents()
 	{
 		float deltaTime = Time.deltaTime;
-		int count = enabledComponents.Count;
-		movementTick++;
+		tickTime = Time.time;
+		bool flag = seenNavmeshHandleEpoch != RustNavmesh.HandleEpoch;
+		seenNavmeshHandleEpoch = RustNavmesh.HandleEpoch;
+		if (seenTileDataEpoch != RustNavmesh.TileDataEpoch)
+		{
+			seenTileDataEpoch = RustNavmesh.TileDataEpoch;
+			for (int i = 0; i < residentCount; i++)
+			{
+				rows[i].settled = 0;
+			}
+		}
+		bool ticksFromRows = TicksFromRows;
+		int num = residentCount;
 		transformBatchActive = true;
 		try
 		{
-			for (int i = 0; i < count && i < enabledComponents.Count; i++)
+			for (int j = 0; j < num && j < residentCount; j++)
 			{
-				RustNavMeshAgent rustNavMeshAgent = enabledComponents[i];
-				if (rustNavMeshAgent.HasLiveEntity)
+				ref AgentRow reference = ref rows[j];
+				if (ticksFromRows && IsSettled(in reference))
 				{
-					rustNavMeshAgent.Tick(deltaTime);
+					if (StillTurnsToFace(in reference) && slotPending[j] == 0)
+					{
+						QueueTurnToFace(ref reference, j, 2);
+					}
+				}
+				else if (ticksFromRows && !flag && FollowsFromRow(in reference) && slotPending[j] == 0 && !WaterSampleIsDue(in reference, in slotSwims[j]))
+				{
+					QueueStepFromRow(ref reference, deltaTime);
+					reference.faceInStep = AsByte(reference.hasOverrideDirection != 0 && (reference.stepFlags & 2) != 0);
+					reference.previousPositionNS = reference.positionNS;
+					MarkStepQueued(j, 2);
+				}
+				else
+				{
+					RustNavMeshAgent rustNavMeshAgent = residentAgents[j];
+					if (rustNavMeshAgent.HasLiveEntity)
+					{
+						rustNavMeshAgent.Tick(deltaTime);
+					}
 				}
 			}
 		}
@@ -2046,130 +1986,83 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 				{
 					DisposeTransformBatch();
 				}
-				else
-				{
-					LeaveIdleSlots();
-				}
 			}
 		}
 	}
 
 	private void Tick(float deltaTime)
 	{
-		//IL_0572: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0420: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		Nullable pendingRotation = null;
+		bool flag = false;
+		ref AgentRow row = ref Row;
 		try
 		{
 			using (TimeWarning.New("RustNavMeshAgent.Tick"))
 			{
-				if (AI.useUnityNavmesh && TryGetAgent(out var agent))
+				bool flag2 = row.eyesLead != 0;
+				if (flag2 && !OnNavmeshThatCanMove && !senses.HasTarget)
 				{
-					if (letUnityMoveAgentIfPossible)
-					{
-						return;
-					}
-					if (((Behaviour)agent).enabled && agent.isOnNavMesh)
-					{
-						agent.isStopped = true;
-					}
-					agent.updatePosition = false;
-					agent.updateRotation = false;
+					row.eyesLead = 0;
 				}
-				if (updateRotation && (overrideDirectionWS.HasValue || (isScientist && (Object)(object)senses != (Object)null)))
+				if (updateRotation && row.hasOverrideDirection != 0)
+				{
+					row.hasSteeringForward = 0;
+					row.angularSpeed = _angularSpeed;
+					flag = true;
+				}
+				else if (updateRotation & flag2)
 				{
 					using (TimeWarning.New("Tick.Rotation"))
 					{
-						hasCachedSteeringForward = false;
-						Quaternion val;
-						if (overrideDirectionWS.HasValue)
-						{
-							val = Quaternion.RotateTowards(AgentTransform.rotation, Quaternion.LookRotation(Vector3Ex.NormalizeXZ(overrideDirectionWS.Value)), _angularSpeed * deltaTime);
-						}
-						else
-						{
-							Matrix4x4 eyeTransform = senses.GetEyeTransform();
-							val = Quaternion.LookRotation(Vector3Ex.NormalizeXZ(eyeTransform.rotation * Vector3.forward));
-						}
-						if (AI.useUnityNavmesh)
-						{
-							AgentTransform.rotation = val;
-						}
-						else
-						{
-							pendingRotation = val;
-						}
+						row.hasSteeringForward = 0;
+						DropTurnRound();
+						Matrix4x4 eyeTransform = senses.GetEyeTransform();
+						pendingRotation = Quaternion.LookRotation(Vector3Ex.NormalizeXZ(eyeTransform.rotation * Vector3.forward));
 					}
 				}
-				if (followingCurve && !IsPaused && !_isStopped)
+				if (row.followingCurve != 0 && !IsPaused && row.isStopped == 0)
 				{
 					TickCurve(deltaTime);
 					return;
 				}
-				if (!hasPath || IsPaused || _isStopped)
+				bool flag3 = row.followingPath != 0 || row.followingCurve != 0;
+				if (!flag3 || IsPaused || row.isStopped != 0)
 				{
-					if (!hasPath)
+					if (!flag3)
 					{
 						EnsureAnchorValidAfterTileRebuild();
 					}
-					_velocityNS = ((_nextPositionNS == previousPositionNS) ? NavVector3.zero : ((_nextPositionNS - previousPositionNS).Flat() / deltaTime));
-					if (currentSpeed == 0f && !(previousPositionNS != _nextPositionNS))
+					row.velocityNS = ((row.positionNS == row.previousPositionNS) ? NavVector3.zero : ((row.positionNS - row.previousPositionNS).Flat() / deltaTime));
+					if (row.speed.current != 0f || row.previousPositionNS != row.positionNS)
 					{
-						return;
-					}
-					using (TimeWarning.New("Tick.NoPath"))
-					{
-						currentSpeed = Mathf.SmoothDamp(currentSpeed, (_nextPositionNS - previousPositionNS).magnitude / deltaTime, ref dampVelocity, 1f, 9999f, deltaTime * 10f);
-						if (currentSpeed < 0.005f)
+						using (TimeWarning.New("Tick.NoPath"))
 						{
-							currentSpeed = 0f;
-						}
-						return;
-					}
-				}
-				bool isSteering = IsSteering;
-				float num = RestingDistance(currentStoppingDistance);
-				NavVector3 navVector;
-				float num2;
-				if (AI.useUnityNavmesh)
-				{
-					if (TryGetAgent(out var agent2))
-					{
-						navVector = new NavVector3(agent2.steeringTarget);
-						num2 = remainingDistance;
-						if (num2 <= num)
-						{
-							ResetPath();
+							row.speed.current = Mathf.SmoothDamp(row.speed.current, (row.positionNS - row.previousPositionNS).magnitude / deltaTime, ref row.dampVelocity, 1f, 9999f, deltaTime * 10f);
+							if (row.speed.current < 0.005f)
+							{
+								row.speed.current = 0f;
+							}
 							return;
 						}
-						NavVector3 navVector2 = navVector - _nextPositionNS;
-						float magnitude = navVector2.magnitude;
-						AdjustCurrentSpeedFromDesiredSpeed(_nextPositionNS, _autoBraking, num2, num, deltaTime);
-						float num3 = currentSpeed * deltaTime;
-						num3 = Mathf.Clamp(num3, 0f - magnitude, magnitude);
-						NavVector3 navVector3 = ((magnitude > 1E-05f) ? (navVector2 * (num3 / magnitude)) : NavVector3.zero);
-						MoveInternal(navVector3, num2);
-						_velocityNS = navVector3 / deltaTime;
+					}
+					if (!flag3 && !pendingRotation.HasValue && ((row.eyesLead == 0) | flag))
+					{
+						row.angularSpeed = _angularSpeed;
+						row.updatesRotation = AsByte(_updateRotation);
+						row.settled = AsByte(boundNavmesh == null || row.anchorCheckedTileDataVersion == boundNavmesh.TileDataVersion);
 					}
 					return;
 				}
+				bool isSteering = IsSteering;
+				float stopping = RestingDistance(currentStoppingDistance);
 				if (boundNavmesh == null || corridor == IntPtr.Zero)
 				{
 					ResetPath();
@@ -2181,30 +2074,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 					TryBindNavmesh();
 					return;
 				}
-				bool flag = npcDoorsWillOpen;
-				if (lastSeenTileVersion != boundNavmesh.TileChangeVersion || flag != lastCheckedNpcDoors)
-				{
-					lastSeenTileVersion = boundNavmesh.TileChangeVersion;
-					if (flag != lastCheckedNpcDoors)
-					{
-						lastCheckedNpcDoors = flag;
-						lastCheckedFlagStamp = 0u;
-					}
-					bool flag2 = boundNavmesh.CorridorIsValid(corridor, int.MaxValue, flag, lastCheckedFlagStamp, out var currentStamp);
-					lastCheckedFlagStamp = currentStamp;
-					if (!flag2)
-					{
-						using (TimeWarning.New("Tick.Replan"))
-						{
-							ulong startRef = currentPolyRef;
-							if (!boundNavmesh.CalculatePath(ref startRef, _nextPositionNS, CurPathNS.GetDestinationNS(), tempPath, npcDoorsWillOpen) || (int)tempPath.status != 0 || !SetPath(tempPath))
-							{
-								ResetPath();
-								return;
-							}
-						}
-					}
-				}
 				if (HasPendingTransform)
 				{
 					LandOwnUpdate();
@@ -2213,78 +2082,75 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 						return;
 					}
 				}
-				if (cornersDirty || (isSteering && ShouldRepullSteeringCorners()))
+				if (steppedOffCorridor)
 				{
-					RefreshCorners();
-				}
-				if (corners.Count == 0)
-				{
-					ResetPath();
-					return;
-				}
-				navVector = corners[0];
-				num2 = RemainingDistanceAlongCorners();
-				if (hasArrival && !ApplyArrival(ref num2))
-				{
-					return;
-				}
-				if (lastCornerIsEnd && num2 <= num)
-				{
-					ResetPath();
-					return;
-				}
-				if (!isSteering)
-				{
-					float num4 = _nextPositionNS.x - navVector.x;
-					float num5 = _nextPositionNS.z - navVector.z;
-					if (num4 * num4 + num5 * num5 <= 0.0625f)
+					steppedOffCorridor = false;
+					if (repairCorridorTrails && !PlanCrosses(currentPolyRef) && !TryStitchCorridor())
 					{
-						cornersDirty = true;
+						TryReplanFromHere();
 					}
 				}
-				QueuePathFollowing(navVector, num2, num, isSteering, ref pendingRotation);
+				if (row.lastArrival != 1)
+				{
+					QueuePathFollowing(stopping, isSteering, deltaTime, decideInStep: true, 0f, flag, ref pendingRotation);
+					return;
+				}
+				row.navmesh = boundNavmesh.NavMeshHandle;
+				row.corridor = corridor;
+				row.speed.stopping = stopping;
+				NoteNpcDoors(ref row);
+				if (!CorridorStillHolds(ref row, RustNavmesh.ChangeEpoch, npcDoorsWillOpen) && !ReplanAfterCorridorBroke())
+				{
+					return;
+				}
+				PullCornersIfNeeded(ref row, isSteering, tickTime);
+				if (row.cornerCount == 0)
+				{
+					ResetPath();
+					return;
+				}
+				float remaining = RemainingAlongCorners(in row);
+				if (ApplyArrival(ref remaining))
+				{
+					if (PathEnds(in row, remaining))
+					{
+						ResetPath();
+					}
+					else
+					{
+						QueuePathFollowing(stopping, isSteering, deltaTime, decideInStep: false, remaining, flag, ref pendingRotation);
+					}
+				}
 			}
 		}
 		finally
 		{
-			previousPositionNS = _nextPositionNS;
+			row.previousPositionNS = row.positionNS;
 			if (pendingRotation.HasValue)
 			{
 				QueueRotationOverride(pendingRotation.Value);
+			}
+			else if (flag && transformSlot >= 0)
+			{
+				if (slotPending[transformSlot] != 0)
+				{
+					row.faceInStep = 1;
+				}
+				else
+				{
+					QueueTurnToFace(ref row, transformSlot, 1);
+				}
 			}
 		}
 	}
 
 	public void SetStoppingDistanceOverride(float distance)
 	{
-		_stoppingDistanceOverride = distance;
-	}
-
-	public void ActivateCurrentOffMeshLink(bool activated)
-	{
-		if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-		{
-			agent.ActivateCurrentOffMeshLink(activated);
-		}
-	}
-
-	public void CompleteOffMeshLink()
-	{
-		if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-		{
-			agent.CompleteOffMeshLink();
-		}
+		SetStepSetting(ref _stoppingDistanceOverride, distance);
 	}
 
 	public bool FindClosestEdge(out NavHit hitNS)
 	{
-		if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-		{
-			NavMeshHit unityHitNS = default;
-			bool result = agent.FindClosestEdge(ref unityHitNS);
-			hitNS = NavHit.FromUnity(in unityHitNS);
-			return result;
-		}
 		hitNS = default;
 		if (boundNavmesh != null)
 		{
@@ -2296,22 +2162,6 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public bool FindClosestEdge(NavVector3 positionNS, out NavHit hitNS)
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			hitNS = default;
-			if (!TryGetAgent(out var agent))
-			{
-				return false;
-			}
-			NavMeshHit unityHitNS = default;
-			if (!NavMesh.FindClosestEdge(positionNS.Value, ref unityHitNS, agent.areaMask))
-			{
-				return false;
-			}
-			hitNS = NavHit.FromUnity(in unityHitNS);
-			return true;
-		}
 		hitNS = default;
 		ulong startRef = 0uL;
 		if (boundNavmesh != null)
@@ -2323,7 +2173,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public bool SampleConnectedPositions(float maxRadius, float minRadius, int count, List<NavVector3> resultsNS, float angleOffset = -1f)
 	{
-		if (AI.useUnityNavmesh || boundNavmesh == null)
+		if (boundNavmesh == null)
 		{
 			return false;
 		}
@@ -2337,7 +2187,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public bool SampleConnectedPositions(NavVector3 centerNS, float maxRadius, float minRadius, int count, List<NavVector3> resultsNS, float angleOffset = -1f)
 	{
-		if (AI.useUnityNavmesh || boundNavmesh == null)
+		if (boundNavmesh == null)
 		{
 			return false;
 		}
@@ -2356,8 +2206,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	public bool FindFloor(ulong startRef, float maxArea, ulong[] refs, out int count, uint[] tiles, out int tileCount, out float area, out Vector3 centreWS, out float radius, out bool open, out uint stamp)
 	{
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 		count = 0;
 		tileCount = 0;
 		area = 0f;
@@ -2365,7 +2215,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		radius = 0f;
 		open = false;
 		stamp = 0u;
-		if (AI.useUnityNavmesh || boundNavmesh == null)
+		if (boundNavmesh == null)
 		{
 			return false;
 		}
@@ -2390,7 +2240,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public bool FloorUnchangedSince(uint[] tiles, int count, uint stamp)
 	{
-		if (!AI.useUnityNavmesh && boundNavmesh != null)
+		if (boundNavmesh != null)
 		{
 			return boundNavmesh.TileStampsUnchangedSince(tiles, count, stamp);
 		}
@@ -2399,8 +2249,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public void FloorBorder(ulong[] refs, int count, List<Vector3> segmentsWS)
 	{
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh || boundNavmesh == null)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		if (boundNavmesh == null)
 		{
 			return;
 		}
@@ -2427,26 +2277,10 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public bool SetDestination(NavVector3 targetPositionNS)
 	{
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.SetDestination"))
 		{
 			StopArrival();
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return false;
-				}
-				if (!TryEnableAgent(agent))
-				{
-					return false;
-				}
-				if (letUnityMoveAgentIfPossible)
-				{
-					return agent.SetDestination(targetPositionNS.Value);
-				}
-			}
 			if (hasPath && CurPathNS.GetDestinationNS() == targetPositionNS)
 			{
 				return true;
@@ -2469,12 +2303,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private bool TryPatchMovingDestination(NavVector3 targetPositionNS)
 	{
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh)
-		{
-			return false;
-		}
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
 		if (corridor == IntPtr.Zero || boundNavmesh == null)
 		{
 			return false;
@@ -2508,7 +2338,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			}
 			AnchorCorridor(num, _nextPositionNS);
 		}
-		if (!boundNavmesh.CorridorMoveTargetPosition(corridor, targetPositionNS, out var resultTargetNS, npcDoorsWillOpen))
+		bool flag2 = boundNavmesh.CorridorMoveTargetPosition(corridor, targetPositionNS, out var resultTargetNS, npcDoorsWillOpen);
+		RefreshPolyRef();
+		if (!flag2)
 		{
 			return false;
 		}
@@ -2529,67 +2361,33 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			CurPathNS.polyRefCount = 0;
 			CurPathNS.status = (NavMeshPathStatus)0;
 		}
-		followingPath = true;
-		cornersDirty = true;
-		_isStopped = false;
+		StartFollowing();
 		return true;
 	}
 
-	public void TryEnableInternalUnityAgent()
+	private void StartFollowing()
 	{
-		if (AI.useUnityNavmesh && ((Behaviour)this).enabled && TryGetAgent(out var agent))
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		ref AgentRow row = ref Row;
+		if (row.followingPath == 0 || row.isStopped != 0)
 		{
-			TryEnableAgent(agent);
+			row.stepsFromRow = 0;
 		}
-	}
-
-	private bool TryEnableAgent(NavMeshAgent Agent)
-	{
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		if (((Behaviour)Agent).enabled)
-		{
-			return Agent.isOnNavMesh;
-		}
-		((Behaviour)Agent).enabled = true;
-		if (!Agent.isOnNavMesh)
-		{
-			if (AI.logIssues)
-			{
-				RustNavigation.LogError($"{baseEntity} is not on navmesh at {((Component)baseEntity).transform.position} in {MapHelper.PositionToString(((Component)baseEntity).transform.position)}");
-			}
-			return false;
-		}
-		return true;
+		row.settled = 0;
+		row.followingPath = 1;
+		row.cornersDirty = 1;
+		row.isStopped = 0;
+		row.destination = CurPathNS.GetDestinationNS().Value;
 	}
 
 	public bool SetPath(RustNavMeshPath pathNS)
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Invalid comparison between Unknown and I4
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Invalid comparison between Unknown and I4
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.SetPath"))
 		{
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return false;
-				}
-				if (pathNS.unityPath == null)
-				{
-					if (AI.logIssues)
-					{
-						RustNavigation.LogError("Trying to set a path on a RustNavMeshAgent with useUnityNavmesh enabled, but the provided path doesn't have a Unity NavMeshPath.");
-					}
-					return false;
-				}
-				if (!TryEnableAgent(agent))
-				{
-					return false;
-				}
-				return agent.SetPath(pathNS.unityPath);
-			}
 			if ((int)pathNS.status == 2)
 			{
 				ResetPath();
@@ -2611,9 +2409,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			int polyRefCount = CurPathNS.polyRefCount;
 			NavVector3 destinationNS = CurPathNS.GetDestinationNS();
 			RecastWrapper.CorridorSetPath(intPtr, polyRefs, polyRefCount, in destinationNS.Value);
-			followingPath = true;
-			cornersDirty = true;
-			_isStopped = false;
+			RefreshPolyRef();
+			steppedOffCorridor = false;
+			StartFollowing();
 			lastFullPlanTime = Time.time;
 			lastValidPath.Clear();
 			lastValidPath.AddRange(CurPathNS.corners);
@@ -2627,11 +2425,14 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			RecastWrapper.CorridorReset(corridor, polyRef, in positionNS.Value);
 		}
+		RefreshPolyRef();
+		steppedOffCorridor = false;
 	}
 
 	public void Move(NavVector3 deltaNS)
 	{
-		if (AI.useUnityNavmesh || !QueueDeltaMove(deltaNS))
+		DropTurnRound();
+		if (!QueueDeltaMove(deltaNS))
 		{
 			MoveInternal(deltaNS, null);
 		}
@@ -2648,67 +2449,46 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private void MoveInternal(NavVector3 deltaNS, float? remainingDistanceHint)
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.Move"))
 		{
-			if (AI.useUnityNavmesh && letUnityMoveAgentIfPossible)
-			{
-				if (TryGetAgent(out var agent) && TryEnableAgent(agent))
-				{
-					agent.Move(deltaNS.Value);
-				}
-				return;
-			}
 			if (!letUnityMoveAgentIfPossible && canSteer && !IsPaused)
 			{
 				deltaNS = AdjustMovementForSteering(deltaNS, remainingDistanceHint);
 			}
-			if (AI.useUnityNavmesh)
+			if (boundNavmesh == null || !boundNavmesh.IsValid())
 			{
-				if (!TryGetAgent(out var agent2) || !TryEnableAgent(agent2))
-				{
-					return;
-				}
-				agent2.Move(deltaNS.Value);
-				_nextPositionNS = new NavVector3(agent2.nextPosition);
+				TryBindNavmesh();
 			}
-			else
+			if (boundNavmesh != null && corridor != IntPtr.Zero)
 			{
-				if (boundNavmesh == null || !boundNavmesh.IsValid())
+				if (HasStaleAnchor)
 				{
 					TryBindNavmesh();
+					ResetPath();
+					return;
 				}
-				if (boundNavmesh != null && corridor != IntPtr.Zero)
+				bool flag = boundNavmesh.CorridorMove(corridor, _nextPositionNS + deltaNS, out var resultPos, out var _, npcDoorsWillOpen);
+				RefreshPolyRef();
+				if (flag)
 				{
-					if (HasStaleAnchor)
-					{
-						TryBindNavmesh();
-						ResetPath();
-						return;
-					}
-					if (boundNavmesh.CorridorMove(corridor, _nextPositionNS + deltaNS, out var resultPos, out var _, npcDoorsWillOpen))
-					{
-						_nextPositionNS = resultPos;
-					}
-					else if (followingPath)
-					{
-						ResetPath();
-					}
+					_nextPositionNS = resultPos;
+				}
+				else if (followingPath)
+				{
+					ResetPath();
 				}
 			}
 			Nullable newRotation = null;
-			bool flag = false;
+			bool flag2 = false;
 			NavVector3 navVector = deltaNS.Flat();
 			if (TurnsWithMove(navVector))
 			{
@@ -2724,7 +2504,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 					else
 					{
 						newRotation = Quaternion.LookRotation(val);
-						flag = true;
+						flag2 = true;
 						hasCachedSteeringForward = false;
 					}
 				}
@@ -2733,7 +2513,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			{
 				hasCachedSteeringForward = false;
 			}
-			if (flag)
+			if (flag2)
 			{
 				newRotation = Quaternion.RotateTowards(AgentTransform.rotation, newRotation.Value, _angularSpeed * Time.deltaTime);
 			}
@@ -2744,8 +2524,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private Vector3 GetMovementWorldPosition()
 	{
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		if (!canSwim)
 		{
 			return NavToWorldSpace(_nextPositionNS + NavVector3.up * _baseOffset);
@@ -2794,28 +2574,16 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public bool Warp(NavVector3 newPositionNS)
 	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.Warp"))
 		{
 			LandOwnUpdate();
-			if (AI.useUnityNavmesh)
-			{
-				if (!TryGetAgent(out var agent))
-				{
-					return false;
-				}
-				if (!TryEnableAgent(agent))
-				{
-					return false;
-				}
-				return agent.Warp(newPositionNS.Value);
-			}
 			if (!SamplePositionPoly(newPositionNS, out var hitNS, 1f, out var nearestPolyRef))
 			{
 				return false;
 			}
 			_nextPositionNS = hitNS.position;
 			previousPositionNS = _nextPositionNS;
+			ForgetBodyWalls();
 			AnchorCorridor(nearestPolyRef, _nextPositionNS);
 			ResetPath();
 			TrySyncWorldPosWithNavPos();
@@ -2825,19 +2593,16 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public bool WarpToWorldPosition(Vector3 newPositionWS)
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		LandOwnUpdate();
-		if (!AI.useUnityNavmesh)
-		{
-			BindNavmeshAt(newPositionWS);
-		}
+		BindNavmeshAt(newPositionWS);
 		return Warp(WorldToNavSpace(newPositionWS));
 	}
 
 	private void EnsureAnchorValid()
 	{
-		if (AI.useUnityNavmesh || corridor == IntPtr.Zero)
+		if (corridor == IntPtr.Zero)
 		{
 			return;
 		}
@@ -2870,7 +2635,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private void EnsureAnchorValidAfterTileRebuild()
 	{
-		if (!AI.useUnityNavmesh && boundNavmesh != null && anchorCheckedTileDataVersion != boundNavmesh.TileDataVersion && !IsPaused)
+		if (boundNavmesh != null && anchorCheckedTileDataVersion != boundNavmesh.TileDataVersion && !IsPaused)
 		{
 			anchorCheckedTileDataVersion = boundNavmesh.TileDataVersion;
 			if (currentPolyRef != 0L)
@@ -2947,19 +2712,16 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		using (TimeWarning.New("RustNavMeshAgent.ResetPath"))
 		{
 			LandOwnUpdate();
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent) && ((Behaviour)agent).enabled && agent.isOnNavMesh)
-			{
-				agent.ResetPath();
-			}
 			StopArrival();
 			CurPathNS.Reset();
 			followingPath = false;
-			corners.Clear();
+			Row.cornerCount = 0;
 			cornersDirty = true;
 			lastCornerIsEnd = false;
 			AnchorCorridor(currentPolyRef, _nextPositionNS);
 			autoBraking = true;
 			_desiredSpeed = 0f;
+			RowIsStale();
 			if (!letUnityMoveAgentIfPossible)
 			{
 				_acceleration.Reset();
@@ -2967,19 +2729,20 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			}
 			currentDeviation = 0f;
 			_stoppingDistanceOverride = -1f;
+			DropTurnRound();
 		}
 	}
 
 	public bool TryGetArrival(out Vector3 standWS, out Vector3 facingWS)
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		standWS = (hasArrival ? NavToWorldSpace(arrivalStandNS) : default(Vector3));
 		facingWS = (hasArrival ? NavToWorldDirection(arrivalForwardNS) : default(Vector3));
 		return hasArrival;
@@ -3063,8 +2826,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private bool IsDockedAt(NavVector3 standNS, NavVector3 forwardNS)
 	{
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		NavVector3 navVector = (standNS - _nextPositionNS).Flat();
 		float num = NavVector3.Dot(navVector, forwardNS);
 		float magnitude = (navVector - forwardNS * num).magnitude;
@@ -3117,11 +2880,11 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
 		best = default;
 		Vector2 val = new Vector2(_nextPositionNS.x, _nextPositionNS.z);
 		float num = PoseCurve.HeadingOf(new Vector2(Heading.x, Heading.z));
@@ -3210,9 +2973,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		AddLaneCurve(from, heading, stand, forward, forwardHeading, radius, arrivalLaneLength, candidates);
 		float num = Mathf.Min(arrivalLaneLength, 1f);
 		if (num < arrivalLaneLength - 0.01f)
@@ -3256,9 +3019,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private bool IsClearOnNavmesh(in PoseCurve candidate)
 	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		NavVector3 navVector = _nextPositionNS;
 		ulong startRef = currentPolyRef;
 		float length = candidate.Length;
@@ -3303,14 +3066,14 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private void TickCurve(float deltaTime)
 	{
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
 		float length = curve.Length;
 		float speedForGait = GetSpeedForGait(PenalisedGait(Speeds.Walk));
 		float num = Mathf.Sqrt(3f * Mathf.Max(0f, length - curveDistance));
@@ -3346,8 +3109,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private bool MoveAlongCurve(NavVector3 wantedNS, NavVector3 forwardNS, float deltaTime)
 	{
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
 		NavVector3 nextPositionNS = _nextPositionNS;
 		if (boundNavmesh == null || !boundNavmesh.IsValid() || corridor == IntPtr.Zero || !boundNavmesh.IsValidPolyRef(currentPolyRef))
 		{
@@ -3355,7 +3118,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			ResetPath();
 			return false;
 		}
-		if (!boundNavmesh.CorridorMove(corridor, wantedNS, out var resultPos, out var _, npcDoorsWillOpen))
+		bool flag = boundNavmesh.CorridorMove(corridor, wantedNS, out var resultPos, out var _, npcDoorsWillOpen);
+		RefreshPolyRef();
+		if (!flag)
 		{
 			ResetPath();
 			return false;
@@ -3376,8 +3141,16 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public bool TryOpenDoors()
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 		if (!canOpenDoors)
+		{
+			return false;
+		}
+		Vector3 position = ((Component)baseEntity).transform.position;
+		if (!NPCDoorTriggerBox.AnyNear(position))
 		{
 			return false;
 		}
@@ -3387,7 +3160,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			PooledList<NPCDoorTriggerBox> val = Pool.Get<PooledList<NPCDoorTriggerBox>>();
 			try
 			{
-				NPCDoorTriggerBox.AllDoors.GetNeighboors(((Component)baseEntity).transform.position, (List<NPCDoorTriggerBox>)(object)val);
+				NPCDoorTriggerBox.AllDoors.GetNeighboors(position, (List<NPCDoorTriggerBox>)(object)val);
 				foreach (NPCDoorTriggerBox item in (List<NPCDoorTriggerBox>)(object)val)
 				{
 					flag |= item.TryOpenDoorFor(baseEntity);
@@ -3401,49 +3174,133 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
-	private PathFollowingSpeed GetPathFollowingSpeed(bool autoBraking, float remaining, float stopping)
+	private void WriteSpeedSettings(ref PathFollowingSpeed speed, bool autoBraking, float remaining, float stopping)
 	{
-		return new PathFollowingSpeed
-		{
-			current = currentSpeed,
-			desired = AdjustDesiredSpeedWhenSwimming(_desiredSpeed, sprintSpeed),
-			acceleration = _acceleration.Value,
-			deceleration = deceleration.Value,
-			emergencyDeceleration = emergencyDeceleration,
-			walkSpeed = walkSpeed,
-			brakeFloor = Mathf.Min(1f, GetSpeedForGait(minimumGait) * 0.5f),
-			slowDownRadius = (letUnityMoveAgentIfPossible ? (2f * agentTypeRadius) : 0f),
-			remaining = remaining,
-			stopping = stopping,
-			unityBraking = (byte)(letUnityMoveAgentIfPossible ? 1 : 0),
-			autoBraking = (byte)(autoBraking ? 1 : 0)
-		};
+		speed.desired = AdjustDesiredSpeedWhenSwimming(_desiredSpeed, sprintSpeed);
+		speed.emergencyDeceleration = emergencyDeceleration;
+		speed.walkSpeed = walkSpeed;
+		speed.brakeFloor = Mathf.Min(1f, GetSpeedForGait(minimumGait) * 0.5f);
+		speed.slowDownRadius = (letUnityMoveAgentIfPossible ? (2f * agentTypeRadius) : 0f);
+		speed.remaining = remaining;
+		speed.stopping = stopping;
+		speed.unityBraking = AsByte(letUnityMoveAgentIfPossible);
+		speed.autoBraking = AsByte(autoBraking);
 	}
 
-	private void QueuePathFollowing(NavVector3 waypoint, float remaining, float stopping, bool steering, ref Nullable pendingRotation)
+	private static bool NearFirstCorner(in AgentRow row)
 	{
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
-		bool onMovingNavmesh = OnMovingNavmesh;
+		float num = row.positionNS.x - row.corner0.x;
+		float num2 = row.positionNS.z - row.corner0.z;
+		return num * num + num2 * num2 <= 0.0625f;
+	}
+
+	private static bool ShouldRepullSteeringCorners(in AgentRow row, float time)
+	{
+		if (row.cornerCount == 0 || NearFirstCorner(in row))
+		{
+			return true;
+		}
+		float num = row.positionNS.x - row.lastCornerPullPositionNS.x;
+		float num2 = row.positionNS.z - row.lastCornerPullPositionNS.z;
+		if (num * num + num2 * num2 >= 0.122499995f)
+		{
+			return true;
+		}
+		return time - row.lastCornerPullTime >= 0.25f;
+	}
+
+	private unsafe static bool PullCornersIfNeeded(ref AgentRow row, bool steering, float time)
+	{
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+		if (row.cornersDirty == 0 && (!steering || !ShouldRepullSteeringCorners(in row, time)))
+		{
+			return false;
+		}
+		Vector3* ptr = stackalloc Vector3[256];
+		byte b = 0;
+		int num = ((row.navmesh != IntPtr.Zero) ? RecastWrapper.CorridorFindCornersInJob(row.navmesh, row.corridor, ptr, 256, &b) : 0);
+		float num2 = 0f;
+		for (int i = 1; i < num; i++)
+		{
+			num2 += Vector3.Distance(ptr[i - 1], ptr[i]);
+		}
+		row.cornersDirty = 0;
+		row.lastCornerPullPositionNS = row.positionNS;
+		row.lastCornerPullTime = time;
+		row.lastCornerIsEnd = b;
+		row.remainingCornerTailDistance = num2;
+		row.cornerCount = num;
+		row.corner0 = ((num > 0) ? new NavVector3(*ptr) : default(NavVector3));
+		row.corner1 = ((num > 1) ? new NavVector3(ptr[1]) : row.corner0);
+		return true;
+	}
+
+	private static float RemainingAlongCorners(in AgentRow row)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		if (row.cornerCount != 0)
+		{
+			return Vector3.Distance(row.positionNS.Value, row.corner0.Value) + row.remainingCornerTailDistance;
+		}
+		return 0f;
+	}
+
+	private static bool PathEnds(in AgentRow row, float remaining)
+	{
+		if (row.lastCornerIsEnd != 0)
+		{
+			return remaining <= row.speed.stopping;
+		}
+		return false;
+	}
+
+	private static void AimAtCorners(ref AgentRow row, bool steering, float remaining)
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		if (!steering && NearFirstCorner(in row))
+		{
+			row.cornersDirty = 1;
+		}
+		row.waypoint = row.corner0.Value;
+		row.optimizeTarget = (steering ? row.corner1.Value : default(Vector3));
+		if (row.lastCornerIsEnd != 0 && row.cornerCount == 1)
+		{
+			row.pathFlags |= 2;
+		}
+		row.speed.remaining = remaining;
+	}
+
+	private static bool DecidePathFollowing(ref AgentRow row, float time)
+	{
+		bool steering = (row.pathFlags & 1) != 0;
+		if (PullCornersIfNeeded(ref row, steering, time))
+		{
+			row.outcome |= 2;
+		}
+		if (row.cornerCount == 0)
+		{
+			return false;
+		}
+		float remaining = RemainingAlongCorners(in row);
+		if (PathEnds(in row, remaining))
+		{
+			return false;
+		}
+		AimAtCorners(ref row, steering, remaining);
+		return true;
+	}
+
+	private void WriteStepSettings(ref AgentRow row, float stopping, bool steering)
+	{
 		byte b = 8;
 		if (_updatePosition)
 		{
@@ -3460,77 +3317,175 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		byte b2 = 0;
 		if (steering)
 		{
-			b2 |= 1;
-		}
-		if (lastCornerIsEnd && corners.Count == 1)
-		{
-			b2 |= 2;
+			b2 |= 0x11;
 		}
 		if (_autoBraking)
 		{
 			b2 |= 4;
 		}
-		if (hasCachedSteeringForward | onMovingNavmesh)
-		{
-			b2 |= 8;
-		}
-		if (steering)
-		{
-			b2 |= 0x10;
-		}
 		if (npcDoorsWillOpen)
 		{
 			b2 |= 0x20;
 		}
-		if (steering && keepBodyOffWalls && RecastWrapper.WallsAroundAvailable && GatherBodyWalls())
+		NoteNpcDoors(ref row);
+		WriteSpeedSettings(ref row.speed, _autoBraking, 0f, stopping);
+		row.stepFlags = b;
+		row.stepPathFlags = b2;
+		row.opensDoors = AsByte(canOpenDoors);
+		row.keepsOffWalls = AsByte(steering && keepBodyOffWalls && HasLiveEntity && transformSlot >= 0 && RecastWrapper.WallsAroundAvailable);
+		row.angularSpeed = _angularSpeed;
+		row.navmesh = boundNavmesh.NavMeshHandle;
+		row.corridor = corridor;
+		row.turnRadius = maxTurnRadius;
+		row.baseOffset = _baseOffset;
+	}
+
+	private void NoteNpcDoors(ref AgentRow row)
+	{
+		byte b = AsByte(npcDoorsWillOpen);
+		if (row.lastCheckedNpcDoors != b)
 		{
-			b2 |= 0x40;
+			row.lastCheckedNpcDoors = b;
+			row.lastCheckedFlagStamp = 0u;
+			row.checkedEpoch = -1;
 		}
-		NavVector3 navVector = cachedSteeringForwardNS;
-		Quaternion val = Quaternion.identity;
-		if (pendingRotation.HasValue)
+	}
+
+	private unsafe static bool CorridorStillHolds(ref AgentRow row, int navmeshEpoch, bool npcDoors)
+	{
+		if (row.checkedEpoch == navmeshEpoch)
 		{
-			val = pendingRotation.Value;
-			pendingRotation = null;
-			b = (byte)(b | (overrideDirectionWS.HasValue ? 64 : 32));
-			if (steering)
+			return true;
+		}
+		row.checkedEpoch = navmeshEpoch;
+		uint num = 0u;
+		bool result = RecastWrapper.CorridorIsValidInJob(row.navmesh, row.corridor, int.MaxValue, npcDoors ? 1 : 0, row.lastCheckedFlagStamp, &num) != 0;
+		row.lastCheckedFlagStamp = num;
+		return result;
+	}
+
+	private bool ReplanAfterCorridorBroke()
+	{
+		if (TryReplanFromHere())
+		{
+			return true;
+		}
+		ResetPath();
+		return false;
+	}
+
+	private bool TryReplanFromHere()
+	{
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		using (TimeWarning.New("Tick.Replan"))
+		{
+			ulong startRef = currentPolyRef;
+			if (boundNavmesh == null || !boundNavmesh.CalculatePath(ref startRef, _nextPositionNS, CurPathNS.GetDestinationNS(), tempPath, npcDoorsWillOpen) || (int)tempPath.status != 0 || !SetPath(tempPath))
 			{
-				b2 |= 8;
-				navVector = WorldToNavDirection(val * Vector3.forward);
+				return false;
+			}
+			return true;
+		}
+	}
+
+	private bool PlanCrosses(ulong polyRef)
+	{
+		for (int i = 0; i < CurPathNS.polyRefCount; i++)
+		{
+			if (CurPathNS.polyRefs[i] == polyRef)
+			{
+				return true;
 			}
 		}
-		else if ((steering & onMovingNavmesh) && !hasCachedSteeringForward)
+		return CurPathNS.polyRefCount == 0;
+	}
+
+	private bool TryStitchCorridor()
+	{
+		if (!boundNavmesh.CorridorOptimizeTopology(corridor, npcDoorsWillOpen))
 		{
-			navVector = forward;
+			return false;
 		}
-		MovementTransformUpdate update = new MovementTransformUpdate
+		cornersDirty = true;
+		return true;
+	}
+
+	private static void QueueStepFromRow(ref AgentRow row, float deltaTime)
+	{
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		row.flags = row.stepFlags;
+		row.pathFlags = (byte)(row.stepPathFlags | 0x80 | ((row.hasSteeringForward != 0) ? 8 : 0));
+		row.rotation = Quaternion.identity;
+		row.maxDegreesDelta = row.angularSpeed * deltaTime;
+		row.space = 0;
+		row.forward = row.steeringForwardNS.Value;
+		row.moved = -1;
+		row.adjustment = 0;
+		row.outcome = 0;
+	}
+
+	private unsafe void QueuePathFollowing(float stopping, bool steering, float deltaTime, bool decideInStep, float remaining, bool faceOverride, ref Nullable pendingRotation)
+	{
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		if (transformSlot < 0)
 		{
-			flags = b,
-			rotation = val,
-			maxDegreesDelta = _angularSpeed * Time.deltaTime,
-			space = (ushort)(onMovingNavmesh ? ushort.MaxValue : 0),
-			path = new PathFollowingUpdate
-			{
-				navmesh = boundNavmesh.NavMeshHandle,
-				corridor = corridor,
-				position = _nextPositionNS.Value,
-				waypoint = waypoint.Value,
-				destination = CurPathNS.GetDestinationNS().Value,
-				optimizeTarget = (steering ? corners[Mathf.Min(1, corners.Count - 1)].Value : default(Vector3)),
-				forward = navVector.Value,
-				deviation = currentDeviation,
-				turnRadius = maxTurnRadius,
-				baseOffset = _baseOffset,
-				moved = -1,
-				flags = b2
-			}
-		};
+			return;
+		}
+		bool value = decideInStep && !OnNavmeshThatCanMove;
 		if (canSwim)
 		{
-			TakeWaterSample(ref update);
+			slotSwims[transformSlot] = TakeWaterSample();
 		}
-		update.path.speed = GetPathFollowingSpeed(_autoBraking, remaining, stopping);
-		EnqueueMovementUpdate(in update);
+		ref AgentRow reference = ref rows[transformSlot];
+		WriteStepSettings(ref reference, stopping, steering);
+		if (reference.keepsOffWalls != 0)
+		{
+			fixed (BodyWalls* body = &slotBodies[transformSlot])
+			{
+				WriteBodySize(body);
+			}
+		}
+		QueueStepFromRow(ref reference, deltaTime);
+		if (OnMovingNavmesh)
+		{
+			reference.space = ushort.MaxValue;
+			reference.pathFlags |= 8;
+			if (steering && reference.hasSteeringForward == 0)
+			{
+				reference.forward = forward.Value;
+			}
+		}
+		if (pendingRotation.HasValue)
+		{
+			value = false;
+			reference.rotation = pendingRotation.Value;
+			pendingRotation = null;
+			reference.flags |= (byte)((reference.hasOverrideDirection != 0) ? 64 : 32);
+			if (steering)
+			{
+				reference.pathFlags |= 8;
+				reference.forward = WorldToNavDirection(reference.rotation * Vector3.forward).Value;
+			}
+		}
+		reference.faceInStep = AsByte(faceOverride);
+		if (!decideInStep)
+		{
+			reference.pathFlags &= 127;
+			AimAtCorners(ref reference, steering, remaining);
+		}
+		reference.stepsFromRow = AsByte(value);
+		MarkStepQueued(transformSlot, 1);
 	}
 
 	private static void EnsureMovementQueries(int needed)
@@ -3577,150 +3532,168 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		movementQueries = null;
 	}
 
-	private unsafe static void CalculatePathFollowing(ref MovementTransformUpdate update, IntPtr query, BodyWalls* body, Quaternion currentRotation, float dt)
+	private unsafe static void CalculatePathFollowing(ref AgentRow row, IntPtr query, BodyWalls* body, Quaternion currentRotation, in StepFrame frame)
 	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0213: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-		ref PathFollowingUpdate path = ref update.path;
-		path.speed.current = path.speed.Advance(dt, out path.adjustment);
-		Vector3 val = path.waypoint - path.position;
+		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0215: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0257: Unknown result type (might be due to invalid IL or missing references)
+		float deltaTime = frame.deltaTime;
+		if (!CorridorStillHolds(ref row, frame.navmeshEpoch, (row.pathFlags & 0x20) != 0))
+		{
+			row.outcome |= 4;
+			StopKeepingHeldRotation(ref row);
+			return;
+		}
+		if ((row.pathFlags & 0x80) != 0 && !DecidePathFollowing(ref row, frame.time))
+		{
+			row.outcome |= 1;
+			StopKeepingHeldRotation(ref row);
+			return;
+		}
+		if (row.keepsOffWalls != 0 && body != null && GatherBodyWallsInStep(body, ref row, frame.navmeshEpoch, deltaTime))
+		{
+			row.pathFlags |= 64;
+		}
+		row.speed.current = row.speed.Advance(deltaTime, out row.adjustment);
+		Vector3 value = row.positionNS.Value;
+		Vector3 val = row.waypoint - value;
 		val.y = 0f;
 		float magnitude = val.magnitude;
-		float num = path.speed.current * dt;
-		if ((path.flags & 2) != 0)
+		float num = row.speed.current * deltaTime;
+		if ((row.pathFlags & 2) != 0)
 		{
 			num = Mathf.Clamp(num, 0f - magnitude, magnitude);
 		}
 		Vector3 delta = ((magnitude > 1E-05f) ? (val * (num / magnitude)) : Vector3.zero);
-		path.velocity = delta / dt;
-		bool flag = (path.flags & 1) != 0;
+		row.velocityNS = new NavVector3(delta / deltaTime);
+		bool flag = (row.pathFlags & 1) != 0;
 		bool flag2 = false;
 		if (flag)
 		{
-			if (path.deviation != 0f && Mathf.Abs(path.speed.remaining - Vector3.Distance(path.position, path.destination)) < 5f)
+			if (row.deviation != 0f && Mathf.Abs(row.speed.remaining - Vector3.Distance(value, row.destination)) < 5f)
 			{
-				delta = float3.op_Implicit(math.mul(quaternion.AxisAngle(math.up(), path.deviation * (MathF.PI / 180f)), float3.op_Implicit(delta)));
+				delta = float3.op_Implicit(math.mul(quaternion.AxisAngle(math.up(), row.deviation * (MathF.PI / 180f)), float3.op_Implicit(delta)));
 			}
-			float num2 = SteeringTurnRadius(path.speed.remaining, path.turnRadius, (path.flags & 4) != 0);
-			Vector3 positionNS = (((path.flags & 8) != 0) ? path.forward : (currentRotation * Vector3.forward));
-			delta = RotateTowardsFlat(new NavVector3(positionNS), new NavVector3(delta), path.speed.current / num2 * dt).Value * delta.magnitude;
-			if ((path.flags & 0x40) != 0 && body != null)
+			float num2 = SteeringTurnRadius(row.speed.remaining, row.turnRadius, (row.pathFlags & 4) != 0);
+			Vector3 positionNS = (((row.pathFlags & 8) != 0) ? row.forward : (currentRotation * Vector3.forward));
+			delta = RotateTowardsFlat(new NavVector3(positionNS), new NavVector3(delta), row.speed.current / num2 * deltaTime).Value * delta.magnitude;
+			BodyWalls* ptr = (((row.pathFlags & 0x40) != 0) ? body : null);
+			if (body != null)
 			{
-				flag2 = KeepBodyOffWalls(body, ref path, ref delta, positionNS, val, dt);
+				flag2 = TurnRoundWhereTheBodyFits(ptr, ref body->turnRound, ref row, ref delta, positionNS, val, num2, deltaTime);
+			}
+			if (!flag2 && ptr != null)
+			{
+				flag2 = KeepBodyOffWalls(ptr, ref row, ref delta, positionNS, val, deltaTime);
 			}
 		}
-		MoveCorridor(ref update, query, path.position + delta);
+		MoveCorridor(ref row, query, value + delta);
 		delta.y = 0f;
-		if ((update.flags & 0x40) != 0)
+		if ((row.flags & 0x40) != 0)
 		{
 			return;
 		}
-		if ((update.flags & 2) != 0 && (delta.sqrMagnitude > 1E-06f || (flag2 && delta.sqrMagnitude > 0f)))
+		if ((row.flags & 2) != 0 && (delta.sqrMagnitude > 1E-06f || (flag2 && delta.sqrMagnitude > 0f)))
 		{
-			update.rotation = quaternion.op_Implicit(quaternion.LookRotationSafe(float3.op_Implicit(delta), math.up()));
+			row.rotation = quaternion.op_Implicit(quaternion.LookRotationSafe(float3.op_Implicit(delta), math.up()));
 			if (flag)
 			{
-				path.forward = delta.normalized;
+				row.forward = delta.normalized;
 			}
 			else
 			{
-				update.flags |= 4;
+				row.flags |= 4;
 			}
 		}
-		else if ((update.flags & 0x20) != 0)
+		else if ((row.flags & 0x20) != 0)
 		{
-			update.flags |= 64;
-			update.flags &= 251;
+			row.flags |= 64;
+			row.flags &= 251;
 		}
 		else
 		{
-			update.flags &= 253;
+			row.flags &= 253;
 		}
 	}
 
-	private static void CalculateDeltaMove(ref MovementTransformUpdate update, IntPtr query)
+	private static void StopKeepingHeldRotation(ref AgentRow row)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		MoveCorridor(ref update, query, update.path.waypoint);
+		row.flags = (byte)(((row.flags & 0x60) != 0) ? 66 : 0);
 	}
 
-	private unsafe static void MoveCorridor(ref MovementTransformUpdate update, IntPtr query, Vector3 target)
+	private static void CalculateDeltaMove(ref AgentRow row, IntPtr query)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		MoveCorridor(ref row, query, row.waypoint);
+	}
+
+	private unsafe static void MoveCorridor(ref AgentRow row, IntPtr query, Vector3 target)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		ref PathFollowingUpdate path = ref update.path;
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 val = target;
-		Vector3 position = path.position;
-		Vector3 optimizeTarget = path.optimizeTarget;
-		path.moved = RecastWrapper.CorridorMoveWithQuery(path.navmesh, path.corridor, query, &val, ((path.flags & 0x10) != 0) ? (&optimizeTarget) : null, 20f, &position, ((path.flags & 0x20) != 0) ? 1 : 0);
-		if (path.moved != 0)
+		Vector3 value = row.positionNS.Value;
+		Vector3 optimizeTarget = row.optimizeTarget;
+		row.moved = RecastWrapper.CorridorMoveWithQuery(row.navmesh, row.corridor, query, &val, ((row.pathFlags & 0x10) != 0) ? (&optimizeTarget) : null, 20f, &value, ((row.pathFlags & 0x20) != 0) ? 1 : 0);
+		row.polyRef = RecastWrapper.CorridorGetFirstPoly(row.corridor);
+		if (row.moved != 0)
 		{
-			path.position = position;
+			row.positionNS = new NavVector3(value);
 		}
 	}
 
-	private void ApplyPathFollowingResult(in MovementTransformUpdate update)
+	private void ApplyPathFollowingResult(in LandedStep step)
 	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		currentSpeed = update.path.speed.current;
-		_nextPositionNS = new NavVector3(update.path.position);
-		previousPositionNS = _nextPositionNS;
-		_velocityNS = new NavVector3(update.path.velocity);
-		hasCachedSteeringForward = (update.path.flags & 1) != 0 && (update.flags & 2) != 0 && (update.flags & 0x40) == 0;
-		if (hasCachedSteeringForward)
-		{
-			cachedSteeringForwardNS = new NavVector3(update.path.forward);
-		}
-		if (update.path.moved == 0)
+		LandPathStep(ref Row);
+		if (step.moved == 0)
 		{
 			ResetPath();
 		}
@@ -3749,13 +3722,10 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		Row.paused = AsByte(pausingSources.Count > 0);
 		if (!wasPaused && pausingSources.Count > 0)
 		{
 			ResetPath();
-			if (AI.useUnityNavmesh && TryGetAgent(out var agent))
-			{
-				((Behaviour)agent).enabled = false;
-			}
 		}
 		else
 		{
@@ -3783,6 +3753,95 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
+	private static AgentRow NewRow()
+	{
+		return new AgentRow
+		{
+			cornersDirty = 1,
+			checkedEpoch = -1,
+			anchorCheckedTileDataVersion = -1,
+			stoppingDistanceOverride = -1f
+		};
+	}
+
+	private static byte AsByte(bool value)
+	{
+		if (!value)
+		{
+			return 0;
+		}
+		return 1;
+	}
+
+	private static bool IsSettled(in AgentRow row)
+	{
+		if (row.followingPath == 0 && row.settled != 0 && row.followingCurve == 0 && (row.eyesLead == 0 || row.hasOverrideDirection != 0) && row.speed.current == 0f && row.positionNS == row.previousPositionNS)
+		{
+			return row.velocityNS == NavVector3.zero;
+		}
+		return false;
+	}
+
+	private static bool StillTurnsToFace(in AgentRow row)
+	{
+		if (row.hasOverrideDirection != 0 && row.facesOverride == 0)
+		{
+			return row.updatesRotation != 0;
+		}
+		return false;
+	}
+
+	private static bool FollowsFromRow(in AgentRow row)
+	{
+		if (row.followingPath != 0 && row.stepsFromRow != 0 && (row.followingCurve | row.isStopped | row.paused) == 0 && (row.eyesLead == 0 || row.hasOverrideDirection != 0))
+		{
+			return row.lastArrival != 1;
+		}
+		return false;
+	}
+
+	public void RowIsStale()
+	{
+		ref AgentRow row = ref Row;
+		row.settled = 0;
+		row.stepsFromRow = 0;
+		row.facesOverride = 0;
+		row.eyesLead = AsByte(isScientist && senses != null);
+	}
+
+	private void SetStepSetting(ref float setting, float value)
+	{
+		if (setting != value)
+		{
+			setting = value;
+			RowIsStale();
+		}
+	}
+
+	public void SensesTookTarget()
+	{
+		if (isScientist)
+		{
+			RowIsStale();
+		}
+	}
+
+	private void RefreshPolyRef()
+	{
+		Row.polyRef = ((corridor != IntPtr.Zero) ? RecastWrapper.CorridorGetFirstPoly(corridor) : 0);
+	}
+
+	void ResettableFloat.IOwner.OnValueChanged(ResettableFloat changed)
+	{
+		ref AgentRow row = ref Row;
+		row.speed.acceleration = _acceleration.Value;
+		row.speed.deceleration = deceleration.Value;
+		if (changed == desiredSwimDepth)
+		{
+			RowIsStale();
+		}
+	}
+
 	private static float GetBrakingDistance(float speed, float brakingDeceleration)
 	{
 		float num = speed / Mathf.Max(brakingDeceleration, 0.001f);
@@ -3805,7 +3864,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public Speeds PenalisedGait(Speeds gait)
 	{
-		return (Speeds)Mathf.Clamp((int)(gait - gaitPenalty), (int)minimumGait, 5);
+		Speeds num = gait - gaitPenalty;
+		Speeds speeds = ((gait == Speeds.FullSprint) ? Speeds.FullSprint : Speeds.Sprint);
+		return (Speeds)Mathf.Clamp((int)num, (int)minimumGait, (int)speeds);
 	}
 
 	public void SetGait(Speeds gait)
@@ -3828,7 +3889,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		using (TimeWarning.New("Tick.SpeedAdjust"))
 		{
-			currentSpeed = GetPathFollowingSpeed(shouldStopAtDestination, remainingDistance, stoppingDistance).Advance(dt, out var _);
+			PathFollowingSpeed pathFollowingSpeed = Row.speed;
+			WriteSpeedSettings(ref pathFollowingSpeed, shouldStopAtDestination, remainingDistance, stoppingDistance);
+			currentSpeed = pathFollowingSpeed.Advance(dt, out var _);
 		}
 	}
 
@@ -3850,34 +3913,43 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		return Mathx.RemapValClamped(remaining, turnRadius * 2f, 0f, turnRadius, 0.001f);
 	}
 
-	public bool TryGetRestingPoint(float restingDistance, out Vector3 pointWS, out Vector3 headingWS)
+	public unsafe bool TryGetRestingPoint(float restingDistance, out Vector3 pointWS, out Vector3 headingWS)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
 		pointWS = default;
 		headingWS = default;
-		if (!followingPath || cornersDirty || !lastCornerIsEnd || corners.Count == 0)
+		if (!followingPath || cornersDirty || !lastCornerIsEnd || Row.cornerCount == 0 || boundNavmesh == null || !boundNavmesh.IsValid())
 		{
 			return false;
 		}
-		float num = restingDistance;
-		NavVector3 navVector = corners[corners.Count - 1];
-		for (int num2 = corners.Count - 1; num2 >= 0; num2--)
+		Vector3* ptr = stackalloc Vector3[256];
+		byte b = 0;
+		int num = RecastWrapper.CorridorFindCornersInJob(boundNavmesh.NavMeshHandle, corridor, ptr, 256, &b);
+		if (num == 0 || b == 0)
 		{
-			NavVector3 navVector2 = ((num2 > 0) ? corners[num2 - 1] : _nextPositionNS);
-			float num3 = NavVector3.Distance(navVector2, navVector);
-			if (num3 >= num)
+			return false;
+		}
+		float num2 = restingDistance;
+		NavVector3 navVector = new NavVector3(ptr[num - 1]);
+		for (int num3 = num - 1; num3 >= 0; num3--)
+		{
+			NavVector3 navVector2 = ((num3 > 0) ? new NavVector3(ptr[num3 - 1]) : _nextPositionNS);
+			float num4 = NavVector3.Distance(navVector2, navVector);
+			if (num4 >= num2)
 			{
-				float num4 = ((num3 > 0.0001f) ? (num / num3) : 0f);
-				pointWS = NavToWorldSpace(navVector + (navVector2 - navVector) * num4);
+				float num5 = ((num4 > 0.0001f) ? (num2 / num4) : 0f);
+				pointWS = NavToWorldSpace(navVector + (navVector2 - navVector) * num5);
 				headingWS = NavToWorldDirection(navVector - navVector2);
 				return true;
 			}
-			num -= num3;
+			num2 -= num4;
 			navVector = navVector2;
 		}
 		return false;
@@ -3914,15 +3986,15 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
 		pointWS = default;
 		headingWS = default;
 		if (!IsSteering || !followingPath)
@@ -3930,9 +4002,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			return false;
 		}
 		NavVector3 navVector;
-		if (!cornersDirty && lastCornerIsEnd && corners.Count == 1)
+		if (!cornersDirty && lastCornerIsEnd && Row.cornerCount == 1)
 		{
-			navVector = corners[0];
+			navVector = Row.corner0;
 		}
 		else
 		{
@@ -3960,62 +4032,80 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 val = from;
-		Vector3 val2 = Vector3Ex.WithY(forward, 0f);
+		Vector3 facing = Vector3Ex.WithY(forward, 0f);
 		rest = default;
 		heading = default;
+		Vector3 val2 = Vector3Ex.WithY(to - from, 0f);
+		float magnitude = val2.magnitude;
+		if (magnitude <= restingDistance || !TurnRoundAt(from, facing, to, SteeringTurnRadius(magnitude, maxTurnRadius, braking), out var turn))
+		{
+			return false;
+		}
 		for (int i = 0; i < 64; i++)
 		{
 			Vector3 val3 = Vector3Ex.WithY(to - val, 0f);
-			float magnitude = val3.magnitude;
-			if (magnitude <= restingDistance)
+			float magnitude2 = val3.magnitude;
+			if (magnitude2 <= restingDistance)
 			{
 				rest = Vector3Ex.WithY(val, to.y);
-				heading = val2;
+				heading = facing;
 				return i > 0;
 			}
-			Vector3 val4 = val3 / magnitude;
-			float num = 0.25f / SteeringTurnRadius(magnitude, maxTurnRadius, braking);
-			if (val2.sqrMagnitude < 0.0001f || Vector3.Dot(val2.normalized, val4) >= Mathf.Cos(num))
+			Vector3 val4 = val3 / magnitude2;
+			float num = 0.25f / SteeringTurnRadius(magnitude2, maxTurnRadius, braking);
+			if (facing.sqrMagnitude < 0.0001f || Vector3.Dot(facing.normalized, val4) >= Mathf.Cos(num))
 			{
 				rest = to - val4 * restingDistance;
 				heading = val4;
 				return i > 0;
 			}
-			val2 = RotateTowardsFlat(new NavVector3(val2), new NavVector3(val4), num).Value;
-			val += val2 * 0.25f;
+			if (!TurnRoundStep(ref turn, ref facing, val4, num))
+			{
+				facing = RotateTowardsFlat(new NavVector3(facing), new NavVector3(val4), num).Value;
+			}
+			val += facing * 0.25f;
 		}
 		return false;
 	}
@@ -4027,8 +4117,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public NavVector3 AdjustMovementForSteering(NavVector3 deltaNS, float? remainingDistanceHint)
 	{
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("AdjustMovementForSteering"))
 		{
 			NavVector3 targetNS = deltaNS;
@@ -4071,28 +4161,34 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		return new NavVector3(new Vector3(x * num4 - z * num5, 0f, x * num5 + z * num4));
 	}
 
+	private static bool WaterSampleIsDue(in AgentRow row, in SwimState swim)
+	{
+		if ((row.stepFlags & 0x10) == 0)
+		{
+			return false;
+		}
+		if (row.positionNS.y < swim.target != (swim.swimming != 0))
+		{
+			return true;
+		}
+		float num = row.positionNS.x - swim.sampledX;
+		float num2 = row.positionNS.z - swim.sampledZ;
+		return num * num + num2 * num2 >= 0.25f;
+	}
+
 	public Vector3 CalculateSwimmingWorldPosition()
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.CalculateSwimmingWorldPosition"))
 		{
-			MovementTransformUpdate update = new MovementTransformUpdate
-			{
-				flags = 16,
-				path = new PathFollowingUpdate
-				{
-					position = _nextPositionNS.Value
-				}
-			};
-			TakeWaterSample(ref update);
-			return PlaceOnNavmesh(in update, NavToWorldNow, ((Component)baseEntity).transform.position.y, Time.deltaTime);
+			SwimState swim = TakeWaterSample();
+			return PlaceOnNavmesh(16, _nextPositionNS.Value, 0f, in swim, NavToWorldNow, ((Component)baseEntity).transform.position.y, Time.deltaTime);
 		}
 	}
 
@@ -4308,11 +4404,14 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		AgentTransform.rotation = rotation;
 		hasCachedSteeringForward = false;
+		RowIsStale();
+		DropTurnRound();
 		if (HasPendingTransform)
 		{
-			ref MovementTransformUpdate pendingUpdate = ref PendingUpdate;
-			pendingUpdate.flags &= 153;
-			pendingUpdate.maxDegreesDelta = 0f;
+			ref AgentRow reference = ref rows[transformSlot];
+			reference.flags &= 153;
+			reference.maxDegreesDelta = 0f;
+			reference.faceInStep = 0;
 		}
 	}
 
@@ -4327,10 +4426,11 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		DiscardOwnUpdate();
 		AgentTransform.SetPositionAndRotation(positionWS, rotation);
 		hasCachedSteeringForward = false;
+		RowIsStale();
 		if (IsPaused)
 		{
 			placedWhilePaused = true;
@@ -4343,11 +4443,11 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private bool StandsOnItsNavPosition()
 	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		if (AI.useUnityNavmesh || !_updatePosition)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		if (!_updatePosition)
 		{
 			return false;
 		}
@@ -4359,52 +4459,44 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		return val.sqrMagnitude < 0.0001f;
 	}
 
-	private static void EnsureMovementCapacity()
-	{
-		if (movementUpdates == null || pendingTransformUpdates == movementUpdates.Length)
-		{
-			int newSize = Mathf.NextPowerOfTwo(pendingTransformUpdates + 32);
-			Array.Resize(ref movementUpdates, newSize);
-			Array.Resize(ref pendingTransformAgents, newSize);
-		}
-	}
-
 	private static void EnsureResidentCapacity(int needed)
 	{
 		if (residentAgents == null || needed > residentAgents.Length)
 		{
 			int newSize = Mathf.NextPowerOfTwo(needed + 32);
+			slotGeneration++;
 			Array.Resize(ref residentAgents, newSize);
-			Array.Resize(ref slotUpdates, newSize);
-			Array.Resize(ref slotLastQueued, newSize);
+			Array.Resize(ref rows, newSize);
+			Array.Resize(ref slotPending, newSize);
+			Array.Resize(ref slotSwims, newSize);
+			Array.Resize(ref slotArrivals, newSize);
 			Array.Resize(ref slotBodies, newSize);
+			Array.Resize(ref landedSteps, newSize);
 		}
 	}
 
-	private bool JoinMovementTransforms()
+	private void JoinMovementTransforms()
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		if (transformSlot >= 0)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		if (transformSlot < 0)
 		{
-			return true;
+			if (!movementTransforms.isCreated)
+			{
+				movementTransforms = new TransformAccessArray(128, -1);
+			}
+			EnsureResidentCapacity(residentCount + 1);
+			transformSlot = residentCount++;
+			movementTransforms.Add(AgentTransform);
+			residentAgents[transformSlot] = this;
+			rows[transformSlot] = shadowRow;
+			rows[transformSlot].settled = 0;
+			rows[transformSlot].stepsFromRow = 0;
+			slotPending[transformSlot] = 0;
+			slotSwims[transformSlot] = default;
+			slotArrivals[transformSlot] = shadowArrival;
+			slotBodies[transformSlot] = default;
 		}
-		if (!inEnabledSet || AI.useUnityNavmesh)
-		{
-			return false;
-		}
-		if (!movementTransforms.isCreated)
-		{
-			movementTransforms = new TransformAccessArray(128, -1);
-		}
-		EnsureResidentCapacity(residentCount + 1);
-		transformSlot = residentCount++;
-		movementTransforms.Add(AgentTransform);
-		residentAgents[transformSlot] = this;
-		slotUpdates[transformSlot] = 0;
-		slotLastQueued[transformSlot] = movementTick;
-		slotBodies[transformSlot] = default;
-		return true;
 	}
 
 	private void LeaveMovementTransforms()
@@ -4430,95 +4522,174 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		int num = transformSlot;
 		int num2 = --residentCount;
+		slotGeneration++;
 		movementTransforms.RemoveAtSwapBack(num);
+		shadowRow = rows[num];
+		shadowArrival = slotArrivals[num];
 		RustNavMeshAgent rustNavMeshAgent = residentAgents[num2];
 		residentAgents[num] = rustNavMeshAgent;
-		slotUpdates[num] = slotUpdates[num2];
-		slotLastQueued[num] = slotLastQueued[num2];
+		rows[num] = rows[num2];
+		slotPending[num] = slotPending[num2];
+		slotSwims[num] = slotSwims[num2];
+		slotArrivals[num] = slotArrivals[num2];
 		slotBodies[num] = slotBodies[num2];
 		slotBodies[num2] = default;
 		rustNavMeshAgent.transformSlot = num;
 		residentAgents[num2] = null;
-		slotUpdates[num2] = 0;
+		slotPending[num2] = 0;
 		transformSlot = -1;
 	}
 
-	private static void LeaveIdleSlots()
+	private void ForgetBodyWalls()
 	{
-		for (int num = residentCount - 1; num >= 0; num--)
+		if (transformSlot >= 0)
 		{
-			if (slotUpdates[num] == 0 && movementTick - slotLastQueued[num] > 8)
+			slotBodies[transformSlot].tileCount = 0;
+			slotBodies[transformSlot].count = 0;
+		}
+	}
+
+	private static void BeginStep(ref AgentRow row)
+	{
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		row.flags = 0;
+		row.pathFlags = 0;
+		row.adjustment = 0;
+		row.outcome = 0;
+		row.moved = 0;
+		row.space = 0;
+		row.maxDegreesDelta = 0f;
+		row.rotation = default;
+		row.forward = default;
+		row.faceInStep = 0;
+	}
+
+	private static void QueueTurnToFace(ref AgentRow row, int slot, byte queuedBy)
+	{
+		BeginStep(ref row);
+		row.flags = 66;
+		row.faceInStep = 1;
+		MarkStepQueued(slot, queuedBy);
+	}
+
+	private static void MarkStepQueued(int slot, byte queuedBy)
+	{
+		slotPending[slot] = queuedBy;
+		pendingTransformUpdates++;
+	}
+
+	private static byte HoldRotation(byte flags)
+	{
+		return (byte)((flags | 2 | 0x40) & -37);
+	}
+
+	private static void FaceOverride(ref AgentRow row, Quaternion current, in float4x4 navToWorld, float dt)
+	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		quaternion val = quaternion.LookRotationSafe(new float3(row.overrideDirectionWS.x, 0f, row.overrideDirectionWS.z), math.up());
+		quaternion val2 = quaternion.op_Implicit(RotateTowards(quaternion.op_Implicit(current), val, row.angularSpeed * dt));
+		row.facesOverride = AsByte(math.abs(math.dot(val2.value, val.value)) > 0.999999f);
+		row.rotation = quaternion.op_Implicit((row.facesOverride != 0) ? val : val2);
+		row.hasSteeringForward = 0;
+		row.flags = HoldRotation(row.flags);
+		if ((row.flags & 8) != 0 && (row.pathFlags & 1) != 0)
+		{
+			float3 val3 = math.mul(quaternion.op_Implicit(row.rotation), new float3(0f, 0f, 1f));
+			if (row.space != 0)
 			{
-				residentAgents[num].ReleaseTransformSlot();
+				val3 = math.mul(math.transpose(new float3x3(navToWorld)), val3);
 			}
+			row.pathFlags |= 8;
+			row.forward = float3.op_Implicit(val3);
 		}
 	}
 
 	private void QueueRotationOverride(Quaternion rotation)
 	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		if (HasPendingTransform)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		if (transformSlot >= 0)
 		{
-			ref MovementTransformUpdate pendingUpdate = ref PendingUpdate;
-			pendingUpdate.rotation = rotation;
-			pendingUpdate.flags = (byte)((pendingUpdate.flags | 2 | 0x40) & -37);
-		}
-		else
-		{
-			MovementTransformUpdate update = new MovementTransformUpdate
+			ref AgentRow reference = ref rows[transformSlot];
+			if (slotPending[transformSlot] != 0)
 			{
-				rotation = rotation,
-				flags = 66
-			};
-			EnqueueMovementUpdate(in update);
+				reference.rotation = rotation;
+				reference.flags = HoldRotation(reference.flags);
+				return;
+			}
+			BeginStep(ref reference);
+			reference.rotation = rotation;
+			reference.flags = 66;
+			MarkStepQueued(transformSlot, 1);
 		}
 	}
 
-	private void EnqueueMovementUpdate(in MovementTransformUpdate update)
+	private SwimState TakeWaterSample()
 	{
-		if (JoinMovementTransforms())
-		{
-			EnsureMovementCapacity();
-			int num = pendingTransformUpdates;
-			movementUpdates[num] = update;
-			slotUpdates[transformSlot] = num + 1;
-			slotLastQueued[transformSlot] = movementTick;
-			pendingTransformAgents[num] = this;
-			pendingTransformUpdates = num + 1;
-		}
-	}
-
-	private void TakeWaterSample(ref MovementTransformUpdate update)
-	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		WaterLevel.WaterInfo waterInfo = WaterLevel.GetWaterInfo(NavToWorldSpace(_nextPositionNS), waves: false, volumes: false);
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		NavVector3 nextPositionNS = _nextPositionNS;
+		WaterLevel.WaterInfo waterInfo = WaterLevel.GetWaterInfo(NavToWorldSpace(nextPositionNS), waves: false, volumes: false);
 		float value = desiredSwimDepth.Value;
-		bool flag = (IsSwimming = waterInfo.currentDepth > value);
-		update.swimming = (byte)(flag ? 1 : 0);
-		update.swimTarget = waterInfo.surfaceLevel - value;
-		update.swimFloor = waterInfo.terrainHeight;
+		bool value2 = (IsSwimming = waterInfo.currentDepth > value);
+		return new SwimState
+		{
+			swimming = AsByte(value2),
+			target = waterInfo.surfaceLevel - value,
+			floor = waterInfo.terrainHeight,
+			sampledX = nextPositionNS.x,
+			sampledZ = nextPositionNS.z
+		};
 	}
 
 	private bool QueueDeltaMove(NavVector3 deltaNS)
 	{
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0243: Unknown result type (might be due to invalid IL or missing references)
 		if (!inEnabledSet)
 		{
 			return false;
 		}
-		if (HasPendingTransform && (PendingUpdate.flags & 0x80) == 0)
+		if (HasPendingTransform && (rows[transformSlot].flags & 0x80) == 0)
 		{
 			LandOwnUpdate();
 		}
@@ -4545,22 +4716,22 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		bool interpolates = letUnityMoveAgentIfPossible || !canSteer;
 		if (HasPendingTransform)
 		{
-			ref MovementTransformUpdate pendingUpdate = ref PendingUpdate;
-			if ((pendingUpdate.flags & 0x80) != 0 && pendingUpdate.path.navmesh == boundNavmesh.NavMeshHandle)
+			ref AgentRow reference = ref rows[transformSlot];
+			if ((reference.flags & 0x80) != 0 && reference.navmesh == boundNavmesh.NavMeshHandle)
 			{
-				ref Vector3 waypoint = ref pendingUpdate.path.waypoint;
+				ref Vector3 waypoint = ref reference.waypoint;
 				waypoint += deltaNS.Value;
 				if (_updatePosition)
 				{
-					pendingUpdate.flags |= 1;
+					reference.flags |= 1;
 				}
-				if (flag && (pendingUpdate.flags & 0x40) == 0)
+				if (flag && (reference.flags & 0x40) == 0)
 				{
-					TurnWithStep(ref pendingUpdate, flatOffsetNS, interpolates);
+					TurnWithStep(ref reference, flatOffsetNS, interpolates);
 				}
 				if (npcDoorsWillOpen)
 				{
-					pendingUpdate.path.flags |= 32;
+					reference.pathFlags |= 32;
 				}
 				return true;
 			}
@@ -4580,95 +4751,90 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			b2 |= 0x20;
 		}
-		MovementTransformUpdate update = new MovementTransformUpdate
-		{
-			rotation = Quaternion.identity,
-			flags = b,
-			space = QueuedSpace,
-			path = new PathFollowingUpdate
-			{
-				navmesh = boundNavmesh.NavMeshHandle,
-				corridor = corridor,
-				position = _nextPositionNS.Value,
-				waypoint = (_nextPositionNS + deltaNS).Value,
-				baseOffset = _baseOffset,
-				moved = -1,
-				flags = b2
-			}
-		};
-		if (flag)
-		{
-			TurnWithStep(ref update, flatOffsetNS, interpolates);
-		}
 		if (canSwim)
 		{
-			TakeWaterSample(ref update);
+			slotSwims[transformSlot] = TakeWaterSample();
 		}
-		EnqueueMovementUpdate(in update);
+		ref AgentRow reference2 = ref rows[transformSlot];
+		BeginStep(ref reference2);
+		reference2.rotation = Quaternion.identity;
+		reference2.flags = b;
+		reference2.space = QueuedSpace;
+		reference2.navmesh = boundNavmesh.NavMeshHandle;
+		reference2.corridor = corridor;
+		reference2.waypoint = (_nextPositionNS + deltaNS).Value;
+		reference2.baseOffset = _baseOffset;
+		reference2.moved = -1;
+		reference2.pathFlags = b2;
+		if (flag)
+		{
+			TurnWithStep(ref reference2, flatOffsetNS, interpolates);
+		}
+		MarkStepQueued(transformSlot, 1);
 		return true;
 	}
 
-	private void TurnWithStep(ref MovementTransformUpdate update, NavVector3 flatOffsetNS, bool interpolates)
+	private void TurnWithStep(ref AgentRow row, NavVector3 flatOffsetNS, bool interpolates)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		update.rotation = Quaternion.LookRotation(flatOffsetNS.Value);
-		update.path.forward = flatOffsetNS.NormalizeXZ().Value;
-		update.maxDegreesDelta += _angularSpeed * Time.deltaTime;
-		update.flags |= 2;
+		row.rotation = Quaternion.LookRotation(flatOffsetNS.Value);
+		row.forward = flatOffsetNS.NormalizeXZ().Value;
+		row.maxDegreesDelta += _angularSpeed * Time.deltaTime;
+		row.flags |= 2;
 		if (interpolates)
 		{
-			update.flags |= 4;
+			row.flags |= 4;
 		}
 		else
 		{
-			update.flags &= 251;
+			row.flags &= 251;
 		}
 	}
 
-	private unsafe static void CalculateMovement(ref MovementTransformUpdate update, IntPtr query, BodyWalls* body, Quaternion current, float dt)
+	private unsafe static void CalculateMovement(ref AgentRow row, IntPtr query, BodyWalls* body, Quaternion current, in StepFrame frame)
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		if ((update.flags & 8) != 0)
+		if ((row.flags & 8) != 0)
 		{
-			CalculatePathFollowing(ref update, query, body, current, dt);
+			CalculatePathFollowing(ref row, query, body, current, in frame);
 			return;
 		}
-		CalculateDeltaMove(ref update, query);
-		if ((update.flags & 0x42) == 2 && update.path.moved == 0)
+		CalculateDeltaMove(ref row, query);
+		if ((row.flags & 0x42) == 2 && row.moved == 0)
 		{
-			update.flags &= 249;
+			row.flags &= 249;
 		}
 	}
 
-	private static Vector3 PlaceOnNavmesh(in MovementTransformUpdate update, in float4x4 navToWorld, float currentY, float dt)
+	private static Vector3 PlaceOnNavmesh(byte flags, Vector3 positionNS, float baseOffset, in SwimState swim, in float4x4 navToWorld, float currentY, float dt)
 	{
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		if ((update.flags & 0x10) == 0)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		if ((flags & 0x10) == 0)
 		{
-			return float3.op_Implicit(math.transform(navToWorld, float3.op_Implicit(update.path.position + Vector3.up * update.path.baseOffset)));
+			return float3.op_Implicit(math.transform(navToWorld, float3.op_Implicit(positionNS + Vector3.up * baseOffset)));
 		}
-		Vector3 result = float3.op_Implicit(math.transform(navToWorld, float3.op_Implicit(update.path.position)));
-		if (update.swimming != 0)
+		Vector3 result = float3.op_Implicit(math.transform(navToWorld, float3.op_Implicit(positionNS)));
+		if (swim.swimming != 0)
 		{
-			result.y = Mathf.Max(Mathf.MoveTowards(currentY, update.swimTarget, dt), update.swimFloor);
+			result.y = Mathf.Max(Mathf.MoveTowards(currentY, swim.target, dt), swim.floor);
 		}
 		return result;
 	}
@@ -4694,90 +4860,106 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		return quaternion.op_Implicit(math.slerp(current, target, math.min(1f, maxDegreesDelta / num2)));
 	}
 
-	private unsafe static Quaternion ResolveMovement(ref MovementTransformUpdate update, IntPtr query, BodyWalls* body, Quaternion current, float currentY, in float4x4 navToWorld, float dt)
+	private unsafe static Quaternion ResolveMovement(ref AgentRow row, IntPtr query, BodyWalls* body, in SwimState swim, Quaternion current, float currentY, in float4x4 navToWorld, in StepFrame frame)
 	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		Quaternion val = (((update.flags & 0x20) != 0) ? update.rotation : current);
-		if ((update.flags & 0x88) != 0)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		if (row.faceInStep != 0)
 		{
-			CalculateMovement(ref update, query, body, val, dt);
-			update.position = PlaceOnNavmesh(in update, in navToWorld, currentY, dt);
+			row.faceInStep = 0;
+			if (row.hasOverrideDirection != 0)
+			{
+				FaceOverride(ref row, current, in navToWorld, frame.deltaTime);
+				if (body != null)
+				{
+					body->turnRound = default;
+				}
+			}
 		}
-		Quaternion val2 = update.rotation;
-		if (update.space != 0 && (update.flags & 0x42) == 2)
+		Quaternion val = (((row.flags & 0x20) != 0) ? row.rotation : current);
+		if ((row.flags & 0x88) != 0)
+		{
+			CalculateMovement(ref row, query, body, val, in frame);
+			row.worldPosition = PlaceOnNavmesh(row.flags, row.positionNS.Value, row.baseOffset, in swim, in navToWorld, currentY, frame.deltaTime);
+		}
+		Quaternion val2 = row.rotation;
+		if (row.space != 0 && (row.flags & 0x42) == 2)
 		{
 			val2 = quaternion.op_Implicit(quaternion.LookRotationSafe(math.rotate(navToWorld, math.mul(quaternion.op_Implicit(val2), new float3(0f, 0f, 1f))), math.up()));
 		}
-		if ((update.flags & 4) != 0)
+		if ((row.flags & 4) != 0)
 		{
-			val2 = RotateTowards(quaternion.op_Implicit(val), quaternion.op_Implicit(val2), update.maxDegreesDelta);
+			val2 = RotateTowards(quaternion.op_Implicit(val), quaternion.op_Implicit(val2), row.maxDegreesDelta);
 		}
 		return val2;
 	}
 
-	private static void WriteTransform(Transform target, in MovementTransformUpdate update, Quaternion rotation)
+	private static void WriteTransform(Transform target, in AgentRow row, Quaternion rotation)
 	{
 		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		if ((update.flags & 1) != 0)
+		if ((row.flags & 1) != 0)
 		{
-			if ((update.flags & 2) != 0)
+			if ((row.flags & 2) != 0)
 			{
-				target.SetPositionAndRotation(update.position, rotation);
+				target.SetPositionAndRotation(row.worldPosition, rotation);
 			}
 			else
 			{
-				target.position = update.position;
+				target.position = row.worldPosition;
 			}
 		}
-		else if ((update.flags & 2) != 0)
+		else if ((row.flags & 2) != 0)
 		{
 			target.rotation = rotation;
 		}
 	}
 
-	private unsafe void ResolveAndWrite(ref MovementTransformUpdate update, in float4x4 navToWorld)
+	private unsafe void ResolveAndWrite(ref AgentRow row, in float4x4 navToWorld)
 	{
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
 		Transform agentTransform = AgentTransform;
-		IntPtr query = (((update.flags & 0x88) != 0) ? movementQueries[0] : IntPtr.Zero);
-		float currentY = (((update.flags & 0x10) != 0) ? agentTransform.position.y : 0f);
+		IntPtr query = (((row.flags & 0x88) != 0) ? movementQueries[0] : IntPtr.Zero);
+		bool flag = (row.flags & 0x10) != 0;
+		float currentY = (flag ? agentTransform.position.y : 0f);
+		SwimState swim = (flag ? slotSwims[transformSlot] : default(SwimState));
 		Quaternion rotation;
 		fixed (BodyWalls* ptr = slotBodies)
 		{
-			rotation = ResolveMovement(ref update, query, (ptr != null && transformSlot >= 0) ? (ptr + transformSlot) : null, agentTransform.rotation, currentY, in navToWorld, Time.deltaTime);
+			rotation = ResolveMovement(ref row, query, ptr + transformSlot, in swim, agentTransform.rotation, currentY, in navToWorld, FrameNow);
 		}
-		WriteTransform(agentTransform, in update, rotation);
+		WriteTransform(agentTransform, in row, rotation);
 	}
 
 	private bool IsBoundTo(IntPtr navmesh)
@@ -4789,14 +4971,14 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		return false;
 	}
 
-	private bool LostItsNavmesh(ref MovementTransformUpdate update)
+	private bool LostItsNavmesh(ref AgentRow row)
 	{
-		if ((update.flags & 0x88) == 0 || IsBoundTo(update.path.navmesh))
+		if ((row.flags & 0x88) == 0 || IsBoundTo(row.navmesh))
 		{
 			return false;
 		}
-		update.flags = (byte)(((update.flags & 0x40) != 0) ? 66 : 0);
-		update.space = 0;
+		row.flags = (byte)(((row.flags & 0x40) != 0 || row.faceInStep != 0) ? 66 : 0);
+		row.space = 0;
 		return true;
 	}
 
@@ -4839,19 +5021,27 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		return float4x4.identity;
 	}
 
-	private static bool PrepareBatch(int count)
+	private static bool PrepareBatch()
 	{
 		bool result = false;
 		spaceCount = 0;
-		for (int i = 0; i < count; i++)
+		for (int i = 0; i < residentCount; i++)
 		{
-			ref MovementTransformUpdate reference = ref movementUpdates[i];
-			if ((reference.flags & 0x88) != 0 && !pendingTransformAgents[i].LostItsNavmesh(ref reference))
+			switch (slotPending[i])
+			{
+			case 2:
+				result = true;
+				continue;
+			case 0:
+				continue;
+			}
+			ref AgentRow reference = ref rows[i];
+			if ((reference.flags & 0x88) != 0 && !residentAgents[i].LostItsNavmesh(ref reference))
 			{
 				result = true;
 				if (reference.space == ushort.MaxValue)
 				{
-					reference.space = ResolveSpace(pendingTransformAgents[i]);
+					reference.space = ResolveSpace(residentAgents[i]);
 				}
 			}
 		}
@@ -4860,28 +5050,29 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private void LandOwnUpdate()
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		if (!HasPendingTransform)
 		{
 			return;
 		}
-		MovementTransformUpdate update = PendingUpdate;
 		DiscardOwnUpdate();
-		if (!LostItsNavmesh(ref update) || update.flags != 0)
+		ref AgentRow reference = ref rows[transformSlot];
+		if (!LostItsNavmesh(ref reference) || reference.flags != 0)
 		{
 			float4x4 navToWorld = float4x4.identity;
-			if ((update.flags & 0x88) != 0)
+			if ((reference.flags & 0x88) != 0)
 			{
 				navToWorld = NavToWorldNow;
-				update.space = (ushort)(OnMovingNavmesh ? 1 : 0);
+				reference.space = (ushort)(OnMovingNavmesh ? 1 : 0);
 				EnsureMovementQueries(1);
 			}
-			ResolveAndWrite(ref update, in navToWorld);
-			ApplyMovementResult(in update);
-			FinishLanding(in update);
+			ResolveAndWrite(ref reference, in navToWorld);
+			LandedStep step = TakeLandedStep(this, in reference);
+			ApplyMovementResult(in step);
+			FinishLanding(in step);
 		}
 	}
 
@@ -4889,65 +5080,101 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 		if (HasPendingTransform)
 		{
-			int num = slotUpdates[transformSlot] - 1;
-			slotUpdates[transformSlot] = 0;
-			movementUpdates[num].flags = 0;
-			movementUpdates[num].path.moved = -1;
+			slotPending[transformSlot] = 0;
 		}
 	}
 
-	private void ApplyMovementResult(in MovementTransformUpdate update)
+	private static LandedStep TakeLandedStep(RustNavMeshAgent agent, in AgentRow row)
 	{
-		if (update.path.moved >= 0)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		return new LandedStep
 		{
-			if ((update.flags & 8) != 0)
+			agent = agent,
+			forward = row.forward,
+			worldPosition = row.worldPosition,
+			moved = row.moved,
+			flags = row.flags,
+			adjustment = row.adjustment,
+			outcome = row.outcome
+		};
+	}
+
+	private void ApplyMovementResult(in LandedStep step)
+	{
+		_ = step.outcome & 2;
+		if ((step.outcome & 4) != 0)
+		{
+			ReplanAfterCorridorBroke();
+		}
+		else if ((step.outcome & 1) != 0)
+		{
+			ResetPath();
+		}
+		else
+		{
+			if (step.moved < 0)
 			{
-				ApplyPathFollowingResult(in update);
+				return;
 			}
-			else if ((update.flags & 0x80) != 0)
+			if ((step.moved & 2) != 0)
 			{
-				ApplyDeltaMoveResult(in update);
+				steppedOffCorridor = true;
+				if (repairCorridorTrails)
+				{
+					RowIsStale();
+				}
+			}
+			if ((step.flags & 8) != 0)
+			{
+				ApplyPathFollowingResult(in step);
+			}
+			else if ((step.flags & 0x80) != 0)
+			{
+				ApplyDeltaMoveResult(in step);
 			}
 		}
 	}
 
-	private static bool StepsThroughDoors(in MovementTransformUpdate update)
+	private static bool StepsThroughDoors(in LandedStep step)
 	{
-		if ((update.flags & 8) == 0)
+		if ((step.flags & 8) == 0)
 		{
-			if ((update.flags & 0x80) != 0)
+			if ((step.flags & 0x80) != 0)
 			{
-				return update.path.moved > 0;
+				return step.moved > 0;
 			}
 			return false;
 		}
 		return true;
 	}
 
-	private void FinishLanding(in MovementTransformUpdate update)
+	private void FinishLanding(in LandedStep step)
 	{
-		if (StepsThroughDoors(in update) && canOpenDoors && HasLiveEntity)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		if (StepsThroughDoors(in step) && canOpenDoors && NPCDoorTriggerBox.AnyNear(step.worldPosition) && HasLiveEntity)
 		{
 			TryOpenDoors();
 		}
 	}
 
-	private void ApplyDeltaMoveResult(in MovementTransformUpdate update)
+	private void ApplyDeltaMoveResult(in LandedStep step)
 	{
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		hasCachedSteeringForward = (update.flags & 0x46) == 2;
+		hasCachedSteeringForward = (step.flags & 0x46) == 2;
 		if (hasCachedSteeringForward)
 		{
-			cachedSteeringForwardNS = new NavVector3(update.path.forward);
+			cachedSteeringForwardNS = new NavVector3(step.forward);
 		}
-		if (update.path.moved != 0)
+		if (step.moved != 0)
 		{
-			_nextPositionNS = new NavVector3(update.path.position);
+			return;
 		}
-		else if (!boundNavmesh.IsValidPolyRef(currentPolyRef))
+		if (!boundNavmesh.IsValidPolyRef(currentPolyRef))
 		{
-			if (!followingPath || IsPaused || _isStopped || lastSeenTileVersion == boundNavmesh.TileChangeVersion)
+			if (!followingPath || IsPaused || _isStopped || !CorridorCheckIsDue)
 			{
 				TryBindNavmesh();
 				ResetPath();
@@ -4961,8 +5188,8 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private static void FlushTransformBatch()
 	{
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 		int num = pendingTransformUpdates;
 		if (num == 0)
 		{
@@ -4972,18 +5199,18 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		{
 			try
 			{
-				bool flag = PrepareBatch(num);
+				bool flag = PrepareBatch();
 				if (num < 32)
 				{
 					if (flag)
 					{
 						EnsureMovementQueries(1);
 					}
-					for (int i = 0; i < num; i++)
+					for (int i = 0; i < residentCount; i++)
 					{
-						if (movementUpdates[i].flags != 0)
+						if (slotPending[i] != 0 && rows[i].flags != 0)
 						{
-							pendingTransformAgents[i].ResolveAndWrite(ref movementUpdates[i], SpaceMatrix(movementUpdates[i].space));
+							residentAgents[i].ResolveAndWrite(ref rows[i], SpaceMatrix(rows[i].space));
 						}
 					}
 				}
@@ -4993,91 +5220,140 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 					{
 						EnsureMovementQueries(JobsUtility.ThreadIndexCount);
 					}
-					RunMovementTransformJob(num);
+					RunMovementTransformJob();
 				}
 			}
 			finally
 			{
-				ApplyBatch(num);
+				ApplyBatch();
 			}
 		}
 	}
 
-	private static void ApplyBatch(int count)
+	private static bool LandsFromRow(ref AgentRow row)
 	{
-		MovementTransformUpdate[] array = movementUpdates;
-		RustNavMeshAgent[] array2 = pendingTransformAgents;
-		movementUpdates = landingUpdates;
-		pendingTransformAgents = landingAgents;
-		landingUpdates = array;
-		landingAgents = array2;
-		pendingTransformUpdates = 0;
-		if (residentCount > 0)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		if ((row.outcome & 5) != 0)
 		{
-			Array.Clear(slotUpdates, 0, residentCount);
+			return false;
 		}
-		for (int i = 0; i < count; i++)
+		if ((row.flags & 0x88) == 0)
 		{
-			array2[i].ApplyMovementResult(in array[i]);
+			return true;
 		}
-		for (int j = 0; j < count; j++)
+		if (row.moved <= 0 || (row.moved & 2) != 0)
 		{
-			RustNavMeshAgent rustNavMeshAgent = array2[j];
-			array2[j] = null;
-			rustNavMeshAgent.FinishLanding(in array[j]);
+			return false;
+		}
+		if (row.opensDoors != 0 && NPCDoorTriggerBox.AnyNear(row.worldPosition))
+		{
+			return false;
+		}
+		LandPathStep(ref row);
+		return true;
+	}
+
+	private static void LandPathStep(ref AgentRow row)
+	{
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		row.previousPositionNS = row.positionNS;
+		row.hasSteeringForward = AsByte((row.pathFlags & 1) != 0 && (row.flags & 2) != 0 && (row.flags & 0x40) == 0);
+		if (row.hasSteeringForward != 0)
+		{
+			row.steeringForwardNS = new NavVector3(row.forward);
 		}
 	}
 
-	private unsafe static void RunMovementTransformJob(int count)
+	private static void ApplyBatch()
 	{
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		LandedStep[] array = landedSteps;
+		int num = 0;
+		for (int i = 0; i < residentCount; i++)
+		{
+			byte b = slotPending[i];
+			if (b == 0)
+			{
+				continue;
+			}
+			slotPending[i] = 0;
+			if (b == 2 && LandsFromRow(ref rows[i]))
+			{
+				if ((rows[i].outcome & 2) == 0)
+				{
+				}
+			}
+			else
+			{
+				array[num++] = TakeLandedStep(residentAgents[i], in rows[i]);
+			}
+		}
+		pendingTransformUpdates = 0;
+		for (int j = 0; j < num; j++)
+		{
+			array[j].agent.ApplyMovementResult(in array[j]);
+		}
+		for (int k = 0; k < num; k++)
+		{
+			LandedStep step = array[k];
+			array[k].agent = null;
+			step.agent.FinishLanding(in step);
+		}
+	}
+
+	private unsafe static void RunMovementTransformJob()
+	{
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		fixed (MovementTransformUpdate* ptr = movementUpdates)
+		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		fixed (AgentRow* ptr = rows)
 		{
-			fixed (IntPtr* ptr2 = movementQueries)
+			fixed (byte* ptr2 = slotPending)
 			{
-				fixed (int* ptr3 = slotUpdates)
+				fixed (IntPtr* ptr3 = movementQueries)
 				{
 					fixed (float4x4* ptr4 = spaceMatrices)
 					{
 						fixed (BodyWalls* bodies = slotBodies)
 						{
-							NativeArray<MovementTransformUpdate> updates = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<MovementTransformUpdate>((void*)ptr, count, (Allocator)1);
-							NativeArray<IntPtr> queries = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<IntPtr>((void*)ptr2, movementQueries?.Length ?? 0, (Allocator)1);
-							NativeArray<int> val = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<int>((void*)ptr3, residentCount, (Allocator)1);
-							NativeArray<float4x4> spaces = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<float4x4>((void*)ptr4, spaceCount, (Allocator)1);
-							MovementTransformJob movementTransformJob = new MovementTransformJob
+							fixed (SwimState* swims = slotSwims)
 							{
-								updates = updates,
-								slotUpdates = val,
-								queries = queries,
-								spaces = spaces,
-								bodies = bodies,
-								deltaTime = Time.deltaTime
-							};
-							TransformAccessArray val2 = movementTransforms;
-							JobHandle val3 = default;
-							val3 = IJobParallelForTransformExtensions.Schedule<MovementTransformJob>(movementTransformJob, val2, val3);
-							val3.Complete();
+								NativeArray<AgentRow> val = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<AgentRow>((void*)ptr, residentCount, (Allocator)1);
+								NativeArray<byte> pending = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<byte>((void*)ptr2, residentCount, (Allocator)1);
+								NativeArray<IntPtr> queries = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<IntPtr>((void*)ptr3, movementQueries?.Length ?? 0, (Allocator)1);
+								NativeArray<float4x4> spaces = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<float4x4>((void*)ptr4, spaceCount, (Allocator)1);
+								MovementTransformJob movementTransformJob = new MovementTransformJob
+								{
+									rows = val,
+									pending = pending,
+									queries = queries,
+									spaces = spaces,
+									bodies = bodies,
+									swims = swims,
+									frame = FrameNow
+								};
+								TransformAccessArray val2 = movementTransforms;
+								JobHandle val3 = default;
+								val3 = IJobParallelForTransformExtensions.Schedule<MovementTransformJob>(movementTransformJob, val2, val3);
+								val3.Complete();
+							}
 						}
 					}
 				}
@@ -5090,7 +5366,10 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		FlushTransformBatch();
 		for (int i = 0; i < residentCount; i++)
 		{
-			residentAgents[i].transformSlot = -1;
+			RustNavMeshAgent obj = residentAgents[i];
+			obj.shadowRow = rows[i];
+			obj.shadowArrival = slotArrivals[i];
+			obj.transformSlot = -1;
 			residentAgents[i] = null;
 		}
 		residentCount = 0;
@@ -5099,14 +5378,14 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			movementTransforms.Dispose();
 		}
 		DisposeMovementQueries();
-		movementUpdates = null;
-		pendingTransformAgents = null;
-		landingUpdates = null;
-		landingAgents = null;
+		slotGeneration++;
 		residentAgents = null;
-		slotUpdates = null;
-		slotLastQueued = null;
+		rows = null;
+		slotPending = null;
+		slotSwims = null;
+		slotArrivals = null;
 		slotBodies = null;
+		landedSteps = null;
 		spaceNavmeshes = null;
 		spaceMatrices = null;
 		spaceCount = 0;
@@ -5127,31 +5406,57 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 	{
 	}
 
-	private unsafe bool GatherBodyWalls()
+	private void DropTurnRound()
 	{
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		if (transformSlot >= 0)
+		{
+			slotBodies[transformSlot].turnRound = default;
+		}
+	}
+
+	private unsafe static bool GatherBodyWallsInStep(BodyWalls* body, ref AgentRow row, int navmeshEpoch, float dt)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		if (!HasLiveEntity || boundNavmesh == null || corridor == IntPtr.Zero || !JoinMovementTransforms())
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		if (body->tileCount == 0 || !StillHoldsBodyWalls(body, in row, navmeshEpoch, dt))
+		{
+			Vector3 value = row.positionNS.Value;
+			body->count = RecastWrapper.GetWallsAroundInJob(row.navmesh, row.polyRef, &value, BodyReach(body, 0.5f) + 0.5f, body->segments, 16, body->tiles, 12, &body->tileCount, &body->stamp, ((row.pathFlags & 0x20) != 0) ? 1 : 0);
+			System.Runtime.CompilerServices.Unsafe.Write(&body->centre, new float2(value.x, value.z));
+			body->navmesh = row.navmesh;
+			body->tileVersion = navmeshEpoch;
+		}
+		if (body->count == 0)
 		{
 			return false;
 		}
-		fixed (BodyWalls* ptr = &slotBodies[transformSlot])
-		{
-			if (ptr->tileCount == 0 || !StillHoldsBodyWalls(ptr))
-			{
-				GatherBodyWallsInto(ptr, _nextPositionNS, 0.5f);
-			}
-			if (ptr->count == 0)
-			{
-				return false;
-			}
-			float num = DistanceToSegment(ptr->centre, new float2(*ptr->segments, ptr->segments[1]), new float2(ptr->segments[2], ptr->segments[3]));
-			float num2 = math.distance(new float2(_nextPositionNS.x, _nextPositionNS.z), ptr->centre);
-			return num - num2 <= BodyReach(ptr, 0.5f) + currentSpeed * Time.deltaTime;
-		}
+		float num = DistanceToSegment(body->centre, new float2(*body->segments, body->segments[1]), new float2(body->segments[2], body->segments[3]));
+		float num2 = math.distance(new float2(row.positionNS.x, row.positionNS.z), body->centre);
+		return num - num2 <= BodyReach(body, 0.5f) + row.speed.current * dt;
+	}
+
+	private unsafe void WriteBodySize(BodyWalls* body)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		Bounds bounds = cachedEntity.bounds;
+		body->front = bounds.center.z + bounds.extents.z;
+		body->back = bounds.extents.z - bounds.center.z;
+		body->halfWidth = bounds.extents.x;
 	}
 
 	private unsafe static float BodyReach(BodyWalls* body, float lookahead)
@@ -5161,19 +5466,9 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private unsafe void GatherBodyWallsInto(BodyWalls* body, NavVector3 centreNS, float lookahead)
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("RustNavMeshAgent.GatherBodyWalls"))
 		{
-			Bounds bounds = cachedEntity.bounds;
-			body->front = bounds.center.z + bounds.extents.z;
-			body->back = bounds.extents.z - bounds.center.z;
-			body->halfWidth = bounds.extents.x;
+			WriteBodySize(body);
 			GatherWallsInto(body, centreNS, BodyReach(body, lookahead) + 0.5f);
 		}
 	}
@@ -5185,7 +5480,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		body->count = boundNavmesh.GetWallsAround(currentPolyRef, centreNS, radius, body->segments, 16, body->tiles, 12, out body->tileCount, out body->stamp, npcDoorsWillOpen);
 		System.Runtime.CompilerServices.Unsafe.Write(&body->centre, new float2(centreNS.x, centreNS.z));
 		body->navmesh = boundNavmesh.NavMeshHandle;
-		body->tileVersion = boundNavmesh.TileChangeVersion;
+		body->tileVersion = RustNavmesh.ChangeEpoch;
 	}
 
 	public unsafe bool BoxInsideWalls(Bounds box, Vector3 positionWS, Vector3 forwardWS)
@@ -5478,32 +5773,32 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		return point + math.normalizesafe(val, default(float2)) * 0.01f;
 	}
 
-	private unsafe bool StillHoldsBodyWalls(BodyWalls* body)
+	private unsafe static bool StillHoldsBodyWalls(BodyWalls* body, in AgentRow row, int navmeshEpoch, float dt)
 	{
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		if (body->navmesh != boundNavmesh.NavMeshHandle)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		if (body->navmesh != row.navmesh)
 		{
 			return false;
 		}
-		float num = math.max(0f, 0.5f - currentSpeed * Time.deltaTime);
-		if (math.distancesq(new float2(_nextPositionNS.x, _nextPositionNS.z), body->centre) > num * num)
+		float num = math.max(0f, 0.5f - row.speed.current * dt);
+		if (math.distancesq(new float2(row.positionNS.x, row.positionNS.z), body->centre) > num * num)
 		{
 			return false;
 		}
-		if (body->tileVersion == boundNavmesh.TileChangeVersion)
+		if (body->tileVersion == navmeshEpoch)
 		{
 			return true;
 		}
-		if (!boundNavmesh.TileStampsUnchangedSince(body->tiles, body->tileCount, body->stamp))
+		if (RecastWrapper.TileStampsUnchangedSinceInJob(row.navmesh, body->tiles, body->tileCount, body->stamp) == 0)
 		{
 			return false;
 		}
-		body->tileVersion = boundNavmesh.TileChangeVersion;
+		body->tileVersion = navmeshEpoch;
 		return true;
 	}
 
-	private unsafe static bool KeepBodyOffWalls(BodyWalls* body, ref PathFollowingUpdate path, ref Vector3 delta, Vector3 forward, Vector3 toWaypoint, float dt)
+	private unsafe static bool KeepBodyOffWalls(BodyWalls* body, ref AgentRow row, ref Vector3 delta, Vector3 forward, Vector3 toWaypoint, float dt)
 	{
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
@@ -5560,20 +5855,19 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0300: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0305: Unknown result type (might be due to invalid IL or missing references)
 		float num = math.sqrt(delta.x * delta.x + delta.z * delta.z);
 		if (num < 0.0001f)
 		{
 			return false;
 		}
-		float2 val = new float2(path.position.x, path.position.z);
+		float2 val = new float2(row.positionNS.x, row.positionNS.z);
 		float2 inside = OffTheWalls(body, val);
 		float2 val2 = new float2(delta.x, delta.z) / num;
-		float lookahead = math.min(path.speed.current * 0.3f, 0.5f);
+		float lookahead = math.min(row.speed.current * 0.3f, 0.5f);
 		if (StepClear(body, inside, val, val2, num, lookahead))
 		{
 			return false;
@@ -5614,12 +5908,11 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			num7 = math.clamp(num6 / num9, 0.25f, 1f);
 			break;
 		}
-		float num10 = ((num7 < 1f) ? math.min(path.speed.current, path.speed.desired * num7) : path.speed.current);
-		float num11 = ((path.speed.current > 0f) ? (num10 / path.speed.current) : 1f);
+		float num10 = ((num7 < 1f) ? math.min(row.speed.current, row.speed.desired * num7) : row.speed.current);
+		float num11 = ((row.speed.current > 0f) ? (num10 / row.speed.current) : 1f);
 		float2 val5 = RotateFlat(val2, radians) * (num * num11);
-		path.speed.current = num10;
-		ref Vector3 reference = ref path.velocity;
-		reference *= num11;
+		row.speed.current = num10;
+		row.velocityNS = new NavVector3(row.velocityNS.Value * num11);
 		delta = new Vector3(val5.x, delta.y, val5.y);
 		return true;
 	}
@@ -5636,6 +5929,317 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 		};
 	}
 
+	private unsafe static bool TurnRoundWhereTheBodyFits(BodyWalls* body, ref TurnRound turn, ref AgentRow row, ref Vector3 delta, Vector3 forward, Vector3 toWaypoint, float radius, float dt)
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+		if (body == null && turn.side == 0f)
+		{
+			return false;
+		}
+		float2 facing = math.normalizesafe(new float2(forward.x, forward.z), default(float2));
+		float2 val = new float2(toWaypoint.x, toWaypoint.z);
+		float num = math.length(new float2(delta.x, delta.z));
+		if (turn.side == 0f)
+		{
+			if (!NeedsTurnRound(facing, val, radius))
+			{
+				return false;
+			}
+			if (!PickTurnRound(body, new float2(row.positionNS.x, row.positionNS.z), facing, val, radius, out turn))
+			{
+				if (math.dot(facing, val) < 0f)
+				{
+					delta = new Vector3(facing.x * num, delta.y, facing.y * num);
+				}
+				return false;
+			}
+		}
+		bool flag = turn.share < 1f;
+		float num2 = (flag ? math.min(row.speed.current, row.speed.desired * turn.share) : row.speed.current);
+		if (!TurnRoundStep(ref turn, ref facing, val, num2 * dt / radius))
+		{
+			return false;
+		}
+		if (flag)
+		{
+			row.velocityNS *= ((row.speed.current > 0f) ? (num2 / row.speed.current) : 1f);
+			row.speed.current = num2;
+			num = num2 * dt;
+		}
+		delta = new Vector3(facing.x * num, delta.y, facing.y * num);
+		return flag;
+	}
+
+	private static bool TurnRoundStep(ref TurnRound turn, ref float2 facing, float2 towards, float steeringAngle)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		float side = turn.side;
+		float num = AngleRound(facing, towards, side);
+		if (math.dot(facing, towards) > 0f && num > MathF.PI)
+		{
+			turn = default;
+			return false;
+		}
+		float num2 = math.min(math.min(steeringAngle / turn.share, num), turn.left);
+		turn.left -= num2;
+		if (num2 >= num || turn.left <= 0f)
+		{
+			turn = default;
+		}
+		facing = RotateFlat(facing, side * num2);
+		return true;
+	}
+
+	private static bool TurnRoundStep(ref TurnRound turn, ref Vector3 facing, Vector3 towards, float steeringAngle)
+	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		if (turn.side == 0f)
+		{
+			return false;
+		}
+		float2 facing2 = math.normalizesafe(new float2(facing.x, facing.z), default(float2));
+		if (!TurnRoundStep(ref turn, ref facing2, new float2(towards.x, towards.z), steeringAngle))
+		{
+			return false;
+		}
+		facing = new Vector3(facing2.x, 0f, facing2.y);
+		return true;
+	}
+
+	private unsafe bool TurnRoundAt(Vector3 positionNS, Vector3 forwardNS, Vector3 targetNS, float radius, out TurnRound turn)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		turn = default;
+		if (!BodyWallsKnown)
+		{
+			return true;
+		}
+		float2 facing = math.normalizesafe(new float2(forwardNS.x, forwardNS.z), default(float2));
+		float2 toTarget = new float2(targetNS.x - positionNS.x, targetNS.z - positionNS.z);
+		if (!NeedsTurnRound(facing, toTarget, radius))
+		{
+			return true;
+		}
+		BodyWalls bodyWalls = default;
+		GatherBodyWallsInto(&bodyWalls, new NavVector3(positionNS), 0.5f);
+		if (bodyWalls.count != 0)
+		{
+			return PickTurnRound(&bodyWalls, new float2(positionNS.x, positionNS.z), facing, toTarget, radius, out turn);
+		}
+		return true;
+	}
+
+	private unsafe static bool PickTurnRound(BodyWalls* body, float2 start, float2 facing, float2 toTarget, float radius, out TurnRound turn)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		float num = SideOf(facing, toTarget);
+		float num2 = AngleRound(facing, toTarget, num);
+		float2 inside = OffTheWalls(body, start);
+		float num3 = math.max(FrontReachPastWalls(body, inside, start, facing, float.MaxValue), 0.02f) + 0.04f;
+		float num4 = math.max(BodyReachPastWalls(body, inside, start, facing, 0f, float.MaxValue), 0.02f) + 0.04f;
+		int num5 = ((!(math.dot(facing, toTarget) < 0f)) ? 1 : 2);
+		for (int i = 0; i < num5; i++)
+		{
+			bool flag = i == 1;
+			float side = (flag ? (0f - num) : num);
+			float num6 = (flag ? (MathF.PI * 2f - num2) : num2);
+			for (float num7 = 1f; num7 >= 0.25f; num7 *= 0.5f)
+			{
+				if (flag || !OutOfReach(facing, toTarget, radius * num7))
+				{
+					bool flag2 = num7 < 1f;
+					if (TurnRoundFits(body, inside, start, facing, side, radius * num7, num6, flag2, flag2 ? num4 : num3))
+					{
+						turn = new TurnRound
+						{
+							side = side,
+							share = num7,
+							left = num6
+						};
+						return true;
+					}
+				}
+			}
+		}
+		turn = default;
+		return false;
+	}
+
+	private static bool NeedsTurnRound(float2 facing, float2 toTarget, float radius)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		if (!(math.dot(facing, toTarget) < 0f))
+		{
+			return OutOfReach(facing, toTarget, radius);
+		}
+		return true;
+	}
+
+	private static float SideOf(float2 facing, float2 toTarget)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		if (!(facing.x * toTarget.y - facing.y * toTarget.x >= 0f))
+		{
+			return -1f;
+		}
+		return 1f;
+	}
+
+	private static bool OutOfReach(float2 facing, float2 toTarget, float radius)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		return math.distancesq(toTarget, new float2(0f - facing.y, facing.x) * (SideOf(facing, toTarget) * radius)) < radius * radius;
+	}
+
+	private static float AngleRound(float2 from, float2 to, float side)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		float num = side * math.atan2(from.x * to.y - from.y * to.x, math.dot(from, to));
+		if (!(num < 0f))
+		{
+			return num;
+		}
+		return num + MathF.PI * 2f;
+	}
+
+	private unsafe static bool TurnRoundFits(BodyWalls* body, float2 inside, float2 start, float2 facing, float side, float radius, float radians, bool wholeBody, float allowed)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		float2 val = start + new float2(0f - facing.y, facing.x) * (side * radius);
+		int num = (int)math.ceil(radians / math.radians(15f) - 0.001f);
+		for (int i = 1; i <= num; i++)
+		{
+			float radians2 = side * radians * (float)i / (float)num;
+			float2 pivot = val + RotateFlat(start - val, radians2);
+			float2 heading = RotateFlat(facing, radians2);
+			if ((wholeBody ? BodyReachPastWalls(body, inside, pivot, heading, 0f, allowed) : FrontReachPastWalls(body, inside, pivot, heading, allowed)) > allowed)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	private unsafe static bool StepClear(BodyWalls* body, float2 inside, float2 start, float2 direction, float length, float lookahead, float clearance = 0.02f)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -5649,32 +6253,45 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	private unsafe static float BodyReachPastWalls(BodyWalls* body, float2 inside, float2 pivot, float2 heading, float lookahead, float limit)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		float2 val = pivot + heading * (body->front - body->halfWidth + lookahead);
-		float2 val2 = pivot - heading * (body->back - body->halfWidth);
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		return SpineReachPastWalls(body, inside, pivot + heading * (body->front - body->halfWidth + lookahead), pivot - heading * (body->back - body->halfWidth), limit);
+	}
+
+	private unsafe static float FrontReachPastWalls(BodyWalls* body, float2 inside, float2 pivot, float2 heading, float limit)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		return SpineReachPastWalls(body, inside, pivot + heading * (body->front - body->halfWidth), pivot, limit);
+	}
+
+	private unsafe static float SpineReachPastWalls(BodyWalls* body, float2 inside, float2 nose, float2 tail, float limit)
+	{
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 		float num = 0f;
 		float* ptr = body->segments;
 		for (int i = 0; i < body->count; i++, ptr += 5)
@@ -5682,14 +6299,14 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 			float2 a = new float2(*ptr, ptr[1]);
 			float2 b = new float2(ptr[2], ptr[3]);
 			float num2 = body->halfWidth - ptr[4];
-			float num3 = math.max(PastWall(inside, val, a, b), PastWall(inside, val2, a, b));
+			float num3 = math.max(PastWall(inside, nose, a, b), PastWall(inside, tail, a, b));
 			if (num3 < 0f)
 			{
 				if (num2 <= num)
 				{
 					continue;
 				}
-				num3 = 0f - SegmentGap(val2, val, a, b);
+				num3 = 0f - SegmentGap(tail, nose, a, b);
 			}
 			num = math.max(num, num3 + num2);
 			if (num > limit)
@@ -5821,7 +6438,7 @@ public class RustNavMeshAgent : EntityComponent<BaseEntity>, IServerComponent
 
 	public RustNavMeshAgent()
 	{
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

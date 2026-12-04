@@ -135,7 +135,7 @@ internal ref struct ValueStringBuilder
 			}
 			int length2 = _pos - index;
 			_chars.Slice(index, length2).CopyTo(_chars.Slice(index + length));
-			MemoryExtensions.AsSpan(s).CopyTo(_chars.Slice(index));
+			((ReadOnlySpan<char>)s).CopyTo(_chars.Slice(index));
 			_pos += length;
 		}
 	}
@@ -180,7 +180,7 @@ internal ref struct ValueStringBuilder
 		{
 			Grow(s.Length);
 		}
-		MemoryExtensions.AsSpan(s).CopyTo(_chars.Slice(pos));
+		((ReadOnlySpan<char>)s).CopyTo(_chars.Slice(pos));
 		_pos += s.Length;
 	}
 
@@ -261,7 +261,7 @@ internal ref struct ValueStringBuilder
 	public void Dispose()
 	{
 		char[] arrayToReturnToPool = _arrayToReturnToPool;
-		this = default(System.Text.ValueStringBuilder);
+		this = default;
 		if (arrayToReturnToPool != null)
 		{
 			ArrayPool<char>.Shared.Return(arrayToReturnToPool);

@@ -1,5 +1,4 @@
 using System;
-using ConVar;
 using Network;
 using Rust.Ai.Gen2.Nav;
 using UnityEngine;
@@ -169,26 +168,23 @@ public class OreResourceEntity : StagedResourceEntity
 
 	public override void ServerInit()
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		base.ServerInit();
-		if (!AI.useUnityNavmesh)
-		{
-			RustNavigation instance = RustNavigation.Instance;
-			OBB val = WorldSpaceBounds();
-			instance.RebuildTilesInBounds(val.ToBounds());
-		}
+		RustNavigation instance = RustNavigation.Instance;
+		OBB val = WorldSpaceBounds();
+		instance.RebuildTilesInBounds(val.ToBounds());
 	}
 
 	public override void DestroyShared()
 	{
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		base.DestroyShared();
 		CleanupBonus();
-		if (isServer && !AI.useUnityNavmesh)
+		if (isServer)
 		{
 			RustNavigation instance = RustNavigation.Instance;
 			OBB val = WorldSpaceBounds();

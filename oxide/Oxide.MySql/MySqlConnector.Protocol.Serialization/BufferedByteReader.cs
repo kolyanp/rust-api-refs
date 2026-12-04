@@ -7,7 +7,7 @@ namespace MySqlConnector.Protocol.Serialization;
 
 internal sealed class BufferedByteReader
 {
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)]
 	private readonly byte[] m_buffer;
 
 	private ArraySegment<byte> m_remainingData;
@@ -17,7 +17,7 @@ internal sealed class BufferedByteReader
 		m_buffer = new byte[16384];
 	}
 
-	public ValueTask<ArraySegment<byte>> ReadBytesAsync([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] IByteHandler byteHandler, int count, IOBehavior ioBehavior)
+	public ValueTask<ArraySegment<byte>> ReadBytesAsync([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] IByteHandler byteHandler, int count, IOBehavior ioBehavior)
 	{
 		if (m_remainingData.Count >= count)
 		{
@@ -34,7 +34,7 @@ internal sealed class BufferedByteReader
 		return ReadBytesAsync(byteHandler, new ArraySegment<byte>(array, m_remainingData.Count, array.Length - m_remainingData.Count), count, ioBehavior);
 	}
 
-	private async ValueTask<ArraySegment<byte>> ReadBytesAsync([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(1)] IByteHandler byteHandler, ArraySegment<byte> buffer, int totalBytesToRead, IOBehavior ioBehavior)
+	private async ValueTask<ArraySegment<byte>> ReadBytesAsync([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(1)] IByteHandler byteHandler, ArraySegment<byte> buffer, int totalBytesToRead, IOBehavior ioBehavior)
 	{
 		int num2;
 		while (true)
@@ -43,7 +43,7 @@ internal sealed class BufferedByteReader
 			if (num == 0)
 			{
 				ArraySegment<byte> remainingData = m_remainingData;
-				m_remainingData = default(ArraySegment<byte>);
+				m_remainingData = default;
 				return remainingData;
 			}
 			num2 = buffer.Offset + num;

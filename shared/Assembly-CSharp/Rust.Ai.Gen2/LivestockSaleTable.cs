@@ -72,8 +72,8 @@ public class LivestockSaleTable : ScriptableObject
 	[Tooltip("Whatever an offer's picks leave of its budget is paid in this. Only Item, Amount, Cost and RoundTo are read.")]
 	public Entry Fallback = new Entry();
 
-	[Range(0f, 1f)]
 	[Tooltip("The most of an offer's budget one stack can take, so a single stack never crowds out the rest of the bundle.")]
+	[Range(0f, 1f)]
 	public float MaxStackShare = 0.75f;
 
 	private readonly List<Entry> candidates = new List<Entry>();

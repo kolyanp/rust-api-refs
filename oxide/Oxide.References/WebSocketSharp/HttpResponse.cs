@@ -12,9 +12,9 @@ internal class HttpResponse : HttpBase
 
 	private string _reason;
 
-	public CookieCollection Cookies => base.Headers.GetCookies(response: true);
+	public CookieCollection Cookies => Headers.GetCookies(response: true);
 
-	public bool HasConnectionClose => base.Headers.Contains("Connection", "close");
+	public bool HasConnectionClose => Headers.Contains("Connection", "close");
 
 	public bool IsProxyAuthenticationRequired => _code == "407";
 
@@ -26,8 +26,8 @@ internal class HttpResponse : HttpBase
 	{
 		get
 		{
-			NameValueCollection headers = base.Headers;
-			return base.ProtocolVersion > HttpVersion.Version10 && _code == "101" && headers.Contains("Upgrade", "websocket") && headers.Contains("Connection", "Upgrade");
+			NameValueCollection headers = Headers;
+			return ProtocolVersion > HttpVersion.Version10 && _code == "101" && headers.Contains("Upgrade", "websocket") && headers.Contains("Connection", "Upgrade");
 		}
 	}
 
@@ -50,7 +50,7 @@ internal class HttpResponse : HttpBase
 	internal HttpResponse(HttpStatusCode code, string reason)
 		: this(((int)code).ToString(), reason, HttpVersion.Version11, new NameValueCollection())
 	{
-		base.Headers["Server"] = "websocket-sharp/1.0";
+		Headers["Server"] = "websocket-sharp/1.0";
 	}
 
 	internal static HttpResponse CreateCloseResponse(HttpStatusCode code)
@@ -102,7 +102,7 @@ internal class HttpResponse : HttpBase
 		{
 			return;
 		}
-		NameValueCollection headers = base.Headers;
+		NameValueCollection headers = Headers;
 		foreach (Cookie item in cookies.Sorted)
 		{
 			headers.Add("Set-Cookie", item.ToResponseString());
@@ -112,15 +112,15 @@ internal class HttpResponse : HttpBase
 	public override string ToString()
 	{
 		StringBuilder stringBuilder = new StringBuilder(64);
-		stringBuilder.AppendFormat("HTTP/{0} {1} {2}{3}", new object[4] { base.ProtocolVersion, _code, _reason, "\r\n" });
-		NameValueCollection headers = base.Headers;
+		stringBuilder.AppendFormat("HTTP/{0} {1} {2}{3}", new object[4] { ProtocolVersion, _code, _reason, "\r\n" });
+		NameValueCollection headers = Headers;
 		string[] allKeys = headers.AllKeys;
 		foreach (string text in allKeys)
 		{
 			stringBuilder.AppendFormat("{0}: {1}{2}", text, headers[text], "\r\n");
 		}
 		stringBuilder.Append("\r\n");
-		string entityBody = base.EntityBody;
+		string entityBody = EntityBody;
 		if (entityBody.Length > 0)
 		{
 			stringBuilder.Append(entityBody);

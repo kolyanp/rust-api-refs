@@ -16,15 +16,18 @@ public class UI_ServerBrowserPage : UI_Page
 	private UI_Window _shockbyteWindow;
 
 	[SerializeField]
+	private GameObject _developmentServerButton;
+
 	[Header("Categories")]
+	[SerializeField]
 	private List<ServerBrowserCategoryData> _categories;
 
-	[SerializeField]
 	[Header("Headers")]
+	[SerializeField]
 	private List<ServerBrowserHeader> _headers;
 
-	[SerializeField]
 	[Header("Filters")]
+	[SerializeField]
 	private RustButton _showEmptyToggle;
 
 	[SerializeField]
@@ -34,7 +37,7 @@ public class UI_ServerBrowserPage : UI_Page
 	private RustButton _prioritiseFavouritesToggle;
 
 	[SerializeField]
-	private RustButton _prioritisePremiumToggle;
+	private RustButton _prioritiseVerifiedToggle;
 
 	[SerializeField]
 	private RustButton _prioritiseSecureToggle;

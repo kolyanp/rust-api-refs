@@ -13,54 +13,54 @@ internal sealed class MeterListener : IDisposable
 
 	private bool _disposed;
 
-	private MeasurementCallback<byte> _byteMeasurementCallback = delegate
+	private MeasurementCallback<byte> _byteMeasurementCallback = (Instrument instrument, byte measurement, ReadOnlySpan<KeyValuePair<string, object>> tags, object state) =>
 	{
 	};
 
-	private MeasurementCallback<short> _shortMeasurementCallback = delegate
+	private MeasurementCallback<short> _shortMeasurementCallback = (Instrument instrument, short measurement, ReadOnlySpan<KeyValuePair<string, object>> tags, object state) =>
 	{
 	};
 
-	private MeasurementCallback<int> _intMeasurementCallback = delegate
+	private MeasurementCallback<int> _intMeasurementCallback = (Instrument instrument, int measurement, ReadOnlySpan<KeyValuePair<string, object>> tags, object state) =>
 	{
 	};
 
-	private MeasurementCallback<long> _longMeasurementCallback = delegate
+	private MeasurementCallback<long> _longMeasurementCallback = (Instrument instrument, long measurement, ReadOnlySpan<KeyValuePair<string, object>> tags, object state) =>
 	{
 	};
 
-	private MeasurementCallback<float> _floatMeasurementCallback = delegate
+	private MeasurementCallback<float> _floatMeasurementCallback = (Instrument instrument, float measurement, ReadOnlySpan<KeyValuePair<string, object>> tags, object state) =>
 	{
 	};
 
-	private MeasurementCallback<double> _doubleMeasurementCallback = delegate
+	private MeasurementCallback<double> _doubleMeasurementCallback = (Instrument instrument, double measurement, ReadOnlySpan<KeyValuePair<string, object>> tags, object state) =>
 	{
 	};
 
-	private MeasurementCallback<decimal> _decimalMeasurementCallback = delegate
+	private MeasurementCallback<decimal> _decimalMeasurementCallback = (Instrument instrument, decimal measurement, ReadOnlySpan<KeyValuePair<string, object>> tags, object state) =>
 	{
 	};
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 1 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 1 })]
 	public Action<Instrument, MeterListener> InstrumentPublished
 	{
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 1 })]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 1 })]
 		get;
-		[param: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 1 })]
+		[param: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 1 })]
 		set;
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 2 })]
 	public Action<Instrument, object> MeasurementsCompleted
 	{
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 2 })]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 2 })]
 		get;
-		[param: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 1, 2 })]
+		[param: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 1, 2 })]
 		set;
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	public void EnableMeasurementEvents(Instrument instrument, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object state = null)
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	public void EnableMeasurementEvents(Instrument instrument, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object state = null)
 	{
 		bool oldStateStored = false;
 		bool flag = false;
@@ -87,8 +87,8 @@ internal sealed class MeterListener : IDisposable
 		}
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public object DisableMeasurementEvents(Instrument instrument)
 	{
 		object obj = null;
@@ -104,11 +104,11 @@ internal sealed class MeterListener : IDisposable
 		return obj;
 	}
 
-	public void SetMeasurementEventCallback<T>([_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 2, 0 })] MeasurementCallback<T> measurementCallback) where T : struct
+	public void SetMeasurementEventCallback<T>([_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 2, 0 })] MeasurementCallback<T> measurementCallback) where T : struct
 	{
 		if (measurementCallback == null)
 		{
-			measurementCallback = delegate
+			measurementCallback = (Instrument instrument, T measurement, ReadOnlySpan<KeyValuePair<string, object>> tags, object state) =>
 			{
 			};
 		}
@@ -147,7 +147,7 @@ internal sealed class MeterListener : IDisposable
 			_longMeasurementCallback = (MeasurementCallback<long>)(object)measurementCallback;
 			return;
 		}
-		throw new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.Format(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.UnsupportedType, typeof(T)));
+		throw new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.Format(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.UnsupportedType, typeof(T)));
 	}
 
 	public void Start()

@@ -27,6 +27,11 @@ public class BorderGraphic : MaskableGraphic
 
 	private static readonly List<Vector2> inner = new List<Vector2>();
 
+	public BorderGraphic()
+	{
+		((Graphic)this).useLegacyMeshGeneration = false;
+	}
+
 	public void SetSides(float top, float right, float bottom, float left, Color color)
 	{
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)

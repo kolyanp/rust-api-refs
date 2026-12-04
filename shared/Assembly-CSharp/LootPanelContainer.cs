@@ -1,8 +1,4 @@
-using UnityEngine;
-
-public class LootPanelContainer : MonoBehaviour
+public static class LootPanelContainer
 {
 	public static string containerName = "generic";
-
-	public GameObject NoLootPanel;
 }

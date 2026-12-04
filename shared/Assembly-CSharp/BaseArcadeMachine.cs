@@ -42,6 +42,7 @@ public class BaseArcadeMachine : BaseVehicle
 
 	public const Flags Flag_P2 = Flags.Reserved8;
 
+	[NonSerialized]
 	public List<ScoreEntry> scores = new List<ScoreEntry>(10);
 
 	private const int inputFrameRate = 60;
@@ -238,9 +239,9 @@ public class BaseArcadeMachine : BaseVehicle
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
-	[RPC_Server.CallsPerSecond(1uL)]
 	[RPC_Server]
+	[RPC_Server.CallsPerSecond(1uL)]
+	[RPC_Server.IsVisible(3f)]
 	public void RequestAddScore(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;
@@ -348,9 +349,9 @@ public class BaseArcadeMachine : BaseVehicle
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
-	[RPC_Server.CallsPerSecond(7uL)]
 	[RPC_Server]
+	[RPC_Server.CallsPerSecond(7uL)]
+	[RPC_Server.IsVisible(3f)]
 	public void BroadcastEntityMessage(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;

@@ -75,7 +75,7 @@ internal abstract class ModuleReader
 	{
 		return mode switch
 		{
-			ReadingMode.Immediate => new ImmediateModuleReader(image), 
+			ReadingMode.Immediate => (ModuleReader)new ImmediateModuleReader(image), 
 			ReadingMode.Deferred => new DeferredModuleReader(image), 
 			_ => throw new ArgumentException(), 
 		};

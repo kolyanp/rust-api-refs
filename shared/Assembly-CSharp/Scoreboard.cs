@@ -1,3 +1,4 @@
+using System;
 using Rust.UI;
 using UnityEngine;
 
@@ -28,6 +29,7 @@ public class Scoreboard : MonoBehaviour, IClientComponent
 
 	public Color otherPlayerColor;
 
+	[NonSerialized]
 	public TeamColumn[] teamColumns;
 
 	public GameObject[] TeamPanels;

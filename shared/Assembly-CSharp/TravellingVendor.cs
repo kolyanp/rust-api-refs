@@ -83,6 +83,7 @@ public class TravellingVendor : BaseEntity, VehicleChassisVisuals<TravellingVend
 
 	public Vector3 client_velocity = Vector3.zero;
 
+	[NonSerialized]
 	public TimeSince timeSinceLastUpdate;
 
 	public VehicleLight headlight;
@@ -584,11 +585,11 @@ public class TravellingVendor : BaseEntity, VehicleChassisVisuals<TravellingVend
 		{
 			return false;
 		}
-		Physics.OverlapSphereNonAlloc(testPosition, 0.3f, spawncheckColliders, obstacleMask | 0x8000000);
+		int num = Physics.OverlapSphereNonAlloc(testPosition, 0.3f, spawncheckColliders, obstacleMask | 0x8000000);
 		bool flag = false;
-		Collider[] array = spawncheckColliders;
-		foreach (Collider val in array)
+		for (int i = 0; i < num; i++)
 		{
+			Collider val = spawncheckColliders[i];
 			if (!((Object)(object)val == (Object)null) && !((Component)val).CompareTag("IgnoreCollider"))
 			{
 				flag = true;
@@ -895,8 +896,8 @@ public class TravellingVendor : BaseEntity, VehicleChassisVisuals<TravellingVend
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	public void SV_OpenMenu(RPCMessage msg)
 	{
 		if ((Object)(object)vendingMachine == (Object)null)

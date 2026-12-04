@@ -1,4 +1,5 @@
 using Facepunch;
+using ProtoBuf;
 
 namespace Network;
 
@@ -54,6 +55,12 @@ public class Message : IPooled
 
 	public NetRead read;
 
+	public Approval approval;
+
+	public Entity entity;
+
+	public uint entityUpdateIndex;
+
 	public Connection connection => read.connection;
 
 	void IPooled.LeavePool()
@@ -62,6 +69,19 @@ public class Message : IPooled
 
 	void IPooled.EnterPool()
 	{
+		Approval val = approval;
+		if (val != null)
+		{
+			val.Dispose();
+		}
+		approval = null;
+		Entity val2 = entity;
+		if (val2 != null)
+		{
+			val2.Dispose();
+		}
+		entity = null;
+		entityUpdateIndex = 0u;
 		read = null;
 		peer = null;
 		type = Type.First;

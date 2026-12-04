@@ -114,8 +114,8 @@ public class ApartmentDoor : Door
 		}
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	private void BreakIn(RPCMessage rpc)
 	{
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
@@ -209,7 +209,7 @@ public class ApartmentDoor : Door
 		if (activeItem != null && !((Object)(object)activeItem.info != (Object)(object)ItemManager.Items.MasterKey) && activeItem.amount >= 1)
 		{
 			activeItem.UseItem();
-			apartmentRoom.StartBreakIn(player);
+			apartmentRoom.StartBreakIn();
 			player.ShowToast(GameTip.Styles.Blue_Long, Phrase_BreakInSuccess, false);
 			StopBreakInSound();
 			Facepunch.Rust.Analytics.Azure.OnApartmentBreakIn(player, apartmentRoom);

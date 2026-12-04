@@ -22,10 +22,10 @@ internal sealed class LogValuesFormatter
 
 	public LogValuesFormatter(string format)
 	{
-		System.ThrowHelper.ThrowIfNull(format, "format");
+		ThrowHelper.ThrowIfNull(format, "format");
 		OriginalFormat = format;
 		Span<char> initialBuffer = stackalloc char[256];
-		System.Text.ValueStringBuilder valueStringBuilder = new System.Text.ValueStringBuilder(initialBuffer);
+		ValueStringBuilder valueStringBuilder = new ValueStringBuilder(initialBuffer);
 		int num = 0;
 		int length = format.Length;
 		while (num < length)
@@ -195,7 +195,7 @@ internal sealed class LogValuesFormatter
 		if (value is IEnumerable enumerable)
 		{
 			Span<char> initialBuffer = stackalloc char[256];
-			System.Text.ValueStringBuilder valueStringBuilder = new System.Text.ValueStringBuilder(initialBuffer);
+			ValueStringBuilder valueStringBuilder = new ValueStringBuilder(initialBuffer);
 			bool flag = true;
 			foreach (object item in enumerable)
 			{

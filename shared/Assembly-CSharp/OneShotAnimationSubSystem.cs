@@ -3,7 +3,7 @@ using UnityEngine;
 public class OneShotAnimationSubSystem : AnimationSubSystem
 {
 	[SerializeField]
-	private AnimationClip[] OneShotClips;
+	protected AnimationClip[] OneShotClips;
 
 	[SerializeField]
 	private float ClipFadeIn;

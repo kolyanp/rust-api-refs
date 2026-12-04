@@ -292,7 +292,7 @@ internal class TypeParser
 			arrayType.Dimensions.Clear();
 			for (int j = 0; j < specs[i]; j++)
 			{
-				arrayType.Dimensions.Add(default(ArrayDimension));
+				arrayType.Dimensions.Add(default);
 			}
 			type = arrayType;
 		}
@@ -528,13 +528,13 @@ internal class TypeParser
 					name.Append(',');
 				}
 				TypeReference typeReference = genericArguments[i];
-				bool num = typeReference.Scope != typeReference.Module;
-				if (num)
+				bool flag = typeReference.Scope != typeReference.Module;
+				if (flag)
 				{
 					name.Append('[');
 				}
 				AppendType(typeReference, name, fq_name: true, top_level: false);
-				if (num)
+				if (flag)
 				{
 					name.Append(']');
 				}
@@ -551,7 +551,7 @@ internal class TypeParser
 		{
 			return false;
 		}
-		if (type.Scope.Name == "mscorlib" && top_level)
+		if ((type.Scope.Name == "mscorlib") & top_level)
 		{
 			return false;
 		}

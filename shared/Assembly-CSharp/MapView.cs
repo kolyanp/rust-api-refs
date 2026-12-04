@@ -102,7 +102,6 @@ public class MapView : FacepunchBehaviour, IPointerDownHandler, IEventSystemHand
 
 	public bool ForceShowVendingMachines;
 
-	[FormerlySerializedAs("ShowTrainLayer")]
 	public bool ShowUndergroundLayers;
 
 	public bool MLRSMarkerMode;

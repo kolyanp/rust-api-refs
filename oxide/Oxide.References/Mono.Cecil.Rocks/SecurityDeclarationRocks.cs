@@ -22,7 +22,7 @@ public static class SecurityDeclarationRocks
 	private static bool TryProcessPermissionSetAttribute(SecurityDeclaration declaration, out PermissionSet set)
 	{
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Expected O, but got Unknown
+		//IL_004d: Expected Obj, but got Unknown
 		set = null;
 		if (!declaration.HasSecurityAttributes && declaration.SecurityAttributes.Count != 1)
 		{
@@ -71,9 +71,9 @@ public static class SecurityDeclarationRocks
 		{
 			throw new ArgumentException("attribute");
 		}
-		System.Security.Permissions.SecurityAttribute obj = CreateSecurityAttribute(type, declaration) ?? throw new InvalidOperationException();
-		CompleteSecurityAttribute(obj, attribute);
-		return obj.CreatePermission();
+		System.Security.Permissions.SecurityAttribute securityAttribute = CreateSecurityAttribute(type, declaration) ?? throw new InvalidOperationException();
+		CompleteSecurityAttribute(securityAttribute, attribute);
+		return securityAttribute.CreatePermission();
 	}
 
 	private static void CompleteSecurityAttribute(System.Security.Permissions.SecurityAttribute security_attribute, SecurityAttribute attribute)

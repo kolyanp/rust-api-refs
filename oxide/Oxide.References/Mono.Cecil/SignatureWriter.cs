@@ -84,9 +84,9 @@ internal sealed class SignatureWriter : ByteBuffer
 		case ElementType.Var:
 		case ElementType.MVar:
 		{
-			GenericParameter obj = (GenericParameter)type;
+			GenericParameter genericParameter = (GenericParameter)type;
 			WriteElementType(etype);
-			int num = obj.Position;
+			int num = genericParameter.Position;
 			if (num == -1)
 			{
 				throw new NotSupportedException();

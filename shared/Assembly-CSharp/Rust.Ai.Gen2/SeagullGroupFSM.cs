@@ -95,16 +95,16 @@ public class SeagullGroupFSM : FSMComponent
 	[Serializable]
 	public class State_FlyAway : State_SeagullFly
 	{
-		[SerializeField]
 		[Tooltip("How long the group flies straight away from the scare before it turns back to circle home, in seconds.")]
+		[SerializeField]
 		private Vector2 durationRange = new Vector2(3f, 6f);
 
-		[SerializeField]
 		[Tooltip("Played for every player in range as the group is startled into the air, attached to the group so it follows the flock away.")]
+		[SerializeField]
 		private GameObjectRef startleEffect;
 
-		[SerializeField]
 		[Tooltip("How long the group takes to build up to full speed, in seconds. Keeps it over the birds while they run and take off, so they stay inside its bounds and shootable.")]
+		[SerializeField]
 		private float speedRampTime = 3f;
 
 		[Tooltip("How far the way the group takes off has to be clear, in metres. It turns aside from walls rather than flying the birds into them.")]
@@ -339,16 +339,16 @@ public class SeagullGroupFSM : FSMComponent
 		[SerializeField]
 		private float homeRadius = 150f;
 
-		[SerializeField]
 		[Tooltip("How far away a land point can be to fly to when every point near home is taken, in metres. The rare case where the group leaves.")]
+		[SerializeField]
 		private Vector2 searchDistance = new Vector2(30f, 500f);
 
-		[SerializeField]
 		[Tooltip("Radius the group circles home at while it waits for a land point to come free, in metres.")]
+		[SerializeField]
 		private float waitRadius = 40f;
 
-		[SerializeField]
 		[Tooltip("How close to the land point counts as arrived, where the group stops steering and comes straight down.")]
+		[SerializeField]
 		private float arriveDistance = 15f;
 
 		private const float searchInterval = 5f;
@@ -435,8 +435,8 @@ public class SeagullGroupFSM : FSMComponent
 	[Serializable]
 	public class State_Land : FSMStateBase
 	{
-		[SerializeField]
 		[Tooltip("How fast the group closes on the spot above the land point, in metres per second.")]
+		[SerializeField]
 		private float approachSpeed = 8f;
 
 		[Tooltip("How fast the group comes down onto the land point, in metres per second.")]

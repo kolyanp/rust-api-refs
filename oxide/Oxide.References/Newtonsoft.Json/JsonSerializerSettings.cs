@@ -408,7 +408,7 @@ public class JsonSerializerSettings
 
 	static JsonSerializerSettings()
 	{
-		DefaultContext = default(StreamingContext);
+		DefaultContext = default;
 		DefaultCulture = CultureInfo.InvariantCulture;
 	}
 

@@ -25,13 +25,9 @@ public class State_ThrowGrenade : FSMStateBase
 
 	private NpcShootingComponent _shooting;
 
-	private NpcBarkComponent _barkComponent;
-
 	private float remainingDuration;
 
 	private NpcShootingComponent Shooting => _shooting ?? (_shooting = ((Component)Owner).GetComponent<NpcShootingComponent>());
-
-	private NpcBarkComponent BarkComponent => _barkComponent ?? (_barkComponent = ((Component)Owner).GetComponent<NpcBarkComponent>());
 
 	public static bool FindPotentialLandingPoint(SenseComponent Senses, out Vector3 landingPoint, out Vector3 throwVelocity)
 	{

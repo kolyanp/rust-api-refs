@@ -21,6 +21,9 @@ public class UI_SkinInfoPanel : MonoBehaviour
 	private RustText itemTypeText;
 
 	[SerializeField]
+	private bool removeTypeFromName;
+
+	[SerializeField]
 	private RustText descText;
 
 	[SerializeField]

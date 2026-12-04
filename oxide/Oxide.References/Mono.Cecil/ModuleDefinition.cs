@@ -630,7 +630,7 @@ public sealed class ModuleDefinition : ModuleReference, ICustomAttributeProvider
 	{
 		if (context == null)
 		{
-			return default(ImportGenericContext);
+			return default;
 		}
 		return new ImportGenericContext(context);
 	}
@@ -662,7 +662,7 @@ public sealed class ModuleDefinition : ModuleReference, ICustomAttributeProvider
 	public MethodReference Import(MethodBase method)
 	{
 		CheckMethod(method);
-		return MetadataImporter.ImportMethod(method, default(ImportGenericContext), ImportGenericKind.Definition);
+		return MetadataImporter.ImportMethod(method, default, ImportGenericKind.Definition);
 	}
 
 	public MethodReference Import(MethodBase method, IGenericParameterProvider context)
@@ -679,7 +679,7 @@ public sealed class ModuleDefinition : ModuleReference, ICustomAttributeProvider
 		{
 			return type;
 		}
-		return MetadataImporter.ImportType(type, default(ImportGenericContext));
+		return MetadataImporter.ImportType(type, default);
 	}
 
 	public TypeReference Import(TypeReference type, IGenericParameterProvider context)
@@ -700,7 +700,7 @@ public sealed class ModuleDefinition : ModuleReference, ICustomAttributeProvider
 		{
 			return field;
 		}
-		return MetadataImporter.ImportField(field, default(ImportGenericContext));
+		return MetadataImporter.ImportField(field, default);
 	}
 
 	public FieldReference Import(FieldReference field, IGenericParameterProvider context)
@@ -783,8 +783,7 @@ public sealed class ModuleDefinition : ModuleReference, ICustomAttributeProvider
 	{
 		if (HasDebugHeader)
 		{
-			byte[] header;
-			ImageDebugDirectory debugHeader = GetDebugHeader(out header);
+			ImageDebugDirectory debugHeader = GetDebugHeader(out var header);
 			if (!symbol_reader.ProcessDebugHeader(debugHeader, header))
 			{
 				throw new InvalidOperationException();

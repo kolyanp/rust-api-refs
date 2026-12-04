@@ -10,12 +10,12 @@ using MySqlConnector.Protocol.Serialization;
 
 namespace MySqlConnector.Logging;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 internal static class Log
 {
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	private readonly struct __SessionMadeConnectionStruct(string sessionId, string serverVersion, int connectionId, bool supportsCompression, bool supportsAttributes, bool supportsDeprecateEof, bool supportsCachedMetadata, bool supportsSsl, bool supportsSessionTrack, bool supportsPipelining, bool supportsQueryAttributes) : IReadOnlyList<KeyValuePair<string, object>>, IReadOnlyCollection<KeyValuePair<string, object>>, IEnumerable<KeyValuePair<string, object>>, IEnumerable
 	{
@@ -41,15 +41,15 @@ internal static class Log
 
 		private readonly bool _supportsQueryAttributes = supportsQueryAttributes;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2, 1 })]
-		public static readonly Func<__SessionMadeConnectionStruct, Exception, string> Format = (__SessionMadeConnectionStruct state, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Exception ex) => state.ToString();
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2, 1 })]
+		public static readonly Func<__SessionMadeConnectionStruct, Exception, string> Format = (__SessionMadeConnectionStruct state, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Exception ex) => state.ToString();
 
 		public int Count => 12;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 		public KeyValuePair<string, object> this[int index]
 		{
-			[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+			[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 			get
 			{
 				return index switch
@@ -91,7 +91,7 @@ internal static class Log
 			});
 		}
 
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
 		{
 			for (int i = 0; i < 12; i++)
@@ -107,7 +107,7 @@ internal static class Log
 	}
 
 	[EditorBrowsable(EditorBrowsableState.Never)]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private readonly struct __ConnectingToIpAddressStruct(string sessionId, string ipAddress, int ipAddressIndex, int ipAddressCount, string hostName, int hostNameIndex, int hostNameCount) : IReadOnlyList<KeyValuePair<string, object>>, IReadOnlyCollection<KeyValuePair<string, object>>, IEnumerable<KeyValuePair<string, object>>, IEnumerable
 	{
@@ -125,15 +125,15 @@ internal static class Log
 
 		private readonly int _hostNameCount = hostNameCount;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2, 1 })]
-		public static readonly Func<__ConnectingToIpAddressStruct, Exception, string> Format = (__ConnectingToIpAddressStruct state, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Exception ex) => state.ToString();
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2, 1 })]
+		public static readonly Func<__ConnectingToIpAddressStruct, Exception, string> Format = (__ConnectingToIpAddressStruct state, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Exception ex) => state.ToString();
 
 		public int Count => 8;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 		public KeyValuePair<string, object> this[int index]
 		{
-			[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+			[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 			get
 			{
 				return index switch
@@ -163,7 +163,7 @@ internal static class Log
 			return string.Format("Session {0} connecting to IP address {1} ({2} of {3}) for host name {4} ({5} of {6})", new object[7] { sessionId, ipAddress, ipAddressIndex, ipAddressCount, hostName, hostNameIndex, hostNameCount });
 		}
 
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
 		{
 			for (int i = 0; i < 8; i++)
@@ -178,7 +178,7 @@ internal static class Log
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	private readonly struct __FailedToConnectToIpAddressStruct(string sessionId, string ipAddress, int ipAddressIndex, int ipAddressCount, string hostName, int hostNameIndex, int hostNameCount, string exceptionMessage) : IReadOnlyList<KeyValuePair<string, object>>, IReadOnlyCollection<KeyValuePair<string, object>>, IEnumerable<KeyValuePair<string, object>>, IEnumerable
@@ -199,15 +199,15 @@ internal static class Log
 
 		private readonly string _exceptionMessage = exceptionMessage;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2, 1 })]
-		public static readonly Func<__FailedToConnectToIpAddressStruct, Exception, string> Format = (__FailedToConnectToIpAddressStruct state, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Exception ex) => state.ToString();
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2, 1 })]
+		public static readonly Func<__FailedToConnectToIpAddressStruct, Exception, string> Format = (__FailedToConnectToIpAddressStruct state, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Exception ex) => state.ToString();
 
 		public int Count => 9;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 		public KeyValuePair<string, object> this[int index]
 		{
-			[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+			[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 			get
 			{
 				return index switch
@@ -239,7 +239,7 @@ internal static class Log
 			return string.Format("Session {0} failed to connect to IP address {1} ({2} of {3}) for host name {4} ({5} of {6}): {7}", new object[8] { sessionId, ipAddress, ipAddressIndex, ipAddressCount, hostName, hostNameIndex, hostNameCount, exceptionMessage });
 		}
 
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
 		{
 			for (int i = 0; i < 9; i++)
@@ -256,22 +256,22 @@ internal static class Log
 
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private readonly struct __CouldNotLoadCaCertificateFromFileStruct(string sessionId, string caCertificateFile) : IReadOnlyList<KeyValuePair<string, object>>, IReadOnlyCollection<KeyValuePair<string, object>>, IEnumerable<KeyValuePair<string, object>>, IEnumerable
 	{
 		private readonly string _sessionId = sessionId;
 
 		private readonly string _caCertificateFile = caCertificateFile;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2, 1 })]
-		public static readonly Func<__CouldNotLoadCaCertificateFromFileStruct, Exception, string> Format = (__CouldNotLoadCaCertificateFromFileStruct state, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Exception ex) => state.ToString();
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2, 1 })]
+		public static readonly Func<__CouldNotLoadCaCertificateFromFileStruct, Exception, string> Format = (__CouldNotLoadCaCertificateFromFileStruct state, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Exception ex) => state.ToString();
 
 		public int Count => 3;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 		public KeyValuePair<string, object> this[int index]
 		{
-			[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+			[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 			get
 			{
 				return index switch
@@ -291,7 +291,7 @@ internal static class Log
 			return "Session " + sessionId + " couldn't load CA certificate from '" + caCertificateFile + "'";
 		}
 
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
 		{
 			for (int i = 0; i < 3; i++)
@@ -308,20 +308,20 @@ internal static class Log
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	[EditorBrowsable(EditorBrowsableState.Never)]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 	private readonly struct __SuccessfullyPingedServerStruct(string sessionId) : IReadOnlyList<KeyValuePair<string, object>>, IReadOnlyCollection<KeyValuePair<string, object>>, IEnumerable<KeyValuePair<string, object>>, IEnumerable
 	{
 		private readonly string _sessionId = sessionId;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2, 1 })]
-		public static readonly Func<__SuccessfullyPingedServerStruct, Exception, string> Format = (__SuccessfullyPingedServerStruct state, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Exception ex) => state.ToString();
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2, 1 })]
+		public static readonly Func<__SuccessfullyPingedServerStruct, Exception, string> Format = (__SuccessfullyPingedServerStruct state, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Exception ex) => state.ToString();
 
 		public int Count => 2;
 
-		[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+		[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 		public KeyValuePair<string, object> this[int index]
 		{
-			[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1, 2 })]
+			[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1, 2 })]
 			get
 			{
 				return index switch
@@ -339,7 +339,7 @@ internal static class Log
 			return "Session " + sessionId + " successfully pinged server";
 		}
 
-		[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
 		{
 			for (int i = 0; i < 2; i++)
@@ -355,20 +355,20 @@ internal static class Log
 	}
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, int, string, Exception> __DataSourceCreatedWithPoolWithNameCallback = LoggerMessage.Define<int, int, string>(LogLevel.Information, new EventId(1000, "DataSourceCreatedWithPoolWithName"), "Data source {DataSourceId} created with pool {PoolId} and name {DataSourceName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, Exception> __DataSourceCreatedWithoutPoolWithNameCallback = LoggerMessage.Define<int, string>(LogLevel.Information, new EventId(1001, "DataSourceCreatedWithoutPoolWithName"), "Data source {DataSourceId} created with name {DataSourceName} and no pool", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, int, Exception> __DataSourceCreatedWithPoolWithoutNameCallback = LoggerMessage.Define<int, int>(LogLevel.Information, new EventId(1002, "DataSourceCreatedWithPoolWithoutName"), "Data source {DataSourceId} created with pool {PoolId} and no name", new LogDefineOptions
 	{
@@ -376,34 +376,34 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, Exception> __DataSourceCreatedWithoutPoolWithoutNameCallback = LoggerMessage.Define<int>(LogLevel.Information, new EventId(1003, "DataSourceCreatedWithoutPoolWithoutName"), "Data source {DataSourceId} created with no pool and no name", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, Exception> __PeriodicPasswordProviderFailedCallback = LoggerMessage.Define<int, string>(LogLevel.Error, new EventId(1100, "PeriodicPasswordProviderFailed"), "Periodic password provider for data source {DataSourceId} failed: {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __CreatedNonPooledSessionCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2001, "CreatedNonPooledSession"), "Created new non-pooled session {SessionId}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __ResettingConnectionCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2002, "ResettingConnection"), "Session {SessionId} resetting connection", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, Exception> __ReturningToPoolCallback = LoggerMessage.Define<string, int>(LogLevel.Trace, new EventId(2003, "ReturningToPool"), "Session {SessionId} returning to pool {PoolId}", new LogDefineOptions
 	{
@@ -411,34 +411,34 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __SendingQuitCommandCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2004, "SendingQuitCommand"), "Session {SessionId} sending QUIT command", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __ConnectingFailedCallback = LoggerMessage.Define<string>(LogLevel.Error, new EventId(2100, "ConnectingFailed"), "Session {SessionId} connecting failed", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __ServerSentAuthPluginNameCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2101, "ServerSentAuthPluginName"), "Session {SessionId} server sent auth plugin name {AuthPluginName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __UnsupportedAuthenticationMethodCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2102, "UnsupportedAuthenticationMethod"), "Session {SessionId} unsupported authentication method {AuthPluginName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __AutoDetectedAurora57Callback = LoggerMessage.Define<string, string>(LogLevel.Debug, new EventId(2103, "AutoDetectedAurora57"), "Session {SessionId} auto-detected Aurora 5.7 at '{HostName}'; disabling pipelining", new LogDefineOptions
 	{
@@ -446,20 +446,20 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __ServerDoesNotSupportSslCallback = LoggerMessage.Define<string>(LogLevel.Error, new EventId(2105, "ServerDoesNotSupportSsl"), "Session {SessionId} requires SSL but server doesn't support it", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __CouldNotConnectToServerCallback = LoggerMessage.Define<string>(LogLevel.Error, new EventId(2108, "CouldNotConnectToServer"), "Session {SessionId} couldn't connect to server", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __SendingPipelinedResetConnectionRequestCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2109, "SendingPipelinedResetConnectionRequest"), "Session {SessionId} server version {ServerVersion} supports reset connection and pipelining; sending pipelined reset connection request", new LogDefineOptions
 	{
@@ -467,69 +467,69 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __SendingResetConnectionRequestCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2110, "SendingResetConnectionRequest"), "Session {SessionId} server version {ServerVersion} supports reset connection; sending reset connection request", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __SendingChangeUserRequestCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2111, "SendingChangeUserRequest"), "Session {SessionId} server version {ServerVersion} doesn't support reset connection; sending change user request", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __SendingChangeUserRequestDueToChangedDatabaseCallback = LoggerMessage.Define<string, string>(LogLevel.Debug, new EventId(2112, "SendingChangeUserRequestDueToChangedDatabase"), "Session {SessionId} sending change user request due to changed database {Database}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __OptimisticReauthenticationFailedCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2113, "OptimisticReauthenticationFailed"), "Session {SessionId} optimistic reauthentication failed; logging in again", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __IgnoringFailureInTryResetConnectionAsyncCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2114, "IgnoringFailureInTryResetConnectionAsync"), "Session {SessionId} ignoring {Failure} in TryResetConnectionAsync", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __SwitchingToAuthenticationMethodCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2115, "SwitchingToAuthenticationMethod"), "Session {SessionId} switching to authentication method {AuthenticationMethod}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __NeedsSecureConnectionCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2116, "NeedsSecureConnection"), "Session {SessionId} needs a secure connection to use authentication method {AuthenticationMethod}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __AuthenticationMethodNotSupportedCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2117, "AuthenticationMethodNotSupported"), "Session {SessionId} is requesting authentication method {AuthenticationMethod} which is not supported", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __CouldNotLoadServerRsaPublicKeyCallback = LoggerMessage.Define<string>(LogLevel.Error, new EventId(2118, "CouldNotLoadServerRsaPublicKey"), "Session {SessionId} couldn't load server's RSA public key", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __CouldNotLoadServerRsaPublicKeyFromFileCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2119, "CouldNotLoadServerRsaPublicKeyFromFile"), "Session {SessionId} couldn't load server's RSA public key from '{PublicKeyFilePath}'", new LogDefineOptions
 	{
@@ -537,48 +537,48 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __CouldNotUseAuthenticationMethodForRsaCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2120, "CouldNotUseAuthenticationMethodForRsa"), "Session {SessionId} couldn't use authentication method {AuthenticationMethod} because RSA key wasn't specified or couldn't be retrieved", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, int, int, string, Exception> __FailedToResolveHostNameCallback = LoggerMessage.Define<string, string, int, int, string>(LogLevel.Warning, new EventId(2121, "FailedToResolveHostName"), "Session {SessionId} failed to resolve host name {HostName} ({HostNameIndex} of {HostNameCount}): {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, Exception> __ConnectTimeoutExpiredCallback = LoggerMessage.Define<string, string, string>(LogLevel.Information, new EventId(2123, "ConnectTimeoutExpired"), "Session {SessionId} connect timeout expired connecting to IP address {IpAddress} for host name {HostName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, string, Exception> __FailedToConnectToSingleIpAddressCallback = LoggerMessage.Define<string, string, string, string>(LogLevel.Information, new EventId(2124, "FailedToConnectToSingleIpAddress"), "Session {SessionId} failed to connect to IP address {IpAddress} for host name {HostName}: {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, int?, Exception> __ConnectedToIpAddressCallback = LoggerMessage.Define<string, string, string, int?>(LogLevel.Trace, new EventId(2126, "ConnectedToIpAddress"), "Session {SessionId} connected to IP address {IpAddress} for host name {HostName} with local port {LocalPort}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __ConnectingToUnixSocketCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2127, "ConnectingToUnixSocket"), "Session {SessionId} connecting to UNIX socket {SocketPath}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __ConnectTimeoutExpiredForUnixSocketCallback = LoggerMessage.Define<string, string>(LogLevel.Information, new EventId(2128, "ConnectTimeoutExpiredForUnixSocket"), "Session {SessionId} connect timeout expired connecting to UNIX socket {SocketPath}", new LogDefineOptions
 	{
@@ -586,20 +586,20 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, Exception> __ConnectingToNamedPipeCallback = LoggerMessage.Define<string, string, string>(LogLevel.Trace, new EventId(2129, "ConnectingToNamedPipe"), "Session {SessionId} connecting to named pipe {PipeName} on server {HostName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, string, Exception> __ConnectTimeoutExpiredForNamedPipeCallback = LoggerMessage.Define<string, string, string>(LogLevel.Information, new EventId(2130, "ConnectTimeoutExpiredForNamedPipe"), "Session {SessionId} connect timeout expired connecting to named pipe {PipeName} on server {HostName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __InitializingTlsConnectionCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2131, "InitializingTlsConnection"), "Session {SessionId} initializing TLS connection", new LogDefineOptions
 	{
@@ -607,34 +607,34 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __NoCertificatesFoundCallback = LoggerMessage.Define<string>(LogLevel.Error, new EventId(2132, "NoCertificatesFound"), "Session {SessionId} found no certificates in the certificate store", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __CertificateNotFoundInStoreCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2133, "CertificateNotFoundInStore"), "Session {SessionId} certificate with thumbprint {Thumbprint} not found in store", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, MySqlCertificateStoreLocation, Exception> __CouldNotLoadCertificateCallback = LoggerMessage.Define<string, MySqlCertificateStoreLocation>(LogLevel.Error, new EventId(2134, "CouldNotLoadCertificate"), "Session {SessionId} couldn't load certificate from {CertificateStoreLocation}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __NoPrivateKeyIncludedWithCertificateFileCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2135, "NoPrivateKeyIncludedWithCertificateFile"), "Session {SessionId} no private key included with certificate file '{CertificateFile}'", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __CouldNotLoadCertificateFromFileCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2136, "CouldNotLoadCertificateFromFile"), "Session {SessionId} couldn't load certificate from '{CertificateFile}'", new LogDefineOptions
 	{
@@ -642,27 +642,27 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __FailedToObtainClientCertificatesCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2137, "FailedToObtainClientCertificates"), "Session {SessionId} failed to obtain client certificates via ProvideClientCertificatesCallback: {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __LoadingCaCertificatesFromFileCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2138, "LoadingCaCertificatesFromFile"), "Session {SessionId} loading CA certificate(s) from '{CACertificateFile}'", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, Exception> __LoadingCaCertificateCallback = LoggerMessage.Define<string, int>(LogLevel.Trace, new EventId(2140, "LoadingCaCertificate"), "Session {SessionId} loading certificate at index {Index} in the CA certificate file.", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, string, Exception> __LoadedCaCertificatesFromFileCallback = LoggerMessage.Define<string, int, string>(LogLevel.Trace, new EventId(2141, "LoadedCaCertificatesFromFile"), "Session {SessionId} loaded {CertificateCount} certificate(s) from '{CACertificateFile}'", new LogDefineOptions
 	{
@@ -670,20 +670,20 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __NotUsingRemoteCertificateValidationCallbackDueToSslCaCallback = LoggerMessage.Define<string>(LogLevel.Warning, new EventId(2142, "NotUsingRemoteCertificateValidationCallbackDueToSslCa"), "Session {SessionId} not using client-provided RemoteCertificateValidationCallback because SslCA is specified", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, MySqlSslMode, Exception> __NotUsingRemoteCertificateValidationCallbackDueToSslModeCallback = LoggerMessage.Define<string, MySqlSslMode>(LogLevel.Warning, new EventId(2143, "NotUsingRemoteCertificateValidationCallbackDueToSslMode"), "Session {SessionId} not using client-provided RemoteCertificateValidationCallback because SslMode is {SslMode}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __UsingRemoteCertificateValidationCallbackCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2144, "UsingRemoteCertificateValidationCallback"), "Session {SessionId} using client-provided RemoteCertificateValidationCallback", new LogDefineOptions
 	{
@@ -691,20 +691,20 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, SslProtocols, CipherAlgorithmType, HashAlgorithmType, ExchangeAlgorithmType, int, Exception> __ConnectedTlsDetailedCallback = LoggerMessage.Define<string, SslProtocols, CipherAlgorithmType, HashAlgorithmType, ExchangeAlgorithmType, int>(LogLevel.Debug, new EventId(2146, "ConnectedTlsDetailed"), "Session {SessionId} connected TLS using {SslProtocol}, {CipherAlgorithm}, {HashAlgorithm}, {KeyExchangeAlgorithm}, {KeyExchangeStrength}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __CouldNotInitializeTlsConnectionCallback = LoggerMessage.Define<string>(LogLevel.Error, new EventId(2147, "CouldNotInitializeTlsConnection"), "Session {SessionId} couldn't initialize TLS connection", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __LoadingClientKeyFromKeyFileCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2148, "LoadingClientKeyFromKeyFile"), "Session {SessionId} loading client key from '{ClientKeyFilePath}'", new LogDefineOptions
 	{
@@ -712,34 +712,34 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __CouldNotLoadClientKeyFromKeyFileCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2149, "CouldNotLoadClientKeyFromKeyFile"), "Session {SessionId} couldn't load client key from '{ClientKeyFilePath}'", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __DetectedProxyCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2150, "DetectedProxy"), "Session {SessionId} detected proxy; getting CONNECTION_ID(), VERSION() from server", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, int, int, string, string, Exception> __ChangingConnectionIdCallback = LoggerMessage.Define<string, int, int, string, string>(LogLevel.Debug, new EventId(2151, "ChangingConnectionId"), "Session {SessionId} changing connection id from {OldConnectionId} to {ConnectionId} and server version from {OldServerVersion} to {ServerVersion}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __FailedToGetConnectionIdCallback = LoggerMessage.Define<string>(LogLevel.Information, new EventId(2152, "FailedToGetConnectionId"), "Session {SessionId} failed to get CONNECTION_ID(), VERSION()", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __ClosingStreamSocketCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2005, "ClosingStreamSocket"), "Session {SessionId} closing stream/socket", new LogDefineOptions
 	{
@@ -747,13 +747,13 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __CreatingConnectionAttributesCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2153, "CreatingConnectionAttributes"), "Session {SessionId} creating connection attributes", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __ObtainingPasswordViaProvidePasswordCallbackCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2154, "ObtainingPasswordViaProvidePasswordCallback"), "Session {SessionId} obtaining password via ProvidePasswordCallback", new LogDefineOptions
 	{
@@ -761,27 +761,27 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __FailedToObtainPasswordCallback = LoggerMessage.Define<string, string>(LogLevel.Error, new EventId(2155, "FailedToObtainPassword"), "Session {SessionId} failed to obtain password via ProvidePasswordCallback: {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, Exception> __IgnoringCancellationForCommandCallback = LoggerMessage.Define<int>(LogLevel.Trace, new EventId(2300, "IgnoringCancellationForCommand"), "Ignoring cancellation for closed connection or invalid command {CommandId}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, string, Exception> __CommandHasBeenCanceledCallback = LoggerMessage.Define<int, string, string>(LogLevel.Debug, new EventId(2301, "CommandHasBeenCanceled"), "Command {CommandId} for session {SessionId} has been canceled via {CancellationSource}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __IgnoringCancellationForClosedConnectionCallback = LoggerMessage.Define<string>(LogLevel.Information, new EventId(2302, "IgnoringCancellationForClosedConnection"), "Session {SessionId} ignoring cancellation for closed connection", new LogDefineOptions
 	{
@@ -789,27 +789,27 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, int, Exception> __CancelingCommandFailedCallback = LoggerMessage.Define<string, int>(LogLevel.Information, new EventId(2303, "CancelingCommandFailed"), "Session {SessionId} cancelling command {CommandId} failed", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2, 2 })]
 	private static readonly Action<ILogger, string, int, int, string, Exception> __WillCancelCommandCallback = LoggerMessage.Define<string, int, int, string>(LogLevel.Debug, new EventId(2304, "WillCancelCommand"), "Session {SessionId} will cancel command {CommandId} ({CancelAttemptCount} attempts); CommandText: {CommandText}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, string, string, Exception> __CancelingCommandFromSessionCallback = LoggerMessage.Define<string, int, string, string>(LogLevel.Information, new EventId(2305, "CancelingCommandFromSession"), "Session {SessionId} canceling command {CommandId} from session {CancelingSessionId}; CommandText: {CommandText}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, int, Exception> __IgnoringCancellationForInactiveCommandCallback = LoggerMessage.Define<string, int, int>(LogLevel.Debug, new EventId(2306, "IgnoringCancellationForInactiveCommand"), "Session {SessionId} active command {ActiveCommandId} is not the command {CommandId} being canceled; ignoring cancellation.", new LogDefineOptions
 	{
@@ -817,48 +817,48 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, int, string, Exception> __CancelingCommandCallback = LoggerMessage.Define<string, int, string>(LogLevel.Debug, new EventId(2307, "CancelingCommand"), "Session {SessionId} canceling command {CommandId} with text {CommandText}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __SendingSleepToClearPendingCancellationCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2308, "SendingSleepToClearPendingCancellation"), "Session {SessionId} sending 'SLEEP(0)' command to clear pending cancellation", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __GettingCachedProcedureCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2400, "GettingCachedProcedure"), "Session {SessionId} getting cached procedure named {ProcedureName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, int?, Exception> __PoolDoesNotHaveSharedProcedureCacheCallback = LoggerMessage.Define<string, int?>(LogLevel.Information, new EventId(2401, "PoolDoesNotHaveSharedProcedureCache"), "Session {SessionId} pool {PoolId} doesn't have a shared procedure cache; procedure will only be cached on this connection", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, Exception> __CouldNotNormalizeDatabaseAndNameCallback = LoggerMessage.Define<string, string, string>(LogLevel.Information, new EventId(2402, "CouldNotNormalizeDatabaseAndName"), "Session {SessionId} couldn't normalize the name '{ProcedureName}' in database {Database}; not caching procedure", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, Exception> __FailedToCacheProcedureCallback = LoggerMessage.Define<string, string, string>(LogLevel.Information, new EventId(2403, "FailedToCacheProcedure"), "Session {SessionId} failed to cache procedure {Schema}.{Component}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, string, Exception> __CachingProcedureCallback = LoggerMessage.Define<string, string, string>(LogLevel.Trace, new EventId(2404, "CachingProcedure"), "Session {SessionId} caching procedure {Schema}.{Component}", new LogDefineOptions
 	{
@@ -866,55 +866,55 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, int, Exception> __ProcedureCacheCountCallback = LoggerMessage.Define<string, int>(LogLevel.Trace, new EventId(2405, "ProcedureCacheCount"), "Session {SessionId} procedure cache count is {ProcedureCacheCount}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, Exception> __DidNotFindCachedProcedureCallback = LoggerMessage.Define<string, string, string>(LogLevel.Information, new EventId(2406, "DidNotFindCachedProcedure"), "Session {SessionId} did not find cached procedure {Schema}.{Component}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, Exception> __ReturningCachedProcedureCallback = LoggerMessage.Define<string, string, string>(LogLevel.Trace, new EventId(2407, "ReturningCachedProcedure"), "Session {SessionId} returning cached procedure {Schema}.{Component}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, string, string, Exception> __FailedToRetrieveProcedureMetadataCallback = LoggerMessage.Define<string, string, string, string>(LogLevel.Information, new EventId(2408, "FailedToRetrieveProcedureMetadata"), "Session {SessionId} failed to retrieve metadata for {Schema}.{Component}; falling back to INFORMATION_SCHEMA: {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __ServerDoesNotSupportCachedProceduresCallback = LoggerMessage.Define<string, string>(LogLevel.Information, new EventId(2409, "ServerDoesNotSupportCachedProcedures"), "Session {SessionId} server version {ServerVersion} does not support cached procedures", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, int, int, Exception> __ProcedureHasRoutineCountCallback = LoggerMessage.Define<string, string, int, int>(LogLevel.Trace, new EventId(2410, "ProcedureHasRoutineCount"), "Procedure for {Schema}.{Component} has {RoutineCount} routines and {ParameterCount} parameters", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __CreatedNewSessionCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2000, "CreatedNewSession"), "Created new session {SessionId}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __PingingServerCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2500, "PingingServer"), "Session {SessionId} pinging server", new LogDefineOptions
 	{
@@ -922,62 +922,62 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, Exception> __PingFailedCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2502, "PingFailed"), "Session {SessionId} ping failed due to {Failure}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __SettingStateToFailedCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2009, "SettingStateToFailed"), "Session {SessionId} setting state to Failed", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, int, Exception> __ExpectedToReadMoreBytesCallback = LoggerMessage.Define<string, int, int>(LogLevel.Error, new EventId(2010, "ExpectedToReadMoreBytes"), "Session {SessionId} expected to read {ExpectedByteCount} bytes but only read {ReadByteCount}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, string, string, Exception> __ErrorPayloadCallback = LoggerMessage.Define<string, int, string, string>(LogLevel.Debug, new EventId(2006, "ErrorPayload"), "Session {SessionId} got error payload: {ErrorCode}, {State}, {Message}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, IOBehavior, int, Exception> __CommandExecutorExecuteReaderCallback = LoggerMessage.Define<string, IOBehavior, int>(LogLevel.Trace, new EventId(2202, "CommandExecutorExecuteReader"), "Session {SessionId} ExecuteReader {IOBehavior} for {CommandCount} command(s)", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __QueryWasInterruptedCallback = LoggerMessage.Define<string>(LogLevel.Information, new EventId(2203, "QueryWasInterrupted"), "Session {SessionId} query was interrupted", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __PreparingCommandPayloadCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(2204, "PreparingCommandPayload"), "Session {SessionId} preparing command payload for: {CommandText}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, string, Exception> __PreparingCommandPayloadWithIdCallback = LoggerMessage.Define<string, int, string>(LogLevel.Trace, new EventId(2205, "PreparingCommandPayloadWithId"), "Session {SessionId} preparing statement payload with ID {StatementId} for: {CommandText}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __QueryAttributesNotSupportedCallback = LoggerMessage.Define<string, string>(LogLevel.Warning, new EventId(2206, "QueryAttributesNotSupported"), "Session {SessionId} has query attributes but server doesn't support them; CommandText: {CommandText}", new LogDefineOptions
 	{
@@ -985,27 +985,27 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, int, Exception> __QueryAttributesNotSupportedWithIdCallback = LoggerMessage.Define<string, int>(LogLevel.Warning, new EventId(2207, "QueryAttributesNotSupportedWithId"), "Session {SessionId} has attributes for statement {StatementId} but the server does not support them", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, string, string, Exception> __IgnoringExceptionInDisposeAsyncCallback = LoggerMessage.Define<string, string, string>(LogLevel.Warning, new EventId(2208, "IgnoringExceptionInDisposeAsync"), "Session {SessionId} ignoring exception in MySqlDataReader.DisposeAsync. Message: {ExceptionMessage}. CommandText: {CommandText}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __StartingBulkCopyCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2503, "StartingBulkCopy"), "Starting bulk copy to {TableName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, Exception> __AddingDefaultColumnMappingCallback = LoggerMessage.Define<int, string>(LogLevel.Debug, new EventId(2504, "AddingDefaultColumnMapping"), "Adding default column mapping from {SourceOrdinal} to {DestinationColumn}", new LogDefineOptions
 	{
@@ -1013,27 +1013,27 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, Exception> __IgnoringColumnCallback = LoggerMessage.Define<int>(LogLevel.Debug, new EventId(2505, "IgnoringColumn"), "Ignoring column with source ordinal {SourceOrdinal}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __FinishedBulkCopyCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2506, "FinishedBulkCopy"), "Finished bulk copy to {TableName}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, int, int, Exception> __BulkCopyFailedCallback = LoggerMessage.Define<string, int, int>(LogLevel.Error, new EventId(2507, "BulkCopyFailed"), "Bulk copy to {TableName} failed: {RowsCopied} row(s) copied; {RowsInserted} row(s) inserted", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, string, Exception> __ColumnMappingAlreadyHasExpressionCallback = LoggerMessage.Define<int, string, string>(LogLevel.Information, new EventId(2508, "ColumnMappingAlreadyHasExpression"), "Column mapping for {SourceOrdinal} to {DestinationColumn} already has expression {Expression}", new LogDefineOptions
 	{
@@ -1041,13 +1041,13 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, string, Exception> __SettingExpressionToMapColumnCallback = LoggerMessage.Define<int, string, string>(LogLevel.Trace, new EventId(2509, "SettingExpressionToMapColumn"), "Setting expression to map column {SourceOrdinal} to {DestinationColumn}: {Expression}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __StartingTransactionCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2700, "StartingTransaction"), "Session {SessionId} starting transaction", new LogDefineOptions
 	{
@@ -1055,48 +1055,48 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __StartedTransactionCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2701, "StartedTransaction"), "Session {SessionId} started transaction", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __CommittingTransactionCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2702, "CommittingTransaction"), "Session {SessionId} committing transaction", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __CommittedTransactionCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2703, "CommittedTransaction"), "Session {SessionId} committed transaction", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __RollingBackTransactionCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(2704, "RollingBackTransaction"), "Session {SessionId} rolling back transaction", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __RolledBackTransactionCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2705, "RolledBackTransaction"), "Session {SessionId} rolled back transaction", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, Exception> __WaitingForAvailableSessionCallback = LoggerMessage.Define<int>(LogLevel.Trace, new EventId(3000, "WaitingForAvailableSession"), "Pool {PoolId} waiting for an available session", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, Exception> __FailedInReceiveReplyAsyncCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2008, "FailedInReceiveReplyAsync"), "Session {SessionId} failed in ReceiveReplyAsync", new LogDefineOptions
 	{
@@ -1104,27 +1104,27 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __FailedInSendReplyAsyncCallback = LoggerMessage.Define<string>(LogLevel.Debug, new EventId(2007, "FailedInSendReplyAsync"), "Session {SessionId} failed in SendReplyAsync", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, Exception> __CreatingNewConnectionPoolCallback = LoggerMessage.Define<int, string>(LogLevel.Information, new EventId(3001, "CreatingNewConnectionPool"), "Creating new connection pool {PoolId} for {ConnectionString}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, Exception> __ScanningForLeakedSessionsCallback = LoggerMessage.Define<int>(LogLevel.Debug, new EventId(3002, "ScanningForLeakedSessions"), "Pool {PoolId} is empty; scanning for any leaked sessions", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, Exception> __FoundExistingSessionCallback = LoggerMessage.Define<int>(LogLevel.Trace, new EventId(3003, "FoundExistingSession"), "Pool {PoolId} found an existing session; checking it for validity", new LogDefineOptions
 	{
@@ -1132,13 +1132,13 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, Exception> __DiscardingSessionDueToWrongGenerationCallback = LoggerMessage.Define<int>(LogLevel.Trace, new EventId(3004, "DiscardingSessionDueToWrongGeneration"), "Pool {PoolId} discarding session due to wrong generation", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, Exception> __SessionIsUnusableCallback = LoggerMessage.Define<int, string>(LogLevel.Information, new EventId(3005, "SessionIsUnusable"), "Pool {PoolId} session {SessionId} is unusable; destroying it", new LogDefineOptions
 	{
@@ -1146,55 +1146,55 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, int, Exception> __ReturningPooledSessionCallback = LoggerMessage.Define<int, string, int>(LogLevel.Trace, new EventId(3006, "ReturningPooledSession"), "Pool {PoolId} returning pooled session {SessionId} to caller; {LeasedSessionCount} leased session(s)", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, int, Exception> __ReturningNewSessionCallback = LoggerMessage.Define<int, string, int>(LogLevel.Trace, new EventId(3007, "ReturningNewSession"), "Pool {PoolId} returning new session {SessionId} to caller; {LeasedSessionCount} leased session(s)", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, string, Exception> __DisposingCreatedSessionDueToExceptionCallback = LoggerMessage.Define<int, string, string>(LogLevel.Debug, new EventId(3008, "DisposingCreatedSessionDueToException"), "Pool {PoolId} disposing created session {SessionId} due to exception: {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, Exception> __UnexpectedErrorInGetSessionAsyncCallback = LoggerMessage.Define<int, string>(LogLevel.Warning, new EventId(3009, "UnexpectedErrorInGetSessionAsync"), "Pool {PoolId} unexpected error in GetSessionAsync: {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, Exception> __ReceivingSessionBackCallback = LoggerMessage.Define<int, string>(LogLevel.Trace, new EventId(3010, "ReceivingSessionBack"), "Pool {PoolId} receiving session {SessionId} back", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, Exception> __ReceivedInvalidSessionCallback = LoggerMessage.Define<int, string>(LogLevel.Information, new EventId(3011, "ReceivedInvalidSession"), "Pool {PoolId} received invalid session {SessionId}; destroying it", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, Exception> __ReceivedExpiredSessionCallback = LoggerMessage.Define<int, string>(LogLevel.Debug, new EventId(3012, "ReceivedExpiredSession"), "Pool {PoolId} received expired session {SessionId}; destroying it", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, Exception> __ClearingConnectionPoolCallback = LoggerMessage.Define<int>(LogLevel.Information, new EventId(3013, "ClearingConnectionPool"), "Pool {PoolId} clearing connection pool", new LogDefineOptions
 	{
@@ -1202,48 +1202,48 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, Exception> __DisposingConnectionPoolCallback = LoggerMessage.Define<int>(LogLevel.Debug, new EventId(3014, "DisposingConnectionPool"), "Pool {PoolId} disposing connection pool", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, Exception> __RecoveredNoSessionsCallback = LoggerMessage.Define<int>(LogLevel.Trace, new EventId(3015, "RecoveredNoSessions"), "Pool {PoolId} recovered no sessions", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, int, Exception> __RecoveredSessionCountCallback = LoggerMessage.Define<int, int>(LogLevel.Warning, new EventId(3016, "RecoveredSessionCount"), "Pool {PoolId} recovered {SessionCount} sessions", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, Exception> __FoundSessionToCleanUpCallback = LoggerMessage.Define<int, string>(LogLevel.Debug, new EventId(3017, "FoundSessionToCleanUp"), "Pool {PoolId} found session {SessionId} to clean up", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, string, string, Exception> __HasServerRedirectionHeaderCallback = LoggerMessage.Define<string, string>(LogLevel.Trace, new EventId(3200, "HasServerRedirectionHeader"), "Session {SessionId} has server redirection header {Header}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, Exception> __ServerRedirectionIsDisabledCallback = LoggerMessage.Define<int>(LogLevel.Trace, new EventId(3201, "ServerRedirectionIsDisabled"), "Pool {PoolId} server redirection is disabled; ignoring redirection", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, int, string, Exception> __OpeningNewConnectionCallback = LoggerMessage.Define<int, string, int, string>(LogLevel.Debug, new EventId(3202, "OpeningNewConnection"), "Pool {PoolId} opening new connection to {Host}:{Port} as {User}", new LogDefineOptions
 	{
@@ -1251,13 +1251,13 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, Exception> __FailedToConnectRedirectedSessionCallback = LoggerMessage.Define<int, string>(LogLevel.Information, new EventId(3203, "FailedToConnectRedirectedSession"), "Pool {PoolId} failed to connect redirected session {SessionId}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, string, Exception> __ClosingSessionToUseRedirectedSessionCallback = LoggerMessage.Define<int, string, string>(LogLevel.Trace, new EventId(3204, "ClosingSessionToUseRedirectedSession"), "Pool {PoolId} closing session {SessionId} to use redirected session {RedirectedSessionId} instead", new LogDefineOptions
 	{
@@ -1265,20 +1265,20 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, string, Exception> __SessionAlreadyConnectedToServerCallback = LoggerMessage.Define<string>(LogLevel.Trace, new EventId(3205, "SessionAlreadyConnectedToServer"), "Session {SessionId} is already connected to this server; ignoring redirection", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, Exception> __RequiresServerRedirectionCallback = LoggerMessage.Define<int>(LogLevel.Error, new EventId(3206, "RequiresServerRedirection"), "Pool {PoolId} requires server redirection but server doesn't support it", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, Exception> __CreatedPoolWillNotBeUsedCallback = LoggerMessage.Define<int>(LogLevel.Debug, new EventId(3020, "CreatedPoolWillNotBeUsed"), "Pool {PoolId} was created but will not be used (due to race)", new LogDefineOptions
 	{
@@ -1286,20 +1286,20 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	private static readonly Action<ILogger, int, Exception> __ReapingConnectionPoolCallback = LoggerMessage.Define<int>(LogLevel.Trace, new EventId(3100, "ReapingConnectionPool"), "Pool {PoolId} reaping connection pool", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, Exception> __CheckingForDnsChangesCallback = LoggerMessage.Define<int>(LogLevel.Trace, new EventId(3101, "CheckingForDnsChanges"), "Pool {PoolId} checking for DNS changes", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, string, string, string, Exception> __DetectedDnsChangeCallback = LoggerMessage.Define<int, string, string, string>(LogLevel.Debug, new EventId(3102, "DetectedDnsChange"), "Pool {PoolId} detected DNS change for '{HostName}': {OldAddresses} to {NewAddresses}", new LogDefineOptions
 	{
@@ -1307,13 +1307,13 @@ internal static class Log
 	});
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 1, 1, 2 })]
 	private static readonly Action<ILogger, int, string, string, Exception> __DnsCheckFailedCallback = LoggerMessage.Define<int, string, string>(LogLevel.Debug, new EventId(3103, "DnsCheckFailed"), "Pool {PoolId} DNS check failed; ignoring '{HostName}': {ExceptionMessage}", new LogDefineOptions
 	{
 		SkipEnabledCheck = true
 	});
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 1, 2 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 1, 2 })]
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	private static readonly Action<ILogger, int, Exception> __ClearingPoolDueToDnsChangesCallback = LoggerMessage.Define<int>(LogLevel.Information, new EventId(3104, "ClearingPoolDueToDnsChanges"), "Pool {PoolId} clearing pool due to DNS changes", new LogDefineOptions
 	{
@@ -1622,7 +1622,7 @@ internal static class Log
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	[LoggerMessage(2123, LogLevel.Information, "Session {SessionId} connect timeout expired connecting to IP address {IpAddress} for host name {HostName}")]
-	public static void ConnectTimeoutExpired(ILogger logger, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] Exception exception, string sessionId, string ipAddress, string hostName)
+	public static void ConnectTimeoutExpired(ILogger logger, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] Exception exception, string sessionId, string ipAddress, string hostName)
 	{
 		if (logger.IsEnabled(LogLevel.Information))
 		{
@@ -1992,7 +1992,7 @@ internal static class Log
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	[LoggerMessage(2304, LogLevel.Debug, "Session {SessionId} will cancel command {CommandId} ({CancelAttemptCount} attempts); CommandText: {CommandText}")]
-	public static void WillCancelCommand(ILogger logger, string sessionId, int commandId, int cancelAttemptCount, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string commandText)
+	public static void WillCancelCommand(ILogger logger, string sessionId, int commandId, int cancelAttemptCount, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string commandText)
 	{
 		if (logger.IsEnabled(LogLevel.Debug))
 		{
@@ -2002,7 +2002,7 @@ internal static class Log
 
 	[GeneratedCode("Microsoft.Extensions.Logging.Generators", "7.0.8.27404")]
 	[LoggerMessage(2305, LogLevel.Information, "Session {SessionId} canceling command {CommandId} from session {CancelingSessionId}; CommandText: {CommandText}")]
-	public static void CancelingCommandFromSession(ILogger logger, string sessionId, int commandId, string cancelingSessionId, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string commandText)
+	public static void CancelingCommandFromSession(ILogger logger, string sessionId, int commandId, string cancelingSessionId, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string commandText)
 	{
 		if (logger.IsEnabled(LogLevel.Information))
 		{

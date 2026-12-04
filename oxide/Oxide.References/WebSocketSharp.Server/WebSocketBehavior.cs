@@ -116,7 +116,16 @@ public abstract class WebSocketBehavior : IWebSocketSession
 
 	private string checkHandshakeRequest(WebSocketContext context)
 	{
-		return (_originValidator != null && !_originValidator(context.Origin)) ? "Includes no Origin header, or it has an invalid value." : ((_cookiesValidator != null && !_cookiesValidator(context.CookieCollection, context.WebSocket.CookieCollection)) ? "Includes no cookie, or an invalid cookie exists." : null);
+		string result;
+		if (_originValidator != null && !_originValidator(context.Origin))
+		{
+			result = "Includes no Origin header, or it has an invalid value.";
+		}
+		else
+		{
+			result = ((_cookiesValidator != null && !_cookiesValidator(context.CookieCollection, context.WebSocket.CookieCollection)) ? "Includes no cookie, or an invalid cookie exists." : null);
+		}
+		return result;
 	}
 
 	private void onClose(object sender, CloseEventArgs e)

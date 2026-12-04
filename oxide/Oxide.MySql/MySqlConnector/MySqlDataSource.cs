@@ -12,8 +12,8 @@ using MySqlConnector.Protocol.Serialization;
 
 namespace MySqlConnector;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 public sealed class MySqlDataSource : DbDataSource
 {
 	private static int s_lastId;
@@ -24,37 +24,37 @@ public sealed class MySqlDataSource : DbDataSource
 
 	private readonly string m_connectionString;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })]
 	private readonly Func<X509CertificateCollection, ValueTask> m_clientCertificatesCallback;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private readonly RemoteCertificateValidationCallback m_remoteCertificateValidationCallback;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 0, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 0, 1 })]
 	private readonly Func<MySqlProvidePasswordContext, CancellationToken, ValueTask<string>> m_periodicPasswordProvider;
 
 	private readonly TimeSpan m_periodicPasswordProviderSuccessRefreshInterval;
 
 	private readonly TimeSpan m_periodicPasswordProviderFailureRefreshInterval;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private readonly MySqlProvidePasswordContext m_providePasswordContext;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private readonly CancellationTokenSource m_passwordProviderTimerCancellationTokenSource;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private readonly Timer m_passwordProviderTimer;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private readonly Task m_initialPasswordRefreshTask;
 
 	private bool m_isDisposed;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	private string m_password;
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 1 })]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 1 })]
 	private Func<MySqlProvidePasswordContext, string> m_providePasswordCallback;
 
 	public override string ConnectionString => m_connectionString;
@@ -72,30 +72,30 @@ public sealed class MySqlDataSource : DbDataSource
 		}
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal ConnectionPool Pool
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
 	}
 
 	internal MySqlConnectorLoggingConfiguration LoggingConfiguration { get; }
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	internal string Name
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
 	}
 
 	public MySqlDataSource(string connectionString)
-		: this(connectionString ?? throw new ArgumentNullException("connectionString"), MySqlConnectorLoggingConfiguration.NullConfiguration, null, null, null, null, default(TimeSpan), default(TimeSpan))
+		: this(connectionString ?? throw new ArgumentNullException("connectionString"), MySqlConnectorLoggingConfiguration.NullConfiguration, null, null, null, null, default, default)
 	{
 	}
 
-	internal MySqlDataSource(string connectionString, MySqlConnectorLoggingConfiguration loggingConfiguration, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string name, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1 })] Func<X509CertificateCollection, ValueTask> clientCertificatesCallback, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] RemoteCertificateValidationCallback remoteCertificateValidationCallback, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 2, 1, 0, 1 })] Func<MySqlProvidePasswordContext, CancellationToken, ValueTask<string>> periodicPasswordProvider, TimeSpan periodicPasswordProviderSuccessRefreshInterval, TimeSpan periodicPasswordProviderFailureRefreshInterval)
+	internal MySqlDataSource(string connectionString, MySqlConnectorLoggingConfiguration loggingConfiguration, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string name, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1 })] Func<X509CertificateCollection, ValueTask> clientCertificatesCallback, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] RemoteCertificateValidationCallback remoteCertificateValidationCallback, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 2, 1, 0, 1 })] Func<MySqlProvidePasswordContext, CancellationToken, ValueTask<string>> periodicPasswordProvider, TimeSpan periodicPasswordProviderSuccessRefreshInterval, TimeSpan periodicPasswordProviderFailureRefreshInterval)
 	{
 		m_connectionString = connectionString;
 		LoggingConfiguration = loggingConfiguration;
@@ -129,7 +129,7 @@ public sealed class MySqlDataSource : DbDataSource
 			m_passwordProviderTimerCancellationTokenSource = new CancellationTokenSource();
 			MySqlConnectionStringBuilder mySqlConnectionStringBuilder = new MySqlConnectionStringBuilder(m_connectionString);
 			m_providePasswordContext = new MySqlProvidePasswordContext(mySqlConnectionStringBuilder.Server, (int)mySqlConnectionStringBuilder.Port, mySqlConnectionStringBuilder.UserID, mySqlConnectionStringBuilder.Database);
-			m_passwordProviderTimer = new Timer([_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)] (object _) =>
+			m_passwordProviderTimer = new Timer([_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)] (object _) =>
 			{
 				_ = RefreshPassword();
 			}, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
@@ -148,7 +148,7 @@ public sealed class MySqlDataSource : DbDataSource
 		return (MySqlConnection)base.OpenConnection();
 	}
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 0, 1 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 0, 1 })]
 	public new async ValueTask<MySqlConnection> OpenConnectionAsync(CancellationToken cancellationToken = default(CancellationToken))
 	{
 		return (MySqlConnection)(await base.OpenConnectionAsync(cancellationToken).ConfigureAwait(continueOnCapturedContext: false));
@@ -198,7 +198,7 @@ public sealed class MySqlDataSource : DbDataSource
 		}
 		if (Pool != null)
 		{
-			await Pool.ClearAsync(ioBehavior, default(CancellationToken)).ConfigureAwait(continueOnCapturedContext: false);
+			await Pool.ClearAsync(ioBehavior, default).ConfigureAwait(continueOnCapturedContext: false);
 			Pool.Dispose();
 		}
 		m_isDisposed = true;

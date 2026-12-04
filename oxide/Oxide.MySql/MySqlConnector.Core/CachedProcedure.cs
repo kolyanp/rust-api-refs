@@ -14,8 +14,8 @@ using MySqlConnector.Protocol.Serialization;
 
 namespace MySqlConnector.Core;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 internal sealed class CachedProcedure
 {
 	private static readonly IReadOnlyDictionary<string, string> s_typeMapping = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -62,7 +62,7 @@ internal sealed class CachedProcedure
 
 	private string FullyQualified => "`" + m_schema + "`.`" + m_component + "`";
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(new byte[] { 1, 2 })]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(new byte[] { 1, 2 })]
 	public static async Task<CachedProcedure> FillAsync(IOBehavior ioBehavior, MySqlConnection connection, string schema, string component, ILogger logger, CancellationToken cancellationToken)
 	{
 		if (!connection.Session.ServerVersion.IsMariaDb && connection.Session.ServerVersion.Version < ServerVersions.RemovesMySqlProcTable && !connection.Session.ProcAccessDenied)
@@ -82,7 +82,7 @@ internal sealed class CachedProcedure
 				byte[] bytes = (byte[])reader.GetValue(0);
 				string parametersSql = Encoding.UTF8.GetString(bytes);
 				object value = reader.GetValue(1);
-				string text2 = default(string);
+				string text2 = default;
 				if (!(value is string text))
 				{
 					if (value != null)
@@ -91,7 +91,7 @@ internal sealed class CachedProcedure
 					}
 					else
 					{
-						_003C54935a9f_002D04ec_002D42f0_002Db2db_002Dde3406f234de_003E_003CPrivateImplementationDetails_003E.ThrowInvalidOperationException();
+						_003Ce12aef1d_002D05bf_002D4a49_002D9ec2_002Dae8339d5a859_003E_003CPrivateImplementationDetails_003E.ThrowInvalidOperationException();
 					}
 				}
 				else
@@ -102,9 +102,7 @@ internal sealed class CachedProcedure
 				List<CachedParameter> list = ParseParameters(parametersSql);
 				if (text3.Length != 0)
 				{
-					bool unsigned;
-					int length;
-					string dataType = ParseDataType(text3, out unsigned, out length);
+					string dataType = ParseDataType(text3, out var unsigned, out var length);
 					list.Insert(0, CreateCachedParameter(0, null, "", dataType, unsigned, length, text3));
 				}
 				return new CachedProcedure(schema, component, list);
@@ -137,9 +135,7 @@ internal sealed class CachedProcedure
 			await reader.NextResultAsync(ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false);
 			while (await reader.ReadAsync(ioBehavior, cancellationToken).ConfigureAwait(continueOnCapturedContext: false))
 			{
-				bool unsigned2;
-				int length2;
-				string dataType2 = ParseDataType(reader.GetString(3), out unsigned2, out length2);
+				string dataType2 = ParseDataType(reader.GetString(3), out var unsigned2, out var length2);
 				parameters.Add(new CachedParameter(reader.GetInt32(0), (!reader.IsDBNull(1)) ? reader.GetString(1) : null, (!reader.IsDBNull(2)) ? reader.GetString(2) : "", dataType2, unsigned2, length2));
 			}
 		}
@@ -154,10 +150,10 @@ internal sealed class CachedProcedure
 		Parameters = parameters;
 	}
 
-	internal MySqlParameterCollection AlignParamsWithDb([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] MySqlParameterCollection parameterCollection)
+	internal MySqlParameterCollection AlignParamsWithDb([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] MySqlParameterCollection parameterCollection)
 	{
 		MySqlParameterCollection mySqlParameterCollection = new MySqlParameterCollection();
-		MySqlParameter mySqlParameter = parameterCollection?.FirstOrDefault([_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(0)] (MySqlParameter x) => x.Direction == ParameterDirection.ReturnValue);
+		MySqlParameter mySqlParameter = parameterCollection?.FirstOrDefault([_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(0)] (MySqlParameter x) => x.Direction == ParameterDirection.ReturnValue);
 		foreach (CachedParameter parameter in Parameters)
 		{
 			MySqlParameter mySqlParameter2;
@@ -225,9 +221,7 @@ internal sealed class CachedProcedure
 			}
 			Match match = s_parameterName.Match(text);
 			string name = (match.Groups[1].Success ? match.Groups[1].Value.Replace("``", "`") : match.Groups[2].Value);
-			bool unsigned;
-			int length;
-			string dataType = ParseDataType(match.Groups[3].Value, out unsigned, out length);
+			string dataType = ParseDataType(match.Groups[3].Value, out var unsigned, out var length);
 			list.Add(CreateCachedParameter(i + 1, direction, name, dataType, unsigned, length, originalSql));
 		}
 		return list;
@@ -250,11 +244,11 @@ internal sealed class CachedProcedure
 		{
 			length = 1;
 		}
-		unsigned = Enumerable.Contains<string>(array, "UNSIGNED", StringComparer.OrdinalIgnoreCase);
+		unsigned = Enumerable.Contains(array, "UNSIGNED", StringComparer.OrdinalIgnoreCase);
 		return value ?? array[0];
 	}
 
-	private static CachedParameter CreateCachedParameter(int ordinal, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string direction, string name, string dataType, bool unsigned, int length, string originalSql)
+	private static CachedParameter CreateCachedParameter(int ordinal, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string direction, string name, string dataType, bool unsigned, int length, string originalSql)
 	{
 		try
 		{

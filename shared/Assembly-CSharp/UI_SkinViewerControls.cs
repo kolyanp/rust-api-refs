@@ -23,4 +23,7 @@ public class UI_SkinViewerControls : MonoBehaviour
 	[Space]
 	[SerializeField]
 	private bool fullScreenOnly;
+
+	[SerializeField]
+	private bool idleSway;
 }

@@ -9,6 +9,7 @@ using CompanionServer.Handlers;
 using ConVar;
 using Facepunch;
 using Fleck;
+using Network;
 using ProtoBuf;
 using SilentOrbit.ProtocolBuffers;
 using UnityEngine;
@@ -72,10 +73,14 @@ public class Listener : IDisposable, IBroadcastSender<AppBroadcast>
 
 	public readonly SubscriberList<CameraTarget, AppBroadcast> CameraSubscribers;
 
+	private const double CameraInputTimeout = 1.5;
+
+	private readonly Dictionary<IConnection, double> _heldCameraInputs = new Dictionary<IConnection, double>();
+
 	public Listener(IPAddress ipAddress, int port)
 	{
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Expected Obj, but got Unknown
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Expected Obj, but got Unknown
 		Address = ipAddress;
 		Port = port;
 		_playerTokenBuckets = new TokenBucketList<ulong>(25.0, 3.0);
@@ -277,6 +282,41 @@ public class Listener : IDisposable, IBroadcastSender<AppBroadcast>
 		}
 	}
 
+	public void NoteCameraInput(IConnection connection, bool held)
+	{
+		if (held)
+		{
+			_heldCameraInputs[connection] = TimeEx.realtimeSinceStartup;
+		}
+		else
+		{
+			_heldCameraInputs.Remove(connection);
+		}
+	}
+
+	private void ReleaseStalledCameraInputs()
+	{
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		double realtimeSinceStartup = TimeEx.realtimeSinceStartup;
+		List<IConnection> list = Pool.Get<List<IConnection>>();
+		foreach (var (item, num2) in _heldCameraInputs)
+		{
+			if (realtimeSinceStartup - num2 > 1.5)
+			{
+				list.Add(item);
+			}
+		}
+		foreach (IConnection item2 in list)
+		{
+			_heldCameraInputs.Remove(item2);
+			if (item2.CurrentCamera != null && item2.IsControllingCamera)
+			{
+				CameraInput.Apply(item2, 0, Vector3.zero);
+			}
+		}
+		Pool.FreeUnmanaged<IConnection>(ref list);
+	}
+
 	private static uint ReadSeq(Span<byte> request)
 	{
 		if (request.Length == 0 || request[0] != 8)
@@ -356,9 +396,9 @@ public class Listener : IDisposable, IBroadcastSender<AppBroadcast>
 
 	public bool Update()
 	{
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = false;
 		using (TimeWarning.New("CompanionServer.MessageQueue"))
 		{
@@ -370,6 +410,10 @@ public class Listener : IDisposable, IBroadcastSender<AppBroadcast>
 				flag = true;
 			}
 			flag |= ReplyToDroppedRequests();
+		}
+		if (_heldCameraInputs.Count > 0)
+		{
+			ReleaseStalledCameraInputs();
 		}
 		if (RealTimeSince.op_Implicit(_lastCleanup) >= 3f)
 		{

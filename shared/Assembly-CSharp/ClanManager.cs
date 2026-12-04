@@ -3611,9 +3611,9 @@ public class ClanManager : BaseEntity
 		return base.OnRpcMessage(player, rpc, msg);
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_CreateClan_003Ed__1))]
+	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_CreateClan(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3628,9 +3628,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
 	[AsyncStateMachine(typeof(_003CServer_GetClan_003Ed__2))]
 	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_GetClan(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3662,8 +3662,8 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_GetScoreEvents_003Ed__4))]
+	[RPC_Server]
 	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_GetScoreEvents(RPCMessage msg)
 	{
@@ -3679,9 +3679,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_GetInvitations_003Ed__5))]
+	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_GetInvitations(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3696,9 +3696,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_GetLeaderboard_003Ed__8))]
+	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_GetLeaderboard(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3713,8 +3713,8 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_SetLogo_003Ed__9))]
+	[RPC_Server]
 	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_SetLogo(RPCMessage msg)
 	{
@@ -3730,9 +3730,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_SetColor_003Ed__10))]
+	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_SetColor(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3764,9 +3764,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
 	[AsyncStateMachine(typeof(_003CServer_Invite_003Ed__12))]
 	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_Invite(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3781,9 +3781,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
+	[AsyncStateMachine(typeof(_003CServer_CancelInvite_003Ed__13))]
 	[RPC_Server]
 	[RPC_Server.CallsPerSecond(3uL)]
-	[AsyncStateMachine(typeof(_003CServer_CancelInvite_003Ed__13))]
 	public UniTaskVoid Server_CancelInvite(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3798,9 +3798,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
+	[AsyncStateMachine(typeof(_003CServer_AcceptInvitation_003Ed__14))]
 	[RPC_Server]
 	[RPC_Server.CallsPerSecond(3uL)]
-	[AsyncStateMachine(typeof(_003CServer_AcceptInvitation_003Ed__14))]
 	public UniTaskVoid Server_AcceptInvitation(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3815,9 +3815,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_CancelInvitation_003Ed__15))]
+	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_CancelInvitation(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3832,8 +3832,8 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_Kick_003Ed__16))]
+	[RPC_Server]
 	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_Kick(RPCMessage msg)
 	{
@@ -3866,8 +3866,8 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_SetPlayerNotes_003Ed__18))]
+	[RPC_Server]
 	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_SetPlayerNotes(RPCMessage msg)
 	{
@@ -3883,9 +3883,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
 	[AsyncStateMachine(typeof(_003CServer_CreateRole_003Ed__19))]
 	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_CreateRole(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3917,9 +3917,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_DeleteRole_003Ed__21))]
+	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_DeleteRole(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -3934,9 +3934,9 @@ public class ClanManager : BaseEntity
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
-	[RPC_Server]
 	[AsyncStateMachine(typeof(_003CServer_SwapRoles_003Ed__22))]
+	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public UniTaskVoid Server_SwapRoles(RPCMessage msg)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -4022,8 +4022,8 @@ public class ClanManager : BaseEntity
 		return true;
 	}
 
-	[RPC_Server.CallsPerSecond(3uL)]
 	[RPC_Server]
+	[RPC_Server.CallsPerSecond(3uL)]
 	public async void Server_GetClanMetadata(RPCMessage msg)
 	{
 		long clanId = msg.read.Int64();
@@ -4341,7 +4341,7 @@ public class ClanManager : BaseEntity
 			}
 			throw new NotSupportedException("Clan backend '" + type + "' is not supported");
 		}
-		return (IClanBackend)(object)new LocalClanBackend(ConVar.Server.rootFolder, 290, Clan.maxMemberCount);
+		return (IClanBackend)(object)new LocalClanBackend(ConVar.Server.rootFolder, 291, Clan.maxMemberCount);
 	}
 
 	public override void InitShared()

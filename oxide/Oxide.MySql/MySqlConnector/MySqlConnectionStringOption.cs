@@ -5,8 +5,8 @@ using System.Text.RegularExpressions;
 
 namespace MySqlConnector;
 
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
 internal abstract class MySqlConnectionStringOption
 {
 	public static readonly MySqlConnectionStringReferenceOption<string> Server;
@@ -135,7 +135,7 @@ internal abstract class MySqlConnectionStringOption
 
 	public IReadOnlyList<string> Keys => m_keys;
 
-	[return: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[return: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public static MySqlConnectionStringOption TryGetOptionForKey(string key)
 	{
 		if (!s_options.TryGetValue(key, out var value))
@@ -173,23 +173,23 @@ internal abstract class MySqlConnectionStringOption
 		OptionNames = new List<string>();
 		s_tlsVersionsRegex = new Regex("\\s*TLS( ?v?(1|1\\.?0|1\\.?1|1\\.?2|1\\.?3))?$", RegexOptions.IgnoreCase);
 		Dictionary<string, MySqlConnectionStringOption> options = new Dictionary<string, MySqlConnectionStringOption>(StringComparer.OrdinalIgnoreCase);
-		AddOption(options, Server = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[7] { "Server", "Host", "Data Source", "DataSource", "Address", "Addr", "Network Address" }), ""));
-		AddOption(options, Port = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[1] { "Port" }), 3306u));
-		AddOption(options, UserID = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[6] { "User ID", "UserID", "Username", "Uid", "User name", "User" }), ""));
-		AddOption(options, Password = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Password", "pwd" }), ""));
-		AddOption(options, Database = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Database", "Initial Catalog" }), ""));
-		AddOption(options, LoadBalance = new MySqlConnectionStringValueOption<MySqlLoadBalance>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Load Balance", "LoadBalance" }), MySqlLoadBalance.RoundRobin));
-		AddOption(options, ConnectionProtocol = new MySqlConnectionStringValueOption<MySqlConnectionProtocol>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "Connection Protocol", "ConnectionProtocol", "Protocol" }), MySqlConnectionProtocol.Sockets));
-		AddOption(options, PipeName = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "Pipe Name", "PipeName", "Pipe" }), "MYSQL"));
-		AddOption(options, SslMode = new MySqlConnectionStringValueOption<MySqlSslMode>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "SSL Mode", "SslMode" }), MySqlSslMode.Preferred));
-		AddOption(options, CertificateFile = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Certificate File", "CertificateFile" }), ""));
-		AddOption(options, CertificatePassword = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Certificate Password", "CertificatePassword" }), ""));
-		AddOption(options, CertificateStoreLocation = new MySqlConnectionStringValueOption<MySqlCertificateStoreLocation>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Certificate Store Location", "CertificateStoreLocation" }), MySqlCertificateStoreLocation.None));
-		AddOption(options, CertificateThumbprint = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "Certificate Thumbprint", "CertificateThumbprint", "Certificate Thumb Print" }), ""));
-		AddOption(options, SslCert = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "SSL Cert", "SslCert", "Ssl-Cert" }), ""));
-		AddOption(options, SslKey = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "SSL Key", "SslKey", "Ssl-Key" }), ""));
-		AddOption(options, SslCa = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[5] { "SSL CA", "CACertificateFile", "CA Certificate File", "SslCa", "Ssl-Ca" }), ""));
-		AddOption(options, TlsVersion = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "TLS Version", "TlsVersion", "Tls-Version" }), "", ([_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string value) =>
+		AddOption(options, Server = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[7] { "Server", "Host", "Data Source", "DataSource", "Address", "Addr", "Network Address" }), ""));
+		AddOption(options, Port = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[1] { "Port" }), 3306u));
+		AddOption(options, UserID = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[6] { "User ID", "UserID", "Username", "Uid", "User name", "User" }), ""));
+		AddOption(options, Password = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Password", "pwd" }), ""));
+		AddOption(options, Database = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Database", "Initial Catalog" }), ""));
+		AddOption(options, LoadBalance = new MySqlConnectionStringValueOption<MySqlLoadBalance>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Load Balance", "LoadBalance" }), MySqlLoadBalance.RoundRobin));
+		AddOption(options, ConnectionProtocol = new MySqlConnectionStringValueOption<MySqlConnectionProtocol>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Connection Protocol", "ConnectionProtocol", "Protocol" }), MySqlConnectionProtocol.Sockets));
+		AddOption(options, PipeName = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Pipe Name", "PipeName", "Pipe" }), "MYSQL"));
+		AddOption(options, SslMode = new MySqlConnectionStringValueOption<MySqlSslMode>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "SSL Mode", "SslMode" }), MySqlSslMode.Preferred));
+		AddOption(options, CertificateFile = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Certificate File", "CertificateFile" }), ""));
+		AddOption(options, CertificatePassword = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Certificate Password", "CertificatePassword" }), ""));
+		AddOption(options, CertificateStoreLocation = new MySqlConnectionStringValueOption<MySqlCertificateStoreLocation>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Certificate Store Location", "CertificateStoreLocation" }), MySqlCertificateStoreLocation.None));
+		AddOption(options, CertificateThumbprint = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Certificate Thumbprint", "CertificateThumbprint", "Certificate Thumb Print" }), ""));
+		AddOption(options, SslCert = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "SSL Cert", "SslCert", "Ssl-Cert" }), ""));
+		AddOption(options, SslKey = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "SSL Key", "SslKey", "Ssl-Key" }), ""));
+		AddOption(options, SslCa = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[5] { "SSL CA", "CACertificateFile", "CA Certificate File", "SslCa", "Ssl-Ca" }), ""));
+		AddOption(options, TlsVersion = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "TLS Version", "TlsVersion", "Tls-Version" }), "", ([_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string value) =>
 		{
 			if (string.IsNullOrWhiteSpace(value))
 			{
@@ -255,23 +255,23 @@ internal abstract class MySqlConnectionStringOption
 			}
 			return text2;
 		}));
-		AddOption(options, TlsCipherSuites = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "TLS Cipher Suites", "TlsCipherSuites" }), ""));
-		AddOption(options, Pooling = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[1] { "Pooling" }), defaultValue: true));
-		AddOption(options, ConnectionLifeTime = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Connection Lifetime", "ConnectionLifeTime" }), 0u));
-		AddOption(options, ConnectionReset = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Connection Reset", "ConnectionReset" }), defaultValue: true));
-		AddOption(options, DeferConnectionReset = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Defer Connection Reset", "DeferConnectionReset" }), defaultValue: true));
-		AddOption(options, ConnectionIdlePingTime = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Connection Idle Ping Time", "ConnectionIdlePingTime" }), 0u));
-		AddOption(options, ConnectionIdleTimeout = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Connection Idle Timeout", "ConnectionIdleTimeout" }), 180u));
-		AddOption(options, MinimumPoolSize = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[4] { "Minimum Pool Size", "Min Pool Size", "MinimumPoolSize", "minpoolsize" }), 0u));
-		AddOption(options, MaximumPoolSize = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[4] { "Maximum Pool Size", "Max Pool Size", "MaximumPoolSize", "maxpoolsize" }), 100u));
-		AddOption(options, DnsCheckInterval = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "DNS Check Interval", "DnsCheckInterval" }), 0u));
-		AddOption(options, AllowLoadLocalInfile = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Allow Load Local Infile", "AllowLoadLocalInfile" }), defaultValue: false));
-		AddOption(options, AllowPublicKeyRetrieval = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Allow Public Key Retrieval", "AllowPublicKeyRetrieval" }), defaultValue: false));
-		AddOption(options, AllowUserVariables = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Allow User Variables", "AllowUserVariables" }), defaultValue: false));
-		AddOption(options, AllowZeroDateTime = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Allow Zero DateTime", "AllowZeroDateTime" }), defaultValue: false));
-		AddOption(options, ApplicationName = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Application Name", "ApplicationName" }), ""));
-		AddOption(options, AutoEnlist = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Auto Enlist", "AutoEnlist" }), defaultValue: true));
-		AddOption(options, CancellationTimeout = new MySqlConnectionStringValueOption<int>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Cancellation Timeout", "CancellationTimeout" }), 2, delegate(int x)
+		AddOption(options, TlsCipherSuites = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "TLS Cipher Suites", "TlsCipherSuites" }), ""));
+		AddOption(options, Pooling = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[1] { "Pooling" }), defaultValue: true));
+		AddOption(options, ConnectionLifeTime = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Connection Lifetime", "ConnectionLifeTime" }), 0u));
+		AddOption(options, ConnectionReset = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Connection Reset", "ConnectionReset" }), defaultValue: true));
+		AddOption(options, DeferConnectionReset = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Defer Connection Reset", "DeferConnectionReset" }), defaultValue: true));
+		AddOption(options, ConnectionIdlePingTime = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Connection Idle Ping Time", "ConnectionIdlePingTime" }), 0u));
+		AddOption(options, ConnectionIdleTimeout = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Connection Idle Timeout", "ConnectionIdleTimeout" }), 180u));
+		AddOption(options, MinimumPoolSize = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[4] { "Minimum Pool Size", "Min Pool Size", "MinimumPoolSize", "minpoolsize" }), 0u));
+		AddOption(options, MaximumPoolSize = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[4] { "Maximum Pool Size", "Max Pool Size", "MaximumPoolSize", "maxpoolsize" }), 100u));
+		AddOption(options, DnsCheckInterval = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "DNS Check Interval", "DnsCheckInterval" }), 0u));
+		AddOption(options, AllowLoadLocalInfile = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Allow Load Local Infile", "AllowLoadLocalInfile" }), defaultValue: false));
+		AddOption(options, AllowPublicKeyRetrieval = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Allow Public Key Retrieval", "AllowPublicKeyRetrieval" }), defaultValue: false));
+		AddOption(options, AllowUserVariables = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Allow User Variables", "AllowUserVariables" }), defaultValue: false));
+		AddOption(options, AllowZeroDateTime = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Allow Zero DateTime", "AllowZeroDateTime" }), defaultValue: false));
+		AddOption(options, ApplicationName = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Application Name", "ApplicationName" }), ""));
+		AddOption(options, AutoEnlist = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Auto Enlist", "AutoEnlist" }), defaultValue: true));
+		AddOption(options, CancellationTimeout = new MySqlConnectionStringValueOption<int>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Cancellation Timeout", "CancellationTimeout" }), 2, (int x) =>
 		{
 			if (x < -1)
 			{
@@ -279,28 +279,28 @@ internal abstract class MySqlConnectionStringOption
 			}
 			return x;
 		}));
-		AddOption(options, CharacterSet = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "Character Set", "CharSet", "CharacterSet" }), ""));
-		AddOption(options, ConnectionTimeout = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "Connection Timeout", "ConnectionTimeout", "Connect Timeout" }), 15u));
-		AddOption(options, ConvertZeroDateTime = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Convert Zero DateTime", "ConvertZeroDateTime" }), defaultValue: false));
-		AddOption(options, DateTimeKind = new MySqlConnectionStringValueOption<MySqlDateTimeKind>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "DateTime Kind", "DateTimeKind" }), MySqlDateTimeKind.Unspecified));
-		AddOption(options, DefaultCommandTimeout = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "Default Command Timeout", "DefaultCommandTimeout", "Command Timeout" }), 30u));
-		AddOption(options, ForceSynchronous = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Force Synchronous", "ForceSynchronous" }), defaultValue: false));
-		AddOption(options, GuidFormat = new MySqlConnectionStringValueOption<MySqlGuidFormat>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "GUID Format", "GuidFormat" }), MySqlGuidFormat.Default));
-		AddOption(options, IgnoreCommandTransaction = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Ignore Command Transaction", "IgnoreCommandTransaction" }), defaultValue: false));
-		AddOption(options, IgnorePrepare = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Ignore Prepare", "IgnorePrepare" }), defaultValue: false));
-		AddOption(options, InteractiveSession = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "Interactive Session", "InteractiveSession", "Interactive" }), defaultValue: false));
-		AddOption(options, Keepalive = new MySqlConnectionStringValueOption<uint>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Keep Alive", "Keepalive" }), 0u));
-		AddOption(options, NoBackslashEscapes = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "No Backslash Escapes", "NoBackslashEscapes" }), defaultValue: false));
-		AddOption(options, OldGuids = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Old Guids", "OldGuids" }), defaultValue: false));
-		AddOption(options, PersistSecurityInfo = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Persist Security Info", "PersistSecurityInfo" }), defaultValue: false));
-		AddOption(options, Pipelining = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[1] { "Pipelining" }), defaultValue: true));
-		AddOption(options, ServerRedirectionMode = new MySqlConnectionStringValueOption<MySqlServerRedirectionMode>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Server Redirection Mode", "ServerRedirectionMode" }), MySqlServerRedirectionMode.Disabled));
-		AddOption(options, ServerRsaPublicKeyFile = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Server RSA Public Key File", "ServerRsaPublicKeyFile" }), ""));
-		AddOption(options, ServerSPN = new MySqlConnectionStringReferenceOption<string>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Server SPN", "ServerSPN" }), ""));
-		AddOption(options, TreatTinyAsBoolean = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Treat Tiny As Boolean", "TreatTinyAsBoolean" }), defaultValue: true));
-		AddOption(options, UseAffectedRows = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Use Affected Rows", "UseAffectedRows" }), defaultValue: false));
-		AddOption(options, UseCompression = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "Use Compression", "Compress", "UseCompression" }), defaultValue: false));
-		AddOption(options, UseXaTransactions = new MySqlConnectionStringValueOption<bool>(new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "Use XA Transactions", "UseXaTransactions" }), defaultValue: true));
+		AddOption(options, CharacterSet = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Character Set", "CharSet", "CharacterSet" }), ""));
+		AddOption(options, ConnectionTimeout = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Connection Timeout", "ConnectionTimeout", "Connect Timeout" }), 15u));
+		AddOption(options, ConvertZeroDateTime = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Convert Zero DateTime", "ConvertZeroDateTime" }), defaultValue: false));
+		AddOption(options, DateTimeKind = new MySqlConnectionStringValueOption<MySqlDateTimeKind>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "DateTime Kind", "DateTimeKind" }), MySqlDateTimeKind.Unspecified));
+		AddOption(options, DefaultCommandTimeout = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Default Command Timeout", "DefaultCommandTimeout", "Command Timeout" }), 30u));
+		AddOption(options, ForceSynchronous = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Force Synchronous", "ForceSynchronous" }), defaultValue: false));
+		AddOption(options, GuidFormat = new MySqlConnectionStringValueOption<MySqlGuidFormat>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "GUID Format", "GuidFormat" }), MySqlGuidFormat.Default));
+		AddOption(options, IgnoreCommandTransaction = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Ignore Command Transaction", "IgnoreCommandTransaction" }), defaultValue: false));
+		AddOption(options, IgnorePrepare = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Ignore Prepare", "IgnorePrepare" }), defaultValue: false));
+		AddOption(options, InteractiveSession = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Interactive Session", "InteractiveSession", "Interactive" }), defaultValue: false));
+		AddOption(options, Keepalive = new MySqlConnectionStringValueOption<uint>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Keep Alive", "Keepalive" }), 0u));
+		AddOption(options, NoBackslashEscapes = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "No Backslash Escapes", "NoBackslashEscapes" }), defaultValue: false));
+		AddOption(options, OldGuids = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Old Guids", "OldGuids" }), defaultValue: false));
+		AddOption(options, PersistSecurityInfo = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Persist Security Info", "PersistSecurityInfo" }), defaultValue: false));
+		AddOption(options, Pipelining = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[1] { "Pipelining" }), defaultValue: true));
+		AddOption(options, ServerRedirectionMode = new MySqlConnectionStringValueOption<MySqlServerRedirectionMode>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Server Redirection Mode", "ServerRedirectionMode" }), MySqlServerRedirectionMode.Disabled));
+		AddOption(options, ServerRsaPublicKeyFile = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Server RSA Public Key File", "ServerRsaPublicKeyFile" }), ""));
+		AddOption(options, ServerSPN = new MySqlConnectionStringReferenceOption<string>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Server SPN", "ServerSPN" }), ""));
+		AddOption(options, TreatTinyAsBoolean = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Treat Tiny As Boolean", "TreatTinyAsBoolean" }), defaultValue: true));
+		AddOption(options, UseAffectedRows = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Use Affected Rows", "UseAffectedRows" }), defaultValue: false));
+		AddOption(options, UseCompression = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "Use Compression", "Compress", "UseCompression" }), defaultValue: false));
+		AddOption(options, UseXaTransactions = new MySqlConnectionStringValueOption<bool>(new _003C_003Ez__ReadOnlyArray<string>(new string[2] { "Use XA Transactions", "UseXaTransactions" }), defaultValue: true));
 		s_options = options;
 	}
 

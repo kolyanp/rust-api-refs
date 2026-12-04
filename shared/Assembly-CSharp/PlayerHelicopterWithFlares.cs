@@ -21,6 +21,7 @@ public class PlayerHelicopterWithFlares : PlayerHelicopter, ICanFireHelicopterFl
 	[SerializeField]
 	private Renderer flareLightGreen;
 
+	[NonSerialized]
 	public EntityRef<HelicopterFlares> flaresInstance;
 
 	private TimeSince timeSinceFailedFlareRPC;
@@ -154,8 +155,8 @@ public class PlayerHelicopterWithFlares : PlayerHelicopter, ICanFireHelicopterFl
 		base.DoServerDestroy();
 	}
 
-	[RPC_Server.IsVisible(6f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(6f)]
 	public void RPC_OpenStorage(RPCMessage msg)
 	{
 		BasePlayer player = msg.player;

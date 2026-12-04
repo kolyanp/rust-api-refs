@@ -21,15 +21,12 @@ internal class XmlNodeWrapper : IXmlNode
 	{
 		get
 		{
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0042: Expected O, but got Unknown
 			if (_childNodes == null)
 			{
 				_childNodes = new List<IXmlNode>(_node.ChildNodes.Count);
 				foreach (XmlNode childNode in _node.ChildNodes)
 				{
-					XmlNode node = childNode;
-					_childNodes.Add(WrapNode(node));
+					_childNodes.Add(WrapNode(childNode));
 				}
 			}
 			return _childNodes;
@@ -40,19 +37,16 @@ internal class XmlNodeWrapper : IXmlNode
 	{
 		get
 		{
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Expected O, but got Unknown
 			if (_node.Attributes == null)
 			{
 				return null;
 			}
 			if (_attributes == null)
 			{
-				_attributes = new List<IXmlNode>(((XmlNamedNodeMap)_node.Attributes).Count);
-				foreach (XmlAttribute item in (XmlNamedNodeMap)_node.Attributes)
+				_attributes = new List<IXmlNode>(_node.Attributes.Count);
+				foreach (XmlAttribute attribute in _node.Attributes)
 				{
-					XmlAttribute node = item;
-					_attributes.Add(WrapNode((XmlNode)(object)node));
+					_attributes.Add(WrapNode(attribute));
 				}
 			}
 			return _attributes;
@@ -63,13 +57,12 @@ internal class XmlNodeWrapper : IXmlNode
 	{
 		get
 		{
-			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-			XmlNode val = (XmlNode)((_node is XmlAttribute) ? ((object)((XmlAttribute)_node).OwnerElement) : ((object)_node.ParentNode));
-			if (val == null)
+			XmlNode xmlNode = ((_node is XmlAttribute) ? ((XmlAttribute)_node).OwnerElement : _node.ParentNode);
+			if (xmlNode == null)
 			{
 				return null;
 			}
-			return WrapNode(val);
+			return WrapNode(xmlNode);
 		}
 	}
 
@@ -94,34 +87,13 @@ internal class XmlNodeWrapper : IXmlNode
 
 	internal static IXmlNode WrapNode(XmlNode node)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0009: Invalid comparison between Unknown and I4
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Expected O, but got Unknown
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Invalid comparison between Unknown and I4
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Expected O, but got Unknown
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Invalid comparison between Unknown and I4
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Expected O, but got Unknown
-		XmlNodeType nodeType = node.NodeType;
-		if ((int)nodeType != 1)
+		return node.NodeType switch
 		{
-			if ((int)nodeType != 10)
-			{
-				if ((int)nodeType == 17)
-				{
-					return new XmlDeclarationWrapper((XmlDeclaration)node);
-				}
-				return new XmlNodeWrapper(node);
-			}
-			return new XmlDocumentTypeWrapper((XmlDocumentType)node);
-		}
-		return new XmlElementWrapper((XmlElement)node);
+			XmlNodeType.Element => (IXmlNode)new XmlElementWrapper((XmlElement)node), 
+			XmlNodeType.XmlDeclaration => new XmlDeclarationWrapper((XmlDeclaration)node), 
+			XmlNodeType.DocumentType => new XmlDocumentTypeWrapper((XmlDocumentType)node), 
+			_ => new XmlNodeWrapper(node), 
+		};
 	}
 
 	public IXmlNode AppendChild(IXmlNode newChild)

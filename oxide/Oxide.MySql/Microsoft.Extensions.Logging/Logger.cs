@@ -9,7 +9,7 @@ internal class Logger<T> : ILogger<T>, ILogger
 
 	public Logger(ILoggerFactory factory)
 	{
-		System.ThrowHelper.ThrowIfNull(factory, "factory");
+		ThrowHelper.ThrowIfNull(factory, "factory");
 		_logger = factory.CreateLogger(TypeNameHelper.GetTypeDisplayName(typeof(T), fullName: true, includeGenericParameterNames: false, includeGenericParameters: false, '.'));
 	}
 

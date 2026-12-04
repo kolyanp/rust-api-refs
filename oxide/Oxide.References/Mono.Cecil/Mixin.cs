@@ -766,7 +766,7 @@ internal static class Mixin
 
 	public static bool GetHasSecurityDeclarations(this ISecurityDeclarationProvider self, ModuleDefinition module)
 	{
-		if (module.HasImage())
+		if (HasImage(module))
 		{
 			return module.Read(self, (ISecurityDeclarationProvider provider, MetadataReader reader) => reader.HasSecurityDeclarations(provider));
 		}
@@ -775,7 +775,7 @@ internal static class Mixin
 
 	public static Collection<SecurityDeclaration> GetSecurityDeclarations(this ISecurityDeclarationProvider self, ref Collection<SecurityDeclaration> variable, ModuleDefinition module)
 	{
-		if (!module.HasImage())
+		if (!HasImage(module))
 		{
 			return variable = new Collection<SecurityDeclaration>();
 		}
@@ -807,7 +807,7 @@ internal static class Mixin
 			{
 				return;
 			}
-			if (module.HasImage())
+			if (HasImage(module))
 			{
 				constant = module.Read(self, (IConstantProvider provider, MetadataReader reader) => reader.ReadConstant(provider));
 			}
@@ -820,7 +820,7 @@ internal static class Mixin
 
 	public static bool GetHasCustomAttributes(this ICustomAttributeProvider self, ModuleDefinition module)
 	{
-		if (module.HasImage())
+		if (HasImage(module))
 		{
 			return module.Read(self, (ICustomAttributeProvider provider, MetadataReader reader) => reader.HasCustomAttributes(provider));
 		}
@@ -829,7 +829,7 @@ internal static class Mixin
 
 	public static Collection<CustomAttribute> GetCustomAttributes(this ICustomAttributeProvider self, ref Collection<CustomAttribute> variable, ModuleDefinition module)
 	{
-		if (!module.HasImage())
+		if (!HasImage(module))
 		{
 			return variable = new Collection<CustomAttribute>();
 		}
@@ -866,7 +866,7 @@ internal static class Mixin
 
 	public static bool GetHasGenericParameters(this IGenericParameterProvider self, ModuleDefinition module)
 	{
-		if (module.HasImage())
+		if (HasImage(module))
 		{
 			return module.Read(self, (IGenericParameterProvider provider, MetadataReader reader) => reader.HasGenericParameters(provider));
 		}
@@ -875,7 +875,7 @@ internal static class Mixin
 
 	public static Collection<GenericParameter> GetGenericParameters(this IGenericParameterProvider self, ref Collection<GenericParameter> collection, ModuleDefinition module)
 	{
-		if (!module.HasImage())
+		if (!HasImage(module))
 		{
 			return collection = new GenericParameterCollection(self);
 		}
@@ -884,7 +884,7 @@ internal static class Mixin
 
 	public static bool GetHasMarshalInfo(this IMarshalInfoProvider self, ModuleDefinition module)
 	{
-		if (module.HasImage())
+		if (HasImage(module))
 		{
 			return module.Read(self, (IMarshalInfoProvider provider, MetadataReader reader) => reader.HasMarshalInfo(provider));
 		}
@@ -893,7 +893,7 @@ internal static class Mixin
 
 	public static MarshalInfo GetMarshalInfo(this IMarshalInfoProvider self, ref MarshalInfo variable, ModuleDefinition module)
 	{
-		if (!module.HasImage())
+		if (!HasImage(module))
 		{
 			return null;
 		}
@@ -1255,7 +1255,7 @@ internal static class Mixin
 	private static bool TryGetKeyContainer(ISerializable key_pair, out byte[] key, out string key_container)
 	{
 		SerializationInfo serializationInfo = new SerializationInfo(typeof(StrongNameKeyPair), new FormatterConverter());
-		key_pair.GetObjectData(serializationInfo, default(StreamingContext));
+		key_pair.GetObjectData(serializationInfo, default);
 		key = (byte[])serializationInfo.GetValue("_keyPairArray", typeof(byte[]));
 		key_container = serializationInfo.GetString("_keyPairContainer");
 		return key_container != null;

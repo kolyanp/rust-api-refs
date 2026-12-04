@@ -365,7 +365,7 @@ public class WebSocketServer
 			try
 			{
 				TcpClient cl = _listener.AcceptTcpClient();
-				ThreadPool.QueueUserWorkItem(delegate
+				ThreadPool.QueueUserWorkItem((object state) =>
 				{
 					try
 					{

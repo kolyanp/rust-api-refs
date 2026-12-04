@@ -24,7 +24,7 @@ internal class Worker
 		catch (Exception ex)
 		{
 			Exception e = ex;
-			Callback(delegate
+			Callback(() =>
 			{
 				Fail(e);
 			});
@@ -33,9 +33,9 @@ internal class Worker
 
 	private void Fail(Exception exception)
 	{
-		if (this.Error != null)
+		if (Error != null)
 		{
-			this.Error(exception);
+			Error(exception);
 		}
 	}
 

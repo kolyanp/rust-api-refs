@@ -1,17 +1,9 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Camera))]
 [ExecuteInEditMode]
+[RequireComponent(typeof(Camera))]
 public class AtmosphereVolumeRenderer : MonoBehaviour
 {
-	public FogMode Mode = (FogMode)3;
-
-	public bool DistanceFog = true;
-
-	public bool HeightFog = true;
-
-	public AtmosphereVolume Volume;
-
 	private static bool isSupported
 	{
 		get
@@ -25,10 +17,5 @@ public class AtmosphereVolumeRenderer : MonoBehaviour
 			}
 			return false;
 		}
-	}
-
-	public AtmosphereVolumeRenderer()
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

@@ -6,7 +6,7 @@ namespace Mono.Unix;
 
 public sealed class UnixSymbolicLinkInfo : UnixFileSystemInfo
 {
-	public override string Name => UnixPath.GetFileName(base.FullPath);
+	public override string Name => UnixPath.GetFileName(FullPath);
 
 	[Obsolete("Use GetContents()")]
 	public UnixFileSystemInfo Contents => GetContents();
@@ -28,7 +28,7 @@ public sealed class UnixSymbolicLinkInfo : UnixFileSystemInfo
 	public UnixFileSystemInfo GetContents()
 	{
 		string text = ReadLink();
-		return UnixFileSystemInfo.GetFileSystemEntry(UnixPath.Combine(UnixPath.GetDirectoryName(base.FullPath), ContentsPath));
+		return UnixFileSystemInfo.GetFileSystemEntry(UnixPath.Combine(UnixPath.GetDirectoryName(FullPath), ContentsPath));
 	}
 
 	public void CreateSymbolicLinkTo(string path)
@@ -45,14 +45,14 @@ public sealed class UnixSymbolicLinkInfo : UnixFileSystemInfo
 
 	public override void Delete()
 	{
-		int retval = Syscall.unlink(base.FullPath);
+		int retval = Syscall.unlink(FullPath);
 		UnixMarshal.ThrowExceptionForLastErrorIf(retval);
 		Refresh();
 	}
 
 	public override void SetOwner(long owner, long group)
 	{
-		int retval = Syscall.lchown(base.FullPath, Convert.ToUInt32(owner), Convert.ToUInt32(group));
+		int retval = Syscall.lchown(FullPath, Convert.ToUInt32(owner), Convert.ToUInt32(group));
 		UnixMarshal.ThrowExceptionForLastErrorIf(retval);
 	}
 
@@ -73,8 +73,8 @@ public sealed class UnixSymbolicLinkInfo : UnixFileSystemInfo
 
 	private string TryReadLink()
 	{
-		StringBuilder stringBuilder = new StringBuilder((int)base.Length + 1);
-		int num = Syscall.readlink(base.FullPath, stringBuilder);
+		StringBuilder stringBuilder = new StringBuilder((int)Length + 1);
+		int num = Syscall.readlink(FullPath, stringBuilder);
 		if (num == -1)
 		{
 			return null;

@@ -35,6 +35,9 @@ public class Audio : ConsoleSystem
 	[ClientVar(Help = "Volume", Saved = true)]
 	public static float videoPlayer = 1f;
 
+	[ClientVar(Saved = true, Help = "Plays rain hitting the roof above you while you're under cover")]
+	public static bool roofrain = true;
+
 	[ClientVar(Help = "Ambience System")]
 	public static bool ambience = true;
 

@@ -16,6 +16,7 @@ public class HitchTrough : StorageContainer
 
 		public Transform tr;
 
+		[NonSerialized]
 		public EntityRef hitchableEntRef;
 
 		public IHitchable GetHitchable(bool isServer = true)

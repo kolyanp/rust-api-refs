@@ -7,8 +7,8 @@ using System.Runtime.InteropServices;
 namespace System;
 
 [DebuggerDisplay("{ToString(),raw}")]
-[DebuggerTypeProxy(typeof(System.MemoryDebugView<>))]
-[_003Cfdd897db_002D548f_002D4ce5_002D8c3c_002D053982a32f17_003EIsReadOnly]
+[DebuggerTypeProxy(typeof(MemoryDebugView<>))]
+[_003C8ffaa3bf_002D4fc2_002D4f2a_002Da9b0_002D2d12e8069b84_003EIsReadOnly]
 internal struct Memory<T>
 {
 	private readonly object _object;
@@ -19,7 +19,7 @@ internal struct Memory<T>
 
 	private const int RemoveFlagsBitMask = int.MaxValue;
 
-	public static Memory<T> Empty => default(Memory<T>);
+	public static Memory<T> Empty => default;
 
 	public int Length => _length & 0x7FFFFFFF;
 
@@ -42,7 +42,7 @@ internal struct Memory<T>
 			{
 				return new Span<T>((T[])_object, _index, _length & 0x7FFFFFFF);
 			}
-			return default(Span<T>);
+			return default;
 		}
 	}
 
@@ -51,12 +51,12 @@ internal struct Memory<T>
 	{
 		if (array == null)
 		{
-			this = default(Memory<T>);
+			this = default;
 			return;
 		}
 		if (default(T) == null && array.GetType() != typeof(T[]))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArrayTypeMismatchException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArrayTypeMismatchException();
 		}
 		_object = array;
 		_index = 0;
@@ -70,18 +70,18 @@ internal struct Memory<T>
 		{
 			if (start != 0)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 			}
-			this = default(Memory<T>);
+			this = default;
 			return;
 		}
 		if (default(T) == null && array.GetType() != typeof(T[]))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArrayTypeMismatchException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArrayTypeMismatchException();
 		}
 		if ((uint)start > (uint)array.Length)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 		}
 		_object = array;
 		_index = start;
@@ -95,18 +95,18 @@ internal struct Memory<T>
 		{
 			if (start != 0 || length != 0)
 			{
-				_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+				_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 			}
-			this = default(Memory<T>);
+			this = default;
 			return;
 		}
 		if (default(T) == null && array.GetType() != typeof(T[]))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArrayTypeMismatchException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArrayTypeMismatchException();
 		}
 		if ((uint)start > (uint)array.Length || (uint)length > (uint)(array.Length - start))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 		}
 		_object = array;
 		_index = start;
@@ -118,7 +118,7 @@ internal struct Memory<T>
 	{
 		if (length < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 		}
 		_object = manager;
 		_index = int.MinValue;
@@ -130,7 +130,7 @@ internal struct Memory<T>
 	{
 		if (length < 0 || start < 0)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 		}
 		_object = manager;
 		_index = start | int.MinValue;
@@ -180,7 +180,7 @@ internal struct Memory<T>
 		int num = length & 0x7FFFFFFF;
 		if ((uint)start > (uint)num)
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccc7a1cbb_002D4170_002D432f_002Db89a_002De8b4f50166fc_003EExceptionArgument.start);
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException(_003Ccccc8d2b_002De9fa_002D4185_002D8713_002D10bad13da0c1_003EExceptionArgument.start);
 		}
 		return new Memory<T>(_object, _index + start, length - start);
 	}
@@ -192,7 +192,7 @@ internal struct Memory<T>
 		int num = length2 & 0x7FFFFFFF;
 		if ((uint)start > (uint)num || (uint)length > (uint)(num - start))
 		{
-			_003Cefefee0c_002Dbc34_002D4852_002Da4f2_002Df3a29a97a3fc_003EThrowHelper.ThrowArgumentOutOfRangeException();
+			_003C0c1fd58c_002D2c85_002D4dbd_002D8132_002D701b5e4f667d_003EThrowHelper.ThrowArgumentOutOfRangeException();
 		}
 		return new Memory<T>(_object, _index + start, length | (length2 & int.MinValue));
 	}
@@ -230,7 +230,7 @@ internal struct Memory<T>
 			void* pointer3 = Unsafe.Add<T>((void*)handle2.AddrOfPinnedObject(), _index);
 			return new MemoryHandle(pointer3, handle2);
 		}
-		return default(MemoryHandle);
+		return default;
 	}
 
 	public T[] ToArray()

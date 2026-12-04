@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CH47DropZone : MonoBehaviour
 {
+	[NonSerialized]
 	public TimeSince lastDropTime;
 
 	public static List<CH47DropZone> dropZones = new List<CH47DropZone>();

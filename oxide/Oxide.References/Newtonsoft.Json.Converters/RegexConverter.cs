@@ -80,15 +80,15 @@ public class RegexConverter : JsonConverter
 
 	private object ReadRegexString(JsonReader reader)
 	{
-		string obj = (string)reader.Value;
-		int num = obj.LastIndexOf('/');
-		string pattern = obj.Substring(1, num - 1);
-		string text = obj.Substring(num + 1);
+		string text = (string)reader.Value;
+		int num = text.LastIndexOf('/');
+		string pattern = text.Substring(1, num - 1);
+		string text2 = text.Substring(num + 1);
 		RegexOptions regexOptions = RegexOptions.None;
-		string text2 = text;
-		for (int i = 0; i < text2.Length; i++)
+		string text3 = text2;
+		for (int i = 0; i < text3.Length; i++)
 		{
-			switch (text2[i])
+			switch (text3[i])
 			{
 			case 'i':
 				regexOptions |= RegexOptions.IgnoreCase;

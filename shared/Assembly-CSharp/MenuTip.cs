@@ -9,7 +9,7 @@ public class MenuTip : MonoBehaviour
 
 	public RustIcon icon;
 
-	public UI_LoadingScreen screen;
+	public UI_LoadingScreenUGui screen;
 
 	public static Phrase[] MenuTips = new Phrase[34]
 	{

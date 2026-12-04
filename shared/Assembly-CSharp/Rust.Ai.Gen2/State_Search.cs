@@ -24,15 +24,11 @@ public class State_Search : FSMStateBase
 
 	private NPCHumanoidAnimController _clientAnim;
 
-	private NpcBarkComponent _barkComponent;
-
 	private NavVector3 searchOriginNS;
 
 	private int numIterations;
 
 	private NPCHumanoidAnimController ClientAnim => _clientAnim ?? (_clientAnim = ((Component)Owner).GetComponentInChildren<NPCHumanoidAnimController>());
-
-	private NpcBarkComponent BarkComponent => _barkComponent ?? (_barkComponent = ((Component)Owner).GetComponent<NpcBarkComponent>());
 
 	public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 	{
@@ -54,10 +50,6 @@ public class State_Search : FSMStateBase
 		if (!TrySetSearchDestination())
 		{
 			return EFSMStateStatus.Failure;
-		}
-		if (predict)
-		{
-			BarkComponent.PlayVoicelineFromCategory(ENPCVoicelineCategory.Lost);
 		}
 		if (!predict)
 		{

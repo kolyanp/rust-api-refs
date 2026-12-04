@@ -68,11 +68,6 @@ public class RustNav : ConsoleSystem
 	[ServerVar]
 	public static void Draw(Arg arg)
 	{
-		if (AI.useUnityNavmesh)
-		{
-			arg.ReplyWith("Restart the server without command line argument -useOldNavmesh");
-			return;
-		}
 		if ((Object)(object)RustNavigation.Instance == (Object)null || RustNavigation.Instance.DefaultNavmesh == null || !RustNavigation.Instance.DefaultNavmesh.IsValid())
 		{
 			arg.ReplyWith("Navmesh is not initialized");
@@ -97,11 +92,7 @@ public class RustNav : ConsoleSystem
 	[ServerVar]
 	public static void SetNumThreads(Arg arg)
 	{
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			arg.ReplyWith("Restart the server without command line argument -useOldNavmesh");
-		}
-		else if (!((Object)(object)RustNavigation.Instance == (Object)null))
+		if (!((Object)(object)RustNavigation.Instance == (Object)null))
 		{
 			int num = arg.GetInt(0, numThreads);
 			if (num == numThreads)
@@ -118,11 +109,7 @@ public class RustNav : ConsoleSystem
 	[ServerVar(Help = "Print accumulated navmesh bake statistics. Pass true to reset them instead")]
 	public static void BakeStats(Arg arg)
 	{
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			arg.ReplyWith("Restart the server without command line argument -useOldNavmesh");
-		}
-		else if (arg.GetBool(0))
+		if (arg.GetBool(0))
 		{
 			Rust.Ai.Gen2.Nav.BakeStats.Reset();
 			arg.ReplyWith("Bake stats reset");
@@ -140,24 +127,12 @@ public class RustNav : ConsoleSystem
 	[ServerVar(Help = "List every navmesh (default + independent monuments/islands/ghostships) ranked by accumulated worker build time")]
 	public static void NavmeshStats(Arg arg)
 	{
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			arg.ReplyWith("Restart the server without command line argument -useOldNavmesh");
-		}
-		else
-		{
-			arg.ReplyWith(RustNavigation.Instance.ReportNavmeshStats());
-		}
+		arg.ReplyWith(RustNavigation.Instance.ReportNavmeshStats());
 	}
 
 	[ServerVar(Help = "Rebuild one default-navmesh tile synchronously and dump its assembled geometry + heightfield bounds to a file for the offline native-build harness: rustnav.dumptilegeo <tx> <ty> <path>")]
 	public static void DumpTileGeo(Arg arg)
 	{
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			arg.ReplyWith("Restart the server without command line argument -useOldNavmesh");
-			return;
-		}
 		RustNavmesh defaultNavmesh = RustNavigation.Instance.DefaultNavmesh;
 		if (defaultNavmesh == null || !defaultNavmesh.IsValid())
 		{
@@ -188,23 +163,14 @@ public class RustNav : ConsoleSystem
 	[ServerVar]
 	public static void Rebuild(Arg arg)
 	{
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			arg.ReplyWith("Restart the server without command line argument -useOldNavmesh");
-			return;
-		}
 		bool synchronous = arg.GetBool(0);
 		RustNavigation.Instance.RebuildDefaultNavmesh(synchronous);
 	}
 
 	private static RustNavmesh FindNavmeshAtPosition(Vector3 position, out IndependantNavmesh independantNavmesh)
 	{
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
 		independantNavmesh = null;
-		if (!RustNavigation.EnsureNewNavmesh())
-		{
-			return null;
-		}
 		IndependantNavmesh independantNavmesh2 = IndependantNavmesh.FindNavmeshAtPosition(position);
 		if ((Object)(object)independantNavmesh2 == (Object)null || independantNavmesh2.Navmesh == null || !independantNavmesh2.Navmesh.IsValid())
 		{

@@ -2,7 +2,7 @@ namespace System.Buffers;
 
 internal abstract class MemoryPool<T> : IDisposable
 {
-	private static readonly MemoryPool<T> s_shared = new System.Buffers.ArrayMemoryPool<T>();
+	private static readonly MemoryPool<T> s_shared = new ArrayMemoryPool<T>();
 
 	public static MemoryPool<T> Shared => s_shared;
 

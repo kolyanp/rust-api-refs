@@ -334,8 +334,8 @@ public class BuildingBlock : StabilityEntity
 		return DeployVolume.CheckInPlaceOf(this, ((Component)this).transform.rotation, volumes);
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server.CallsPerSecond(1uL)]
 	private void SERVER_DoFlip(RPCMessage msg)
 	{
@@ -509,22 +509,42 @@ public class BuildingBlock : StabilityEntity
 		health = MaxHealth();
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	public void DoUpgradeToGrade(RPCMessage msg)
 	{
-		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
-		if (!msg.player.CanInteract())
+		if (msg.player.CanInteract())
+		{
+			ConstructionGrade constructionGrade = blockDefinition.GetGrade((BuildingGrade.Enum)msg.read.Int32(), msg.read.UInt64());
+			if (!(constructionGrade == null))
+			{
+				TryUpgradeToGrade(constructionGrade, msg.player);
+			}
+		}
+	}
+
+	public void UpgradeToStartingGrade(BasePlayer player)
+	{
+		if (!player.IsAdmin || (!Application.isEditor && !player.IsInCreativeMode))
 		{
 			return;
 		}
-		ConstructionGrade constructionGrade = blockDefinition.GetGrade((BuildingGrade.Enum)msg.read.Int32(), msg.read.UInt64());
-		if (constructionGrade == null)
+		BuildingGrade buildingGrade = Admin.FindBuildingSkin(player.GetInfoString("global.bgrade", "twig"), out var _);
+		if (!((Object)(object)buildingGrade == (Object)null) && buildingGrade.type > grade && (Application.isEditor || buildingGrade.enabledInStandalone))
 		{
-			return;
+			ConstructionGrade constructionGrade = blockDefinition.GetGrade(buildingGrade.type, buildingGrade.skin);
+			if (constructionGrade.gradeBase.type == buildingGrade.type && constructionGrade.gradeBase.skin == buildingGrade.skin)
+			{
+				TryUpgradeToGrade(constructionGrade, player, requireOwnedSkin: false);
+			}
 		}
-		if (!CanChangeToGrade(constructionGrade.gradeBase.type, constructionGrade.gradeBase.skin, msg.player))
+	}
+
+	private void TryUpgradeToGrade(ConstructionGrade g, BasePlayer player, bool requireOwnedSkin = true)
+	{
+		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+		if (!CanChangeToGrade(g.gradeBase.type, g.gradeBase.skin, player))
 		{
 			if (!((Object)(object)DeployVolume.LastDeployHit != (Object)null))
 			{
@@ -533,49 +553,49 @@ public class BuildingBlock : StabilityEntity
 			BaseEntity baseEntity = GameObjectEx.ToBaseEntity(DeployVolume.LastDeployHit);
 			if ((Object)(object)baseEntity != (Object)null && baseEntity is BasePlayer basePlayer)
 			{
-				ulong currentTeam = msg.player.currentTeam;
+				ulong currentTeam = player.currentTeam;
 				if (currentTeam != 0L && currentTeam == basePlayer.currentTeam)
 				{
-					string playerNameStreamSafe = NameHelper.GetPlayerNameStreamSafe(msg.player, basePlayer);
-					msg.player.ShowToast(GameTip.Styles.Error, ConstructionErrors.BlockedByPlayer, false, playerNameStreamSafe);
+					string playerNameStreamSafe = NameHelper.GetPlayerNameStreamSafe(player, basePlayer);
+					player.ShowToast(GameTip.Styles.Error, ConstructionErrors.BlockedByPlayer, false, playerNameStreamSafe);
 				}
 			}
 		}
 		else
 		{
-			if (Interface.CallHook("OnStructureUpgrade", this, msg.player, constructionGrade.gradeBase.type, constructionGrade.gradeBase.skin) != null || !CanAffordUpgrade(constructionGrade.gradeBase.type, constructionGrade.gradeBase.skin, msg.player))
+			if (Interface.CallHook("OnStructureUpgrade", this, player, g.gradeBase.type, g.gradeBase.skin) != null || !CanAffordUpgrade(g.gradeBase.type, g.gradeBase.skin, player))
 			{
 				return;
 			}
 			if (SecondsSinceAttacked < 30f)
 			{
-				msg.player.ShowToast(GameTip.Styles.Error, ConstructionErrors.CantUpgradeRecentlyDamaged, false, (30f - SecondsSinceAttacked).ToString("N0"));
+				player.ShowToast(GameTip.Styles.Error, ConstructionErrors.CantUpgradeRecentlyDamaged, false, (30f - SecondsSinceAttacked).ToString("N0"));
 				return;
 			}
-			if (!constructionGrade.gradeBase.alwaysUnlock && constructionGrade.gradeBase.skin != 0L && !msg.player.blueprints.steamInventory.HasItem((int)constructionGrade.gradeBase.skin))
+			if (requireOwnedSkin && !g.gradeBase.alwaysUnlock && g.gradeBase.skin != 0L && !player.blueprints.steamInventory.HasItem((int)g.gradeBase.skin))
 			{
-				msg.player.ShowToast(GameTip.Styles.Error, ConstructionErrors.SkinNotOwned, false);
+				player.ShowToast(GameTip.Styles.Error, ConstructionErrors.SkinNotOwned, false);
 				return;
 			}
-			PayForUpgrade(constructionGrade, msg.player);
-			if ((Object)(object)msg.player != (Object)null)
+			PayForUpgrade(g, player);
+			if ((Object)(object)player != (Object)null)
 			{
-				playerCustomColourToApply = GetShippingContainerBlockColourForPlayer(msg.player);
+				playerCustomColourToApply = GetShippingContainerBlockColourForPlayer(player);
 			}
-			ClientRPC(RpcTarget.NetworkGroup("DoUpgradeEffect"), (int)constructionGrade.gradeBase.type, constructionGrade.gradeBase.skin);
+			ClientRPC(RpcTarget.NetworkGroup("DoUpgradeEffect"), (int)g.gradeBase.type, g.gradeBase.skin);
 			BuildingGrade.Enum obj = grade;
-			OnSkinChanged(skinID, constructionGrade.gradeBase.skin);
-			ChangeGrade(constructionGrade.gradeBase.type, playEffect: true);
-			Facepunch.Rust.Analytics.Azure.OnBuildingBlockUpgraded(msg.player, this, constructionGrade.gradeBase.type, playerCustomColourToApply, constructionGrade.gradeBase.skin, (Object)(object)((Component)this).GetComponentInChildren<ConstructionSkin_CustomDetail>() != (Object)null);
-			if ((Object)(object)msg.player != (Object)null && obj != constructionGrade.gradeBase.type)
+			OnSkinChanged(skinID, g.gradeBase.skin);
+			ChangeGrade(g.gradeBase.type, playEffect: true);
+			Facepunch.Rust.Analytics.Azure.OnBuildingBlockUpgraded(player, this, g.gradeBase.type, playerCustomColourToApply, g.gradeBase.skin, (Object)(object)((Component)this).GetComponentInChildren<ConstructionSkin_CustomDetail>() != (Object)null);
+			if ((Object)(object)player != (Object)null && obj != g.gradeBase.type)
 			{
-				msg.player.ProcessMissionEvent(BaseMission.MissionEventType.UPGRADE_BUILDING_GRADE, new BaseMission.MissionEventPayload
+				player.ProcessMissionEvent(BaseMission.MissionEventType.UPGRADE_BUILDING_GRADE, new BaseMission.MissionEventPayload
 				{
 					NetworkIdentifier = net.ID,
-					IntIdentifier = (int)constructionGrade.gradeBase.type
+					IntIdentifier = (int)g.gradeBase.type
 				}, 1f);
 			}
-			Interface.CallHook("OnStructureUpgraded", this, msg.player, constructionGrade.gradeBase.type, constructionGrade.gradeBase.skin);
+			Interface.CallHook("OnStructureUpgraded", this, player, g.gradeBase.type, g.gradeBase.skin);
 			timePlaced = GetNetworkTime();
 		}
 	}
@@ -694,13 +714,23 @@ public class BuildingBlock : StabilityEntity
 		}
 	}
 
+	public bool SkinBlocksVision()
+	{
+		GameObjectRef gameObjectRef = currentGrade?.skinObject;
+		if (gameObjectRef != null && gameObjectRef.isValid)
+		{
+			return PrefabAttribute.server.Find<RoomVisionBlocker>(gameObjectRef.resourceID) != null;
+		}
+		return false;
+	}
+
 	public void RefreshNeighbours(bool linkToNeighbours)
 	{
 		List<EntityLink> entityLinks = GetEntityLinks(linkToNeighbours);
 		for (int i = 0; i < entityLinks.Count; i++)
 		{
 			EntityLink entityLink = entityLinks[i];
-			for (int j = 0; j < entityLink.connections.Count; j++)
+			for (int j = 0; j < entityLink.connections.Length; j++)
 			{
 				BuildingBlock buildingBlock = entityLink.connections[j].owner as BuildingBlock;
 				if (!((Object)(object)buildingBlock == (Object)null))
@@ -786,6 +816,10 @@ public class BuildingBlock : StabilityEntity
 			Model component = ((Component)currentSkin).GetComponent<Model>();
 			SetModel(component);
 			Assert.IsTrue((Object)(object)model == (Object)(object)component, "Didn't manage to set model successfully!");
+			if (isServer)
+			{
+				RoomOcclusionManager.OnSkinChanged(this);
+			}
 		}
 		if (isServer)
 		{
@@ -1032,8 +1066,8 @@ public class BuildingBlock : StabilityEntity
 		return !player.IsBuildingBlocked(((Component)this).transform.position, ((Component)this).transform.rotation, bounds);
 	}
 
-	[RPC_Server.MaxDistance(3f)]
 	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
 	public void DoRotation(RPCMessage msg)
 	{
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)

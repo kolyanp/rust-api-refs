@@ -4,11 +4,6 @@ using UnityEngine.UI;
 
 public class LootPanel : MonoBehaviour
 {
-	public interface IHasLootPanel
-	{
-		Phrase LootPanelTitle { get; }
-	}
-
 	public Text Title;
 
 	public RustText TitleText;

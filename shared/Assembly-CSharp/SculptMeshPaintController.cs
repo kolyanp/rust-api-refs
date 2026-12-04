@@ -34,9 +34,9 @@ public class SculptMeshPaintController : MonoBehaviour, IClientComponent
 
 		public GameObject CurrentGuide { get; set; }
 
-		public void UpdateGuide(SculptingToolData.CarvingMode mode, SculptingToolData.CarvingShapeType shape, bool invert)
+		public void UpdateGuide(SculptingToolData.CarvingMode mode, SculptingToolData.CarvingShapeType shape)
 		{
-			GameObject guide = GetGuide(mode, shape, invert);
+			GameObject guide = GetGuide(mode, shape);
 			if ((Object)(object)guide != (Object)(object)CurrentGuide && Object.op_Implicit((Object)(object)CurrentGuide))
 			{
 				CurrentGuide.SetActive(false);
@@ -44,7 +44,7 @@ public class SculptMeshPaintController : MonoBehaviour, IClientComponent
 			CurrentGuide = guide;
 		}
 
-		public GameObject GetGuide(SculptingToolData.CarvingMode mode, SculptingToolData.CarvingShapeType shape, bool invert)
+		public GameObject GetGuide(SculptingToolData.CarvingMode mode, SculptingToolData.CarvingShapeType shape)
 		{
 			return mode switch
 			{
@@ -68,7 +68,7 @@ public class SculptMeshPaintController : MonoBehaviour, IClientComponent
 					SculptingToolData.CarvingShapeType.HexagonalPrism => AdditiveHexPrism, 
 					_ => AdditiveSphere, 
 				}, 
-				SculptingToolData.CarvingMode.PushPull => invert ? CarveSphere : AdditiveSphere, 
+				SculptingToolData.CarvingMode.PushPull => AdditiveSphere, 
 				SculptingToolData.CarvingMode.Slab => CarveBox, 
 				SculptingToolData.CarvingMode.ClipCurve => CarveBox, 
 				SculptingToolData.CarvingMode.Smooth => AdditiveSphere, 
@@ -91,7 +91,7 @@ public class SculptMeshPaintController : MonoBehaviour, IClientComponent
 
 	public float defaultBrushSize = 16f;
 
-	public float pushPullRepeatInterval = 0.025f;
+	public float smoothRepeatInterval = 0.025f;
 
 	public RustButton UndoButton;
 
@@ -112,6 +112,16 @@ public class SculptMeshPaintController : MonoBehaviour, IClientComponent
 	public Toggle ClipCurveToggle;
 
 	public Toggle SmoothToggle;
+
+	public RustButton MirrorXButton;
+
+	public RustButton MirrorZButton;
+
+	public RustButton AdvancedPlacementButton;
+
+	public RustButton ApplyPlacementButton;
+
+	public ObjectRotation ViewRotation;
 
 	public float AutoSaveTimeInterval = 30f;
 

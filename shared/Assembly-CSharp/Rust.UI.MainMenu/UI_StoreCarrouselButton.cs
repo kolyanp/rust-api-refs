@@ -28,5 +28,7 @@ public class UI_StoreCarrouselButton : MonoBehaviour
 	[Space]
 	public GameObject skinViewerGroup;
 
+	public float skinIconPadding = 6f;
+
 	public HttpImage httpImage;
 }

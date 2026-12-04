@@ -5,19 +5,19 @@ using UnityEngine;
 
 public class RoomExteriorIndex
 {
-	private sealed class RoomCluster : IPooled
+	private sealed class RoomBuilding : IPooled
 	{
 		public readonly List<Room> Rooms = new List<Room>();
 
 		public readonly List<ulong> Blocks = new List<ulong>();
 
-		public bool FailedOpen;
+		public bool HasNoExterior;
 
 		public void EnterPool()
 		{
 			Rooms.Clear();
 			Blocks.Clear();
-			FailedOpen = false;
+			HasNoExterior = false;
 		}
 
 		public void LeavePool()
@@ -25,39 +25,39 @@ public class RoomExteriorIndex
 		}
 	}
 
-	private readonly Dictionary<Room, RoomCluster> roomClusters = new Dictionary<Room, RoomCluster>();
+	private readonly Dictionary<Room, RoomBuilding> roomBuildings = new Dictionary<Room, RoomBuilding>();
 
-	private readonly Dictionary<ulong, RoomCluster> blockClusters = new Dictionary<ulong, RoomCluster>();
+	private readonly Dictionary<ulong, RoomBuilding> blockBuildings = new Dictionary<ulong, RoomBuilding>();
 
-	private readonly HashSet<RoomCluster> clusters = new HashSet<RoomCluster>();
+	private readonly HashSet<RoomBuilding> buildings = new HashSet<RoomBuilding>();
 
 	public bool IsBuilt { get; private set; }
 
-	public int FailedOpenCount { get; private set; }
+	public int BuildingsWithNoExterior { get; private set; }
 
 	public void Clear()
 	{
-		foreach (RoomCluster cluster in clusters)
+		foreach (RoomBuilding building in buildings)
 		{
-			RoomCluster current = cluster;
-			Pool.Free<RoomCluster>(ref current);
+			RoomBuilding current = building;
+			Pool.Free<RoomBuilding>(ref current);
 		}
-		clusters.Clear();
-		roomClusters.Clear();
-		blockClusters.Clear();
-		FailedOpenCount = 0;
+		buildings.Clear();
+		roomBuildings.Clear();
+		blockBuildings.Clear();
+		BuildingsWithNoExterior = 0;
 		IsBuilt = false;
 	}
 
 	public void Rebuild(List<Room> rooms)
 	{
-		using (TimeWarning.New("RoomOcclusion.LabelOutsideRooms"))
+		using (TimeWarning.New("RoomOcclusion.LabelExteriorRooms"))
 		{
 			Clear();
 			try
 			{
 				Measure(rooms);
-				BuildClusters(rooms);
+				GroupIntoBuildings(rooms);
 				IsBuilt = true;
 			}
 			catch
@@ -74,43 +74,43 @@ public class RoomExteriorIndex
 		{
 			throw new InvalidOperationException("Build the exterior index before repairing it.");
 		}
-		using (TimeWarning.New("RoomOcclusion.RepairOutsideRooms"))
+		using (TimeWarning.New("RoomOcclusion.RepairExteriorRooms"))
 		{
-			HashSet<RoomCluster> hashSet = Pool.Get<HashSet<RoomCluster>>();
+			HashSet<RoomBuilding> hashSet = Pool.Get<HashSet<RoomBuilding>>();
 			List<Room> list = Pool.Get<List<Room>>();
 			try
 			{
 				Measure(created);
 				Measure(changed);
-				LeaveClusters(dissolved, hashSet);
-				LeaveClusters(changed, hashSet);
-				FindJoinedClusters(created, hashSet);
-				FindJoinedClusters(changed, hashSet);
-				foreach (RoomCluster item in hashSet)
+				LeaveBuildings(dissolved, hashSet);
+				LeaveBuildings(changed, hashSet);
+				FindJoinedBuildings(created, hashSet);
+				FindJoinedBuildings(changed, hashSet);
+				foreach (RoomBuilding item in hashSet)
 				{
 					foreach (Room room in item.Rooms)
 					{
-						if (roomClusters.Remove(room))
+						if (roomBuildings.Remove(room))
 						{
 							list.Add(room);
 						}
 					}
 					foreach (ulong block in item.Blocks)
 					{
-						blockClusters.Remove(block);
+						blockBuildings.Remove(block);
 					}
-					if (item.FailedOpen)
+					if (item.HasNoExterior)
 					{
-						FailedOpenCount--;
+						BuildingsWithNoExterior--;
 					}
-					clusters.Remove(item);
-					RoomCluster roomCluster = item;
-					Pool.Free<RoomCluster>(ref roomCluster);
+					buildings.Remove(item);
+					RoomBuilding roomBuilding = item;
+					Pool.Free<RoomBuilding>(ref roomBuilding);
 				}
 				list.AddRange(created);
 				list.AddRange(changed);
-				list.Sort((Room a, Room b) => a.Id.CompareTo(b.Id));
-				BuildClusters(list);
+				list.Sort((Room a, Room b) => a.CreationOrder.CompareTo(b.CreationOrder));
+				GroupIntoBuildings(list);
 				relabelled.AddRange(list);
 			}
 			catch
@@ -121,24 +121,24 @@ public class RoomExteriorIndex
 			finally
 			{
 				Pool.FreeUnmanaged<Room>(ref list);
-				Pool.FreeUnmanaged<RoomCluster>(ref hashSet);
+				Pool.FreeUnmanaged<RoomBuilding>(ref hashSet);
 			}
 		}
 	}
 
-	private void LeaveClusters(List<Room> rooms, HashSet<RoomCluster> affected)
+	private void LeaveBuildings(List<Room> rooms, HashSet<RoomBuilding> affected)
 	{
 		foreach (Room room in rooms)
 		{
-			if (roomClusters.TryGetValue(room, out var value))
+			if (roomBuildings.TryGetValue(room, out var value))
 			{
 				affected.Add(value);
 			}
-			roomClusters.Remove(room);
+			roomBuildings.Remove(room);
 		}
 	}
 
-	private void FindJoinedClusters(List<Room> rooms, HashSet<RoomCluster> affected)
+	private void FindJoinedBuildings(List<Room> rooms, HashSet<RoomBuilding> affected)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
@@ -150,7 +150,7 @@ public class RoomExteriorIndex
 				while (enumerator2.MoveNext())
 				{
 					ulong blockId = enumerator2.Current.BlockId;
-					if (blockId != 0L && blockClusters.TryGetValue(blockId, out var value))
+					if (blockId != 0L && blockBuildings.TryGetValue(blockId, out var value))
 					{
 						affected.Add(value);
 					}
@@ -163,13 +163,13 @@ public class RoomExteriorIndex
 		}
 	}
 
-	private void BuildClusters(List<Room> rooms)
+	private void GroupIntoBuildings(List<Room> rooms)
 	{
 		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		List<int> parents = Pool.Get<List<int>>();
 		Dictionary<ulong, int> dictionary = Pool.Get<Dictionary<ulong, int>>();
-		Dictionary<int, RoomCluster> dictionary2 = Pool.Get<Dictionary<int, RoomCluster>>();
+		Dictionary<int, RoomBuilding> dictionary2 = Pool.Get<Dictionary<int, RoomBuilding>>();
 		try
 		{
 			for (int i = 0; i < rooms.Count; i++)
@@ -193,8 +193,8 @@ public class RoomExteriorIndex
 							dictionary.Add(blockId, j);
 							continue;
 						}
-						int num = FindCluster(j);
-						int num2 = FindCluster(value);
+						int num = FindBuilding(j);
+						int num2 = FindBuilding(value);
 						if (num != num2)
 						{
 							if (parents[num] > parents[num2])
@@ -216,38 +216,38 @@ public class RoomExteriorIndex
 			}
 			for (int k = 0; k < rooms.Count; k++)
 			{
-				int key = FindCluster(k);
+				int key = FindBuilding(k);
 				if (!dictionary2.TryGetValue(key, out var value2))
 				{
-					value2 = Pool.Get<RoomCluster>();
-					clusters.Add(value2);
+					value2 = Pool.Get<RoomBuilding>();
+					buildings.Add(value2);
 					dictionary2.Add(key, value2);
 				}
 				value2.Rooms.Add(rooms[k]);
-				roomClusters.Add(rooms[k], value2);
+				roomBuildings.Add(rooms[k], value2);
 			}
 			foreach (KeyValuePair<ulong, int> item in dictionary)
 			{
-				RoomCluster roomCluster = roomClusters[rooms[item.Value]];
-				roomCluster.Blocks.Add(item.Key);
-				blockClusters.Add(item.Key, roomCluster);
+				RoomBuilding roomBuilding = roomBuildings[rooms[item.Value]];
+				roomBuilding.Blocks.Add(item.Key);
+				blockBuildings.Add(item.Key, roomBuilding);
 			}
-			foreach (RoomCluster value3 in dictionary2.Values)
+			foreach (RoomBuilding value3 in dictionary2.Values)
 			{
-				value3.FailedOpen = Classify(value3);
-				if (value3.FailedOpen)
+				value3.HasNoExterior = Classify(value3);
+				if (value3.HasNoExterior)
 				{
-					FailedOpenCount++;
+					BuildingsWithNoExterior++;
 				}
 			}
 		}
 		finally
 		{
-			Pool.FreeUnmanaged<int, RoomCluster>(ref dictionary2);
+			Pool.FreeUnmanaged<int, RoomBuilding>(ref dictionary2);
 			Pool.FreeUnmanaged<ulong, int>(ref dictionary);
 			Pool.FreeUnmanaged<int>(ref parents);
 		}
-		int FindCluster(int index)
+		int FindBuilding(int index)
 		{
 			int num5 = index;
 			while (parents[num5] >= 0)
@@ -264,14 +264,14 @@ public class RoomExteriorIndex
 		}
 	}
 
-	private static bool Classify(RoomCluster cluster)
+	private static bool Classify(RoomBuilding building)
 	{
 		Room room = null;
 		float num = 0f;
 		int num2 = 0;
-		foreach (Room room2 in cluster.Rooms)
+		foreach (Room room2 in building.Rooms)
 		{
-			room2.IsOutside = false;
+			room2.IsExterior = false;
 			if (room2.Faces.Count != 0)
 			{
 				float outwardness = room2.Outwardness;
@@ -295,13 +295,13 @@ public class RoomExteriorIndex
 		}
 		if (num < 0f)
 		{
-			foreach (Room room3 in cluster.Rooms)
+			foreach (Room room3 in building.Rooms)
 			{
-				room3.IsOutside = room3.Faces.Count > 0;
+				room3.IsExterior = room3.Faces.Count > 0;
 			}
 			return true;
 		}
-		room.IsOutside = true;
+		room.IsExterior = true;
 		return false;
 	}
 

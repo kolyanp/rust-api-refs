@@ -5,7 +5,7 @@ using System.Text;
 
 namespace System.Numerics;
 
-[System.Runtime.CompilerServices.Intrinsic]
+[Intrinsic]
 internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 {
 	private struct VectorSizeHelper
@@ -19,7 +19,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 
 	private static readonly int s_count = InitializeCount();
 
-	private static readonly Vector<T> s_zero = default(Vector<T>);
+	private static readonly Vector<T> s_zero = default;
 
 	private static readonly Vector<T> s_one = new Vector<T>(GetOneValue());
 
@@ -27,7 +27,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 
 	public static int Count
 	{
-		[System.Runtime.CompilerServices.Intrinsic]
+		[Intrinsic]
 		get
 		{
 			return s_count;
@@ -36,7 +36,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 
 	public static Vector<T> Zero
 	{
-		[System.Runtime.CompilerServices.Intrinsic]
+		[Intrinsic]
 		get
 		{
 			return s_zero;
@@ -45,7 +45,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 
 	public static Vector<T> One
 	{
-		[System.Runtime.CompilerServices.Intrinsic]
+		[Intrinsic]
 		get
 		{
 			return s_one;
@@ -56,12 +56,12 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 
 	public unsafe T this[int index]
 	{
-		[System.Runtime.CompilerServices.Intrinsic]
+		[Intrinsic]
 		get
 		{
 			if (index >= Count || index < 0)
 			{
-				throw new IndexOutOfRangeException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Format(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_ArgumentOutOfRangeException, index));
+				throw new IndexOutOfRangeException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Format(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_ArgumentOutOfRangeException, index));
 			}
 			if (typeof(T) == typeof(byte))
 			{
@@ -133,13 +133,13 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 					return (T)(object)double_[index];
 				}
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
 	}
 
 	private unsafe static int InitializeCount()
 	{
-		VectorSizeHelper vectorSizeHelper = default(VectorSizeHelper);
+		VectorSizeHelper vectorSizeHelper = default;
 		byte* ptr = &vectorSizeHelper._placeholder.register.byte_0;
 		byte* ptr2 = &vectorSizeHelper._byte;
 		int num = (int)(ptr2 - ptr);
@@ -184,17 +184,17 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			if (!(typeof(T) == typeof(double)))
 			{
-				throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+				throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 			}
 			num2 = 8;
 		}
 		return num / num2;
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe Vector(T value)
 	{
-		this = default(Vector<T>);
+		this = default;
 		if (Vector.IsHardwareAccelerated)
 		{
 			if (typeof(T) == typeof(byte))
@@ -400,7 +400,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		}
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public Vector(T[] values)
 		: this(values, 0)
 	{
@@ -408,14 +408,14 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 
 	public unsafe Vector(T[] values, int index)
 	{
-		this = default(Vector<T>);
+		this = default;
 		if (values == null)
 		{
-			throw new NullReferenceException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_NullArgumentNullRef);
+			throw new NullReferenceException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_NullArgumentNullRef);
 		}
 		if (index < 0 || values.Length - index < Count)
 		{
-			throw new IndexOutOfRangeException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Format(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_InsufficientNumberOfElements, Count, "values"));
+			throw new IndexOutOfRangeException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Format(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_InsufficientNumberOfElements, Count, "values"));
 		}
 		if (Vector.IsHardwareAccelerated)
 		{
@@ -659,7 +659,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 
 	internal unsafe Vector(void* dataPointer, int offset)
 	{
-		this = default(Vector<T>);
+		this = default;
 		if (typeof(T) == typeof(byte))
 		{
 			byte* ptr = (byte*)dataPointer;
@@ -790,7 +790,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			}
 			return;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	private Vector(ref Register existingRegister)
@@ -798,26 +798,26 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		register = existingRegister;
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public void CopyTo(T[] destination)
 	{
 		CopyTo(destination, 0);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe void CopyTo(T[] destination, int startIndex)
 	{
 		if (destination == null)
 		{
-			throw new NullReferenceException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_NullArgumentNullRef);
+			throw new NullReferenceException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_NullArgumentNullRef);
 		}
 		if (startIndex < 0 || startIndex >= destination.Length)
 		{
-			throw new ArgumentOutOfRangeException("startIndex", _003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Format(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_ArgumentOutOfRangeException, startIndex));
+			throw new ArgumentOutOfRangeException("startIndex", _003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Format(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_ArgumentOutOfRangeException, startIndex));
 		}
 		if (destination.Length - startIndex < Count)
 		{
-			throw new ArgumentException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Format(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_ElementsInSourceIsGreaterThanDestination, startIndex));
+			throw new ArgumentException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Format(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_ElementsInSourceIsGreaterThanDestination, startIndex));
 		}
 		if (Vector.IsHardwareAccelerated)
 		{
@@ -1064,7 +1064,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		return Equals((Vector<T>)obj);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public bool Equals(Vector<T> other)
 	{
 		if (Vector.IsHardwareAccelerated)
@@ -1158,7 +1158,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			}
 			return false;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	public override int GetHashCode()
@@ -1246,7 +1246,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return num;
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
 		if (typeof(T) == typeof(byte))
 		{
@@ -1344,7 +1344,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			num = HashHelpers.Combine(num, register.double_0.GetHashCode());
 			return HashHelpers.Combine(num, register.double_1.GetHashCode());
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	public override string ToString()
@@ -1467,9 +1467,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (typeof(T) == typeof(byte))
 		{
 			result.register.byte_0 = (byte)(left.register.byte_0 + right.register.byte_0);
@@ -1663,9 +1663,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (typeof(T) == typeof(byte))
 		{
 			result.register.byte_0 = (byte)(left.register.byte_0 - right.register.byte_0);
@@ -1859,9 +1859,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (typeof(T) == typeof(byte))
 		{
 			result.register.byte_0 = (byte)(left.register.byte_0 * right.register.byte_0);
@@ -1967,7 +1967,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return new Vector<T>(factor) * value;
 		}
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (typeof(T) == typeof(byte))
 		{
 			result.register.byte_0 = (byte)(value.register.byte_0 * (byte)(object)factor);
@@ -2073,7 +2073,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return new Vector<T>(factor) * value;
 		}
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (typeof(T) == typeof(byte))
 		{
 			result.register.byte_0 = (byte)(value.register.byte_0 * (byte)(object)factor);
@@ -2267,9 +2267,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (typeof(T) == typeof(byte))
 		{
 			result.register.byte_0 = (byte)(left.register.byte_0 / right.register.byte_0);
@@ -2374,10 +2374,10 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		return Zero - value;
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<T> operator &(Vector<T> left, Vector<T> right)
 	{
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (Vector.IsHardwareAccelerated)
 		{
 			long* ptr = &result.register.int64_0;
@@ -2396,10 +2396,10 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		return result;
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<T> operator |(Vector<T> left, Vector<T> right)
 	{
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (Vector.IsHardwareAccelerated)
 		{
 			long* ptr = &result.register.int64_0;
@@ -2418,10 +2418,10 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		return result;
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<T> operator ^(Vector<T> left, Vector<T> right)
 	{
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (Vector.IsHardwareAccelerated)
 		{
 			long* ptr = &result.register.int64_0;
@@ -2458,13 +2458,13 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		return !(left == right);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public static explicit operator Vector<byte>(Vector<T> value)
 	{
 		return new Vector<byte>(ref value.register);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public static explicit operator Vector<sbyte>(Vector<T> value)
 	{
@@ -2472,58 +2472,58 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 	}
 
 	[CLSCompliant(false)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public static explicit operator Vector<ushort>(Vector<T> value)
 	{
 		return new Vector<ushort>(ref value.register);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public static explicit operator Vector<short>(Vector<T> value)
 	{
 		return new Vector<short>(ref value.register);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public static explicit operator Vector<uint>(Vector<T> value)
 	{
 		return new Vector<uint>(ref value.register);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public static explicit operator Vector<int>(Vector<T> value)
 	{
 		return new Vector<int>(ref value.register);
 	}
 
 	[CLSCompliant(false)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public static explicit operator Vector<ulong>(Vector<T> value)
 	{
 		return new Vector<ulong>(ref value.register);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public static explicit operator Vector<long>(Vector<T> value)
 	{
 		return new Vector<long>(ref value.register);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public static explicit operator Vector<float>(Vector<T> value)
 	{
 		return new Vector<float>(ref value.register);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public static explicit operator Vector<double>(Vector<T> value)
 	{
 		return new Vector<double>(ref value.register);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal unsafe static Vector<T> Equals(Vector<T> left, Vector<T> right)
 	{
 		if (Vector.IsHardwareAccelerated)
@@ -2618,9 +2618,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Register existingRegister = default(Register);
+		Register existingRegister = default;
 		if (typeof(T) == typeof(byte))
 		{
 			existingRegister.byte_0 = (byte)((left.register.byte_0 == right.register.byte_0) ? ConstantHelper.GetByteWithAllBitsSet() : 0);
@@ -2727,11 +2727,11 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			existingRegister.double_1 = ((left.register.double_1 == right.register.double_1) ? ConstantHelper.GetDoubleWithAllBitsSet() : 0.0);
 			return new Vector<T>(ref existingRegister);
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal unsafe static Vector<T> LessThan(Vector<T> left, Vector<T> right)
 	{
 		if (Vector.IsHardwareAccelerated)
@@ -2826,9 +2826,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Register existingRegister = default(Register);
+		Register existingRegister = default;
 		if (typeof(T) == typeof(byte))
 		{
 			existingRegister.byte_0 = (byte)((left.register.byte_0 < right.register.byte_0) ? ConstantHelper.GetByteWithAllBitsSet() : 0);
@@ -2935,11 +2935,11 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			existingRegister.double_1 = ((left.register.double_1 < right.register.double_1) ? ConstantHelper.GetDoubleWithAllBitsSet() : 0.0);
 			return new Vector<T>(ref existingRegister);
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal unsafe static Vector<T> GreaterThan(Vector<T> left, Vector<T> right)
 	{
 		if (Vector.IsHardwareAccelerated)
@@ -3034,9 +3034,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Register existingRegister = default(Register);
+		Register existingRegister = default;
 		if (typeof(T) == typeof(byte))
 		{
 			existingRegister.byte_0 = (byte)((left.register.byte_0 > right.register.byte_0) ? ConstantHelper.GetByteWithAllBitsSet() : 0);
@@ -3143,28 +3143,28 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			existingRegister.double_1 = ((left.register.double_1 > right.register.double_1) ? ConstantHelper.GetDoubleWithAllBitsSet() : 0.0);
 			return new Vector<T>(ref existingRegister);
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal static Vector<T> GreaterThanOrEqual(Vector<T> left, Vector<T> right)
 	{
 		return Equals(left, right) | GreaterThan(left, right);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal static Vector<T> LessThanOrEqual(Vector<T> left, Vector<T> right)
 	{
 		return Equals(left, right) | LessThan(left, right);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal static Vector<T> ConditionalSelect(Vector<T> condition, Vector<T> left, Vector<T> right)
 	{
 		return (left & condition) | Vector.AndNot(right, condition);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal unsafe static Vector<T> Abs(Vector<T> value)
 	{
 		if (typeof(T) == typeof(byte))
@@ -3239,7 +3239,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr6);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
 		if (typeof(T) == typeof(sbyte))
 		{
@@ -3301,10 +3301,10 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			value.register.double_1 = Math.Abs(value.register.double_1);
 			return value;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal unsafe static Vector<T> Min(Vector<T> left, Vector<T> right)
 	{
 		if (Vector.IsHardwareAccelerated)
@@ -3399,9 +3399,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (typeof(T) == typeof(byte))
 		{
 			result.register.byte_0 = ((left.register.byte_0 < right.register.byte_0) ? left.register.byte_0 : right.register.byte_0);
@@ -3508,10 +3508,10 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			result.register.double_1 = ((left.register.double_1 < right.register.double_1) ? left.register.double_1 : right.register.double_1);
 			return result;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal unsafe static Vector<T> Max(Vector<T> left, Vector<T> right)
 	{
 		if (Vector.IsHardwareAccelerated)
@@ -3606,9 +3606,9 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
-		Vector<T> result = default(Vector<T>);
+		Vector<T> result = default;
 		if (typeof(T) == typeof(byte))
 		{
 			result.register.byte_0 = ((left.register.byte_0 > right.register.byte_0) ? left.register.byte_0 : right.register.byte_0);
@@ -3715,15 +3715,15 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			result.register.double_1 = ((left.register.double_1 > right.register.double_1) ? left.register.double_1 : right.register.double_1);
 			return result;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal static T DotProduct(Vector<T> left, Vector<T> right)
 	{
 		if (Vector.IsHardwareAccelerated)
 		{
-			T val = default(T);
+			T val = default;
 			for (int i = 0; i < Count; i++)
 			{
 				val = ScalarAdd(val, ScalarMultiply(left[i], right[i]));
@@ -3846,10 +3846,10 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			num8 += left.register.double_1 * right.register.double_1;
 			return (T)(object)num8;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	internal unsafe static Vector<T> SquareRoot(Vector<T> value)
 	{
 		if (Vector.IsHardwareAccelerated)
@@ -3944,7 +3944,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 				}
 				return new Vector<T>(ptr10);
 			}
-			throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+			throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 		}
 		if (typeof(T) == typeof(byte))
 		{
@@ -4052,7 +4052,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			value.register.double_1 = Math.Sqrt(value.register.double_1);
 			return value;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4098,7 +4098,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return (double)(object)left == (double)(object)right;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4144,7 +4144,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return (double)(object)left < (double)(object)right;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4190,7 +4190,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return (double)(object)left > (double)(object)right;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4236,7 +4236,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return (T)(object)((double)(object)left + (double)(object)right);
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4282,7 +4282,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return (T)(object)((double)(object)left - (double)(object)right);
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4328,7 +4328,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return (T)(object)((double)(object)left * (double)(object)right);
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4374,7 +4374,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return (T)(object)((double)(object)left / (double)(object)right);
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4430,7 +4430,7 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 			double num8 = 1.0;
 			return (T)(object)num8;
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4476,22 +4476,22 @@ internal struct Vector<T> : IEquatable<Vector<T>>, IFormattable where T : struct
 		{
 			return (T)(object)ConstantHelper.GetDoubleWithAllBitsSet();
 		}
-		throw new NotSupportedException(_003Cfa25449b_002De4ab_002D4eda_002D9733_002Da28f2aabb252_003ESR.Arg_TypeNotSupported);
+		throw new NotSupportedException(_003C7b74e1d3_002Db310_002D412c_002Dac5d_002D4f3da44bbf94_003ESR.Arg_TypeNotSupported);
 	}
 }
-[System.Runtime.CompilerServices.Intrinsic]
+[Intrinsic]
 internal static class Vector
 {
 	public static bool IsHardwareAccelerated
 	{
-		[System.Runtime.CompilerServices.Intrinsic]
+		[Intrinsic]
 		get
 		{
 			return false;
 		}
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public unsafe static void Widen(Vector<byte> source, out Vector<ushort> low, out Vector<ushort> high)
 	{
@@ -4511,7 +4511,7 @@ internal static class Vector
 	}
 
 	[CLSCompliant(false)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static void Widen(Vector<ushort> source, out Vector<uint> low, out Vector<uint> high)
 	{
 		int count = Vector<ushort>.Count;
@@ -4529,7 +4529,7 @@ internal static class Vector
 		high = new Vector<uint>(ptr2);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public unsafe static void Widen(Vector<uint> source, out Vector<ulong> low, out Vector<ulong> high)
 	{
@@ -4549,7 +4549,7 @@ internal static class Vector
 	}
 
 	[CLSCompliant(false)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static void Widen(Vector<sbyte> source, out Vector<short> low, out Vector<short> high)
 	{
 		int count = Vector<sbyte>.Count;
@@ -4567,7 +4567,7 @@ internal static class Vector
 		high = new Vector<short>(ptr2);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static void Widen(Vector<short> source, out Vector<int> low, out Vector<int> high)
 	{
 		int count = Vector<short>.Count;
@@ -4585,7 +4585,7 @@ internal static class Vector
 		high = new Vector<int>(ptr2);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static void Widen(Vector<int> source, out Vector<long> low, out Vector<long> high)
 	{
 		int count = Vector<int>.Count;
@@ -4603,7 +4603,7 @@ internal static class Vector
 		high = new Vector<long>(ptr2);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static void Widen(Vector<float> source, out Vector<double> low, out Vector<double> high)
 	{
 		int count = Vector<float>.Count;
@@ -4622,7 +4622,7 @@ internal static class Vector
 	}
 
 	[CLSCompliant(false)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<byte> Narrow(Vector<ushort> low, Vector<ushort> high)
 	{
 		int count = Vector<byte>.Count;
@@ -4639,7 +4639,7 @@ internal static class Vector
 	}
 
 	[CLSCompliant(false)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<ushort> Narrow(Vector<uint> low, Vector<uint> high)
 	{
 		int count = Vector<ushort>.Count;
@@ -4655,7 +4655,7 @@ internal static class Vector
 		return new Vector<ushort>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public unsafe static Vector<uint> Narrow(Vector<ulong> low, Vector<ulong> high)
 	{
@@ -4672,7 +4672,7 @@ internal static class Vector
 		return new Vector<uint>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public unsafe static Vector<sbyte> Narrow(Vector<short> low, Vector<short> high)
 	{
@@ -4689,7 +4689,7 @@ internal static class Vector
 		return new Vector<sbyte>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<short> Narrow(Vector<int> low, Vector<int> high)
 	{
 		int count = Vector<short>.Count;
@@ -4705,7 +4705,7 @@ internal static class Vector
 		return new Vector<short>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<int> Narrow(Vector<long> low, Vector<long> high)
 	{
 		int count = Vector<int>.Count;
@@ -4721,7 +4721,7 @@ internal static class Vector
 		return new Vector<int>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<float> Narrow(Vector<double> low, Vector<double> high)
 	{
 		int count = Vector<float>.Count;
@@ -4737,7 +4737,7 @@ internal static class Vector
 		return new Vector<float>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<float> ConvertToSingle(Vector<int> value)
 	{
 		int count = Vector<float>.Count;
@@ -4750,7 +4750,7 @@ internal static class Vector
 	}
 
 	[CLSCompliant(false)]
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<float> ConvertToSingle(Vector<uint> value)
 	{
 		int count = Vector<float>.Count;
@@ -4762,7 +4762,7 @@ internal static class Vector
 		return new Vector<float>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<double> ConvertToDouble(Vector<long> value)
 	{
 		int count = Vector<double>.Count;
@@ -4774,7 +4774,7 @@ internal static class Vector
 		return new Vector<double>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public unsafe static Vector<double> ConvertToDouble(Vector<ulong> value)
 	{
@@ -4787,7 +4787,7 @@ internal static class Vector
 		return new Vector<double>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<int> ConvertToInt32(Vector<float> value)
 	{
 		int count = Vector<int>.Count;
@@ -4799,7 +4799,7 @@ internal static class Vector
 		return new Vector<int>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public unsafe static Vector<uint> ConvertToUInt32(Vector<float> value)
 	{
@@ -4812,7 +4812,7 @@ internal static class Vector
 		return new Vector<uint>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	public unsafe static Vector<long> ConvertToInt64(Vector<double> value)
 	{
 		int count = Vector<long>.Count;
@@ -4824,7 +4824,7 @@ internal static class Vector
 		return new Vector<long>(ptr);
 	}
 
-	[System.Runtime.CompilerServices.Intrinsic]
+	[Intrinsic]
 	[CLSCompliant(false)]
 	public unsafe static Vector<ulong> ConvertToUInt64(Vector<double> value)
 	{

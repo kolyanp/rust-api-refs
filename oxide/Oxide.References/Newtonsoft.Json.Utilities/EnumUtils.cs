@@ -51,7 +51,7 @@ internal static class EnumUtils
 		}
 		if (list.Count == 0 && namesAndValues.SingleOrDefault((EnumValue<ulong> v) => v.Value == 0) != null)
 		{
-			list.Add(default(T));
+			list.Add(default);
 		}
 		return list;
 	}
@@ -67,7 +67,7 @@ internal static class EnumUtils
 		{
 			throw new ArgumentNullException("enumType");
 		}
-		if (!enumType.IsEnum())
+		if (!TypeExtensions.IsEnum(enumType))
 		{
 			throw new ArgumentException("Type {0} is not an Enum.".FormatWith(CultureInfo.InvariantCulture, enumType), "enumType");
 		}
@@ -95,7 +95,7 @@ internal static class EnumUtils
 
 	public static IList<object> GetValues(Type enumType)
 	{
-		if (!enumType.IsEnum())
+		if (!TypeExtensions.IsEnum(enumType))
 		{
 			throw new ArgumentException("Type '" + enumType.Name + "' is not an enum.");
 		}
@@ -112,7 +112,7 @@ internal static class EnumUtils
 
 	public static IList<string> GetNames(Type enumType)
 	{
-		if (!enumType.IsEnum())
+		if (!TypeExtensions.IsEnum(enumType))
 		{
 			throw new ArgumentException("Type '" + enumType.Name + "' is not an enum.");
 		}
@@ -128,7 +128,7 @@ internal static class EnumUtils
 
 	public static object ParseEnumName(string enumText, bool isNullable, Type t)
 	{
-		if (enumText == string.Empty && isNullable)
+		if ((enumText == string.Empty) & isNullable)
 		{
 			return null;
 		}

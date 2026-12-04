@@ -28,6 +28,8 @@ public static class Util
 
 	public static readonly Phrase NotificationTooManySubscribers = new Phrase("app.error.toomanysubs", "There are too many players subscribed to these notifications.");
 
+	public static readonly Phrase NotificationPhoneUnavailable = new Phrase("app.error.phoneunavailable", "Failed to send the push notification to your device. You can still finish pairing from the notification history in Rust+.");
+
 	public static readonly Phrase NotificationUnknown = new Phrase("app.error.unknown", "An unknown error occurred sending the notification.");
 
 	public static Vector2 WorldToMap(Vector3 worldPos)
@@ -250,6 +252,7 @@ public static class Util
 			NotificationSendResult.ServerError => NotificationServerError, 
 			NotificationSendResult.NoTargetsFound => NotificationNoTargets, 
 			NotificationSendResult.TooManySubscribers => NotificationTooManySubscribers, 
+			NotificationSendResult.PhoneUnavailable => NotificationPhoneUnavailable, 
 			_ => NotificationUnknown, 
 		};
 	}
@@ -270,5 +273,7 @@ public static class Util
 		//IL_0078: Expected Obj, but got Unknown
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008c: Expected Obj, but got Unknown
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Expected Obj, but got Unknown
 	}
 }

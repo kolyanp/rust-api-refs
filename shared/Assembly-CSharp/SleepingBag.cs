@@ -801,7 +801,6 @@ public class SleepingBag : DecayEntity
 		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		PooledList<SleepingBag> val = FindForPlayer(userID);
-		bool result;
 		try
 		{
 			SleepingBag sleepingBag2 = null;
@@ -815,40 +814,35 @@ public class SleepingBag : DecayEntity
 			}
 			if ((Object)(object)sleepingBag2 == (Object)null)
 			{
-				result = false;
+				return false;
+			}
+			if (Interface.CallHook("OnSleepingBagDestroy", sleepingBag2, userID) != null)
+			{
+				return false;
+			}
+			RemoveBagForPlayer(sleepingBag2, sleepingBag2.deployerUserID);
+			sleepingBag2.deployerUserID = 0uL;
+			if (sleepingBag2.HasFlag(Flags.Reserved14))
+			{
+				sleepingBag2.Kill();
 			}
 			else
 			{
-				if (Interface.CallHook("OnSleepingBagDestroy", sleepingBag2, userID) != null)
-				{
-					result = false;
-					/*Error near IL_0077: Could not find block for branch target IL_00e8*/;
-				}
-				RemoveBagForPlayer(sleepingBag2, sleepingBag2.deployerUserID);
-				sleepingBag2.deployerUserID = 0uL;
-				if (sleepingBag2.HasFlag(Flags.Reserved14))
-				{
-					sleepingBag2.Kill();
-				}
-				else
-				{
-					sleepingBag2.SendNetworkUpdate();
-				}
-				BasePlayer basePlayer = BasePlayer.FindByID(userID);
-				if ((Object)(object)basePlayer != (Object)null)
-				{
-					basePlayer.SendRespawnOptions();
-					Interface.CallHook("OnSleepingBagDestroyed", sleepingBag2, userID);
-					Facepunch.Rust.Analytics.Azure.OnBagUnclaimed(basePlayer, sleepingBag2);
-				}
-				result = true;
+				sleepingBag2.SendNetworkUpdate();
 			}
+			BasePlayer basePlayer = BasePlayer.FindByID(userID);
+			if ((Object)(object)basePlayer != (Object)null)
+			{
+				basePlayer.SendRespawnOptions();
+				Interface.CallHook("OnSleepingBagDestroyed", sleepingBag2, userID);
+				Facepunch.Rust.Analytics.Azure.OnBagUnclaimed(basePlayer, sleepingBag2);
+			}
+			return true;
 		}
 		finally
 		{
 			((IDisposable)val)?.Dispose();
 		}
-		return result;
 	}
 
 	public static void ResetTimersForPlayer(BasePlayer player)
@@ -1131,8 +1125,8 @@ public class SleepingBag : DecayEntity
 		}
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	public void AssignToFriend(RPCMessage msg)
 	{
 		if (!msg.player.CanInteract() || deployerUserID != (ulong)msg.player.userID || !canReassignToFriends)
@@ -1212,8 +1206,8 @@ public class SleepingBag : DecayEntity
 		(BaseNetworkable.serverEntities.Find(entityID) as SleepingBag).AssignToUser(0uL);
 	}
 
-	[RPC_Server.IsVisible(3f)]
 	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
 	public virtual void RPC_MakePublic(RPCMessage msg)
 	{
 		if (!canBePublic || !CanAccessBed(msg.player) || (deployerUserID != (ulong)msg.player.userID && !msg.player.CanBuild()))

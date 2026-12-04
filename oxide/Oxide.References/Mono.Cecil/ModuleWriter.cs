@@ -53,7 +53,7 @@ internal static class ModuleWriter
 			metadata.BuildMetadata();
 			return;
 		}
-		module.Read(metadata, delegate(MetadataBuilder builder, MetadataReader _)
+		module.Read(metadata, (MetadataBuilder builder, MetadataReader _) =>
 		{
 			builder.BuildMetadata();
 			return builder;

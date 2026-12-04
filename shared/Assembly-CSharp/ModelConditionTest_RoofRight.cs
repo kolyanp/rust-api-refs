@@ -53,9 +53,9 @@ public class ModelConditionTest_RoofRight : ModelConditionTest
 
 	public override bool DoTest(BaseEntity ent)
 	{
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
 		BuildingBlock buildingBlock = ent as BuildingBlock;
 		if ((Object)(object)buildingBlock == (Object)null)
 		{
@@ -68,7 +68,7 @@ public class ModelConditionTest_RoofRight : ModelConditionTest
 		}
 		if (angle == AngleType.None)
 		{
-			for (int i = 0; i < entityLink.connections.Count; i++)
+			for (int i = 0; i < entityLink.connections.Length; i++)
 			{
 				if (entityLink.connections[i].name.EndsWith("sockets/neighbour/4"))
 				{
@@ -82,7 +82,7 @@ public class ModelConditionTest_RoofRight : ModelConditionTest
 			return false;
 		}
 		bool result = false;
-		for (int j = 0; j < entityLink.connections.Count; j++)
+		for (int j = 0; j < entityLink.connections.Length; j++)
 		{
 			EntityLink entityLink2 = entityLink.connections[j];
 			if (!entityLink2.name.EndsWith("sockets/neighbour/4") || (shape == ShapeType.Square && !entityLink2.name.StartsWith("roof/")) || (shape == ShapeType.Triangle && !entityLink2.name.StartsWith("roof.triangle/")))

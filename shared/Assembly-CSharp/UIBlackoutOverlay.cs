@@ -1,7 +1,4 @@
-using System.Collections.Generic;
-using UnityEngine;
-
-public class UIBlackoutOverlay : MonoBehaviour
+public static class UIBlackoutOverlay
 {
 	public enum blackoutType
 	{
@@ -18,14 +15,4 @@ public class UIBlackoutOverlay : MonoBehaviour
 		OBSCUREVISION = 10,
 		NONE = 64
 	}
-
-	public CanvasGroup group;
-
-	public static Dictionary<blackoutType, UIBlackoutOverlay> instances;
-
-	public blackoutType overlayType = blackoutType.NONE;
-
-	public bool overrideCanvasScaling;
-
-	public float referenceScale = 1f;
 }

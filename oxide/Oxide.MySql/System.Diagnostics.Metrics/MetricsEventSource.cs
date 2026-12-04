@@ -122,37 +122,37 @@ internal sealed class MetricsEventSource : EventSource
 					result3 = num3;
 				}
 				string sessionId = _sessionId;
-				_aggregationManager = new AggregationManager(result2, result3, delegate(Instrument i, LabeledAggregationStatistics s)
+				_aggregationManager = new AggregationManager(result2, result3, (Instrument i, LabeledAggregationStatistics s) =>
 				{
 					TransmitMetricValue(i, s, sessionId);
-				}, delegate(DateTime startIntervalTime, DateTime endIntervalTime)
+				}, (DateTime startIntervalTime, DateTime endIntervalTime) =>
 				{
 					Parent.CollectionStart(sessionId, startIntervalTime, endIntervalTime);
-				}, delegate(DateTime startIntervalTime, DateTime endIntervalTime)
+				}, (DateTime startIntervalTime, DateTime endIntervalTime) =>
 				{
 					Parent.CollectionStop(sessionId, startIntervalTime, endIntervalTime);
-				}, delegate(Instrument i)
+				}, (Instrument i) =>
 				{
 					Parent.BeginInstrumentReporting(sessionId, i.Meter.Name, i.Meter.Version, i.Name, i.GetType().Name, i.Unit, i.Description);
-				}, delegate(Instrument i)
+				}, (Instrument i) =>
 				{
 					Parent.EndInstrumentReporting(sessionId, i.Meter.Name, i.Meter.Version, i.Name, i.GetType().Name, i.Unit, i.Description);
-				}, delegate(Instrument i)
+				}, (Instrument i) =>
 				{
 					Parent.InstrumentPublished(sessionId, i.Meter.Name, i.Meter.Version, i.Name, i.GetType().Name, i.Unit, i.Description);
-				}, delegate
+				}, () =>
 				{
 					Parent.InitialInstrumentEnumerationComplete(sessionId);
-				}, delegate(Exception ex)
+				}, (Exception ex) =>
 				{
 					Parent.Error(sessionId, ex.ToString());
-				}, delegate
+				}, () =>
 				{
 					Parent.TimeSeriesLimitReached(sessionId);
-				}, delegate
+				}, () =>
 				{
 					Parent.HistogramLimitReached(sessionId);
-				}, delegate(Exception ex)
+				}, (Exception ex) =>
 				{
 					Parent.ObservableInstrumentCallbackError(sessionId, ex.ToString());
 				});

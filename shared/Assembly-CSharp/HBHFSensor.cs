@@ -151,27 +151,17 @@ public class HBHFSensor : BaseDetector
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
 		if (myTrigger.entityContents == null || myTrigger.entityContents.Count == 0)
 		{
 			return 0;
@@ -199,15 +189,13 @@ public class HBHFSensor : BaseDetector
 			if ((!flag2 || ShouldIncludeAuthorized()) && (flag2 || ShouldIncludeOthers()))
 			{
 				Vector3 val2 = basePlayer.ClosestPoint(val);
-				Vector3 val3 = val2 - val;
-				Vector3 normalized = val3.normalized;
-				Vector3 val4 = val2 + normalized * 0.5f;
+				Vector3 probeEnd = default;
 				bool flag3 = basePlayer.IsVisible(val, val2, range);
-				bool flag4 = flag3 && basePlayer.CanSee(val2, val4);
+				bool flag4 = flag3 && basePlayer.RayReachesBody(val, val2, out probeEnd);
 				bool num2 = flag3 & flag4;
 				if (DebugDraw)
 				{
-					DebugDrawPlayer(val, basePlayer, val2, val4, flag3, flag4);
+					DebugDrawPlayer(val, basePlayer, val2, probeEnd, flag3, flag4);
 				}
 				if (num2)
 				{

@@ -82,7 +82,7 @@ internal sealed class DiagLinkedList<T> : IEnumerable<T>, IEnumerable
 			DiagNode<T> diagNode = _first;
 			if (diagNode == null)
 			{
-				return default(T);
+				return default;
 			}
 			if (compare(diagNode.Value, value))
 			{
@@ -106,7 +106,7 @@ internal sealed class DiagLinkedList<T> : IEnumerable<T>, IEnumerable
 				}
 				diagNode = next;
 			}
-			return default(T);
+			return default;
 		}
 	}
 

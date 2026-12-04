@@ -4,8 +4,8 @@ using System.Text.RegularExpressions;
 
 namespace MySqlConnector.Core;
 
-[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(1)]
-[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(0)]
+[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(1)]
+[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(0)]
 internal sealed class NormalizedSchema
 {
 	private const string ReQuoted = "`((?:[^`]|``)+)`";
@@ -18,19 +18,19 @@ internal sealed class NormalizedSchema
 
 	private static readonly Regex s_nameRegex = new Regex("^\\s*(?:`((?:[^`]|``)+)`|([^\\.`]+))\\s*(?:\\.\\s*(?:`((?:[^`]|``)+)`|([^\\.`]+))\\s*)?$", RegexOptions.Compiled);
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public string Schema
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
 	}
 
-	[_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
-	[field: _003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)]
+	[_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
+	[field: _003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)]
 	public string Component
 	{
-		[_003C31066bf3_002D0b14_002D4079_002D9cb8_002Dcf7631dbb2a9_003ENullableContext(2)]
+		[_003Ca60f53a0_002D1bea_002D4611_002D942e_002D99f28c5462c8_003ENullableContext(2)]
 		get;
 	}
 
@@ -41,7 +41,7 @@ internal sealed class NormalizedSchema
 		return s_nameRegex;
 	}
 
-	public static NormalizedSchema MustNormalize(string name, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string defaultSchema = null)
+	public static NormalizedSchema MustNormalize(string name, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string defaultSchema = null)
 	{
 		NormalizedSchema normalizedSchema = new NormalizedSchema(name, defaultSchema);
 		if (normalizedSchema != null)
@@ -56,12 +56,12 @@ internal sealed class NormalizedSchema
 			}
 			throw new ArgumentException("Could not determine function/procedure name", "name");
 		}
-		_003C54935a9f_002D04ec_002D42f0_002Db2db_002Dde3406f234de_003E_003CPrivateImplementationDetails_003E.ThrowInvalidOperationException();
-		NormalizedSchema result = default(NormalizedSchema);
+		_003Ce12aef1d_002D05bf_002D4a49_002D9ec2_002Dae8339d5a859_003E_003CPrivateImplementationDetails_003E.ThrowInvalidOperationException();
+		NormalizedSchema result = default;
 		return result;
 	}
 
-	public NormalizedSchema(string name, [_003C63cbfc6b_002D8364_002D4ba4_002D98c4_002D143f3fb7bf67_003ENullable(2)] string defaultSchema = null)
+	public NormalizedSchema(string name, [_003C9bf16051_002Db60a_002D4f7f_002D97e9_002D794db7e04286_003ENullable(2)] string defaultSchema = null)
 	{
 		Match match = NameRegex().Match(name);
 		if (match.Success)

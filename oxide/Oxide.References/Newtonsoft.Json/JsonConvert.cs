@@ -459,8 +459,6 @@ public static class JsonConvert
 
 	public static XmlDocument DeserializeXmlNode(string value, string deserializeRootElementName, bool writeArrayAttribute)
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Expected O, but got Unknown
 		XmlNodeConverter xmlNodeConverter = new XmlNodeConverter();
 		xmlNodeConverter.DeserializeRootElementName = deserializeRootElementName;
 		xmlNodeConverter.WriteArrayAttribute = writeArrayAttribute;
@@ -498,8 +496,6 @@ public static class JsonConvert
 
 	public static XDocument DeserializeXNode(string value, string deserializeRootElementName, bool writeArrayAttribute)
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Expected O, but got Unknown
 		XmlNodeConverter xmlNodeConverter = new XmlNodeConverter();
 		xmlNodeConverter.DeserializeRootElementName = deserializeRootElementName;
 		xmlNodeConverter.WriteArrayAttribute = writeArrayAttribute;

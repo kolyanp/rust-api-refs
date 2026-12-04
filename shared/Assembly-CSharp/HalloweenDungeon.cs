@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Facepunch;
 using ProtoBuf;
@@ -8,6 +9,7 @@ public class HalloweenDungeon : BasePortal
 {
 	public GameObjectRef dungeonPrefab;
 
+	[NonSerialized]
 	public EntityRef<ProceduralDynamicDungeon> dungeonInstance;
 
 	[ServerVar(Help = "Population active on the server", ShowInAdminUI = true)]

@@ -35,6 +35,7 @@ public class BaseMission : BaseScriptableObject
 
 			public Vector3 worldLocation;
 
+			[NonSerialized]
 			public RealTimeSince sinceLastThink;
 
 			void IPooled.EnterPool()
@@ -685,8 +686,8 @@ public class BaseMission : BaseScriptableObject
 		[FormerlySerializedAs("targetMission")]
 		public BaseMission mission;
 
-		[FilteredEnum(0, 4)]
 		[FormerlySerializedAs("targetMissionDesiredStatus")]
+		[FilteredEnum(0, 4)]
 		public MissionStatus desiredStatus;
 
 		public uint missionID

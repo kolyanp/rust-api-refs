@@ -8,14 +8,14 @@ using System.Threading;
 
 namespace System.Diagnostics;
 
-[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(1)]
-[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
+[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(1)]
+[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
 internal class Activity : IDisposable
 {
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(0)]
-	public struct Enumerator<[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] T>
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(0)]
+	public struct Enumerator<[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] T>
 	{
-		private static readonly DiagNode<T> s_Empty = new DiagNode<T>(default(T));
+		private static readonly DiagNode<T> s_Empty = new DiagNode<T>(default);
 
 		private DiagNode<T> _nextNode;
 
@@ -23,7 +23,7 @@ internal class Activity : IDisposable
 
 		public ref T Current
 		{
-			[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+			[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 			get
 			{
 				return ref _currentNode.Value;
@@ -36,9 +36,9 @@ internal class Activity : IDisposable
 			_currentNode = s_Empty;
 		}
 
-		[_003Cb470df79_002Da5b8_002D442e_002D9a19_002Ddc7ef3b9a2cb_003EIsReadOnly]
+		[_003C8bf9ff9d_002D63f5_002D4d82_002D8a3a_002D3e736b0e265f_003EIsReadOnly]
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 1 })]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 1 })]
 		public Enumerator<T> GetEnumerator()
 		{
 			return this;
@@ -346,7 +346,7 @@ internal class Activity : IDisposable
 		FormatUnknown = 0,
 		FormatHierarchical = 1,
 		FormatW3C = 2,
-		FormatFlags = 3,
+		FormatFlags = FormatHierarchical | FormatW3C,
 		IsStopped = 0x80
 	}
 
@@ -427,10 +427,10 @@ internal class Activity : IDisposable
 
 	public ActivityStatusCode Status => _statusCode;
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string StatusDescription
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get
 		{
 			return _statusDescription;
@@ -457,28 +457,29 @@ internal class Activity : IDisposable
 
 	public ActivitySource Source { get; private set; }
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public Activity Parent
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get;
-		private set; }
+		private set;
+	}
 
 	public TimeSpan Duration { get; private set; }
 
 	public DateTime StartTimeUtc { get; private set; }
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string Id
 	{
 		[SecuritySafeCritical]
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get
 		{
 			if (_id == null && _spanId != null)
 			{
 				Span<char> buffer = stackalloc char[2];
-				System.HexConverter.ToCharsBuffer((byte)(-129 & _w3CIdFlags), buffer, 0, System.HexConverter.Casing.Lower);
+				HexConverter.ToCharsBuffer((byte)(-129 & _w3CIdFlags), buffer, 0, HexConverter.Casing.Lower);
 				string value = "00-" + _traceId + "-" + _spanId + "-" + buffer.ToString();
 				Interlocked.CompareExchange(ref _id, value, null);
 			}
@@ -486,10 +487,10 @@ internal class Activity : IDisposable
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string ParentId
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		[SecuritySafeCritical]
 		get
 		{
@@ -498,7 +499,7 @@ internal class Activity : IDisposable
 				if (_parentSpanId != null)
 				{
 					Span<char> buffer = stackalloc char[2];
-					System.HexConverter.ToCharsBuffer((byte)(-129 & _parentTraceFlags), buffer, 0, System.HexConverter.Casing.Lower);
+					HexConverter.ToCharsBuffer((byte)(-129 & _parentTraceFlags), buffer, 0, HexConverter.Casing.Lower);
 					string value = "00-" + _traceId + "-" + _parentSpanId + "-" + buffer.ToString();
 					Interlocked.CompareExchange(ref _parentId, value, null);
 				}
@@ -511,10 +512,10 @@ internal class Activity : IDisposable
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string RootId
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get
 		{
 			if (_rootId == null)
@@ -537,20 +538,20 @@ internal class Activity : IDisposable
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })]
 	public IEnumerable<KeyValuePair<string, string>> Tags
 	{
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		get
 		{
 			return _tags?.EnumerateStringValues() ?? s_emptyBaggageTags;
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })]
 	public IEnumerable<KeyValuePair<string, object>> TagObjects
 	{
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		get
 		{
 			IEnumerable<KeyValuePair<string, object>> tags = _tags;
@@ -576,10 +577,10 @@ internal class Activity : IDisposable
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })]
 	public IEnumerable<KeyValuePair<string, string>> Baggage
 	{
-		[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 1, 0, 1, 2 })]
+		[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 1, 0, 1, 2 })]
 		get
 		{
 			for (Activity activity = this; activity != null; activity = activity.Parent)
@@ -610,10 +611,10 @@ internal class Activity : IDisposable
 
 	public ActivityContext Context => new ActivityContext(TraceId, SpanId, ActivityTraceFlags, TraceStateString);
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string TraceStateString
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get
 		{
 			for (Activity activity = this; activity != null; activity = activity.Parent)
@@ -626,7 +627,7 @@ internal class Activity : IDisposable
 			}
 			return null;
 		}
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		set
 		{
 			_traceState = value;
@@ -710,12 +711,12 @@ internal class Activity : IDisposable
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public static Func<ActivityTraceId> TraceIdGenerator
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get;
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		set;
 	}
 
@@ -733,7 +734,7 @@ internal class Activity : IDisposable
 		{
 			if (ActivityIdFormat.Hierarchical > value || value > ActivityIdFormat.W3C)
 			{
-				throw new ArgumentException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.ActivityIdFormatInvalid);
+				throw new ArgumentException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.ActivityIdFormatInvalid);
 			}
 			s_defaultIdFormat = value;
 		}
@@ -772,15 +773,15 @@ internal class Activity : IDisposable
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public static Activity Current
 	{
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		get
 		{
 			return s_current.Value;
 		}
-		[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+		[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 		set
 		{
 			if (ValidateSetCurrent(value))
@@ -790,36 +791,36 @@ internal class Activity : IDisposable
 		}
 	}
 
-	[_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
-	[method: _003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(2)]
+	[_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
+	[method: _003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(2)]
 	public static event EventHandler<ActivityChangedEventArgs> CurrentChanged;
 
-	public Activity SetStatus(ActivityStatusCode code, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string description = null)
+	public Activity SetStatus(ActivityStatusCode code, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string description = null)
 	{
 		_statusCode = code;
 		_statusDescription = ((code == ActivityStatusCode.Error) ? description : null);
 		return this;
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(new byte[] { 0, 0, 1, 2 })]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(new byte[] { 0, 0, 1, 2 })]
 	public Enumerator<KeyValuePair<string, object>> EnumerateTagObjects()
 	{
 		return new Enumerator<KeyValuePair<string, object>>(_tags?.First);
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(0)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(0)]
 	public Enumerator<ActivityEvent> EnumerateEvents()
 	{
 		return new Enumerator<ActivityEvent>(_events?.First);
 	}
 
-	[_003C6c14b95c_002D4a6b_002D457d_002D94a2_002D080f46b2b478_003ENullableContext(0)]
+	[_003C327d65d3_002D7fcb_002D4505_002Da626_002Dc4ba1013a8d6_003ENullableContext(0)]
 	public Enumerator<ActivityLink> EnumerateLinks()
 	{
 		return new Enumerator<ActivityLink>(_links?.First);
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public string GetBaggageItem(string key)
 	{
 		foreach (KeyValuePair<string, string> item in Baggage)
@@ -832,7 +833,7 @@ internal class Activity : IDisposable
 		return null;
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public object GetTagItem(string key)
 	{
 		return _tags?.Get(key) ?? null;
@@ -844,17 +845,17 @@ internal class Activity : IDisposable
 		IsAllDataRequested = true;
 		if (string.IsNullOrEmpty(operationName))
 		{
-			NotifyError(new ArgumentException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.OperationNameInvalid));
+			NotifyError(new ArgumentException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.OperationNameInvalid));
 		}
 		OperationName = operationName;
 	}
 
-	public Activity AddTag(string key, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string value)
+	public Activity AddTag(string key, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string value)
 	{
 		return AddTag(key, (object)value);
 	}
 
-	public Activity AddTag(string key, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object value)
+	public Activity AddTag(string key, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object value)
 	{
 		KeyValuePair<string, object> keyValuePair = new KeyValuePair<string, object>(key, value);
 		if (_tags != null || Interlocked.CompareExchange(ref _tags, new TagsLinkedList(keyValuePair), null) != null)
@@ -864,7 +865,7 @@ internal class Activity : IDisposable
 		return this;
 	}
 
-	public Activity SetTag(string key, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object value)
+	public Activity SetTag(string key, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object value)
 	{
 		KeyValuePair<string, object> keyValuePair = new KeyValuePair<string, object>(key, value);
 		if (_tags != null || Interlocked.CompareExchange(ref _tags, new TagsLinkedList(keyValuePair, set: true), null) != null)
@@ -883,7 +884,7 @@ internal class Activity : IDisposable
 		return this;
 	}
 
-	public Activity AddBaggage(string key, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string value)
+	public Activity AddBaggage(string key, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string value)
 	{
 		KeyValuePair<string, string> keyValuePair = new KeyValuePair<string, string>(key, value);
 		if (_baggage != null || Interlocked.CompareExchange(ref _baggage, new BaggageLinkedList(keyValuePair), null) != null)
@@ -893,7 +894,7 @@ internal class Activity : IDisposable
 		return this;
 	}
 
-	public Activity SetBaggage(string key, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] string value)
+	public Activity SetBaggage(string key, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] string value)
 	{
 		KeyValuePair<string, string> keyValuePair = new KeyValuePair<string, string>(key, value);
 		if (_baggage != null || Interlocked.CompareExchange(ref _baggage, new BaggageLinkedList(keyValuePair, set: true), null) != null)
@@ -907,15 +908,15 @@ internal class Activity : IDisposable
 	{
 		if (Parent != null)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.SetParentIdOnActivityWithParent));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.SetParentIdOnActivityWithParent));
 		}
 		else if (ParentId != null || _parentSpanId != null)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.ParentIdAlreadySet));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.ParentIdAlreadySet));
 		}
 		else if (string.IsNullOrEmpty(parentId))
 		{
-			NotifyError(new ArgumentException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.ParentIdInvalid));
+			NotifyError(new ArgumentException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.ParentIdInvalid));
 		}
 		else
 		{
@@ -928,11 +929,11 @@ internal class Activity : IDisposable
 	{
 		if (Parent != null)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.SetParentIdOnActivityWithParent));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.SetParentIdOnActivityWithParent));
 		}
 		else if (ParentId != null || _parentSpanId != null)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.ParentIdAlreadySet));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.ParentIdAlreadySet));
 		}
 		else
 		{
@@ -948,7 +949,7 @@ internal class Activity : IDisposable
 	{
 		if (startTimeUtc.Kind != DateTimeKind.Utc)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.StartTimeNotUtc));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.StartTimeNotUtc));
 		}
 		else
 		{
@@ -961,7 +962,7 @@ internal class Activity : IDisposable
 	{
 		if (endTimeUtc.Kind != DateTimeKind.Utc)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.EndTimeNotUtc));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.EndTimeNotUtc));
 		}
 		else
 		{
@@ -978,7 +979,7 @@ internal class Activity : IDisposable
 	{
 		if (_id != null || _spanId != null)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.ActivityStartAlreadyStarted));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.ActivityStartAlreadyStarted));
 		}
 		else
 		{
@@ -993,7 +994,25 @@ internal class Activity : IDisposable
 			}
 			if (IdFormat == ActivityIdFormat.Unknown)
 			{
-				IdFormat = (ForceDefaultIdFormat ? DefaultIdFormat : ((Parent != null) ? Parent.IdFormat : ((_parentSpanId != null) ? ActivityIdFormat.W3C : ((_parentId == null) ? DefaultIdFormat : ((!IsW3CId(_parentId)) ? ActivityIdFormat.Hierarchical : ActivityIdFormat.W3C)))));
+				Activity activity = this;
+				ActivityIdFormat idFormat;
+				if (ForceDefaultIdFormat)
+				{
+					idFormat = DefaultIdFormat;
+				}
+				else if (Parent != null)
+				{
+					idFormat = Parent.IdFormat;
+				}
+				else if (_parentSpanId != null)
+				{
+					idFormat = ActivityIdFormat.W3C;
+				}
+				else
+				{
+					idFormat = ((_parentId == null) ? DefaultIdFormat : ((!IsW3CId(_parentId)) ? ActivityIdFormat.Hierarchical : ActivityIdFormat.W3C));
+				}
+				activity.IdFormat = idFormat;
 			}
 			if (IdFormat == ActivityIdFormat.W3C)
 			{
@@ -1013,7 +1032,7 @@ internal class Activity : IDisposable
 	{
 		if (_id == null && _spanId == null)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.ActivityNotStarted));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.ActivityNotStarted));
 		}
 		else if (!IsStopped)
 		{
@@ -1031,7 +1050,7 @@ internal class Activity : IDisposable
 	{
 		if (_id != null || _spanId != null)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.SetFormatOnStartedActivity));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.SetFormatOnStartedActivity));
 		}
 		else
 		{
@@ -1056,14 +1075,14 @@ internal class Activity : IDisposable
 	[SecuritySafeCritical]
 	internal static bool TryConvertIdToContext(string traceParent, string traceState, bool isRemote, out ActivityContext context)
 	{
-		context = default(ActivityContext);
+		context = default;
 		if (!IsW3CId(traceParent))
 		{
 			return false;
 		}
 		ReadOnlySpan<char> idData = MemoryExtensions.AsSpan(traceParent, 3, 32);
 		ReadOnlySpan<char> idData2 = MemoryExtensions.AsSpan(traceParent, 36, 16);
-		if (!ActivityTraceId.IsLowerCaseHexAndNotAllZeros(idData) || !ActivityTraceId.IsLowerCaseHexAndNotAllZeros(idData2) || !System.HexConverter.IsHexLowerChar(traceParent[53]) || !System.HexConverter.IsHexLowerChar(traceParent[54]))
+		if (!ActivityTraceId.IsLowerCaseHexAndNotAllZeros(idData) || !ActivityTraceId.IsLowerCaseHexAndNotAllZeros(idData2) || !HexConverter.IsHexLowerChar(traceParent[53]) || !HexConverter.IsHexLowerChar(traceParent[54]))
 		{
 			return false;
 		}
@@ -1085,7 +1104,7 @@ internal class Activity : IDisposable
 	{
 	}
 
-	public void SetCustomProperty(string propertyName, [_003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)] object propertyValue)
+	public void SetCustomProperty(string propertyName, [_003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)] object propertyValue)
 	{
 		if (_customProperties == null)
 		{
@@ -1104,7 +1123,7 @@ internal class Activity : IDisposable
 		}
 	}
 
-	[return: _003Ccb19cdbf_002D9746_002D4655_002D867e_002D0e010acfd54a_003ENullable(2)]
+	[return: _003C2035636c_002D060d_002D41f0_002Db705_002D332d5861985d_003ENullable(2)]
 	public object GetCustomProperty(string propertyName)
 	{
 		if (_customProperties == null)
@@ -1272,7 +1291,7 @@ internal class Activity : IDisposable
 		bool flag = activity == null || (activity.Id != null && !activity.IsStopped);
 		if (!flag)
 		{
-			NotifyError(new InvalidOperationException(_003C98aa27ce_002Da3b7_002D4f67_002D9b18_002D59078b0717c9_003ESR.ActivityNotRunning));
+			NotifyError(new InvalidOperationException(_003C3572766f_002D1b7b_002D4c56_002D8c7b_002D7142a745f2f6_003ESR.ActivityNotRunning));
 		}
 		return flag;
 	}
@@ -1310,7 +1329,7 @@ internal class Activity : IDisposable
 		}
 		else if (_parentId != null && IsW3CId(_parentId))
 		{
-			if (System.HexConverter.IsHexLowerChar(_parentId[53]) && System.HexConverter.IsHexLowerChar(_parentId[54]))
+			if (HexConverter.IsHexLowerChar(_parentId[53]) && HexConverter.IsHexLowerChar(_parentId[54]))
 			{
 				_w3CIdFlags = (byte)(ActivityTraceId.HexByteFromChars(_parentId[53], _parentId[54]) | 0x80);
 			}
@@ -1323,7 +1342,7 @@ internal class Activity : IDisposable
 
 	private static void SetCurrent(Activity activity)
 	{
-		EventHandler<ActivityChangedEventArgs> currentChanged = Activity.CurrentChanged;
+		EventHandler<ActivityChangedEventArgs> currentChanged = CurrentChanged;
 		if (currentChanged == null)
 		{
 			s_current.Value = activity;
@@ -1364,7 +1383,7 @@ internal class Activity : IDisposable
 				ExecutionContext.SuppressFlow();
 				flag = true;
 			}
-			return new Timer(delegate
+			return new Timer((object s) =>
 			{
 				Sync();
 			}, null, 0, 7200000);

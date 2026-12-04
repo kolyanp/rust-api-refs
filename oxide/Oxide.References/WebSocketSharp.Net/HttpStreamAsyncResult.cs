@@ -125,7 +125,7 @@ internal class HttpStreamAsyncResult : IAsyncResult
 			}
 			if (_callback != null)
 			{
-				_callback.BeginInvoke(this, delegate(IAsyncResult ar)
+				_callback.BeginInvoke(this, (IAsyncResult ar) =>
 				{
 					_callback.EndInvoke(ar);
 				}, null);

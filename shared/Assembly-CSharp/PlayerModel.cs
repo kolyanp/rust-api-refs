@@ -223,13 +223,13 @@ public class PlayerModel : ListComponent<PlayerModel>
 
 	protected static int deployParachuteTrigger = Animator.StringToHash("deployParachute");
 
-	protected static int catching = Animator.StringToHash("waitingToCatch");
-
-	protected static int sittingStateParam = Animator.StringToHash("sitting");
-
 	private static readonly int[] AnimatorFloatParamsToCopy = new int[5] { forward, right, speed, vehicle_aim_yaw, poseType };
 
 	private static readonly int[] AnimatorBoolParamsToCopy = new int[1] { posing };
+
+	protected static int catching = Animator.StringToHash("waitingToCatch");
+
+	protected static int sittingStateParam = Animator.StringToHash("sitting");
 
 	public BoxCollider collision;
 
@@ -310,8 +310,6 @@ public class PlayerModel : ListComponent<PlayerModel>
 
 	public Avatar DefaultAvatar;
 
-	public Avatar CinematicAvatar;
-
 	public RuntimeAnimatorController DefaultHoldType;
 
 	public RuntimeAnimatorController SleepGesture;
@@ -330,13 +328,13 @@ public class PlayerModel : ListComponent<PlayerModel>
 
 	public SkinSetCollection FemaleSkin;
 
-	public SkinSetCollection MannequinSkin;
-
 	public SubsurfaceProfile subsurfaceProfile;
 
 	[Header("Parameters")]
 	[Range(0f, 1f)]
 	public float voiceVolume;
+
+	public SkinSetCollection MannequinSkin;
 
 	[Range(0f, 1f)]
 	public float skinColor = 1f;
@@ -348,25 +346,37 @@ public class PlayerModel : ListComponent<PlayerModel>
 	public float meshNumber;
 
 	[Range(0f, 1f)]
-	public float meshSubNumber;
+	public float hairNumber;
 
 	[Range(0f, 1f)]
-	public float hairNumber;
+	public int skinType;
+
+	[Range(0f, 1f)]
+	public float meshSubNumber;
+
+	public MovementSounds movementSounds;
 
 	[Range(0f, 1f)]
 	public float dyeNumber;
 
 	[Range(0f, 1f)]
-	public int skinType;
+	public float eyeNumber;
+
+	public bool showSash;
+
+	[NonSerialized]
+	public float headHairNum = -1f;
+
+	[NonSerialized]
+	public float facialHairNum = -1f;
+
+	[NonSerialized]
+	public float eyebrowHairNum = -1f;
 
 	[Header("Mouth")]
 	public float mouthFlapPosRange = 0.02f;
 
 	public float mouthFlapRotRange = 10f;
-
-	public float mouthSidePosRange = 0.1f;
-
-	public float mouthSideFrequency = 15f;
 
 	[Header("Arm Secondary Motion")]
 	public float ArmMotionWeight = 1f;
@@ -379,6 +389,10 @@ public class PlayerModel : ListComponent<PlayerModel>
 		new Keyframe(0f, 0f),
 		new Keyframe(70f, 1f)
 	});
+
+	public float mouthSidePosRange = 0.1f;
+
+	public float mouthSideFrequency = 15f;
 
 	public float ArmStiffness = 110f;
 
@@ -412,13 +426,14 @@ public class PlayerModel : ListComponent<PlayerModel>
 
 	public float SpineFollowSmoothSpeed = 32f;
 
-	public MovementSounds movementSounds;
-
-	public bool showSash;
-
 	public int tempPoseType;
 
 	public uint underwearSkin;
+
+	[Header("Tattoo")]
+	public PlayerHeadMeshPaintableSource headPaintableSource;
+
+	public PlayerBodyMeshPaintableSource bodyPaintableSource;
 
 	[NonSerialized]
 	public int paintballColor;
@@ -481,6 +496,8 @@ public class PlayerModel : ListComponent<PlayerModel>
 
 	public bool IsTrophyModel { get; set; }
 
+	public bool ForceUnderwear { get; set; }
+
 	private static Vector3 GetFlat(Vector3 dir)
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
@@ -508,21 +525,21 @@ public class PlayerModel : ListComponent<PlayerModel>
 		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
 		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a7: Expected Obj, but got Unknown
-		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0293: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b8: Expected Obj, but got Unknown
-		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0312: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0323: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0328: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0337: Expected Obj, but got Unknown
+		//IL_0283: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c3: Expected Obj, but got Unknown
+		//IL_0318: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0333: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0344: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0349: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0358: Expected Obj, but got Unknown
 	}
 }

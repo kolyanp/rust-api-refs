@@ -132,7 +132,7 @@ public class VectorConverter : JsonConverter
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		Vector2 result = default(Vector2);
+		Vector2 result = default;
 		if (reader.TokenType != JsonToken.Null)
 		{
 			JObject jObject = JObject.Load(reader);
@@ -146,7 +146,7 @@ public class VectorConverter : JsonConverter
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		Vector3 result = default(Vector3);
+		Vector3 result = default;
 		if (reader.TokenType != JsonToken.Null)
 		{
 			JObject jObject = JObject.Load(reader);
@@ -161,7 +161,7 @@ public class VectorConverter : JsonConverter
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		Vector4 result = default(Vector4);
+		Vector4 result = default;
 		if (reader.TokenType != JsonToken.Null)
 		{
 			JObject jObject = JObject.Load(reader);

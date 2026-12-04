@@ -7,14 +7,12 @@ internal class XElementWrapper : XContainerWrapper, IXmlElement, IXmlNode
 {
 	private List<IXmlNode> _attributes;
 
-	private XElement Element => (XElement)base.WrappedNode;
+	private XElement Element => (XElement)WrappedNode;
 
 	public override List<IXmlNode> Attributes
 	{
 		get
 		{
-			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0119: Expected O, but got Unknown
 			if (_attributes == null)
 			{
 				_attributes = new List<IXmlNode>();
@@ -35,7 +33,7 @@ internal class XElementWrapper : XContainerWrapper, IXmlElement, IXmlNode
 					}
 					if (!flag)
 					{
-						_attributes.Insert(0, new XAttributeWrapper(new XAttribute(XName.op_Implicit("xmlns"), (object)namespaceUri)));
+						_attributes.Insert(0, new XAttributeWrapper(new XAttribute("xmlns", namespaceUri)));
 					}
 				}
 			}
@@ -62,14 +60,14 @@ internal class XElementWrapper : XContainerWrapper, IXmlElement, IXmlNode
 	public bool IsEmpty => Element.IsEmpty;
 
 	public XElementWrapper(XElement element)
-		: base((XContainer)(object)element)
+		: base(element)
 	{
 	}
 
 	public void SetAttributeNode(IXmlNode attribute)
 	{
 		XObjectWrapper xObjectWrapper = (XObjectWrapper)attribute;
-		((XContainer)Element).Add(xObjectWrapper.WrappedNode);
+		Element.Add(xObjectWrapper.WrappedNode);
 		_attributes = null;
 	}
 
@@ -82,6 +80,6 @@ internal class XElementWrapper : XContainerWrapper, IXmlElement, IXmlNode
 
 	public string GetPrefixOfNamespace(string namespaceUri)
 	{
-		return Element.GetPrefixOfNamespace(XNamespace.op_Implicit(namespaceUri));
+		return Element.GetPrefixOfNamespace(namespaceUri);
 	}
 }

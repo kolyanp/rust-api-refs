@@ -203,6 +203,10 @@ public class UIPrimitiveBase : MaskableGraphic, ILayoutElement, ICanvasRaycastFi
 		}
 	}
 
+	public virtual float maxWidth => -1f;
+
+	public virtual float maxHeight => -1f;
+
 	public virtual float minWidth => 0f;
 
 	public virtual float preferredWidth

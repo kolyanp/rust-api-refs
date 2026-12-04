@@ -78,8 +78,8 @@ public class Workbench : StorageContainer
 	[Tooltip("Editor-only transform holding visual placement points. Should be removed at runtime.")]
 	public Transform upgradeVisualPlacement;
 
-	[Tooltip("Active when no upgrades are installed at all. Disabled when any upgrade is present.")]
 	[Header("Filler Visuals")]
+	[Tooltip("Active when no upgrades are installed at all. Disabled when any upgrade is present.")]
 	public Transform fullFillerVisual;
 
 	[Tooltip("Individual filler transforms that are hidden when their associated upgrade is installed.")]
@@ -88,12 +88,6 @@ public class Workbench : StorageContainer
 	private readonly List<CachedUpgrade> cachedServerUpgrades = new List<CachedUpgrade>();
 
 	public static readonly Phrase RecycleBinNotEmptyPhrase = new Phrase("workbench.recyclebin.notempty", "Empty the recycle bin before removing it");
-
-	public const int blueprintSlot = 0;
-
-	public const int experimentSlot = 1;
-
-	public const int firstUpgradeSlot = 2;
 
 	public bool Static;
 
@@ -121,27 +115,13 @@ public class Workbench : StorageContainer
 
 	private float originalMaxHealth;
 
-	public LootSpawn experimentalItems;
-
-	public GameObjectRef experimentStartEffect;
-
-	public GameObjectRef experimentSuccessEffect;
-
-	public ItemDefinition experimentResource;
-
 	public TechTreeData[] techTrees;
 
 	private float clientTechTreeMultiplier = 1f;
 
-	public static ItemDefinition blueprintBaseDef;
-
-	private ItemDefinition pendingBlueprint;
-
-	private bool creatingBlueprint;
-
 	public int UpgradeSlotCount => Mathf.Max(0, upgradeSlotCount);
 
-	public int RequiredInventorySlots => 2 + UpgradeSlotCount;
+	public int RequiredInventorySlots => UpgradeSlotCount;
 
 	public int InstalledUpgradeCount
 	{
@@ -152,7 +132,7 @@ public class Workbench : StorageContainer
 				return 0;
 			}
 			int num = 0;
-			for (int i = 2; i < RequiredInventorySlots; i++)
+			for (int i = 0; i < RequiredInventorySlots; i++)
 			{
 				if (inventory.GetSlot(i) != null)
 				{
@@ -169,43 +149,6 @@ public class Workbench : StorageContainer
 	{
 		using (TimeWarning.New("Workbench.OnRpcMessage"))
 		{
-			if (rpc == 2308794761u && (Object)(object)player != (Object)null)
-			{
-				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
-				if (Global.developer > 2)
-				{
-					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - RPC_BeginExperiment"));
-				}
-				using (TimeWarning.New("RPC_BeginExperiment"))
-				{
-					using (TimeWarning.New("Conditions"))
-					{
-						if (!RPC_Server.IsVisible.Test(2308794761u, "RPC_BeginExperiment", this, player, 3f))
-						{
-							return true;
-						}
-					}
-					try
-					{
-						using (TimeWarning.New("Call"))
-						{
-							RPCMessage msg2 = new RPCMessage
-							{
-								connection = msg.connection,
-								player = player,
-								read = msg.read
-							};
-							RPC_BeginExperiment(msg2);
-						}
-					}
-					catch (Exception ex)
-					{
-						Debug.LogException(ex);
-						player.Kick("RPC Error in RPC_BeginExperiment");
-					}
-				}
-				return true;
-			}
 			if (rpc == 2475703927u && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
@@ -226,18 +169,18 @@ public class Workbench : StorageContainer
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg3 = new RPCMessage
+							RPCMessage msg2 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RPC_OpenRecycleBin(msg3);
+							RPC_OpenRecycleBin(msg2);
 						}
 					}
-					catch (Exception ex2)
+					catch (Exception ex)
 					{
-						Debug.LogException(ex2);
+						Debug.LogException(ex);
 						player.Kick("RPC Error in RPC_OpenRecycleBin");
 					}
 				}
@@ -263,18 +206,18 @@ public class Workbench : StorageContainer
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg4 = new RPCMessage
+							RPCMessage msg3 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RPC_OpenUpgradeInventory(msg4);
+							RPC_OpenUpgradeInventory(msg3);
 						}
 					}
-					catch (Exception ex3)
+					catch (Exception ex2)
 					{
-						Debug.LogException(ex3);
+						Debug.LogException(ex2);
 						player.Kick("RPC Error in RPC_OpenUpgradeInventory");
 					}
 				}
@@ -300,18 +243,18 @@ public class Workbench : StorageContainer
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg5 = new RPCMessage
+							RPCMessage msg4 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RPC_SendTechTreeMultiplier(msg5);
+							RPC_SendTechTreeMultiplier(msg4);
 						}
 					}
-					catch (Exception ex4)
+					catch (Exception ex3)
 					{
-						Debug.LogException(ex4);
+						Debug.LogException(ex3);
 						player.Kick("RPC Error in RPC_SendTechTreeMultiplier");
 					}
 				}
@@ -337,18 +280,18 @@ public class Workbench : StorageContainer
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg6 = new RPCMessage
+							RPCMessage msg5 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RPC_TechTreeUnlock(msg6);
+							RPC_TechTreeUnlock(msg5);
 						}
 					}
-					catch (Exception ex5)
+					catch (Exception ex4)
 					{
-						Debug.LogException(ex5);
+						Debug.LogException(ex4);
 						player.Kick("RPC Error in RPC_TechTreeUnlock");
 					}
 				}
@@ -360,7 +303,7 @@ public class Workbench : StorageContainer
 
 	public bool IsUpgradeSlot(int slot)
 	{
-		if (slot >= 2)
+		if (slot >= 0)
 		{
 			return slot < RequiredInventorySlots;
 		}
@@ -513,7 +456,7 @@ public class Workbench : StorageContainer
 		{
 			return;
 		}
-		for (int i = 2; i < RequiredInventorySlots; i++)
+		for (int i = 0; i < RequiredInventorySlots; i++)
 		{
 			Item slot = inventory.GetSlot(i);
 			if (slot != null)
@@ -553,7 +496,7 @@ public class Workbench : StorageContainer
 		if (wbProto != null)
 		{
 			wbProto.upgradeItemIds = Pool.Get<List<int>>();
-			for (int i = 2; i < RequiredInventorySlots; i++)
+			for (int i = 0; i < RequiredInventorySlots; i++)
 			{
 				Item slot = inventory.GetSlot(i);
 				wbProto.upgradeItemIds.Add(slot?.info.itemid ?? 0);
@@ -907,29 +850,6 @@ public class Workbench : StorageContainer
 		return null;
 	}
 
-	public int GetScrapForExperiment()
-	{
-		if (Workbenchlevel == 1)
-		{
-			return 75;
-		}
-		if (Workbenchlevel == 2)
-		{
-			return 300;
-		}
-		if (Workbenchlevel == 3)
-		{
-			return 1000;
-		}
-		Debug.LogWarning((object)"GetScrapForExperiment fucked up big time.");
-		return 0;
-	}
-
-	public bool IsWorking()
-	{
-		return HasFlag(Flags.On);
-	}
-
 	protected override bool CanCompletePickup(BasePlayer player)
 	{
 		if (children.Count != 0)
@@ -1097,78 +1017,6 @@ public class Workbench : StorageContainer
 		return num;
 	}
 
-	public static ItemDefinition GetBlueprintTemplate()
-	{
-		if ((Object)(object)blueprintBaseDef == (Object)null)
-		{
-			blueprintBaseDef = ItemManager.FindItemDefinition("blueprintbase");
-		}
-		return blueprintBaseDef;
-	}
-
-	[RPC_Server]
-	[RPC_Server.IsVisible(3f)]
-	public void RPC_BeginExperiment(RPCMessage msg)
-	{
-		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-		BasePlayer player = msg.player;
-		if ((Object)(object)player == (Object)null || IsWorking())
-		{
-			return;
-		}
-		PersistantPlayer persistantPlayerInfo = player.PersistantPlayerInfo;
-		int num = Random.Range(0, experimentalItems.subSpawn.Length);
-		for (int i = 0; i < experimentalItems.subSpawn.Length; i++)
-		{
-			int num2 = i + num;
-			if (num2 >= experimentalItems.subSpawn.Length)
-			{
-				num2 -= experimentalItems.subSpawn.Length;
-			}
-			ItemDefinition itemDef = experimentalItems.subSpawn[num2].category.items[0].itemDef;
-			if (Object.op_Implicit((Object)(object)itemDef.Blueprint) && !itemDef.Blueprint.defaultBlueprint && itemDef.Blueprint.userCraftable && itemDef.Blueprint.isResearchable && !itemDef.Blueprint.NeedsSteamItem && !itemDef.Blueprint.NeedsSteamDLC && !persistantPlayerInfo.unlockedItems.Contains(itemDef.itemid))
-			{
-				pendingBlueprint = itemDef;
-				break;
-			}
-		}
-		if ((Object)(object)pendingBlueprint == (Object)null)
-		{
-			player.ChatMessage("You have already unlocked everything for this workbench tier.");
-		}
-		else
-		{
-			if (Interface.CallHook("OnExperimentStart", this, player) != null)
-			{
-				return;
-			}
-			Item slot = inventory.GetSlot(0);
-			if (slot != null)
-			{
-				if (!slot.MoveToContainer(player.inventory.containerMain))
-				{
-					slot.Drop(GetDropPosition(), GetDropVelocity());
-				}
-				player.inventory.loot.SendImmediate();
-			}
-			if (experimentStartEffect.isValid)
-			{
-				Effect.server.Run(experimentStartEffect.resourcePath, this, 0u, Vector3.zero, Vector3.zero);
-			}
-			SetFlagLocal(Flags.On, b: true);
-			inventory.SetLocked(isLocked: true);
-			CancelInvoke(ExperimentComplete);
-			Invoke(ExperimentComplete, 5f);
-			SendNetworkUpdate();
-			Interface.CallHook("OnExperimentStarted", this, player);
-		}
-	}
-
 	public override void Save(SaveInfo info)
 	{
 		base.Save(info);
@@ -1179,86 +1027,16 @@ public class Workbench : StorageContainer
 		}
 	}
 
-	public override void OnDied(HitInfo info)
-	{
-		base.OnDied(info);
-		CancelInvoke(ExperimentComplete);
-	}
-
-	public int GetAvailableExperimentResources()
-	{
-		Item experimentResourceItem = GetExperimentResourceItem();
-		if (experimentResourceItem == null || (Object)(object)experimentResourceItem.info != (Object)(object)experimentResource)
-		{
-			return 0;
-		}
-		return experimentResourceItem.amount;
-	}
-
-	public Item GetExperimentResourceItem()
-	{
-		return inventory.GetSlot(1);
-	}
-
-	public void ExperimentComplete()
-	{
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		Item experimentResourceItem = GetExperimentResourceItem();
-		int scrapForExperiment = GetScrapForExperiment();
-		if ((Object)(object)pendingBlueprint == (Object)null)
-		{
-			Debug.LogWarning((object)"Pending blueprint was null!");
-		}
-		if (Interface.CallHook("OnExperimentEnd", this) != null)
-		{
-			return;
-		}
-		if (experimentResourceItem != null && experimentResourceItem.amount >= scrapForExperiment && (Object)(object)pendingBlueprint != (Object)null)
-		{
-			experimentResourceItem.UseItem(scrapForExperiment);
-			Item item = ItemManager.Create(GetBlueprintTemplate(), 1, 0uL, isServerSide: true, 0uL);
-			item.blueprintTarget = pendingBlueprint.itemid;
-			creatingBlueprint = true;
-			if (!item.MoveToContainer(inventory, 0))
-			{
-				item.Drop(GetDropPosition(), GetDropVelocity());
-			}
-			creatingBlueprint = false;
-			if (experimentSuccessEffect.isValid)
-			{
-				Effect.server.Run(experimentSuccessEffect.resourcePath, this, 0u, Vector3.zero, Vector3.zero);
-			}
-		}
-		SetFlagLocal(Flags.On, b: false);
-		pendingBlueprint = null;
-		inventory.SetLocked(isLocked: false);
-		SendNetworkUpdate();
-		Interface.CallHook("OnExperimentEnded", this);
-	}
-
 	public override void PostServerLoad()
 	{
 		base.PostServerLoad();
-		using (FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate))
-		{
-			flagsUpdateScope.Set(Flags.On, b: false);
-		}
-		if (inventory != null)
-		{
-			inventory.SetLocked(isLocked: false);
-		}
 		RebuildUpgradeCache();
 		RefreshRuntimeUpgrades();
 	}
 
 	public override void ServerInit()
 	{
-		inventorySlots = Mathf.Max(inventorySlots, RequiredInventorySlots);
+		inventorySlots = RequiredInventorySlots;
 		base.ServerInit();
 		inventory.canAcceptItem = ItemFilter;
 		originalMaxHealth = startHealth;
@@ -1302,10 +1080,6 @@ public class Workbench : StorageContainer
 
 	public override bool ItemFilter(BasePlayer player, Item item, int targetSlot)
 	{
-		if ((targetSlot != 1 || !((Object)(object)item.info == (Object)(object)experimentResource)) && targetSlot == 0)
-		{
-			_ = creatingBlueprint;
-		}
 		if (IsUpgradeSlot(targetSlot))
 		{
 			if (Static)
@@ -1378,7 +1152,7 @@ public class Workbench : StorageContainer
 
 	private Item GetRecycleBinUpgradeItem()
 	{
-		for (int i = 2; i < RequiredInventorySlots; i++)
+		for (int i = 0; i < RequiredInventorySlots; i++)
 		{
 			Item slot = inventory.GetSlot(i);
 			if (slot != null && (Object)(object)((Component)slot.info).GetComponent<ItemModWorkbenchRecycleBin>() != (Object)null)
@@ -1437,7 +1211,7 @@ public class Workbench : StorageContainer
 		{
 			return;
 		}
-		for (int i = 2; i < RequiredInventorySlots; i++)
+		for (int i = 0; i < RequiredInventorySlots; i++)
 		{
 			Item slot = inventory.GetSlot(i);
 			if (slot == null)

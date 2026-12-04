@@ -4,7 +4,7 @@ using Facepunch;
 using ProtoBuf;
 using Rust;
 
-public class PhotoEntity : ImageStorageEntity, IUGCBrowserEntity
+public class PhotoEntity : ImageStorageEntity, IUGCBrowserEntity, ICensorableContent
 {
 	public ulong PhotographerSteamId { get; private set; }
 

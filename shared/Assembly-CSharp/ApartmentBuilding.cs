@@ -34,12 +34,16 @@ public class ApartmentBuilding : BaseEntity
 
 	private Dictionary<ApartmentSize, int> remainingRooms = new Dictionary<ApartmentSize, int>();
 
+	[NonSerialized]
 	public NetworkableId ClientApartmentRoomNetId;
 
+	[NonSerialized]
 	public string ClientRoomNumber;
 
+	[NonSerialized]
 	public int ClientRent;
 
+	[NonSerialized]
 	public ApartmentSize ClientRoomSize;
 
 	public static ApartmentBuilding Instance = null;
@@ -181,6 +185,13 @@ public class ApartmentBuilding : BaseEntity
 				remainingRooms[room.Size] = value;
 			}
 		}
+		SendNetworkUpdate();
+	}
+
+	public void OnRoomRentedChanged(ApartmentRoom room)
+	{
+		remainingRooms.TryGetValue(room.Size, out var value);
+		remainingRooms[room.Size] = (room.IsCurrentlyRented() ? (value - 1) : (value + 1));
 		SendNetworkUpdate();
 	}
 
@@ -442,7 +453,6 @@ public class ApartmentBuilding : BaseEntity
 	{
 		roomLookup[player.userID] = room;
 		room.StartRentingRoom(player);
-		UpdateRemainingRooms();
 		NotifyRoomChanged(player.userID);
 	}
 

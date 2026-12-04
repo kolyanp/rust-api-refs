@@ -143,13 +143,13 @@ internal static class LoggerExtensions
 
 	public static void Log(this ILogger logger, LogLevel logLevel, EventId eventId, Exception? exception, string? message, params object?[] args)
 	{
-		System.ThrowHelper.ThrowIfNull(logger, "logger");
+		ThrowHelper.ThrowIfNull(logger, "logger");
 		logger.Log(logLevel, eventId, new FormattedLogValues(message, args), exception, _messageFormatter);
 	}
 
 	public static IDisposable? BeginScope(this ILogger logger, string messageFormat, params object?[] args)
 	{
-		System.ThrowHelper.ThrowIfNull(logger, "logger");
+		ThrowHelper.ThrowIfNull(logger, "logger");
 		return logger.BeginScope(new FormattedLogValues(messageFormat, args));
 	}
 

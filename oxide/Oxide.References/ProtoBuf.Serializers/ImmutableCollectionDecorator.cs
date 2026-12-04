@@ -147,7 +147,7 @@ internal sealed class ImmutableCollectionDecorator : ListDecorator
 		object obj = builderFactory.Invoke(null, null);
 		int field = source.FieldNumber;
 		object[] array = new object[1];
-		if (base.AppendToCollection && value != null && ((IList)value).Count != 0)
+		if (AppendToCollection && value != null && ((IList)value).Count != 0)
 		{
 			if ((object)addRange != null)
 			{
@@ -187,11 +187,11 @@ internal sealed class ImmutableCollectionDecorator : ListDecorator
 
 	protected override void EmitRead(CompilerContext ctx, Local valueFrom)
 	{
-		using Local local = (base.AppendToCollection ? ctx.GetLocalWithValue(ExpectedType, valueFrom) : null);
+		using Local local = (AppendToCollection ? ctx.GetLocalWithValue(ExpectedType, valueFrom) : null);
 		using Local local2 = new Local(ctx, builderFactory.ReturnType);
 		ctx.EmitCall(builderFactory);
 		ctx.StoreValue(local2);
-		if (base.AppendToCollection)
+		if (AppendToCollection)
 		{
 			CodeLabel label = ctx.DefineLabel();
 			if (!ExpectedType.IsValueType)
@@ -224,9 +224,7 @@ internal sealed class ImmutableCollectionDecorator : ListDecorator
 			}
 			else
 			{
-				MethodInfo moveNext;
-				MethodInfo current;
-				MethodInfo enumeratorInfo = GetEnumeratorInfo(ctx.Model, out moveNext, out current);
+				MethodInfo enumeratorInfo = GetEnumeratorInfo(ctx.Model, out var moveNext, out var current);
 				Type returnType = enumeratorInfo.ReturnType;
 				using Local local3 = new Local(ctx, returnType);
 				ctx.LoadAddress(local, ExpectedType);

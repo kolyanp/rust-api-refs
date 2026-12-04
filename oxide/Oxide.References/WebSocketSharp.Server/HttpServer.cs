@@ -338,12 +338,12 @@ public class HttpServer
 		}
 		bool flag = _listener.SslConfiguration.ServerCertificate != null;
 		bool flag2 = EndPointListener.CertificateExists(_port, _listener.CertificateFolderPath);
-		if (flag && flag2)
+		if (flag & flag2)
 		{
 			_logger.Warn("The server certificate associated with the port number already exists.");
 			return null;
 		}
-		return (!(flag || flag2)) ? "The secure connection requires a server certificate." : null;
+		return (!(flag | flag2)) ? "The secure connection requires a server certificate." : null;
 	}
 
 	private static string convertToString(IPAddress address)
@@ -375,15 +375,15 @@ public class HttpServer
 	{
 		EventHandler<HttpRequestEventArgs> eventHandler = context.Request.HttpMethod switch
 		{
-			"PATCH" => this.OnPatch, 
-			"CONNECT" => this.OnConnect, 
-			"TRACE" => this.OnTrace, 
-			"OPTIONS" => this.OnOptions, 
-			"DELETE" => this.OnDelete, 
-			"PUT" => this.OnPut, 
-			"POST" => this.OnPost, 
-			"HEAD" => this.OnHead, 
-			"GET" => this.OnGet, 
+			"PATCH" => OnPatch, 
+			"CONNECT" => OnConnect, 
+			"TRACE" => OnTrace, 
+			"OPTIONS" => OnOptions, 
+			"DELETE" => OnDelete, 
+			"PUT" => OnPut, 
+			"POST" => OnPost, 
+			"HEAD" => OnHead, 
+			"GET" => OnGet, 
 			_ => null, 
 		};
 		if (eventHandler != null)
@@ -416,7 +416,7 @@ public class HttpServer
 			try
 			{
 				WebSocketSharp.Net.HttpListenerContext ctx = _listener.GetContext();
-				ThreadPool.QueueUserWorkItem(delegate
+				ThreadPool.QueueUserWorkItem((object state) =>
 				{
 					try
 					{

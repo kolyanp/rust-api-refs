@@ -24,8 +24,8 @@ public class UI_MainMenuManager : SingletonComponent<UI_MainMenuManager>
 	[SerializeField]
 	private Transform _genericPopupParent;
 
-	[SerializeField]
 	[Header("Background Image Settings")]
+	[SerializeField]
 	private CanvasGroup _homeVideoOverlay;
 
 	[SerializeField]
@@ -45,6 +45,9 @@ public class UI_MainMenuManager : SingletonComponent<UI_MainMenuManager>
 	private UI_SafeZoneWarning _safeZoneWarningPopup;
 
 	[SerializeField]
+	private GameObject[] _footer;
+
+	[SerializeField]
 	private GameObject storeNewTag;
 
 	public static Action OnOpenStateChanged;
@@ -56,6 +59,9 @@ public class UI_MainMenuManager : SingletonComponent<UI_MainMenuManager>
 	public List<GameObject> HideInMenu = new List<GameObject>();
 
 	public List<GameObject> HideInGame = new List<GameObject>();
+
+	[SerializeField]
+	private GameObject characterCreatorButton;
 
 	public Transform GenericPopupParent => _genericPopupParent;
 

@@ -75,7 +75,7 @@ internal class Compilation
 		{
 			compiledAssembly = new CompiledAssembly(name, plugins.ToArray(), rawAssembly, duration, symbols);
 		}
-		Interface.Oxide.NextTick(delegate
+		Interface.Oxide.NextTick(() =>
 		{
 			callback(this);
 		});
@@ -118,7 +118,7 @@ internal class Compilation
 
 	internal void Prepare(Action callback)
 	{
-		ThreadPool.QueueUserWorkItem(delegate
+		ThreadPool.QueueUserWorkItem((object _) =>
 		{
 			try
 			{

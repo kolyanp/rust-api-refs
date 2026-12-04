@@ -355,9 +355,7 @@ internal class ListDecorator : ProtoDecoratorBase
 	protected override void EmitWrite(CompilerContext ctx, Local valueFrom)
 	{
 		using Local local = ctx.GetLocalWithValue(ExpectedType, valueFrom);
-		MethodInfo moveNext;
-		MethodInfo current;
-		MethodInfo enumeratorInfo = GetEnumeratorInfo(ctx.Model, out moveNext, out current);
+		MethodInfo enumeratorInfo = GetEnumeratorInfo(ctx.Model, out var moveNext, out var current);
 		Type returnType = enumeratorInfo.ReturnType;
 		bool writePacked = WritePacked;
 		using Local local2 = new Local(ctx, returnType);
@@ -418,7 +416,7 @@ internal class ListDecorator : ProtoDecoratorBase
 		}
 		else
 		{
-			token = default(SubItemToken);
+			token = default;
 		}
 		bool flag = !SupportNull;
 		foreach (object item in (IEnumerable)value)

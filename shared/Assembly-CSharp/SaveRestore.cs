@@ -28,13 +28,17 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 	{
 		public string WipeId;
 
+		public string PublicWipeId;
+
 		public string[] DiscoveredLivestockSpecials;
 
 		public Dictionary<string, float> EventHoursRemaining;
+
+		public ulong LastUIDGiven;
 	}
 
 	[CompilerGenerated]
-	private sealed class _003CDoAutomatedSave_003Ed__32 : IEnumerator<object>, IEnumerator, IDisposable
+	private sealed class _003CDoAutomatedSave_003Ed__36 : IEnumerator<object>, IEnumerator, IDisposable
 	{
 		private int _003C_003E1__state;
 
@@ -65,7 +69,7 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 		}
 
 		[DebuggerHidden]
-		public _003CDoAutomatedSave_003Ed__32(int _003C_003E1__state)
+		public _003CDoAutomatedSave_003Ed__36(int _003C_003E1__state)
 		{
 			this._003C_003E1__state = _003C_003E1__state;
 		}
@@ -164,6 +168,8 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 
 	public static string WipeId { get; private set; }
 
+	public static string PublicWipeId { get; private set; }
+
 	public static List<BaseEntity> FindMapEntities()
 	{
 		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
@@ -242,15 +248,15 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 
 	public static bool Load(string strFilename = "", bool allowOutOfDateSaves = false)
 	{
-		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0398: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0364: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0389: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0316: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e1: Unknown result type (might be due to invalid IL or missing references)
 		SaveCreatedTime = DateTime.UtcNow;
 		LivestockAnimal.LoadDiscoveredSpecials(null);
 		try
@@ -286,6 +292,7 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 					binaryReader.ReadChar();
 					saveExtraData = JsonConvert.DeserializeObject<SaveExtraData>(binaryReader.ReadString());
 					WipeId = saveExtraData.WipeId;
+					PublicWipeId = saveExtraData.PublicWipeId;
 					EventSchedule.LoadHoursRemaining(saveExtraData.EventHoursRemaining);
 				}
 				LivestockAnimal.LoadDiscoveredSpecials(saveExtraData?.DiscoveredLivestockSpecials);
@@ -294,7 +301,7 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 					binaryReader.ReadChar();
 					SaveCreatedTime = Epoch.ToDateTime((long)binaryReader.ReadInt32());
 				}
-				if (binaryReader.ReadUInt32() != 290)
+				if (binaryReader.ReadUInt32() != 291)
 				{
 					if (allowOutOfDateSaves)
 					{
@@ -308,6 +315,7 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 				ClearMapEntities(list);
 				Assert.IsTrue(BaseEntity.saveList.Count == 0, "BaseEntity.saveList isn't empty!");
 				Net.sv.Reset();
+				Net.sv.RegisterUID(saveExtraData?.LastUIDGiven ?? 0);
 				Application.isLoadingSave = true;
 				HashSet<NetworkableId> hashSet = new HashSet<NetworkableId>();
 				HashSet<ulong> hashSet2 = new HashSet<ulong>();
@@ -448,7 +456,7 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 				}
 			}
 			DebugEx.Log("\tdone.", (StackTraceLogType)0);
-			if (!AI.useUnityNavmesh && !AiManager.nav_disable && Object.op_Implicit((Object)(object)RustNavigation.Instance) && ((Behaviour)RustNavigation.Instance).enabled)
+			if (!AiManager.nav_disable && Object.op_Implicit((Object)(object)RustNavigation.Instance) && ((Behaviour)RustNavigation.Instance).enabled)
 			{
 				RustNavigation.Instance.Load(Path.ChangeExtension(strFilename, ".navmesh"));
 			}
@@ -606,6 +614,10 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 		{
 			WipeId = Guid.NewGuid().ToString("N");
 		}
+		if (PublicWipeId == null)
+		{
+			PublicWipeId = Guid.NewGuid().ToString("N");
+		}
 	}
 
 	public static void AddOnSaveCallback(Action<Stream> callback)
@@ -664,7 +676,7 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 			iEnts = WriteEntities(writer);
 		}
 		timerWrite.Stop();
-		if (!AI.useUnityNavmesh && !AiManager.nav_disable && Object.op_Implicit((Object)(object)RustNavigation.Instance) && ((Behaviour)RustNavigation.Instance).enabled)
+		if (!AiManager.nav_disable && Object.op_Implicit((Object)(object)RustNavigation.Instance) && ((Behaviour)RustNavigation.Instance).enabled)
 		{
 			timerNavmesh.Start();
 			try
@@ -851,11 +863,11 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 		}
 	}
 
-	[IteratorStateMachine(typeof(_003CDoAutomatedSave_003Ed__32))]
+	[IteratorStateMachine(typeof(_003CDoAutomatedSave_003Ed__36))]
 	private IEnumerator DoAutomatedSave(bool AndWait = false)
 	{
 		Interface.CallHook("OnServerSave");
-		return new _003CDoAutomatedSave_003Ed__32(0)
+		return new _003CDoAutomatedSave_003Ed__36(0)
 		{
 			_003C_003E4__this = this,
 			AndWait = AndWait
@@ -933,13 +945,15 @@ public class SaveRestore : SingletonComponent<SaveRestore>
 		writer.Write((sbyte)82);
 		SaveExtraData saveExtraData = new SaveExtraData();
 		saveExtraData.WipeId = WipeId;
+		saveExtraData.PublicWipeId = PublicWipeId;
 		saveExtraData.DiscoveredLivestockSpecials = LivestockAnimal.DiscoveredSpecialNames();
 		saveExtraData.EventHoursRemaining = EventSchedule.SaveHoursRemaining();
+		saveExtraData.LastUIDGiven = Net.sv.GetLastUIDGiven();
 		writer.Write((sbyte)74);
 		writer.Write(JsonConvert.SerializeObject((object)saveExtraData));
 		writer.Write((sbyte)68);
 		writer.Write(Epoch.FromDateTime(SaveCreatedTime));
-		writer.Write(290u);
+		writer.Write(291u);
 	}
 
 	private static int WriteEntities(BinaryWriter writer)

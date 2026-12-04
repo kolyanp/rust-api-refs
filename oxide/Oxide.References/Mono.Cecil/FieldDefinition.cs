@@ -373,7 +373,7 @@ public sealed class FieldDefinition : FieldReference, IMemberDefinition, ICustom
 		{
 			return;
 		}
-		if (!base.HasImage)
+		if (!HasImage)
 		{
 			offset = -1;
 			return;
@@ -383,7 +383,7 @@ public sealed class FieldDefinition : FieldReference, IMemberDefinition, ICustom
 
 	private void ResolveRVA()
 	{
-		if (rva == -2 && base.HasImage)
+		if (rva == -2 && HasImage)
 		{
 			rva = Module.Read(this, (FieldDefinition field, MetadataReader reader) => reader.ReadFieldRVA(field));
 		}
