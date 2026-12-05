@@ -1,4 +1,3 @@
-using CompanionServer.Cameras;
 using ProtoBuf;
 
 namespace CompanionServer;
@@ -17,11 +16,13 @@ public interface IConnection
 
 	InputState InputState { get; set; }
 
-	CameraTrees.Viewer TreeCells { get; }
-
 	uint CameraViewVersion { get; set; }
 
 	bool SkipCameraRays { get; set; }
+
+	int CameraRequests { get; set; }
+
+	int AppliedCameraRequest { get; set; }
 
 	void Send(AppResponse response);
 

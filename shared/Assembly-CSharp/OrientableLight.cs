@@ -43,6 +43,24 @@ public class OrientableLight : SimpleLight
 
 	private bool IsFacingDown => HasFlag(Flags.Reserved18);
 
+	public Quaternion AimPitchRotation
+	{
+		get
+		{
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+			return Quaternion.Euler(pitchAmount, 0f, 0f);
+		}
+	}
+
+	public Quaternion AimYawRotation
+	{
+		get
+		{
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+			return Quaternion.Euler(0f, yawAmount, 0f);
+		}
+	}
+
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{
 		using (TimeWarning.New("OrientableLight.OnRpcMessage"))

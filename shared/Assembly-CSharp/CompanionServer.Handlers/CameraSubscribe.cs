@@ -20,6 +20,7 @@ public class CameraSubscribe : BasePlayerHandler<AppCameraSubscribe>
 			SendError("update_app");
 			return;
 		}
+		int request = ++Client.CameraRequests;
 		uint version = (uint)Mathf.Clamp(Mathf.Min((int)Proto.version, CameraRenderer.version), 1, 2);
 		if (version >= 2)
 		{
@@ -29,6 +30,12 @@ public class CameraSubscribe : BasePlayerHandler<AppCameraSubscribe>
 				version = 1u;
 			}
 		}
+		if (request < Client.AppliedCameraRequest)
+		{
+			SendError("superseded");
+			return;
+		}
+		Client.AppliedCameraRequest = request;
 		CameraRendererManager instance = SingletonComponent<CameraRendererManager>.Instance;
 		if ((Object)(object)instance == (Object)null)
 		{
@@ -90,7 +97,6 @@ public class CameraSubscribe : BasePlayerHandler<AppCameraSubscribe>
 		Client.CameraViewVersion = version;
 		Client.SkipCameraRays = Proto.skipRays;
 		instance.StartRendering(remoteControllable);
-		Client.TreeCells.Reset(Proto.knownTreeCells);
 		AppResponse val = Pool.Get<AppResponse>();
 		AppCameraInfo val2 = Pool.Get<AppCameraInfo>();
 		val2.width = CameraRenderer.width;

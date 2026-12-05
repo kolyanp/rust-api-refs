@@ -24,18 +24,22 @@ public static class CameraTrees
 	{
 		internal readonly Dictionary<int, uint> Known = new Dictionary<int, uint>();
 
+		internal uint Generation;
+
+		internal bool Announce;
+
 		internal double NextCheck;
 
-		public void Reset(List<ulong> known)
+		public Viewer()
+		{
+			StartOver();
+		}
+
+		public void StartOver()
 		{
 			Known.Clear();
-			if (known != null)
-			{
-				foreach (ulong item in known)
-				{
-					Known[(int)(item >> 32)] = (uint)item;
-				}
-			}
+			Generation = ++_lastGeneration;
+			Announce = true;
 			NextCheck = 0.0;
 		}
 	}
@@ -71,6 +75,8 @@ public static class CameraTrees
 	private static uint _lastVersion = 1u;
 
 	private static uint _builtVersion = 1u;
+
+	private static uint _lastGeneration = (uint)new Random().Next();
 
 	private static readonly Dictionary<int, Cell> _packed = new Dictionary<int, Cell>();
 
@@ -242,8 +248,11 @@ public static class CameraTrees
 
 	private static bool SendTo(Listener listener, Connection connection, Viewer viewer, Vector3 camera)
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		AppTreeCells val = null;
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		AppTreeCells cells = (viewer.Announce ? NewCells(viewer) : null);
+		viewer.Announce = false;
+		Forget(viewer, camera, ref cells);
 		int num = 0;
 		bool result = false;
 		foreach (int item in CellsNear(camera, CameraRenderer.treeRadius))
@@ -254,47 +263,83 @@ public static class CameraTrees
 			{
 				continue;
 			}
-			Cell val2 = Packed(item);
-			int num3 = val2.trees?.Length ?? 0;
-			if (!flag && num3 == 0)
+			Cell val = Packed(item);
+			int num3 = val.trees?.Length ?? 0;
+			if (flag || num3 != 0)
 			{
+				if (num > 0 && num + num3 > 49152)
+				{
+					result = true;
+					break;
+				}
+				if (cells == null)
+				{
+					cells = NewCells(viewer);
+				}
+				num += num3;
+				cells.cells.Add(val.Copy());
 				viewer.Known[item] = num2;
-				continue;
 			}
-			if (num > 0 && num + num3 > 49152)
-			{
-				result = true;
-				break;
-			}
-			if (val == null)
-			{
-				val = Pool.Get<AppTreeCells>();
-				val.cells = Pool.Get<List<Cell>>();
-				val.cellSize = TreeManager.CellSize;
-				val.gridSize = TreeManager.server.GridSize;
-				val.radius = CameraRenderer.treeRadius;
-			}
-			num += num3;
-			val.cells.Add(val2.Copy());
-			viewer.Known[item] = num2;
 		}
-		if (val != null)
+		if (cells != null)
 		{
-			AppBroadcast val3 = Pool.Get<AppBroadcast>();
+			AppBroadcast val2 = Pool.Get<AppBroadcast>();
 			try
 			{
-				val3.cameraTrees = val;
+				val2.cameraTrees = cells;
 				_single.Clear();
 				_single.Add(connection);
-				listener.BroadcastTo(_single, val3);
+				listener.BroadcastTo(_single, val2);
 				_single.Clear();
 			}
 			finally
 			{
-				((IDisposable)val3)?.Dispose();
+				((IDisposable)val2)?.Dispose();
 			}
 		}
 		return result;
+	}
+
+	private static void Forget(Viewer viewer, Vector3 camera, ref AppTreeCells cells)
+	{
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		float num = TreeManager.CellSize;
+		float num2 = (float)World.Size / 2f;
+		float num3 = CameraRenderer.treeRadius * 1.5f / num + 1f;
+		float cx = (camera.x + num2) / num;
+		float cz = (camera.z + num2) / num;
+		foreach (int key in viewer.Known.Keys)
+		{
+			if (CellDistance(key, cx, cz, TreeManager.server.GridSize) > num3 * num3)
+			{
+				if (cells == null)
+				{
+					cells = NewCells(viewer);
+				}
+				cells.dropped.Add((uint)key);
+			}
+		}
+		if (cells == null)
+		{
+			return;
+		}
+		foreach (uint item in cells.dropped)
+		{
+			viewer.Known.Remove((int)item);
+		}
+	}
+
+	private static AppTreeCells NewCells(Viewer viewer)
+	{
+		AppTreeCells val = Pool.Get<AppTreeCells>();
+		val.cells = Pool.Get<List<Cell>>();
+		val.dropped = Pool.Get<List<uint>>();
+		val.cellSize = TreeManager.CellSize;
+		val.gridSize = TreeManager.server.GridSize;
+		val.radius = CameraRenderer.treeRadius;
+		val.generation = viewer.Generation;
+		return val;
 	}
 
 	public static bool IsSent(BaseEntity tree, Vector3 camera, float radius)

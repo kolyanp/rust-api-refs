@@ -8,6 +8,10 @@ public class TattooChair : BaseChair
 {
 	public const Flags Flag_CanStartTattooSession = Flags.Reserved3;
 
+	public const Flags Flag_TattooGunActive = Flags.Reserved4;
+
+	public SoundDefinition gunLoop3PDef;
+
 	private TattooStoolMountable stool;
 
 	public TattooStoolMountable Stool
@@ -130,5 +134,17 @@ public class TattooChair : BaseChair
 		BasePlayer mounted = GetMounted();
 		using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
 		flagsUpdateScope.Set(Flags.Reserved3, (Object)(object)mounted != (Object)null && !mounted.HasTattooArtist() && (Object)(object)Stool != (Object)null && Stool.AnyMounted());
+		if ((Object)(object)mounted == (Object)null || !mounted.HasTattooArtist())
+		{
+			flagsUpdateScope.Set(Flags.Reserved4, b: false);
+		}
+	}
+
+	public void SetGunActive(bool active)
+	{
+		BasePlayer mounted = GetMounted();
+		bool b = active && (Object)(object)mounted != (Object)null && mounted.HasTattooArtist();
+		using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
+		flagsUpdateScope.Set(Flags.Reserved4, b);
 	}
 }

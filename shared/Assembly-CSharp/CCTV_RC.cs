@@ -86,6 +86,44 @@ public class CCTV_RC : PoweredRemoteControlEntity, IRemoteControllableClientCall
 
 	public static CCTVWorkQueue WorkQueue = new CCTVWorkQueue();
 
+	private Quaternion _viewPitch;
+
+	private Quaternion _viewYaw;
+
+	private float _viewFovScale = 1f;
+
+	private double _viewTime = double.NegativeInfinity;
+
+	public Quaternion AimPitchRotation
+	{
+		get
+		{
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+			return Quaternion.Euler(pitchAmount, 0f, 0f);
+		}
+	}
+
+	public Quaternion AimYawRotation
+	{
+		get
+		{
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+			return Quaternion.Euler(0f, yawAmount, 0f);
+		}
+	}
+
+	private float AimFovScale
+	{
+		get
+		{
+			if (fovScales == null || fovScales.Length == 0)
+			{
+				return 1f;
+			}
+			return fovScales[fovScaleIndex];
+		}
+	}
+
 	public override bool RequiresMouse => hasPTZ;
 
 	protected override bool EntityCanPing => true;
@@ -162,16 +200,56 @@ public class CCTV_RC : PoweredRemoteControlEntity, IRemoteControllableClientCall
 	internal override void DoServerDestroy()
 	{
 		base.DoServerDestroy();
-		if (!skipMoveUpdate)
-		{
-			((PersistentObjectWorkQueue<CCTV_RC>)WorkQueue).Remove(this);
-		}
+		((PersistentObjectWorkQueue<CCTV_RC>)WorkQueue).Remove(this);
 	}
 
 	public override void PostServerLoad()
 	{
 		base.PostServerLoad();
 		UpdateRotation(10000f);
+	}
+
+	private void AdvanceView()
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		double unscaledTimeAsDouble = Time.unscaledTimeAsDouble;
+		float num = (float)(unscaledTimeAsDouble - _viewTime);
+		_viewTime = unscaledTimeAsDouble;
+		_viewPitch = Mathx.Lerp(_viewPitch, AimPitchRotation, clientLerpSpeed, num);
+		_viewYaw = Mathx.Lerp(_viewYaw, AimYawRotation, clientLerpSpeed, num);
+		_viewFovScale = ((fovScales != null && fovScales.Length > 1) ? Mathx.Lerp(_viewFovScale, AimFovScale, zoomLerpSpeed, num) : AimFovScale);
+	}
+
+	public override Matrix4x4 GetEyesMatrix()
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		AdvanceView();
+		return yaw.parent.localToWorldMatrix * Matrix4x4.TRS(yaw.localPosition, _viewYaw, yaw.localScale) * yaw.worldToLocalMatrix * pitch.parent.localToWorldMatrix * Matrix4x4.TRS(pitch.localPosition, _viewPitch, pitch.localScale) * pitch.worldToLocalMatrix * viewEyes.localToWorldMatrix;
 	}
 
 	public override bool ShouldInheritNetworkGroup()
@@ -310,6 +388,17 @@ public class CCTV_RC : PoweredRemoteControlEntity, IRemoteControllableClientCall
 	{
 		using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
 		flagsUpdateScope.Set(Flags.Reserved5, ViewerCount > 0);
+		if (skipMoveUpdate && !isStatic)
+		{
+			if (ViewerCount > 0)
+			{
+				((PersistentObjectWorkQueue<CCTV_RC>)WorkQueue).Add(this);
+			}
+			else
+			{
+				((PersistentObjectWorkQueue<CCTV_RC>)WorkQueue).Remove(this);
+			}
+		}
 	}
 
 	public void ServerTick()
@@ -384,36 +473,16 @@ public class CCTV_RC : PoweredRemoteControlEntity, IRemoteControllableClientCall
 
 	public void UpdateRotation(float delta)
 	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		Quaternion val = Quaternion.Euler(pitchAmount, 0f, 0f);
-		Quaternion val2 = Quaternion.Euler(0f, yawAmount, 0f);
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		float num = ((isServer && !IsBeingControlled) ? serverLerpSpeed : clientLerpSpeed);
-		pitch.localRotation = Mathx.Lerp(pitch.localRotation, val, num, delta);
-		yaw.localRotation = Mathx.Lerp(yaw.localRotation, val2, num, delta);
-		if (fovScales != null && fovScales.Length != 0)
-		{
-			if (fovScales.Length > 1)
-			{
-				fovScaleLerped = Mathx.Lerp(fovScaleLerped, fovScales[fovScaleIndex], zoomLerpSpeed, delta);
-			}
-			else
-			{
-				fovScaleLerped = fovScales[0];
-			}
-		}
-		else
-		{
-			fovScaleLerped = 1f;
-		}
+		pitch.localRotation = Mathx.Lerp(pitch.localRotation, AimPitchRotation, num, delta);
+		yaw.localRotation = Mathx.Lerp(yaw.localRotation, AimYawRotation, num, delta);
+		fovScaleLerped = ((fovScales != null && fovScales.Length > 1) ? Mathx.Lerp(fovScaleLerped, AimFovScale, zoomLerpSpeed, delta) : AimFovScale);
 	}
 
 	public override void Load(LoadInfo info)
@@ -433,6 +502,11 @@ public class CCTV_RC : PoweredRemoteControlEntity, IRemoteControllableClientCall
 
 	public override float GetFovScale()
 	{
+		if (isServer)
+		{
+			AdvanceView();
+			return _viewFovScale;
+		}
 		return fovScaleLerped;
 	}
 

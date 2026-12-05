@@ -144,22 +144,9 @@ public class TechTreeData : ScriptableObject
 		{
 			return false;
 		}
-		if (start.groupName != "Entry")
+		if (!IsPathOpenThrough(player, start))
 		{
-			if (start.IsGroup())
-			{
-				foreach (int input in start.inputs)
-				{
-					if (!PlayerHasPathForUnlock(player, GetByID(input)))
-					{
-						return false;
-					}
-				}
-			}
-			else if (start.itemDef.IsAllowed((EraRestriction)4) && !HasPlayerUnlocked(player, start))
-			{
-				return false;
-			}
+			return false;
 		}
 		foreach (int output in start.outputs)
 		{
@@ -169,6 +156,61 @@ public class TechTreeData : ScriptableObject
 			}
 		}
 		return false;
+	}
+
+	public void GetNodesWithPathForUnlock(BasePlayer player, HashSet<int> result)
+	{
+		NodeInstance entryNode = GetEntryNode();
+		if (entryNode == null)
+		{
+			return;
+		}
+		Queue<NodeInstance> queue = Pool.Get<Queue<NodeInstance>>();
+		HashSet<int> hashSet = Pool.Get<HashSet<int>>();
+		queue.Enqueue(entryNode);
+		NodeInstance result2;
+		while (queue.TryDequeue(out result2))
+		{
+			if (!hashSet.Add(result2.id) || !IsPathOpenThrough(player, result2))
+			{
+				continue;
+			}
+			foreach (int output in result2.outputs)
+			{
+				result.Add(output);
+				NodeInstance byID = GetByID(output);
+				if (byID != null)
+				{
+					queue.Enqueue(byID);
+				}
+			}
+		}
+		Pool.FreeUnmanaged<NodeInstance>(ref queue);
+		Pool.FreeUnmanaged<int>(ref hashSet);
+	}
+
+	private bool IsPathOpenThrough(BasePlayer player, NodeInstance node)
+	{
+		if (node.groupName == "Entry")
+		{
+			return true;
+		}
+		if (node.IsGroup())
+		{
+			foreach (int input in node.inputs)
+			{
+				if (!PlayerHasPathForUnlock(player, GetByID(input)))
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+		if (node.itemDef.IsAllowed((EraRestriction)4))
+		{
+			return HasPlayerUnlocked(player, node);
+		}
+		return true;
 	}
 
 	public bool PlayerCanUnlock(BasePlayer player, NodeInstance node)

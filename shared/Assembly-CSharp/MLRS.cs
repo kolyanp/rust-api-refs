@@ -150,6 +150,10 @@ public class MLRS : BaseMountable
 
 	private bool isInitialLoad = true;
 
+	public Transform YawRotator => hRotator;
+
+	public Transform PitchRotator => vRotator;
+
 	public Vector3 UserTargetHitPos
 	{
 		[CompilerGenerated]

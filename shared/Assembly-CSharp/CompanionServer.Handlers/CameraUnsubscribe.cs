@@ -13,6 +13,7 @@ public class CameraUnsubscribe : BaseHandler<AppEmpty>
 			SendError("not_enabled");
 			return default;
 		}
+		Client.AppliedCameraRequest = ++Client.CameraRequests;
 		Client.EndViewing();
 		SendSuccess();
 		return default;

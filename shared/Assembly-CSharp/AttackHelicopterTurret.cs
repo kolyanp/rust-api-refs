@@ -70,6 +70,10 @@ public class AttackHelicopterTurret : StorageContainer
 		}
 	}
 
+	public Transform YawPivot => turretHorizontal;
+
+	public Transform PitchPivot => turretVertical;
+
 	public int ClipAmmo => cachedClipAmmo;
 
 	public int InventoryAmmo => cachedInventoryAmmo;

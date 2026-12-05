@@ -156,6 +156,8 @@ public class ModularCarGarage : ContainerIOEntity
 
 	protected virtual bool LiftIsDown => vehicleLiftState == VehicleLiftState.Down;
 
+	public bool LiftShownUp => LiftIsUp;
+
 	public bool IsDestroyingChassis => HasFlag(Flags.Reserved6);
 
 	private bool IsEnteringKeycode => HasFlag(Flags.Reserved9);

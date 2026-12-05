@@ -74,6 +74,8 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 
 	private bool prevRefreshVehicleIsLockable;
 
+	private int[] conditionalBits;
+
 	public bool PropagateDamage { get; private set; } = true;
 
 	public NPCMountable NPCMountable => npcMountable;
@@ -331,6 +333,7 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 
 	public void RefreshParameters(bool removeMissing = true)
 	{
+		conditionalBits = null;
 		for (int num = conditionals.Count - 1; num >= 0; num--)
 		{
 			ConditionalObject conditionalObject = conditionals[num];
@@ -598,17 +601,73 @@ public class BaseVehicleModule : BaseVehicle, IPrefabPreProcess
 
 	public int ShownConditionals()
 	{
+		if (conditionalBits == null)
+		{
+			conditionalBits = ConditionalBits(conditionals);
+		}
 		int num = 0;
 		int num2 = 0;
-		while (conditionals != null && num2 < conditionals.Count && num2 < 30)
+		for (int i = 0; i < conditionalBits.Length; i++)
 		{
-			if (conditionals[num2] != null && ConditionalShows(conditionals[num2], out var _))
+			int num3 = conditionalBits[i];
+			if (num3 >= 0 && (num2 & (1 << num3)) == 0)
 			{
-				num |= 1 << num2;
+				num2 |= 1 << num3;
+				if (ConditionalShows(conditionals[i], out var _))
+				{
+					num |= 1 << num3;
+				}
 			}
-			num2++;
 		}
 		return num;
+	}
+
+	private static int[] ConditionalBits(List<ConditionalObject> list)
+	{
+		int[] array = new int[list?.Count ?? 0];
+		int num = 0;
+		for (int i = 0; i < array.Length; i++)
+		{
+			int j;
+			for (j = 0; j < i && (list[i] == null || list[j] == null || !SameRule(list[i], list[j])); j++)
+			{
+			}
+			ref int reference = ref array[i];
+			int num2;
+			if (list[i] == null)
+			{
+				num2 = -1;
+			}
+			else if (j < i)
+			{
+				num2 = array[j];
+			}
+			else
+			{
+				num2 = ((num < 30) ? num++ : (-1));
+			}
+			reference = num2;
+		}
+		return array;
+	}
+
+	private static bool SameRule(ConditionalObject a, ConditionalObject b)
+	{
+		int num = a.socketSettings?.Length ?? 0;
+		if (a.restrictOnHealth != b.restrictOnHealth || (a.restrictOnHealth && (a.healthRestrictionMin != b.healthRestrictionMin || a.healthRestrictionMax != b.healthRestrictionMax)) || a.restrictOnLockable != b.restrictOnLockable || (a.restrictOnLockable && a.lockableRestriction != b.lockableRestriction) || a.restrictOnAdjacent != b.restrictOnAdjacent || (a.restrictOnAdjacent && (a.adjacentRestriction != b.adjacentRestriction || a.adjacentMatch != b.adjacentMatch)) || num != (b.socketSettings?.Length ?? 0))
+		{
+			return false;
+		}
+		for (int i = 0; i < num; i++)
+		{
+			ConditionalSocketSettings conditionalSocketSettings = a.socketSettings[i];
+			ConditionalSocketSettings conditionalSocketSettings2 = b.socketSettings[i];
+			if (conditionalSocketSettings.restrictOnLocation != conditionalSocketSettings2.restrictOnLocation || (conditionalSocketSettings.restrictOnLocation && conditionalSocketSettings.locationRestriction != conditionalSocketSettings2.locationRestriction) || conditionalSocketSettings.restrictOnWheel != conditionalSocketSettings2.restrictOnWheel || (conditionalSocketSettings.restrictOnWheel && conditionalSocketSettings.wheelRestriction != conditionalSocketSettings2.wheelRestriction))
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private bool TryGetAdjacentModuleInFront(out BaseVehicleModule result)

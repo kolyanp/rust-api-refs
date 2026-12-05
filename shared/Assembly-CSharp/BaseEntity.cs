@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using CompanionServer.Cameras;
 using ConVar;
 using Development.Attributes;
 using Facepunch;
@@ -3433,6 +3434,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 		netWrite.PacketID(Message.Type.RPCMessage);
 		netWrite.EntityID(net.ID);
 		netWrite.UInt32(StringPool.Get(funcName));
+		CameraMotion.NoteEvent(this, funcName);
 		return netWrite;
 	}
 
@@ -4398,6 +4400,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	protected virtual void OnSignalBroadcast(Signal signal)
 	{
+		CameraMotion.NoteSignal(this, signal);
 	}
 
 	private RpcTarget SignalTarget(string funcName)

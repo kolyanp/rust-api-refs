@@ -237,7 +237,7 @@ public class PoweredRemoteControlEntity : IOEntity, IRemoteControllable, IAdminU
 		}
 	}
 
-	public Matrix4x4 GetEyesMatrix()
+	public virtual Matrix4x4 GetEyesMatrix()
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		return viewEyes.localToWorldMatrix;

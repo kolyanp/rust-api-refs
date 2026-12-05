@@ -121,6 +121,8 @@ public class CameraRenderer : IPooled
 
 	private const float RotationTolerance = 0.5f;
 
+	private const float ValueTolerance = 0.001f;
+
 	private const float CropStep = 0.05f;
 
 	private const int ProbeSearchInterval = 10;
@@ -164,9 +166,7 @@ public class CameraRenderer : IPooled
 
 	private Quaternion _renderRotation;
 
-	private Vector3 _displayPosition;
-
-	private Quaternion _displayRotation;
+	private double _renderTime;
 
 	private Rigidbody _body;
 
@@ -222,6 +222,12 @@ public class CameraRenderer : IPooled
 
 	private static readonly Dictionary<(int, bool), Wearable.PartRandomizer[]> _randomParts = new Dictionary<(int, bool), Wearable.PartRandomizer[]>();
 
+	private static readonly List<Transform> PivotTransforms = new List<Transform>();
+
+	private static readonly List<Quaternion> PivotRotations = new List<Quaternion>();
+
+	private static readonly List<float> Values = new List<float>();
+
 	private static float SampleJitter => Mathf.Clamp(rayJitter, 0f, 0.5f);
 
 	private void ResetRays()
@@ -266,29 +272,29 @@ public class CameraRenderer : IPooled
 		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0240: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0245: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0291: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0257: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0289: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0293: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
 		ulong num = rc.ControllingViewerId?.SteamId ?? 0;
 		if (num == 0L)
 		{
@@ -321,6 +327,7 @@ public class CameraRenderer : IPooled
 			val.cameraRays.cameraPosition = position;
 			val.cameraRays.cameraRotation = _renderRotation.eulerAngles * (MathF.PI / 180f);
 			val.cameraRays.sampleRotation = rotation.eulerAngles * (MathF.PI / 180f);
+			val.cameraRays.time = _renderTime;
 			HashSet<BaseEntity> hashSet = Pool.Get<HashSet<BaseEntity>>();
 			foreach (BaseEntity value in _colliderToEntity.Values)
 			{
@@ -372,10 +379,6 @@ public class CameraRenderer : IPooled
 		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 		_knownColliders.Clear();
 		ResetRays();
 		_colliderEntities.Clear();
@@ -387,8 +390,7 @@ public class CameraRenderer : IPooled
 		_fieldOfView = 0f;
 		_renderTransform = Matrix4x4.identity;
 		_renderRotation = Quaternion.identity;
-		_displayPosition = Vector3.zero;
-		_displayRotation = Quaternion.identity;
+		_renderTime = 0.0;
 		_body = null;
 		_bodyParent = null;
 		_bodyFound = false;
@@ -446,12 +448,8 @@ public class CameraRenderer : IPooled
 		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
 		CameraRendererManager instance = SingletonComponent<CameraRendererManager>.Instance;
 		if ((Object)(object)instance == (Object)null)
 		{
@@ -479,10 +477,8 @@ public class CameraRenderer : IPooled
 		}
 		Matrix4x4 cameraTransform = rc.GetEyesMatrix();
 		_fieldOfView = verticalFov / Mathf.Clamp(rc.GetFovScale(), 1f, 8f);
-		_displayPosition = cameraTransform.GetPosition();
 		_renderRotation = cameraTransform.rotation;
-		_displayRotation = _renderRotation;
-		Extrapolate(CameraBody(), ref _displayPosition, ref _displayRotation);
+		_renderTime = PoseTime(CameraBody());
 		_jitterSeed = (uint)Random.Range(int.MinValue, int.MaxValue);
 		_renderTransform = cameraTransform;
 		_sampleCount = Mathf.Clamp(samplesPerRender, 1, Mathf.Min(new int[3]
@@ -591,20 +587,31 @@ public class CameraRenderer : IPooled
 
 	private void BroadcastView(List<Connection> viewers, double now)
 	{
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
 		AppBroadcast val = Pool.Get<AppBroadcast>();
 		try
 		{
 			val.cameraView = Pool.Get<AppCameraView>();
 			val.cameraView.verticalFov = _fieldOfView;
 			val.cameraView.hour = (((Object)(object)TOD_Sky.Instance != (Object)null) ? TOD_Sky.Instance.Cycle.Hour : 12f);
-			val.cameraView.cameraPosition = _displayPosition;
-			val.cameraView.cameraRotation = _displayRotation.eulerAngles * (MathF.PI / 180f);
+			Matrix4x4 eyesMatrix = rc.GetEyesMatrix();
+			Vector3 position = eyesMatrix.GetPosition();
+			Quaternion rotation = eyesMatrix.rotation;
+			Extrapolate(CameraBody(), ref position, ref rotation);
+			val.cameraView.cameraPosition = position;
+			val.cameraView.cameraRotation = rotation.eulerAngles * (MathF.PI / 180f);
+			val.cameraView.time = Time.unscaledTimeAsDouble;
 			bool flag = false;
 			foreach (Connection viewer in viewers)
 			{
@@ -809,6 +816,18 @@ public class CameraRenderer : IPooled
 			return;
 		}
 		MarkSeen(ent);
+		if (ent is BasePlayer basePlayer)
+		{
+			BaseMountable mounted = basePlayer.GetMounted();
+			if (mounted != null && (Object)(object)mounted != (Object)(object)entity && mounted.IsValid())
+			{
+				MarkSeen(mounted);
+			}
+		}
+		if (ent is BaseVehicleModule { Vehicle: { } vehicle } && (Object)(object)vehicle != (Object)(object)entity && vehicle.IsValid())
+		{
+			MarkSeen(vehicle);
+		}
 		if (!(ent is PlanterBox))
 		{
 			return;
@@ -1165,6 +1184,16 @@ public class CameraRenderer : IPooled
 		}
 	}
 
+	private static double PoseTime(Rigidbody body)
+	{
+		double unscaledTimeAsDouble = Time.unscaledTimeAsDouble;
+		if ((Object)(object)body == (Object)null || body.isKinematic || Time.timeScale <= 0f)
+		{
+			return unscaledTimeAsDouble;
+		}
+		return unscaledTimeAsDouble - (Time.timeAsDouble - Time.fixedTimeAsDouble) / (double)Time.timeScale;
+	}
+
 	private Rigidbody CameraBody()
 	{
 		Transform parent = ((Component)entity).transform.parent;
@@ -1191,23 +1220,29 @@ public class CameraRenderer : IPooled
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0201: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0226: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0243: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
 		Transform transform = ((Component)ent).transform;
 		VisibleEntity val = Pool.Get<VisibleEntity>();
 		val.entityId = ObscureEntityId(ent.net.ID);
@@ -1227,14 +1262,22 @@ public class CameraRenderer : IPooled
 		{
 			val.spin = spinnerWheel.wheel.localEulerAngles;
 		}
-		if (ent is AutoTurret autoTurret)
+		List<Quaternion> list = CurrentPivots(ent);
+		if (list.Count > 0)
 		{
-			val.aim = autoTurret.aimDir;
+			val.pivots = Pool.Get<List<Vector4>>();
+			foreach (Quaternion item in list)
+			{
+				val.pivots.Add(new Vector4(item.x, item.y, item.z, item.w));
+			}
 		}
-		else if (ent is MLRS mLRS && (Object)(object)mLRS.firingPoint != (Object)null)
+		List<float> list2 = CurrentValues(ent);
+		if (list2.Count > 0)
 		{
-			val.aim = mLRS.firingPoint.forward;
+			val.values = Pool.Get<List<float>>();
+			val.values.AddRange(list2);
 		}
+		(val.lastEvent, val.eventCount) = CameraMotion.LatestEvent(ent);
 		if (ent is ElectricWindmill electricWindmill)
 		{
 			val.windSpeed = electricWindmill.WindSpeedScale;
@@ -1252,22 +1295,26 @@ public class CameraRenderer : IPooled
 		if (ent is BasePlayer basePlayer)
 		{
 			BaseMountable mounted = basePlayer.GetMounted();
-			Quaternion rotation2;
-			if ((Object)(object)mounted != (Object)null && (Object)(object)mounted.mountAnchor != (Object)null)
+			Quaternion val4;
+			if ((Object)(object)mounted != (Object)null)
 			{
-				rotation2 = mounted.mountAnchor.rotation;
-				val.rotation = rotation2.eulerAngles;
+				val4 = MountedRotation(mounted);
+				val.rotation = val4.eulerAngles;
 			}
 			else if (basePlayer.eyes != null)
 			{
-				rotation2 = basePlayer.eyes.rotation;
-				val.rotation = new Vector3(0f, rotation2.eulerAngles.y, 0f);
+				val4 = basePlayer.eyes.rotation;
+				val.rotation = new Vector3(0f, val4.eulerAngles.y, 0f);
 			}
 			if (Vector3.Distance(transform.position, cameraPos) <= (float)playerNameMaxDistance)
 			{
 				val.name = basePlayer.displayName;
 			}
 			val.player = DescribePlayer(basePlayer);
+			if ((Object)(object)mounted != (Object)null && mounted.net != null)
+			{
+				val.player.mountId = ObscureEntityId(mounted.net.ID);
+			}
 		}
 		else if (ent is BuildingBlock buildingBlock)
 		{
@@ -1275,6 +1322,10 @@ public class CameraRenderer : IPooled
 			val.skin = buildingBlock.skinID;
 			val.modelState = buildingBlock.modelState;
 			val.color = buildingBlock.customColour;
+			val.wallpaperSkin = buildingBlock.wallpaperID;
+			val.wallpaperSkin2 = buildingBlock.wallpaperID2;
+			val.wallpaperRotation = buildingBlock.wallpaperRotation;
+			val.wallpaperRotation2 = buildingBlock.wallpaperRotation2;
 		}
 		else if (ent is Mannequin mannequin)
 		{
@@ -1297,6 +1348,10 @@ public class CameraRenderer : IPooled
 		{
 			val.variant = ShownParts(module);
 		}
+		else if (ent is ModularCarGarage modularCarGarage)
+		{
+			val.variant = (modularCarGarage.LiftShownUp ? 1 : 0);
+		}
 		else if (ent is LivestockAnimal livestockAnimal)
 		{
 			bool flag = (Object)(object)livestockAnimal.PatternSet != (Object)null && livestockAnimal.PatternSet.Range is LivestockPatternRange;
@@ -1304,6 +1359,40 @@ public class CameraRenderer : IPooled
 			val.coatSeed = (int)ObscureEntityId((uint)livestockAnimal.CoatSeed, _entityIdKey0, _entityIdKey1);
 		}
 		return val;
+	}
+
+	private static Quaternion MountedRotation(BaseMountable mount)
+	{
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		Transform mountAnchor = mount.mountAnchor;
+		if (!(mount is Mortar mortar))
+		{
+			if (!(mount is ComputerStation) && !(mount is SatelliteControlComputer) && !(mount is WaterWheelMountable))
+			{
+				if ((mount is SlotMachine || mount is PTBoatTurret) && (Object)(object)mountAnchor != (Object)null)
+				{
+					return mountAnchor.rotation;
+				}
+			}
+			else if ((Object)(object)mountAnchor != (Object)null)
+			{
+				return Quaternion.LookRotation(mountAnchor.forward, ((Component)mount).transform.up);
+			}
+		}
+		else if ((Object)(object)mortar.yawTransform != (Object)null)
+		{
+			return Quaternion.LookRotation(mortar.yawTransform.forward, mortar.yawTransform.up);
+		}
+		return Quaternion.LookRotation(((Component)mount).transform.forward, ((Component)mount).transform.up);
 	}
 
 	private static VisiblePlayer DescribeFigure(Mannequin mannequin)
@@ -1355,9 +1444,9 @@ public class CameraRenderer : IPooled
 	private static VisiblePlayer DescribePlayer(BasePlayer player)
 	{
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
 		VisiblePlayer val = Pool.Get<VisiblePlayer>();
 		val.pose = (PlayerPose)(player.IsSleeping() ? 2 : (player.IsIncapacitated() ? 3 : (player.isMounted ? 4 : (player.IsSwimming() ? 5 : (player.IsDucked() ? 1 : 0)))));
 		ModelState modelState = player.modelState;
@@ -1366,6 +1455,12 @@ public class CameraRenderer : IPooled
 			val.modelFlags = modelState.flags & -26627;
 			val.mountPose = (modelState.mounted ? modelState.poseType : 0);
 			val.waterLevel = Mathf.Round(modelState.waterLevel * 10f) / 10f;
+		}
+		BaseMountable mounted = player.GetMounted();
+		if ((Object)(object)mounted != (Object)null && (modelState == null || !modelState.mounted))
+		{
+			val.modelFlags = (val.modelFlags | 0x204) & -65;
+			val.mountPose = (int)mounted.mountPose;
 		}
 		if (player.eyes != null)
 		{
@@ -1388,8 +1483,9 @@ public class CameraRenderer : IPooled
 			}
 		}
 		HeldEntity heldEntity = player.GetHeldEntity();
-		BaseMountable mounted = player.GetMounted();
-		AddWornWhile(val, ((Object)(object)mounted != (Object)null) ? mounted.wearWhileMounted : null);
+		BaseMountable mounted2 = player.GetMounted();
+		val.mountPrefabId = (((Object)(object)mounted2 != (Object)null) ? mounted2.prefabID : 0u);
+		AddWornWhile(val, ((Object)(object)mounted2 != (Object)null) ? mounted2.wearWhileMounted : null);
 		AddWornWhile(val, ((Object)(object)heldEntity != (Object)null) ? heldEntity.WearableWhileEquipped : null);
 		val.held = (((Object)(object)heldEntity != (Object)null) ? DescribeHeld(heldEntity) : null);
 		val.carried = Pool.Get<List<HeldItem>>();
@@ -1580,13 +1676,9 @@ public class CameraRenderer : IPooled
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
 		if (ent is BasePlayer)
 		{
 			return false;
@@ -1596,15 +1688,15 @@ public class CameraRenderer : IPooled
 		Quaternion val2 = default;
 		((Component)ent).transform.GetPositionAndRotation(ref val, ref val2);
 		Vector3 val3 = val - sent.position;
-		if (val3.sqrMagnitude >= 0.0001f || Quaternion.Angle(val2, visible.SentRotation) >= 0.5f || ent.flags != (BaseEntity.Flags)sent.flags || (ent is GrowableEntity crop && (StageModel(crop) != sent.model || Growth(crop) != sent.growth || FruitScale(crop) != sent.fruitScale || CropHealth(crop) != sent.health)) || (ent is SpinnerWheel spinnerWheel && (Object)(object)spinnerWheel.wheel != (Object)null && Quaternion.Angle(spinnerWheel.wheel.localRotation, Quaternion.Euler(sent.spin)) >= 0.5f) || (ent is AutoTurret autoTurret && Vector3.Angle(autoTurret.aimDir, sent.aim) >= 0.5f) || (ent is MLRS mLRS && (Object)(object)mLRS.firingPoint != (Object)null && Vector3.Angle(mLRS.firingPoint.forward, sent.aim) >= 0.5f) || (ent is ElectricWindmill electricWindmill && (!Mathf.Approximately(electricWindmill.WindSpeedScale, sent.windSpeed) || Mathf.Abs(Mathf.DeltaAngle(WindAim(electricWindmill), sent.windAim)) >= 0.5f)) || (ent is Mannequin mannequin && (mannequin.PoseIndex != sent.figurePose || !WearsAsSent(mannequin, sent.figure))) || (ent is ConstructableEntity { states: not null } constructableEntity && BuildStage(constructableEntity) != sent.variant) || (ent is BaseVehicleModule module && ShownParts(module) != sent.variant))
+		if (val3.sqrMagnitude >= 0.0001f || Quaternion.Angle(val2, visible.SentRotation) >= 0.5f || ent.flags != (BaseEntity.Flags)sent.flags || (ent is GrowableEntity crop && (StageModel(crop) != sent.model || Growth(crop) != sent.growth || FruitScale(crop) != sent.fruitScale || CropHealth(crop) != sent.health)) || (ent is SpinnerWheel spinnerWheel && (Object)(object)spinnerWheel.wheel != (Object)null && Quaternion.Angle(spinnerWheel.wheel.localRotation, Quaternion.Euler(sent.spin)) >= 0.5f) || !SamePivots(CurrentPivots(ent), sent.pivots) || !SameValues(CurrentValues(ent), sent.values) || CameraMotion.LatestEvent(ent).Count != sent.eventCount || (ent is ElectricWindmill electricWindmill && (!Mathf.Approximately(electricWindmill.WindSpeedScale, sent.windSpeed) || Mathf.Abs(Mathf.DeltaAngle(WindAim(electricWindmill), sent.windAim)) >= 0.5f)) || (ent is Mannequin mannequin && (mannequin.PoseIndex != sent.figurePose || !WearsAsSent(mannequin, sent.figure))) || (ent is ConstructableEntity { states: not null } constructableEntity && BuildStage(constructableEntity) != sent.variant) || (ent is BaseVehicleModule module && ShownParts(module) != sent.variant) || (ent is ModularCarGarage modularCarGarage && (modularCarGarage.LiftShownUp ? 1 : 0) != sent.variant))
 		{
 			return false;
 		}
 		if (ent is BuildingBlock buildingBlock)
 		{
-			if (buildingBlock.grade == (BuildingGrade.Enum)sent.grade && buildingBlock.skinID == sent.skin && buildingBlock.modelState == sent.modelState)
+			if (buildingBlock.grade == (BuildingGrade.Enum)sent.grade && buildingBlock.skinID == sent.skin && buildingBlock.modelState == sent.modelState && buildingBlock.customColour == sent.color && buildingBlock.wallpaperID == sent.wallpaperSkin && buildingBlock.wallpaperID2 == sent.wallpaperSkin2 && buildingBlock.wallpaperRotation == sent.wallpaperRotation)
 			{
-				return buildingBlock.customColour == sent.color;
+				return buildingBlock.wallpaperRotation2 == sent.wallpaperRotation2;
 			}
 			return false;
 		}
@@ -1618,7 +1710,94 @@ public class CameraRenderer : IPooled
 
 	private static int ShownParts(BaseVehicleModule module)
 	{
-		return module.ShownConditionals() | 0x40000000;
+		bool flag = module.Vehicle is ModularCar modularCar && modularCar.CarLock.HasALock && (modularCar.CarLock.CentralLockingIsOn || modularCar.CarLock.CodeEntryBlocked(null));
+		return module.ShownConditionals() | 0x40000000 | (flag ? int.MinValue : 0);
+	}
+
+	private static List<Quaternion> CurrentPivots(BaseEntity ent)
+	{
+		PivotTransforms.Clear();
+		PivotRotations.Clear();
+		CameraMotion.GetPivots(ent, PivotTransforms);
+		if (PivotTransforms.Count > 0)
+		{
+			CameraMotion.GetPivotRotations(ent, PivotTransforms, PivotRotations);
+		}
+		return PivotRotations;
+	}
+
+	private static bool SamePivots(List<Quaternion> current, List<Vector4> sent)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		if (current.Count != (sent?.Count ?? 0))
+		{
+			return false;
+		}
+		for (int i = 0; i < current.Count; i++)
+		{
+			if (Quaternion.Angle(current[i], ToQuaternion(sent[i])) >= 0.5f)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static bool SamePivots(List<Vector4> a, List<Vector4> b)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		int num = a?.Count ?? 0;
+		if (num != (b?.Count ?? 0))
+		{
+			return false;
+		}
+		for (int i = 0; i < num; i++)
+		{
+			if (Quaternion.Angle(ToQuaternion(a[i]), ToQuaternion(b[i])) >= 0.5f)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static Quaternion ToQuaternion(Vector4 v)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		return new Quaternion(v.x, v.y, v.z, v.w);
+	}
+
+	private static List<float> CurrentValues(BaseEntity ent)
+	{
+		Values.Clear();
+		CameraMotion.GetValues(ent, Values);
+		return Values;
+	}
+
+	private static bool SameValues(List<float> a, List<float> b)
+	{
+		int num = a?.Count ?? 0;
+		if (num != (b?.Count ?? 0))
+		{
+			return false;
+		}
+		for (int i = 0; i < num; i++)
+		{
+			if (Mathf.Abs(a[i] - b[i]) >= 0.001f)
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private static float WindAim(ElectricWindmill windmill)
@@ -1648,7 +1827,7 @@ public class CameraRenderer : IPooled
 		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 val = a.position - b.position;
-		if (val.sqrMagnitude < 0.0001f && Quaternion.Angle(Quaternion.Euler(a.rotation), Quaternion.Euler(b.rotation)) < 0.5f && Quaternion.Angle(Quaternion.Euler(a.spin), Quaternion.Euler(b.spin)) < 0.5f && Vector3.Angle(a.aim, b.aim) < 0.5f && Mathf.Approximately(a.windSpeed, b.windSpeed) && Mathf.Abs(Mathf.DeltaAngle(a.windAim, b.windAim)) < 0.5f && Mathf.Approximately(a.scale, b.scale) && a.flags == b.flags && a.grade == b.grade && a.skin == b.skin && a.modelState == b.modelState && a.color == b.color && a.model == b.model && a.growth == b.growth && a.fruitScale == b.fruitScale && a.health == b.health && a.variant == b.variant && a.coatSeed == b.coatSeed && a.figurePose == b.figurePose && a.name == b.name && IsSame(a.player, b.player))
+		if (val.sqrMagnitude < 0.0001f && Quaternion.Angle(Quaternion.Euler(a.rotation), Quaternion.Euler(b.rotation)) < 0.5f && Quaternion.Angle(Quaternion.Euler(a.spin), Quaternion.Euler(b.spin)) < 0.5f && Vector3.Angle(a.aim, b.aim) < 0.5f && SamePivots(a.pivots, b.pivots) && SameValues(a.values, b.values) && a.lastEvent == b.lastEvent && a.eventCount == b.eventCount && Mathf.Approximately(a.windSpeed, b.windSpeed) && Mathf.Abs(Mathf.DeltaAngle(a.windAim, b.windAim)) < 0.5f && Mathf.Approximately(a.scale, b.scale) && a.flags == b.flags && a.grade == b.grade && a.skin == b.skin && a.modelState == b.modelState && a.color == b.color && a.wallpaperSkin == b.wallpaperSkin && a.wallpaperSkin2 == b.wallpaperSkin2 && a.wallpaperRotation == b.wallpaperRotation && a.wallpaperRotation2 == b.wallpaperRotation2 && a.model == b.model && a.growth == b.growth && a.fruitScale == b.fruitScale && a.health == b.health && a.variant == b.variant && a.coatSeed == b.coatSeed && a.figurePose == b.figurePose && a.name == b.name && IsSame(a.player, b.player))
 		{
 			return IsSame(a.figure, b.figure);
 		}
@@ -1659,11 +1838,13 @@ public class CameraRenderer : IPooled
 	{
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		if (a == null || b == null)
 		{
 			return a == b;
 		}
-		if (a.pose != b.pose || a.modelFlags != b.modelFlags || a.mountPose != b.mountPose || a.waterLevel != b.waterLevel || a.lookPitch != b.lookPitch || a.gesture != b.gesture || a.wearing.Count != b.wearing.Count || a.bodyParts.Count != b.bodyParts.Count || a.skinSet != b.skinSet)
+		if (a.pose != b.pose || a.modelFlags != b.modelFlags || a.mountPose != b.mountPose || a.waterLevel != b.waterLevel || a.lookPitch != b.lookPitch || a.gesture != b.gesture || a.wearing.Count != b.wearing.Count || a.bodyParts.Count != b.bodyParts.Count || a.skinSet != b.skinSet || a.mountPrefabId != b.mountPrefabId || a.mountId != b.mountId)
 		{
 			return false;
 		}

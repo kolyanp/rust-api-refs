@@ -56,6 +56,10 @@ public class Connection : IConnection
 
 	public bool SkipCameraRays { get; set; }
 
+	public int CameraRequests { get; set; }
+
+	public int AppliedCameraRequest { get; set; }
+
 	public bool IsControllingCamera
 	{
 		get
@@ -218,6 +222,7 @@ public class Connection : IConnection
 		_isControllingCamera = _currentCamera.InitializeControl(new CameraViewerId(steamId, ConnectionId));
 		_cameraViewerSteamId = steamId;
 		InputState?.Clear();
+		_treeCells?.StartOver();
 		return true;
 	}
 

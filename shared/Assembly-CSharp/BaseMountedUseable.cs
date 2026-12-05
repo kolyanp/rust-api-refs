@@ -93,7 +93,26 @@ public class BaseMountedUseable : BaseVehicleSeat
 
 	private Vector3 lastSentAimDir = Vector3.zero;
 
+	public Transform PitchTransform => pitchTransform;
+
 	public virtual bool RunInLateUpdate => runInLateUpdate;
+
+	public bool HasMuzzle => (Object)(object)muzzle != (Object)null;
+
+	public float MuzzleVerticalRatio
+	{
+		get
+		{
+			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			Quaternion val = Quaternion.LookRotation(muzzle.forward, Vector3.up);
+			float num = Mathf.InverseLerp(pitchClamp.y, pitchClamp.x, Mathf.DeltaAngle(0f, val.eulerAngles.x));
+			return Mathf.Lerp(-1f, 1f, num);
+		}
+	}
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{
@@ -285,14 +304,7 @@ public class BaseMountedUseable : BaseVehicleSeat
 
 	private void UpdatePlayerModelPose()
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		Quaternion val = Quaternion.LookRotation(muzzle.forward, Vector3.up);
-		float num = Mathf.InverseLerp(pitchClamp.y, pitchClamp.x, Mathf.DeltaAngle(0f, val.eulerAngles.x));
-		verticalRatio = Mathf.Lerp(-1f, 1f, num);
+		verticalRatio = MuzzleVerticalRatio;
 	}
 
 	private float ClampPitch(float pitch)
