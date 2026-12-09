@@ -63,7 +63,7 @@ public class ScreenBounceFade : BaseScreenShake
 		float num = 1f - normalisedDistance;
 		bounceTime += Time.deltaTime * bounceSpeed.Evaluate(delta);
 		float num2 = distanceFalloff.Evaluate(normalisedDistance);
-		float num3 = bounceScale.Evaluate(delta) * 0.1f * num2 * scale * timeFalloff.Evaluate(delta);
+		float num3 = bounceScale.Evaluate(delta) * 0.02f * num2 * scale * timeFalloff.Evaluate(delta);
 		bounceVelocity.x = Mathf.Sin(bounceTime * 20f) * num3;
 		bounceVelocity.y = Mathf.Cos(bounceTime * 25f) * num3;
 		bounceVelocity.z = 0f;

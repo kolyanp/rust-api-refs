@@ -19,7 +19,7 @@ public class ConsoleGen
 
 	public static ConsoleSystem.Command[] Build()
 	{
-		return new ConsoleSystem.Command[2436]
+		return new ConsoleSystem.Command[2437]
 		{
 			new ConsoleSystem.Command
 			{
@@ -26037,6 +26037,20 @@ public class ConsoleGen
 				SetOveride = (string str) =>
 				{
 					Tattoo.fadePerRad = StringExtensions.ToFloat(str, 0f);
+				}
+			},
+			new ConsoleSystem.Command
+			{
+				Name = "randombots",
+				Parent = "tattoo",
+				FullName = "tattoo.randombots",
+				ServerAdmin = true,
+				Description = "tattoo.randombots - gives every bot its own randomly drawn tattoo, for testing clients that load lots of different ones",
+				Variable = false,
+				Call = (ConsoleSystem.Arg arg) =>
+				{
+					string rval = Tattoo.randombots(arg);
+					arg.ReplyWithObject(rval);
 				}
 			},
 			new ConsoleSystem.Command

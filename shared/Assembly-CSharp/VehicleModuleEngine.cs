@@ -168,7 +168,7 @@ public class VehicleModuleEngine : VehicleModuleStorage
 		using (TimeWarning.New("VehicleModuleEngine.VehicleFixedUpdate"))
 		{
 			base.VehicleFixedUpdate();
-			if (Vehicle.IsMovingOrOn && !((Object)(object)Car == (Object)null) && Car.CurEngineState == VehicleEngineController<GroundVehicle>.EngineState.On && IsUsable)
+			if (Vehicle.IsMovingOrOn && !((Object)(object)Car == (Object)null) && Car.CurEngineState == VehicleEngineController<GroundVehicle>.EngineState.On && IsUsable && PerformanceFractionFuelEconomy > 0f)
 			{
 				float num = Mathf.Lerp(engine.idleFuelPerSec, engine.maxFuelPerSec, Mathf.Abs(Car.GetThrottleInput()));
 				num /= PerformanceFractionFuelEconomy;

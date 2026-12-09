@@ -60,7 +60,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 
 	private RealTimeSinceEx sinceLastPremiumRecheck = 0.0;
 
-	private List<ulong> bannedPlayerNotices = new List<ulong>();
+	private static HashSet<ulong> bannedPlayerNotices = new HashSet<ulong>();
 
 	private string _AssemblyHash;
 
@@ -972,6 +972,14 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		PlatformService.Instance.RefreshItemDefinitions();
 	}
 
+	internal static void BroadcastAnticheatBan(Network.Connection connection)
+	{
+		if (bannedPlayerNotices.Add(connection.userid))
+		{
+			ConsoleNetwork.BroadcastToAllClients("chat.add", 2, 0, "<color=#fff>SERVER</color> Kicking " + StringEx.EscapeRichText(connection.username, false) + " (banned by anticheat)");
+		}
+	}
+
 	internal void OnValidateAuthTicketResponse(ulong SteamId, ulong OwnerId, AuthResponse Status)
 	{
 		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
@@ -982,9 +990,9 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		//IL_007e: Invalid comparison between Unknown and I4
 		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0083: Invalid comparison between Unknown and I4
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0087: Invalid comparison between Unknown and I4
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
 		if (Auth_Steam.ValidateConnecting(SteamId, OwnerId, Status))
 		{
 			return;
@@ -1000,11 +1008,10 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		}
 		else if ((int)Status != 1)
 		{
-			if (((int)Status == 4 || (int)Status == 3) && !bannedPlayerNotices.Contains(SteamId))
+			if ((int)Status == 4 || (int)Status == 3)
 			{
 				Interface.CallHook("IOnPlayerBanned", connection, Status);
-				ConsoleNetwork.BroadcastToAllClients("chat.add", 2, 0, "<color=#fff>SERVER</color> Kicking " + StringEx.EscapeRichText(connection.username, false) + " (banned by anticheat)");
-				bannedPlayerNotices.Add(SteamId);
+				BroadcastAnticheatBan(connection);
 			}
 			Debug.Log((object)string.Format("Kicking {0}/{1}/{2} (Steam Status \"{3}\")", new object[4]
 			{
@@ -2559,9 +2566,9 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 
 	static ServerMgr()
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Expected Obj, but got Unknown
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Expected Obj, but got Unknown
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Expected Obj, but got Unknown
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Expected Obj, but got Unknown
 	}
 }

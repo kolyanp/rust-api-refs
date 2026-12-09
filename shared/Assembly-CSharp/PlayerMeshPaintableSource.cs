@@ -5,6 +5,60 @@ using UnityEngine;
 
 public abstract class PlayerMeshPaintableSource : BaseMeshPaintableSource
 {
+	public readonly struct DisplayFile(NetworkableId owner, ulong part, uint crc) : IEquatable<DisplayFile>
+	{
+		public readonly NetworkableId Owner = owner;
+
+		public readonly ulong Part = part;
+
+		public readonly uint Crc = crc;
+
+		public bool IsValid => Crc != 0;
+
+		public string FileName => $"{Owner.Value}_{Part}_{Crc}.png";
+
+		public bool Equals(DisplayFile other)
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+			if (Owner == other.Owner && Part == other.Part)
+			{
+				return Crc == other.Crc;
+			}
+			return false;
+		}
+
+		public override bool Equals(object obj)
+		{
+			if (obj is DisplayFile other)
+			{
+				return Equals(other);
+			}
+			return false;
+		}
+
+		public override int GetHashCode()
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			return HashCode.Combine<NetworkableId, ulong, uint>(Owner, Part, Crc);
+		}
+
+		public override string ToString()
+		{
+			return FileName;
+		}
+
+		public static bool operator ==(DisplayFile a, DisplayFile b)
+		{
+			return a.Equals(b);
+		}
+
+		public static bool operator !=(DisplayFile a, DisplayFile b)
+		{
+			return !a.Equals(b);
+		}
+	}
+
 	private const string TattooKeyword = "_TATTOOENABLED_ON";
 
 	private const string TattooToggleProperty = "_TattooEnabled";
@@ -22,7 +76,7 @@ public abstract class PlayerMeshPaintableSource : BaseMeshPaintableSource
 	private static readonly int HasTattooId = Shader.PropertyToID("_HasTattoo");
 
 	[NonSerialized]
-	public uint loadedCrc;
+	public DisplayFile loadedFile;
 
 	[NonSerialized]
 	public float fade;
@@ -47,11 +101,16 @@ public abstract class PlayerMeshPaintableSource : BaseMeshPaintableSource
 
 	public override void Free()
 	{
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		Unload();
+	}
+
+	private void Unload()
+	{
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Expected Obj, but got Unknown
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Expected Obj, but got Unknown
 		base.Free();
-		loadedCrc = 0u;
+		loadedFile = default;
 		if (hasTattoo)
 		{
 			MaterialPropertyBlock val = BaseMeshPaintableSource.Block;
@@ -63,20 +122,6 @@ public abstract class PlayerMeshPaintableSource : BaseMeshPaintableSource
 			}
 			ApplyPropertiesToRenderers(val);
 		}
-	}
-
-	public void LoadForDisplay(byte[] png)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Expected Obj, but got Unknown
-		base.Free();
-		texture = new Texture2D(texWidth, texHeight, (TextureFormat)5, true);
-		((Object)texture).name = "MeshPaintableSource_" + ((Object)((Component)this).gameObject).name;
-		((Texture)texture).wrapMode = (TextureWrapMode)1;
-		ImageConversion.LoadImage(texture, png);
-		texture.Compress(false);
-		texture.Apply(false, true);
-		Init();
 	}
 
 	public override void ApplyPropertiesToRenderers(MaterialPropertyBlock block)

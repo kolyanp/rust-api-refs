@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ViewModelRenderer : MonoBehaviour
+public class ViewModelRenderer : MonoBehaviour, IPrefabPreProcess
 {
 	public List<Texture2D> cachedTextureRefs = new List<Texture2D>();
 
@@ -15,4 +15,8 @@ public class ViewModelRenderer : MonoBehaviour
 	public Matrix4x4 prevModelMatrix;
 
 	private Renderer viewModelRenderer;
+
+	void IPrefabPreProcess.PreProcess(IPrefabProcessor preProcess, GameObject rootObj, string name, bool serverside, bool clientside, bool bundling)
+	{
+	}
 }

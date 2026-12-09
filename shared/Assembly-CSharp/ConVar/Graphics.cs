@@ -27,6 +27,9 @@ public class Graphics : ConsoleSystem
 	[ClientVar(Saved = true, Help = "When enabled, rain wets surfaces, falling drops pick up nearby lights and sheltered spots are traced around the camera. Costs CPU and GPU")]
 	public static bool advancedweather = true;
 
+	[ClientVar(Help = "While loading, draws every material's shader variants offscreen so drivers compile them before gameplay instead of during it")]
+	public static bool shaderwarmup = true;
+
 	[ClientVar(Help = "Scales how strongly rain wetness shows: 0 hides it, higher values exaggerate it")]
 	public static float rainwetness_strength = 3f;
 

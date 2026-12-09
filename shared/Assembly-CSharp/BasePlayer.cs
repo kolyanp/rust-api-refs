@@ -941,7 +941,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1088_1_003Ed : IAsyncStateMachine
+	private struct _003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -985,7 +985,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1088_1_003Ed>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1055,7 +1055,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1088_0_003Ed : IAsyncStateMachine
+	private struct _003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1098,7 +1098,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1088_0_003Ed>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed>(ref val2, ref this);
 						return;
 					}
 				}
@@ -19226,7 +19226,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	private void EndTattooSession(string reason)
 	{
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 		if (tattooArtist != null)
 		{
 			CancelInvoke(EndTattooSessionOnDismount);
@@ -19338,23 +19338,36 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 	}
 
-	public void ApplyTattoo(BasePlayer artist, byte[] headPng, byte[] bodyPng)
+	public void ApplyTattoo(BasePlayer artist, byte[] headPng, byte[] bodyPng, bool moderate = true)
 	{
 		uint num = tattooHeadCrc;
 		uint num2 = tattooBodyCrc;
-		tattooHeadCrc = ReplaceTattooFile(TattooPart.Head, ImageProcessing.IsValidPNG(headPng, 512, 512) ? headPng : Array.Empty<byte>());
-		tattooBodyCrc = ReplaceTattooFile(TattooPart.Body, ImageProcessing.IsValidPNG(bodyPng, 2048, 1024) ? bodyPng : Array.Empty<byte>());
+		tattooHeadCrc = ReplaceTattooFile(TattooPart.Head, IsLoadableTattoo(headPng, TattooPart.Head) ? headPng : Array.Empty<byte>());
+		tattooBodyCrc = ReplaceTattooFile(TattooPart.Body, IsLoadableTattoo(bodyPng, TattooPart.Body) ? bodyPng : Array.Empty<byte>());
 		tattooFade = 0f;
 		SendNetworkUpdate();
-		if (tattooHeadCrc != num)
+		if (moderate)
 		{
-			UGCModeration.Send(artist, this, "tattoo", tattooHeadCrc, FileStorage.Type.png, 0, debounce: false);
+			if (tattooHeadCrc != num)
+			{
+				UGCModeration.Send(artist, this, "tattoo", tattooHeadCrc, FileStorage.Type.png, 0, debounce: false);
+			}
+			if (tattooBodyCrc != num2)
+			{
+				UGCModeration.Send(artist, this, "tattoo", tattooBodyCrc, FileStorage.Type.png, 1, debounce: false);
+			}
 		}
-		if (tattooBodyCrc != num2)
+		Interface.CallHook("OnTattooApplied", this, artist, headPng, bodyPng, moderate);
+	}
+
+	private static bool IsLoadableTattoo(byte[] png, TattooPart part)
+	{
+		var (num, num2) = GetTattooTextureSize(part);
+		if (ImageProcessing.IsValidPNG(png, num, num2) && TattooPngDecoder.TryReadHeader(png, out var width, out var height, out var _) && width == num)
 		{
-			UGCModeration.Send(artist, this, "tattoo", tattooBodyCrc, FileStorage.Type.png, 1, debounce: false);
+			return height == num2;
 		}
-		Interface.CallHook("OnTattooApplied", this, artist, headPng, bodyPng);
+		return false;
 	}
 
 	private uint ReplaceTattooFile(TattooPart part, byte[] png)
@@ -20365,7 +20378,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 				((IDisposable)val2)?.Dispose();
 			}
 		}
-		[AsyncStateMachine(typeof(_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1088_1_003Ed))]
+		[AsyncStateMachine(typeof(_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed))]
 		static UniTask UpdateAnalytics(StableObjectArray<BasePlayer> playerCache2, ReadOnly<int> toBroadcast, ReadOnly<CachedState> cachedStates, ReadOnly<Vector3> playerPos, ReadOnly<bool> isMounted)
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -20379,7 +20392,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1088_1_003Ed obj = default;
+			_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj.playerCache = playerCache2;
 			obj.toBroadcast = toBroadcast;
@@ -20387,10 +20400,10 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			obj.playerPos = playerPos;
 			obj.isMounted = isMounted;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1088_1_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
-		[AsyncStateMachine(typeof(_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1088_0_003Ed))]
+		[AsyncStateMachine(typeof(_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed))]
 		static UniTask UpdateEAC(StableObjectArray<BasePlayer> playerCache2, ReadOnly<int> validPlayers, ReadOnly<CachedState> cachedStates, ReadOnly<EACTickState> tickStates, ReadOnly<PositionChange> positionChanges)
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -20404,7 +20417,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1088_0_003Ed obj = default;
+			_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj.playerCache = playerCache2;
 			obj.validPlayers = validPlayers;
@@ -20412,7 +20425,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			obj.tickStates = tickStates;
 			obj.positionChanges = positionChanges;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1088_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 	}

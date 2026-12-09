@@ -51,6 +51,8 @@ internal class __JobReflectionRegistrationOutput__1221673671587648887
 			IJobParallelForExtensions.EarlyJobInit<TattooCompositor.AgeJob>();
 			IJobParallelForExtensions.EarlyJobInit<TattooCompositor.MergeJob>();
 			IJobParallelForExtensions.EarlyJobInit<TattooCompositor.RestoreSourceJob>();
+			IJobParallelForExtensions.EarlyJobInit<TattooTextureLoad.DownsampleJob>();
+			IJobParallelForExtensions.EarlyJobInit<TattooTextureLoad.CompressJob>();
 			IJobParallelForTransformExtensions.EarlyJobInit<QueryVisJobs.ConstructCommandsJob>();
 			IJobParallelForTransformExtensions.EarlyJobInit<QueryVisJobs.CheckWaterLevelVisibilityJob>();
 			IJobParallelForTransformExtensions.EarlyJobInit<TransformLineRenderer.LineRendererUpdateJob>();

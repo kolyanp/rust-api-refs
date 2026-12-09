@@ -173,14 +173,19 @@ public class EntityFuelSystem : IFuelSystem
 		{
 			return 0;
 		}
-		pendingFuel += seconds * fuelUsedPerSecond;
+		float num = seconds * fuelUsedPerSecond;
+		if (!float.IsFinite(num) || num <= 0f)
+		{
+			return 0;
+		}
+		pendingFuel += num;
 		if (pendingFuel >= 1f)
 		{
-			int num = Mathf.FloorToInt(pendingFuel);
-			slot.UseItem(num);
-			Facepunch.Rust.Analytics.Azure.AddPendingItems(fuelContainer?.GetParentEntity() ?? fuelContainer, slot.info.shortname, num, "fuel_system");
-			pendingFuel -= num;
-			return num;
+			int num2 = Mathf.FloorToInt(pendingFuel);
+			slot.UseItem(num2);
+			Facepunch.Rust.Analytics.Azure.AddPendingItems(fuelContainer?.GetParentEntity() ?? fuelContainer, slot.info.shortname, num2, "fuel_system");
+			pendingFuel -= num2;
+			return num2;
 		}
 		return 0;
 	}

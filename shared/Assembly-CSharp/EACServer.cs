@@ -260,14 +260,14 @@ public static class EACServer
 		//IL_0040: Invalid comparison between Unknown and I4
 		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d7: Invalid comparison between Unknown and I4
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Invalid comparison between Unknown and I4
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Invalid comparison between Unknown and I4
 		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e1: Invalid comparison between Unknown and I4
-		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("OnClientActionRequired", 10))
 		{
 			IntPtr clientHandle = data.ClientHandle;
@@ -295,7 +295,7 @@ public static class EACServer
 				if ((int)data.ActionReasonCode == 10 || (int)data.ActionReasonCode == 9)
 				{
 					connection.authStatusEAC = "eacbanned";
-					ConsoleNetwork.BroadcastToAllClients("chat.add", 2, 0, "<color=#fff>SERVER</color> Kicking " + connection.username + " (banned by anticheat)");
+					ServerMgr.BroadcastAnticheatBan(connection);
 					Oxide.Core.Interface.CallHook("OnPlayerBanned", connection, actionReasonDetailsString.ToString());
 					if ((int)data.ActionReasonCode == 10)
 					{
