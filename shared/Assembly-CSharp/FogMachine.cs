@@ -39,7 +39,7 @@ public class FogMachine : ContainerIOEntity, IAlwaysOn
 
 	private float pendingFuel;
 
-	private Action StartFoggingCB => StartFogging;
+	private Action StartFoggingCB => _startFoggingCB ?? (_startFoggingCB = StartFogging);
 
 	public bool IsEmitting()
 	{

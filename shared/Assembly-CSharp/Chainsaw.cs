@@ -72,13 +72,13 @@ public class Chainsaw : BaseMelee
 
 	private float ammoRemainder;
 
-	private Action actionDelayedStopAttack => DelayedStopAttack;
+	private Action actionDelayedStopAttack => _actionDelayedStopAttack ?? (_actionDelayedStopAttack = DelayedStopAttack);
 
-	private Action actionEngineTick => EngineTick;
+	private Action actionEngineTick => _actionEngineTick ?? (_actionEngineTick = EngineTick);
 
-	private Action actionAttackTick => AttackTick;
+	private Action actionAttackTick => _actionAttackTick ?? (_actionAttackTick = AttackTick);
 
-	private Action actionDisableHitEffects => DisableHitEffects;
+	private Action actionDisableHitEffects => _actionDisableHitEffects ?? (_actionDisableHitEffects = DisableHitEffects);
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{

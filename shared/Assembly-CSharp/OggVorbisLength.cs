@@ -228,12 +228,16 @@ public static class OggVorbisLength
 				return null;
 			}
 			int num3 = bitReader.Read(16);
+			if (num3 < 1 || num3 > 127)
+			{
+				return null;
+			}
 			int num4 = bitReader.Read(24);
 			if (ILog(num3) + ILog(num4) > 24)
 			{
 				return null;
 			}
-			num2 += num4 * Math.Max(num3, 1);
+			num2 += num4 * num3;
 			if (num2 > 32768)
 			{
 				return null;
@@ -297,13 +301,7 @@ public static class OggVorbisLength
 		int num11 = bitReader.Read(6) + 1;
 		for (int l = 0; l < num11; l++)
 		{
-			switch (bitReader.Read(16))
-			{
-			case 0:
-				bitReader.Skip(54L);
-				bitReader.Skip((bitReader.Read(4) + 1) * 8);
-				break;
-			case 1:
+			if (bitReader.Read(16) == 1)
 			{
 				int[] array = new int[bitReader.Read(5)];
 				int[] array2 = new int[16];
@@ -326,11 +324,9 @@ public static class OggVorbisLength
 				{
 					bitReader.Skip(array2[num16] * num14);
 				}
-				break;
+				continue;
 			}
-			default:
-				return null;
-			}
+			return null;
 		}
 		int num17 = bitReader.Read(6) + 1;
 		for (int num18 = 0; num18 < num17; num18++)
@@ -398,10 +394,6 @@ public static class OggVorbisLength
 
 	private static long Lookup1Values(long entries, long dimensions)
 	{
-		if (dimensions == 0L)
-		{
-			return 0L;
-		}
 		long num = (long)Math.Pow(entries, 1.0 / (double)dimensions);
 		while (num > 0 && !PowerFits(num, dimensions, entries))
 		{

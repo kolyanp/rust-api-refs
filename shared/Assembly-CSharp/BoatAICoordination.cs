@@ -137,7 +137,7 @@ public static class BoatAICoordination
 	{
 		foreach (BoatAI activeBoat in ActiveBoats)
 		{
-			if (!((Object)(object)currentBoat == (Object)(object)activeBoat) && (!TargetClaims.TryGetValue(GetClaimEntity(ply), out var value) || !((Object)(object)value == (Object)(object)activeBoat)) && activeBoat.ActiveTarget is PlayerTarget playerTarget && playerTarget.Player.userID.Get() == ply.userID.Get())
+			if (!((Object)(object)currentBoat == (Object)(object)activeBoat) && (!TargetClaims.TryGetValue(GetClaimEntity(ply), out var value) || !((Object)(object)value == (Object)(object)activeBoat)) && activeBoat.ActiveTarget is PlayerTarget playerTarget && playerTarget.Player.userID == ply.userID)
 			{
 				return activeBoat;
 			}

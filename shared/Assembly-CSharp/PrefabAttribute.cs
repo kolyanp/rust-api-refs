@@ -160,7 +160,7 @@ public abstract class PrefabAttribute : MonoBehaviour, IPrefabPreProcess
 	public string localName;
 
 	[NonSerialized]
-	private EncryptedValue<uint> prefabIDValue = 0u;
+	public uint prefabID;
 
 	[NonSerialized]
 	public EntityId instanceID;
@@ -204,18 +204,6 @@ public abstract class PrefabAttribute : MonoBehaviour, IPrefabPreProcess
 	private Vector3 flattenedLocalScale;
 
 	public static Library server = new Library(clientside: false, serverside: true);
-
-	public uint prefabID
-	{
-		get
-		{
-			return prefabIDValue.Get();
-		}
-		set
-		{
-			prefabIDValue.Set(value);
-		}
-	}
 
 	public bool isClient => !isServer;
 

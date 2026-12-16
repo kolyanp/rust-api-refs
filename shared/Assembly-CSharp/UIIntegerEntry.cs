@@ -28,7 +28,6 @@ public class UIIntegerEntry : MonoBehaviour
 		return result;
 	}
 
-	[UnityEvent]
 	public void PlusMinus(int delta)
 	{
 		SetAmount(GetIntAmount() + delta);

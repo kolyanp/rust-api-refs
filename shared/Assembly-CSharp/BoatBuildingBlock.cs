@@ -437,7 +437,7 @@ public class BoatBuildingBlock : BuildingBlock, IPlacementDirectionProvider
 		}
 		if (isServer)
 		{
-			if (OwnerID == (ulong)player.userID)
+			if (OwnerID == player.userID)
 			{
 				return true;
 			}

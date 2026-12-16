@@ -41,7 +41,7 @@ public class State_AnimalBite : State_AnimalChase
 
 	private float remainingFallback;
 
-	private Action DoDamageAction => DoDamage;
+	private Action DoDamageAction => _doDamageAction ?? (_doDamageAction = DoDamage);
 
 	public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 	{

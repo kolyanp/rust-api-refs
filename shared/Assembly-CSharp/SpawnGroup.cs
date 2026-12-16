@@ -419,7 +419,6 @@ public class SpawnGroup : BaseMonoBehaviour, IServerComponent, IFlattenKeepsChil
 		Gizmos.DrawSphere(((Component)this).transform.position, 0.25f);
 	}
 
-	[UnityEvent]
 	public void SetIsSpawningActive(bool isActive)
 	{
 		isSpawnerActive = isActive;

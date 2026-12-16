@@ -610,13 +610,13 @@ public class SleepingBag : DecayEntity
 
 	public static bool SpawnPlayer(BasePlayer player, NetworkableId sleepingBag)
 	{
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Invalid comparison between Unknown and I4
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Invalid comparison between Unknown and I4
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
 		PooledList<SleepingBag> val = FindForPlayer(player.userID);
 		try
 		{
@@ -886,7 +886,7 @@ public class SleepingBag : DecayEntity
 
 	public void SetDeployedBy(BasePlayer player)
 	{
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		if (!((Object)(object)player == (Object)null) && !isClient)
 		{
 			deployerUserID = player.userID;
@@ -898,7 +898,7 @@ public class SleepingBag : DecayEntity
 
 	public static void OnPlayerDeath(BasePlayer player)
 	{
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		PooledList<SleepingBag> val = FindForPlayer(player.userID);
 		try
 		{
@@ -918,8 +918,8 @@ public class SleepingBag : DecayEntity
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
 		BaseGameMode activeGameMode = BaseGameMode.GetActiveGameMode(serverside: true);
 		float? num = null;
 		if ((Object)(object)activeGameMode != (Object)null)
@@ -1129,7 +1129,7 @@ public class SleepingBag : DecayEntity
 	[RPC_Server.IsVisible(3f)]
 	public void AssignToFriend(RPCMessage msg)
 	{
-		if (!msg.player.CanInteract() || deployerUserID != (ulong)msg.player.userID || !canReassignToFriends)
+		if (!msg.player.CanInteract() || deployerUserID != msg.player.userID || !canReassignToFriends)
 		{
 			return;
 		}
@@ -1191,7 +1191,7 @@ public class SleepingBag : DecayEntity
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer basePlayer = ArgEx.Player(arg);
 		NetworkableId entityID = ArgEx.GetEntityID(arg, 0);
-		(BaseNetworkable.serverEntities.Find(entityID) as SleepingBag).AssignToUser(basePlayer.userID.Get());
+		(BaseNetworkable.serverEntities.Find(entityID) as SleepingBag).AssignToUser(basePlayer.userID);
 	}
 
 	[ServerVar(Help = "(Generated) Clears ownership of a sleeping bag (by entity ID), setting the owner ID to 0 and removing it from the old owner's bag list")]
@@ -1210,7 +1210,7 @@ public class SleepingBag : DecayEntity
 	[RPC_Server.IsVisible(3f)]
 	public virtual void RPC_MakePublic(RPCMessage msg)
 	{
-		if (!canBePublic || !CanAccessBed(msg.player) || (deployerUserID != (ulong)msg.player.userID && !msg.player.CanBuild()))
+		if (!canBePublic || !CanAccessBed(msg.player) || (deployerUserID != msg.player.userID && !msg.player.CanBuild()))
 		{
 			return;
 		}
@@ -1323,7 +1323,7 @@ public class SleepingBag : DecayEntity
 	[RPC_Server.IsVisible(3f)]
 	public void RPC_ShowOnCompass(RPCMessage msg)
 	{
-		if (msg.player.CanInteract() && deployerUserID == (ulong)msg.player.userID)
+		if (msg.player.CanInteract() && deployerUserID == msg.player.userID)
 		{
 			bool shownOnCompass = msg.read.Bit();
 			SetShownOnCompass(shownOnCompass);
@@ -1463,7 +1463,7 @@ public class SleepingBag : DecayEntity
 		}
 		if (base.ShouldDisplayPickupOption(player))
 		{
-			return (ulong)player.userID == deployerUserID;
+			return player.userID == deployerUserID;
 		}
 		return false;
 	}

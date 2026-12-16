@@ -125,7 +125,7 @@ public static class NexusClanUtil
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Expected I4, but got Unknown
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		return (int)result switch
+		return ((int)result) switch
 		{
 			0 => (ClanResult)0, 
 			1 => (ClanResult)1, 

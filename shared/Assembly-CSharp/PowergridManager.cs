@@ -83,9 +83,9 @@ public class PowergridManager : PointEntity<PowergridManager>
 		}
 	}
 
-	private Action actionServerTick => ServerTick;
+	private Action actionServerTick => _actionServerTick ?? (_actionServerTick = ServerTick);
 
-	private Action actionServerFuseDeteriorationTick => ServerFuseDeteriorationTick;
+	private Action actionServerFuseDeteriorationTick => _actionServerFuseDeteriorationTick ?? (_actionServerFuseDeteriorationTick = ServerFuseDeteriorationTick);
 
 	public static int GetCurrentStage(bool isServer)
 	{

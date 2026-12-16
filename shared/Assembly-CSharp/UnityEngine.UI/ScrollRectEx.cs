@@ -1014,13 +1014,11 @@ public class ScrollRectEx : UIBehaviour, IInitializePotentialDragHandler, IEvent
 		}
 	}
 
-	[UnityEvent]
 	private void SetHorizontalNormalizedPosition(float value)
 	{
 		SetNormalizedPosition(value, 0);
 	}
 
-	[UnityEvent]
 	private void SetVerticalNormalizedPosition(float value)
 	{
 		SetNormalizedPosition(value, 1);

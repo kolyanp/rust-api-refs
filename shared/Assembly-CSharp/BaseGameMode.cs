@@ -329,12 +329,12 @@ public class BaseGameMode : BaseEntity
 
 	public PlayerScore GetPlayerScoreForPlayer(BasePlayer player)
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Expected Obj, but got Unknown
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Expected Obj, but got Unknown
 		PlayerScore val = null;
 		foreach (PlayerScore playerScore in gameModeScores.playerScores)
 		{
-			if (playerScore.userid == (ulong)player.userID)
+			if (playerScore.userid == player.userID)
 			{
 				val = playerScore;
 				break;
@@ -478,7 +478,7 @@ public class BaseGameMode : BaseEntity
 		int num3 = 0;
 		foreach (PlayerScore playerScore in gameModeScores.playerScores)
 		{
-			if (playerScore.scores[num] > num2 && playerScore.userid != (ulong)player.userID)
+			if (playerScore.scores[num] > num2 && playerScore.userid != player.userID)
 			{
 				num3++;
 			}
@@ -1266,7 +1266,7 @@ public class BaseGameMode : BaseEntity
 		PlayerScore val = null;
 		foreach (PlayerScore playerScore in gameModeScores.playerScores)
 		{
-			if (playerScore.userid == (ulong)player.userID)
+			if (playerScore.userid == player.userID)
 			{
 				val = playerScore;
 				break;
@@ -1409,7 +1409,7 @@ public class BaseGameMode : BaseEntity
 		PlayerInventoryProperties playerInventoryProperties;
 		if (!IsTeamGame())
 		{
-			playerInventoryProperties = ((!useStaticLoadoutPerPlayer) ? loadouts[Random.Range(0, loadouts.Length)] : loadouts[SeedRandom.Range((uint)(ulong)player.userID, 0, loadouts.Length)]);
+			playerInventoryProperties = ((!useStaticLoadoutPerPlayer) ? loadouts[Random.Range(0, loadouts.Length)] : loadouts[SeedRandom.Range((uint)player.userID, 0, loadouts.Length)]);
 		}
 		else
 		{
@@ -1418,7 +1418,7 @@ public class BaseGameMode : BaseEntity
 				Debug.LogWarning((object)"Player loading out without team assigned, auto assigning!");
 				AutoAssignTeam(player);
 			}
-			playerInventoryProperties = teams[player.gamemodeteam].teamloadouts[SeedRandom.Range((uint)(ulong)player.userID, 0, teams[player.gamemodeteam].teamloadouts.Length)];
+			playerInventoryProperties = teams[player.gamemodeteam].teamloadouts[SeedRandom.Range((uint)player.userID, 0, teams[player.gamemodeteam].teamloadouts.Length)];
 		}
 		if (Object.op_Implicit((Object)(object)playerInventoryProperties))
 		{

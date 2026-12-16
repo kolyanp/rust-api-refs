@@ -2158,8 +2158,8 @@ public class BoatAI : BaseEntity
 
 	public bool IsPlayerTargetValid(BasePlayer ply)
 	{
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)ply == (Object)null)
 		{
 			if (PRINT_DEBUGS)
@@ -2184,7 +2184,7 @@ public class BoatAI : BaseEntity
 			}
 			return false;
 		}
-		if (_ignoredUntil.TryGetValue(ply.userID.Get(), out var value) && Time.time < value)
+		if (_ignoredUntil.TryGetValue(ply.userID, out var value) && Time.time < value)
 		{
 			if (PRINT_DEBUGS)
 			{
@@ -2242,7 +2242,7 @@ public class BoatAI : BaseEntity
 		{
 			return false;
 		}
-		return (ulong)playerTarget.Player.userID == (ulong)ply.userID;
+		return playerTarget.Player.userID == ply.userID;
 	}
 
 	private static bool IsThreat(BasePlayer ply)
@@ -2587,7 +2587,7 @@ public class BoatAI : BaseEntity
 			bool flag2 = Vector3Ex.Distance2D(((Component)_boat).transform.position, _chaseStartPosition) > 500f;
 			if (ActiveTarget is PlayerTarget playerTarget && (flag | flag2))
 			{
-				_ignoredUntil[playerTarget.Player.userID.Get()] = Time.time + 120f;
+				_ignoredUntil[playerTarget.Player.userID] = Time.time + 120f;
 				_chasedPlayer = null;
 			}
 			if (ActiveTarget != null && !ActiveTarget.IsValid(this))
@@ -2621,7 +2621,7 @@ public class BoatAI : BaseEntity
 
 	public void OnTargetClaimAvailable(BasePlayer ply)
 	{
-		if (ply.EntityValid() && ActiveTarget is PlayerTarget playerTarget && ply.userID.Get() == playerTarget.Player.userID.Get())
+		if (ply.EntityValid() && ActiveTarget is PlayerTarget playerTarget && ply.userID == playerTarget.Player.userID)
 		{
 			PursuePlayer(ply, playerTarget.LastSeen);
 		}
@@ -3196,8 +3196,8 @@ public class BoatAI : BaseEntity
 			return;
 		}
 		BasePlayer initiatorPlayer = info.InitiatorPlayer;
-		ulong key = initiatorPlayer.userID.Get();
-		_ignoredUntil.Remove(key);
+		ulong userID = initiatorPlayer.userID;
+		_ignoredUntil.Remove(userID);
 		ListHashSet<BoatAI> val = (InGroup ? BoatAICoordination.GetGroupMembers(GroupId) : null);
 		if (val != null)
 		{
@@ -3205,7 +3205,7 @@ public class BoatAI : BaseEntity
 			{
 				if ((Object)(object)val[i] != (Object)null)
 				{
-					val[i]._ignoredUntil.Remove(key);
+					val[i]._ignoredUntil.Remove(userID);
 				}
 			}
 		}

@@ -442,7 +442,7 @@ public class BoatBuildingStation : DecayEntity
 				logStringBuilder.Append(". ");
 				logStringBuilder.Append(player.displayName);
 				logStringBuilder.Append(" - ");
-				logStringBuilder.Append(player.userID.Get());
+				logStringBuilder.Append(player.userID);
 				logStringBuilder.Append(".");
 			}
 			if ((Object)(object)boat != (Object)null)

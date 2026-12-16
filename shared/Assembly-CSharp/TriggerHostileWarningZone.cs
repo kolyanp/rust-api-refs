@@ -17,7 +17,6 @@ public class TriggerHostileWarningZone : TriggerBase
 		ResizeTrigger();
 	}
 
-	[UnityEvent]
 	public void ResizeTrigger()
 	{
 		if ((Object)(object)TargetGameObject == (Object)null)

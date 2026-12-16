@@ -534,7 +534,7 @@ public class Global : ConsoleSystem
 				{
 					((IDisposable)val3)?.Dispose();
 				}
-				await NexusServer.ZoneClient.Assign((ulong)player.userID, toZone.Key);
+				await NexusServer.ZoneClient.Assign(player.userID, toZone.Key);
 				if (player.IsConnected)
 				{
 					ConsoleNetwork.SendClientCommandImmediate(player.net.connection, "nexus.redirect", toZone.IpAddress, toZone.GamePort, NexusUtil.ConnectionProtocol(toZone));
@@ -562,7 +562,7 @@ public class Global : ConsoleSystem
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer basePlayer = ArgEx.Player(args);
 		if (!Object.op_Implicit((Object)(object)basePlayer))
@@ -621,7 +621,7 @@ public class Global : ConsoleSystem
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer basePlayer = ArgEx.Player(args);
 		if (Object.op_Implicit((Object)(object)basePlayer))
 		{
@@ -908,8 +908,8 @@ public class Global : ConsoleSystem
 	[ServerVar(Help = "(Generated) Teleports the calling admin to an entity owned by a specified player, identified by Steam ID or name")]
 	public static void teleport2owneditem(Arg arg)
 	{
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer basePlayer = ArgEx.Player(arg);
 		BasePlayer playerOrSleeper = ArgEx.GetPlayerOrSleeper(arg, 0);
 		ulong result;
@@ -937,8 +937,8 @@ public class Global : ConsoleSystem
 	[ServerVar(Help = "<steamID/name> <optional: filter> - Teleport to a random entity the player is authed on")]
 	public static void teleport2autheditem(Arg arg)
 	{
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer basePlayer = ArgEx.Player(arg);
 		BasePlayer playerOrSleeper = ArgEx.GetPlayerOrSleeper(arg, 0);
 		ulong result;

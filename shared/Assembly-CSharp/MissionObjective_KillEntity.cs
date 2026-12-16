@@ -89,14 +89,14 @@ public class MissionObjective_KillEntity : MissionObjective
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0119: Invalid comparison between Unknown and I4
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Invalid comparison between Unknown and I4
 		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
 		base.ProcessMissionEvent(playerFor, instance, index, type, payload, amount);
 		if (type != BaseMission.MissionEventType.KILL_ENTITY || IsCompleted(index, instance) || !CanProgress(index, instance))
 		{
@@ -118,7 +118,7 @@ public class MissionObjective_KillEntity : MissionObjective
 				bool flag2 = false;
 				foreach (ulong member in basePlayer.Team.members)
 				{
-					if (member == (ulong)playerFor.userID)
+					if (member == playerFor.userID)
 					{
 						flag2 = true;
 						break;

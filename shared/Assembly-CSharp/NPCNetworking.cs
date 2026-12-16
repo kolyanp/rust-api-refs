@@ -52,7 +52,7 @@ public class NPCNetworking : EntityComponent<BaseEntity>
 
 	private RustNavMeshAgent Agent => _agent ?? (_agent = ((Component)baseEntity).GetComponent<RustNavMeshAgent>());
 
-	private Action SendLookDirectionAction => SendLookDirection;
+	private Action SendLookDirectionAction => _sendLookDirection ?? (_sendLookDirection = SendLookDirection);
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{

@@ -42,7 +42,6 @@ public class SliderCookie : MonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	private void OnSliderChanged(float v)
 	{
 		PlayerPrefs.SetString("SliderCookie_" + ((Object)this).name, v.ToString(CultureInfo.InvariantCulture));

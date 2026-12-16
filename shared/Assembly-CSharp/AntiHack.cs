@@ -2990,7 +2990,7 @@ public static class AntiHack
 	public static void Ban(BasePlayer ply, string reason)
 	{
 		AddRecord(ply, bans);
-		ConsoleSystem.Run(ConsoleSystem.Option.Server, "ban", ply.userID.Get(), reason);
+		ConsoleSystem.Run(ConsoleSystem.Option.Server, "ban", ply.userID, reason);
 	}
 
 	private static void AddRecord(BasePlayer ply, Dictionary<ulong, int> records)

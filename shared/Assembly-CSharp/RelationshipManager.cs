@@ -222,10 +222,10 @@ public class RelationshipManager : BaseEntity
 			BasePlayer basePlayer = FindByID(teamLeader);
 			if (!((Object)(object)basePlayer == (Object)null))
 			{
-				ulong item = player.userID.Get();
-				if (!invites.Contains(item))
+				ulong userID = player.userID;
+				if (!invites.Contains(userID))
 				{
-					invites.Add(item);
+					invites.Add(userID);
 				}
 				player.ClientRPC(RpcTarget.Player("CLIENT_PendingInvite", player), basePlayer.displayName, teamLeader, teamID);
 			}
@@ -330,7 +330,7 @@ public class RelationshipManager : BaseEntity
 					{
 						using (TimeWarning.New("RelationshipManager.RemovePlayer.TeamLabels"))
 						{
-							SleepingBag.UpdateMyBags(basePlayer.userID.Get());
+							SleepingBag.UpdateMyBags(basePlayer.userID);
 							SleepingBag.UpdateTeamsBags(members);
 						}
 					}
@@ -753,16 +753,16 @@ public class RelationshipManager : BaseEntity
 		BasePlayer basePlayer = ArgEx.Player(arg);
 		if (!((Object)(object)basePlayer == (Object)null) && !((Object)(object)ServerInstance == (Object)null))
 		{
-			ulong num = basePlayer.userID.Get();
-			if (ServerInstance.relationships.ContainsKey(num))
+			ulong userID = basePlayer.userID;
+			if (ServerInstance.relationships.ContainsKey(userID))
 			{
-				Debug.Log((object)("Wiped contacts for :" + num));
-				ServerInstance.relationships.Remove(num);
-				ServerInstance.MarkRelationshipsDirtyFor(num);
+				Debug.Log((object)("Wiped contacts for :" + userID));
+				ServerInstance.relationships.Remove(userID);
+				ServerInstance.MarkRelationshipsDirtyFor(userID);
 			}
 			else
 			{
-				Debug.Log((object)("No contacts for :" + num));
+				Debug.Log((object)("No contacts for :" + userID));
 			}
 		}
 	}
@@ -807,10 +807,10 @@ public class RelationshipManager : BaseEntity
 
 	public void UpdateAcquaintancesFor(BasePlayer player, float deltaSeconds)
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
 		PlayerRelationships playerRelationships = GetRelationships(player.userID);
 		List<BasePlayer> list = Pool.Get<List<BasePlayer>>();
 		BaseNetworkable.GetCloseConnections(((Component)player).transform.position, GetAcquaintanceMaxDist(), list);
@@ -844,9 +844,7 @@ public class RelationshipManager : BaseEntity
 
 	public void SetSeen(BasePlayer player, BasePlayer otherPlayer)
 	{
-		ulong player2 = player.userID.Get();
-		ulong player3 = otherPlayer.userID.Get();
-		PlayerRelationshipInfo relations = GetRelationships(player2).GetRelations(player3);
+		PlayerRelationshipInfo relations = GetRelationships(player.userID).GetRelations(otherPlayer.userID);
 		if (relations.type != RelationshipType.NONE)
 		{
 			relations.lastSeenTime = Time.realtimeSinceStartup;
@@ -884,14 +882,14 @@ public class RelationshipManager : BaseEntity
 
 	public void ForceRelationshipByID(BasePlayer player, ulong otherPlayerID, RelationshipType newType, int weight, bool sendImmediate = false)
 	{
-		if (!contacts || (Object)(object)player == (Object)null || (ulong)player.userID == otherPlayerID || player.IsNpc)
+		if (!contacts || (Object)(object)player == (Object)null)
 		{
 			return;
 		}
-		ulong player2 = player.userID.Get();
-		if (HasRelations(player2, otherPlayerID))
+		ulong userID = player.userID;
+		if (userID != otherPlayerID && !player.IsNpc && HasRelations(userID, otherPlayerID))
 		{
-			PlayerRelationshipInfo relations = GetRelationships(player2).GetRelations(otherPlayerID);
+			PlayerRelationshipInfo relations = GetRelationships(userID).GetRelations(otherPlayerID);
 			if (relations.type != newType)
 			{
 				relations.weight = 0;
@@ -916,34 +914,30 @@ public class RelationshipManager : BaseEntity
 
 	public void SetRelationship(BasePlayer player, BasePlayer otherPlayer, RelationshipType type, int weight = 1, bool sendImmediate = false)
 	{
-		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
-		if (!contacts)
+		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
+		if (!contacts || (Object)(object)player == (Object)null || (Object)(object)player == (Object)(object)otherPlayer || player.IsNpc || ((Object)(object)otherPlayer != (Object)null && otherPlayer.IsNpc) || Interface.CallHook("CanSetRelationship", player, otherPlayer, type, weight) != null)
 		{
 			return;
 		}
-		ulong num = player.userID.Get();
-		ulong num2 = otherPlayer.userID.Get();
-		if ((Object)(object)player == (Object)null || (Object)(object)player == (Object)(object)otherPlayer || player.IsNpc || ((Object)(object)otherPlayer != (Object)null && otherPlayer.IsNpc) || Interface.CallHook("CanSetRelationship", player, otherPlayer, type, weight) != null)
-		{
-			return;
-		}
-		PlayerRelationships playerRelationships = GetRelationships(num);
+		ulong userID = player.userID;
+		PlayerRelationships playerRelationships = GetRelationships(userID);
 		otherPlayer.requestingReputationUpdate = true;
-		if (!CleanupOldContacts(playerRelationships, num))
+		if (!CleanupOldContacts(playerRelationships, userID))
 		{
-			CleanupOldContacts(playerRelationships, num, RelationshipType.Enemy);
+			CleanupOldContacts(playerRelationships, userID, RelationshipType.Enemy);
 		}
-		PlayerRelationshipInfo relations = playerRelationships.GetRelations(num2);
+		ulong userID2 = otherPlayer.userID;
+		PlayerRelationshipInfo relations = playerRelationships.GetRelations(userID2);
 		bool flag = false;
 		if (relations.type != type)
 		{
@@ -952,8 +946,8 @@ public class RelationshipManager : BaseEntity
 		}
 		relations.type = type;
 		relations.weight += weight;
-		float num3 = Time.realtimeSinceStartup - relations.lastMugshotTime;
-		if (flag || relations.mugshotCrc == 0 || num3 >= mugshotUpdateInterval)
+		float num = Time.realtimeSinceStartup - relations.lastMugshotTime;
+		if (flag || relations.mugshotCrc == 0 || num >= mugshotUpdateInterval)
 		{
 			bool flag2 = otherPlayer.IsAlive();
 			bool flag3 = player.SecondsSinceAttacked > 10f && !player.IsAiming;
@@ -961,17 +955,17 @@ public class RelationshipManager : BaseEntity
 			{
 				flag3 = false;
 			}
-			float num4 = 100f;
+			float num2 = 100f;
 			if (flag3)
 			{
 				Vector3 val = otherPlayer.eyes.position - player.eyes.position;
 				Vector3 normalized = val.normalized;
 				bool flag4 = Vector3.Dot(player.eyes.HeadForward(), normalized) >= 0.6f;
-				float num5 = Vector3Ex.Distance2D(((Component)player).transform.position, ((Component)otherPlayer).transform.position);
-				if ((flag2 && num5 < num4) & flag4)
+				float num3 = Vector3Ex.Distance2D(((Component)player).transform.position, ((Component)otherPlayer).transform.position);
+				if ((flag2 && num3 < num2) & flag4)
 				{
 					relations.awaitingMugshot = true;
-					ClientRPC(RpcTarget.Player("CLIENT_DoMugshot", player), num2);
+					ClientRPC(RpcTarget.Player("CLIENT_DoMugshot", player), userID2);
 					relations.lastMugshotTime = Time.realtimeSinceStartup;
 				}
 			}
@@ -1036,8 +1030,7 @@ public class RelationshipManager : BaseEntity
 		{
 			return;
 		}
-		ulong playerID = player.userID.Get();
-		PlayerRelationships relationshipSaveByID = GetRelationshipSaveByID(playerID);
+		PlayerRelationships relationshipSaveByID = GetRelationshipSaveByID(player.userID);
 		try
 		{
 			ClientRPC(RpcTarget.Player("CLIENT_RecieveLocalRelationships", player), relationshipSaveByID);
@@ -1109,7 +1102,7 @@ public class RelationshipManager : BaseEntity
 	[RPC_Server.CallsPerSecond(2uL)]
 	public void SERVER_ChangeRelationship(RPCMessage msg)
 	{
-		EncryptedValue<ulong> userID = msg.player.userID;
+		ulong userID = msg.player.userID;
 		ulong num = msg.read.UInt64();
 		int num2 = Mathf.Clamp(msg.read.Int32(), 0, 3);
 		PlayerRelationships playerRelationships = GetRelationships(userID);
@@ -1139,7 +1132,7 @@ public class RelationshipManager : BaseEntity
 	[RPC_Server.CallsPerSecond(10uL)]
 	public void SERVER_UpdatePlayerNote(RPCMessage msg)
 	{
-		EncryptedValue<ulong> userID = msg.player.userID;
+		ulong userID = msg.player.userID;
 		ulong player = msg.read.UInt64();
 		string notes = msg.read.String();
 		GetRelationships(userID).GetRelations(player).notes = notes;
@@ -1150,8 +1143,8 @@ public class RelationshipManager : BaseEntity
 	[RPC_Server.CallsPerSecond(10uL)]
 	public void SERVER_ReceiveMugshot(RPCMessage msg)
 	{
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		EncryptedValue<ulong> userID = msg.player.userID;
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		ulong userID = msg.player.userID;
 		ulong num = msg.read.UInt64();
 		uint num2 = msg.read.UInt32();
 		if (!relationships.TryGetValue(userID, out var value) || !value.relations.TryGetValue(num, out var value2))
@@ -1435,7 +1428,7 @@ public class RelationshipManager : BaseEntity
 		if (!((Object)(object)lookingAtPlayer == (Object)null) && !lookingAtPlayer.IsDead() && !((Object)(object)lookingAtPlayer == (Object)(object)basePlayer) && lookingAtPlayer.currentTeam == basePlayer.currentTeam)
 		{
 			PlayerTeam playerTeam = ServerInstance.teams[basePlayer.currentTeam];
-			if (playerTeam != null && playerTeam.teamLeader == (ulong)basePlayer.userID)
+			if (playerTeam != null && playerTeam.teamLeader == basePlayer.userID)
 			{
 				playerTeam.SetTeamLeader(lookingAtPlayer.userID);
 			}
@@ -1454,7 +1447,7 @@ public class RelationshipManager : BaseEntity
 		if (!((Object)(object)playerOrSleeperOrBot == (Object)null) && !playerOrSleeperOrBot.IsDead() && !((Object)(object)playerOrSleeperOrBot == (Object)(object)basePlayer) && playerOrSleeperOrBot.currentTeam == basePlayer.currentTeam)
 		{
 			PlayerTeam playerTeam = ServerInstance.teams[basePlayer.currentTeam];
-			if (playerTeam != null && playerTeam.teamLeader == (ulong)basePlayer.userID)
+			if (playerTeam != null && playerTeam.teamLeader == basePlayer.userID)
 			{
 				playerTeam.SetTeamLeader(playerOrSleeperOrBot.userID);
 			}
@@ -1574,7 +1567,7 @@ public class RelationshipManager : BaseEntity
 		if (playerTeam != null && !((Object)(object)playerTeam.GetLeader() != (Object)(object)basePlayer))
 		{
 			ulong uLong = arg.GetULong(0, 0uL);
-			if ((ulong)basePlayer.userID != uLong && Interface.CallHook("OnTeamKick", playerTeam, basePlayer, uLong) == null)
+			if (basePlayer.userID != uLong && Interface.CallHook("OnTeamKick", playerTeam, basePlayer, uLong) == null)
 			{
 				playerTeam.RemovePlayer(uLong);
 			}
@@ -1602,7 +1595,7 @@ public class RelationshipManager : BaseEntity
 		if (Object.op_Implicit((Object)(object)basePlayer2) && (Object)(object)basePlayer2 != (Object)(object)basePlayer && !basePlayer2.IsNpc && basePlayer2.currentTeam == 0L)
 		{
 			float num = 7f;
-			if (!(Vector3.Distance(((Component)basePlayer2).transform.position, ((Component)basePlayer).transform.position) > num) && Interface.CallHook("OnTeamMemberInvite", playerTeam, basePlayer, basePlayer2.userID.Get(), false) == null)
+			if (!(Vector3.Distance(((Component)basePlayer2).transform.position, ((Component)basePlayer).transform.position) > num) && Interface.CallHook("OnTeamMemberInvite", playerTeam, basePlayer, basePlayer2.userID, false) == null)
 			{
 				playerTeam.SendInvite(basePlayer2);
 			}
@@ -1723,7 +1716,7 @@ public class RelationshipManager : BaseEntity
 				PlayerTeam playerTeam = ServerInstance.CreateTeam();
 				playerTeam.teamLeader = basePlayer.userID;
 				playerTeam.AddPlayer(basePlayer);
-				if ((ulong)basePlayer.userID == uInt)
+				if (basePlayer.userID == uInt)
 				{
 					arg.ReplyWith("Created a new team");
 					return;

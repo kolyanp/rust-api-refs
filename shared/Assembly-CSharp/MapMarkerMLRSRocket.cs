@@ -12,6 +12,6 @@ public class MapMarkerMLRSRocket : MapMarker
 
 	public override bool ShouldNetworkTo(BasePlayer player)
 	{
-		return (ulong)player.userID == OwnerID;
+		return player.userID == OwnerID;
 	}
 }

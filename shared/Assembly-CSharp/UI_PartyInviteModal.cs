@@ -42,7 +42,6 @@ public class UI_PartyInviteModal : SingletonComponent<UI_PartyInviteModal>
 	{
 	}
 
-	[UnityEvent]
 	public void OnAcceptButtonClicked()
 	{
 	}

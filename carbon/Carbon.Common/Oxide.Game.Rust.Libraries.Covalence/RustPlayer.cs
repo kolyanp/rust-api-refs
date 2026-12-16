@@ -336,14 +336,13 @@ public class RustPlayer : IPlayer
 
 	public void Rename(string name)
 	{
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)BasePlayer == (Object)null)
 		{
 			perms.UpdateNickname(Id, name);
 			return;
 		}
 		name = (string.IsNullOrEmpty(name.Trim()) ? BasePlayer.displayName : name);
-		SingletonComponent<ServerMgr>.Instance.persistance.SetPlayerName(EncryptedValue<ulong>.op_Implicit(BasePlayer.userID), name);
+		SingletonComponent<ServerMgr>.Instance.persistance.SetPlayerName(BasePlayer.userID, name);
 		Networkable net = ((BaseNetworkable)BasePlayer).net;
 		if (((net != null) ? net.connection : null) != null)
 		{

@@ -351,7 +351,7 @@ public class Signage : IOEntity, ILOD, ISignage, IUGCBrowserEntity, IEaselPainta
 		}
 		if (IsLocked())
 		{
-			return (ulong)player.userID == OwnerID;
+			return player.userID == OwnerID;
 		}
 		if (!HeldEntityCheck(player))
 		{
@@ -488,7 +488,7 @@ public class Signage : IOEntity, ILOD, ISignage, IUGCBrowserEntity, IEaselPainta
 	public void LockSign(BasePlayer forPlayer)
 	{
 		SetFlagLocal(Flags.Locked, b: true);
-		OwnerID = (((Object)(object)forPlayer != (Object)null) ? forPlayer.userID : ((EncryptedValue<ulong>)0uL));
+		OwnerID = (((Object)(object)forPlayer != (Object)null) ? forPlayer.userID : 0);
 		SendNetworkUpdate();
 	}
 

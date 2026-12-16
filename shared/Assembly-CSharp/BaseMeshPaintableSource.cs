@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Facepunch;
+using Rust;
 using UnityEngine;
 
 public abstract class BaseMeshPaintableSource : MonoBehaviour, IClientComponent
@@ -121,7 +122,12 @@ public abstract class BaseMeshPaintableSource : MonoBehaviour, IClientComponent
 		if (data != null && data.Length != 0)
 		{
 			Init();
-			ImageConversion.LoadImage(texture, data);
+			if (!SafeImage.TryLoad(texture, data, false, 8192))
+			{
+				uncensoredData = null;
+				Clear();
+				return;
+			}
 			texture.Apply(true, false);
 			if (blur)
 			{

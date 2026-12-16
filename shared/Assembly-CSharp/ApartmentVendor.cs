@@ -166,7 +166,7 @@ public class ApartmentVendor : NPCTalking
 			Debug.LogError((object)$"ApartmentVendor.Conversation_CanPurchaseApartment: BuildingRef is null for vendor {this}", (Object)(object)this);
 			return false;
 		}
-		return (ApartmentSize)size switch
+		return ((ApartmentSize)size) switch
 		{
 			ApartmentSize.Small => apartmentBuilding.CanBuyRoom(player, ApartmentSize.Small), 
 			ApartmentSize.Medium => apartmentBuilding.CanBuyRoom(player, ApartmentSize.Medium), 

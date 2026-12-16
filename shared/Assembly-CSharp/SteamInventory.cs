@@ -161,9 +161,9 @@ public class SteamInventory : EntityComponent<BasePlayer>
 		{
 			Debug.LogWarning((object)"UpdateSteamInventory: player is null");
 		}
-		else if (!val.BelongsTo((ulong)baseEntity.userID))
+		else if (!val.BelongsTo(baseEntity.userID))
 		{
-			Debug.LogWarning((object)$"UpdateSteamPlayer: inventory belongs to someone else (userID={baseEntity.userID.Get()})");
+			Debug.LogWarning((object)$"UpdateSteamPlayer: inventory belongs to someone else (userID={baseEntity.userID})");
 		}
 		else if (Object.op_Implicit((Object)(object)((Component)this).gameObject))
 		{

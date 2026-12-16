@@ -17,7 +17,6 @@ public class UI_ToggleLayer : MonoBehaviour, IClientComponent
 		}
 	}
 
-	[UnityEvent]
 	public void OnToggleChanged()
 	{
 		if (Object.op_Implicit((Object)(object)MainCamera.mainCamera))

@@ -1108,7 +1108,7 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 			BasePlayer basePlayer = LeadingPlayer.Get(isServer);
 			if ((Object)(object)basePlayer != (Object)null)
 			{
-				return (ulong)basePlayer.userID == OwnerID;
+				return basePlayer.userID == OwnerID;
 			}
 			return false;
 		}
@@ -2473,7 +2473,7 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 			return 0f;
 		}
 		float num = Mathf.Max(StoredSecondsFor(player.userID), PartialCreditFor(player));
-		if ((ulong)player.userID != OwnerID)
+		if (player.userID != OwnerID)
 		{
 			return Mathf.Min(num, NonOwnerTrustCap);
 		}
@@ -2512,7 +2512,7 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 
 	private float OwnerCreditFor(BasePlayer player)
 	{
-		if (!HasOwner || (ulong)player.userID != OwnerID)
+		if (!HasOwner || player.userID != OwnerID)
 		{
 			return 0f;
 		}
@@ -2811,7 +2811,7 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 		{
 			return false;
 		}
-		if ((ulong)basePlayer.userID != OwnerID && NonOwnerTrustCap < maxTrust)
+		if (basePlayer.userID != OwnerID && NonOwnerTrustCap < maxTrust)
 		{
 			return false;
 		}
@@ -3532,12 +3532,12 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 
 	private void TryAdoptHome(BasePlayer player)
 	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		if (!HasOwner || (ulong)player.userID != OwnerID || TimeSince.op_Implicit(lastAdoptionCheck) < 5f)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		if (!HasOwner || player.userID != OwnerID || TimeSince.op_Implicit(lastAdoptionCheck) < 5f)
 		{
 			return;
 		}
@@ -3782,7 +3782,7 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 		{
 			return buildingPrivilege.IsAuthed(player);
 		}
-		if (HasOwner && (ulong)player.userID == OwnerID)
+		if (HasOwner && player.userID == OwnerID)
 		{
 			return true;
 		}
@@ -3843,7 +3843,7 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 		}
 		if (FarmableAnimal.StreamerCanHideNameFromSource(source))
 		{
-			return (ulong)viewer.userID != authorId;
+			return viewer.userID != authorId;
 		}
 		return false;
 	}
@@ -6873,8 +6873,8 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 
 	public bool TryLead(BasePlayer player, bool wantsLead)
 	{
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)player == (Object)null)
 		{
 			return false;
@@ -6896,7 +6896,7 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 		{
 			return false;
 		}
-		if (IsOwnersLead && (ulong)player.userID != OwnerID)
+		if (IsOwnersLead && player.userID != OwnerID)
 		{
 			if (player.IsConnected)
 			{
@@ -7045,12 +7045,12 @@ public class LivestockAnimal : BaseNPC2, ISimpleHearingReceiver, INaturalDeathPo
 		update.trustTier = (int)TierFor(seconds);
 		update.trustProgress = LadderProgress(seconds);
 		update.canRename = CanBeRenamedBy(viewer);
-		update.viewerAuthoredName = (((Object)(object)viewer != (Object)null && (ulong)viewer.userID == NameAuthorId) ? AnimalName : null);
+		update.viewerAuthoredName = (((Object)(object)viewer != (Object)null && viewer.userID == NameAuthorId) ? AnimalName : null);
 		ref ulong ownerId = ref update.ownerId;
 		ulong num;
 		if (HasOwner)
 		{
-			num = (((Object)(object)viewer != (Object)null && (ulong)viewer.userID == OwnerID) ? OwnerID : 1);
+			num = (((Object)(object)viewer != (Object)null && viewer.userID == OwnerID) ? OwnerID : 1);
 		}
 		else
 		{

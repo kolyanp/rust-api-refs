@@ -6,14 +6,12 @@ public class AnimationFlagHandler : MonoBehaviour
 
 	public bool forceUpdateIfDisabled;
 
-	[UnityEvent]
 	public void SetBoolTrue(string name)
 	{
 		animator.SetBool(name, true);
 		TryForceAnimation();
 	}
 
-	[UnityEvent]
 	public void SetBoolFalse(string name)
 	{
 		animator.SetBool(name, false);

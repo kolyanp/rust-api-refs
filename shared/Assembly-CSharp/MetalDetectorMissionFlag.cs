@@ -6,10 +6,10 @@ public class MetalDetectorMissionFlag : MetalDetectorFlag
 	{
 		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)player == (Object)null)
 		{
 			return;
@@ -37,7 +37,7 @@ public class MetalDetectorMissionFlag : MetalDetectorFlag
 					baseEntity.Spawn();
 					if (baseEntity is SingleUseMissionStorageContainer singleUseMissionStorageContainer)
 					{
-						singleUseMissionStorageContainer.PermitUserId(player.userID.Get());
+						singleUseMissionStorageContainer.PermitUserId(player.userID);
 					}
 					instance.persistentMissionEntities.Add(baseEntity);
 					BaseMission.MissionEventPayload payload = new BaseMission.MissionEventPayload

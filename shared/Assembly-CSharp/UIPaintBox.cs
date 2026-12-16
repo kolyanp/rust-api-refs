@@ -14,7 +14,6 @@ public class UIPaintBox : MonoBehaviour
 
 	public Brush brush;
 
-	[UnityEvent]
 	public void UpdateBrushSize(int size)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -25,14 +24,12 @@ public class UIPaintBox : MonoBehaviour
 		OnChanged();
 	}
 
-	[UnityEvent]
 	public void UpdateBrushTexture(Texture2D tex)
 	{
 		brush.texture = tex;
 		OnChanged();
 	}
 
-	[UnityEvent]
 	public void UpdateBrushColor(Color col)
 	{
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
@@ -44,14 +41,12 @@ public class UIPaintBox : MonoBehaviour
 		OnChanged();
 	}
 
-	[UnityEvent]
 	public void UpdateBrushAlpha(float a)
 	{
 		brush.color.a = a;
 		OnChanged();
 	}
 
-	[UnityEvent]
 	public void UpdateBrushEraser(bool b)
 	{
 		brush.erase = b;

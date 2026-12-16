@@ -134,7 +134,7 @@ public class SleepingBagCamper : SleepingBag
 		if (AssociatedSeat.IsValid(isServer))
 		{
 			BasePlayer mounted = AssociatedSeat.Get(isServer).GetMounted();
-			if ((Object)(object)mounted != (Object)null && (ulong)mounted.userID != userID)
+			if ((Object)(object)mounted != (Object)null && mounted.userID != userID)
 			{
 				return (RespawnState)2;
 			}

@@ -833,14 +833,14 @@ public class RentableShop : BaseEntity
 	public void OnShopOpened(BasePlayer byPlayer)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
 		TimeSinceShopOpened = TimeSince.op_Implicit(0f);
 		ShopOwnerId = byPlayer.userID;
 		InvisibleVendingMachine invisibleVendingMachine = gameManager.CreateEntity(VendingMachinePrefab.resourcePath, ShopkeeperSpawnPoint.position, ShopkeeperSpawnPoint.rotation) as InvisibleVendingMachine;
@@ -936,7 +936,7 @@ public class RentableShop : BaseEntity
 	[RPC_Server.CallsPerSecond(1uL)]
 	private void Server_OpenStoreInventory(RPCMessage msg)
 	{
-		if (!((Object)(object)msg.player == (Object)null) && ((ulong)msg.player.userID == ShopOwnerId || IsIntruder(msg.player.userID)))
+		if (!((Object)(object)msg.player == (Object)null) && (msg.player.userID == ShopOwnerId || IsIntruder(msg.player.userID)))
 		{
 			VendingMachine vendingMachine = SpawnedVendingMachineRef.Get(isServer);
 			if ((Object)(object)vendingMachine != (Object)null)
@@ -985,7 +985,7 @@ public class RentableShop : BaseEntity
 	[RPC_Server.MaxDistance(3f)]
 	private void BreakIn(RPCMessage rpc)
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		RPCProgressBarState rPCProgressBarState = (RPCProgressBarState)rpc.read.Int32();
 		BasePlayer player = rpc.player;
 		if (!((Object)(object)player == (Object)null) && player.CanInteract())
@@ -1007,7 +1007,7 @@ public class RentableShop : BaseEntity
 
 	private void CompleteBreakIn(BasePlayer player)
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		if (!breakInStarts.TryGetValue(player.userID, out var value))
 		{
 			return;
@@ -1027,7 +1027,7 @@ public class RentableShop : BaseEntity
 			player.ShowToast(GameTip.Styles.Red_Normal, Phrase_BreakInUnoccupied, false);
 			return;
 		}
-		if (ShopOwnerId == (ulong)player.userID)
+		if (ShopOwnerId == player.userID)
 		{
 			player.ShowToast(GameTip.Styles.Red_Normal, Phrase_BreakInAlreadyAuthed, false);
 			return;
@@ -1104,7 +1104,7 @@ public class RentableShop : BaseEntity
 	[RPC_Server.MaxDistance(3f)]
 	private void Server_CloseStore(RPCMessage rpc)
 	{
-		if (!((Object)(object)rpc.player == (Object)null) && (ulong)rpc.player.userID == ShopOwnerId)
+		if (!((Object)(object)rpc.player == (Object)null) && rpc.player.userID == ShopOwnerId)
 		{
 			CloseStore(notify: false);
 			RetrieveAllStoredItems(rpc.player);
@@ -1272,7 +1272,7 @@ public class RentableShop : BaseEntity
 		perHour = ScrapPerHourRent;
 		startingFee = InitialScrapFee;
 		multi = CurrentRentMultiplier;
-		if (IsOn() && ShopOwnerId != (ulong)forPlayer.userID)
+		if (IsOn() && ShopOwnerId != forPlayer.userID)
 		{
 			multi++;
 		}
@@ -1285,7 +1285,7 @@ public class RentableShop : BaseEntity
 		{
 			return false;
 		}
-		return (ulong)player.userID == ShopOwnerId;
+		return player.userID == ShopOwnerId;
 	}
 
 	protected override bool WriteSyncVar(byte id, NetWrite writer)

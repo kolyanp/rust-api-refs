@@ -48,7 +48,7 @@ public class BuildingBlock : StabilityEntity
 
 	private uint lastCustomColour;
 
-	public uint playerCustomColourToApply;
+	private uint playerCustomColourToApply;
 
 	public BuildingGrade.Enum grade;
 
@@ -1183,7 +1183,7 @@ public class BuildingBlock : StabilityEntity
 
 	public override void ServerInit()
 	{
-		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
 		blockDefinition = PrefabAttribute.server.Find<Construction>(prefabID);
 		if (blockDefinition == null)
 		{

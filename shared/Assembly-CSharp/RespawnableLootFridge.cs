@@ -63,7 +63,7 @@ public class RespawnableLootFridge : Fridge, ILootContainer
 		}
 	}
 
-	private Action actionRefreshLoot => OnLootRefreshElapsed;
+	private Action actionRefreshLoot => _actionRefreshLoot ?? (_actionRefreshLoot = OnLootRefreshElapsed);
 
 	public int FullRefreshInterval => Mathf.Max(1, refreshesForFullRefresh);
 

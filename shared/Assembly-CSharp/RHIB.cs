@@ -129,7 +129,7 @@ public class RHIB : MotorRowboat
 	{
 		base.LightToggle(player);
 		BasePlayer driver = GetDriver();
-		if ((Object)(object)driver == (Object)null || driver.userID.Get() != player.userID.Get())
+		if ((Object)(object)driver == (Object)null || driver.userID != player.userID)
 		{
 			return;
 		}

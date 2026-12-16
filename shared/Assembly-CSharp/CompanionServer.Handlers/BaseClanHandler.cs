@@ -51,7 +51,7 @@ public abstract class BaseClanHandler<T> : BasePlayerHandler<T> where T : class
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0056: Expected I4, but got Unknown
-		return (int)result switch
+		return ((int)result) switch
 		{
 			1 => throw new ArgumentException("ClanResult.Success is not an error"), 
 			2 => "clan_timeout", 

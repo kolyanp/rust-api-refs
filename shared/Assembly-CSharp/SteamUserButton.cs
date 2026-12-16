@@ -28,7 +28,6 @@ public class SteamUserButton : MonoBehaviour
 
 	public string Username { get; private set; }
 
-	[UnityEvent]
 	public void CopySteamId()
 	{
 		GUIUtility.systemCopyBuffer = SteamId.ToString();

@@ -782,54 +782,54 @@ public class Bike : GroundVehicle, CarPhysics<Bike>.ICar, TriggerHurtNotChild.IH
 		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-		if (IsDriver(player))
+		if (!IsDriver(player))
 		{
-			timeSinceLastUsed = TimeSince.op_Implicit(0f);
-			if (inputState.IsDown(BUTTON.FIRE_THIRD))
+			return;
+		}
+		timeSinceLastUsed = TimeSince.op_Implicit(0f);
+		if (inputState.IsDown(BUTTON.FIRE_THIRD))
+		{
+			SteerInput += inputState.MouseDelta().x * 0.1f;
+		}
+		else
+		{
+			SteerInput = inputState.Steer();
+		}
+		bool flag = inputState.IsDown(BUTTON.FORWARD);
+		bool flag2 = inputState.IsDown(BUTTON.BACKWARD);
+		BrakeInput = 0f;
+		if (GetSpeed() > 3f)
+		{
+			ThrottleInput = (flag ? 1f : 0f);
+			BrakeInput = (flag2 ? 1f : 0f);
+		}
+		else
+		{
+			float throttleInput;
+			if (flag)
 			{
-				SteerInput += inputState.MouseDelta().x * 0.1f;
+				throttleInput = 1f;
 			}
 			else
 			{
-				SteerInput = inputState.Steer();
+				throttleInput = (flag2 ? (-1f) : 0f);
 			}
-			bool flag = inputState.IsDown(BUTTON.FORWARD);
-			bool flag2 = inputState.IsDown(BUTTON.BACKWARD);
-			BrakeInput = 0f;
-			if (GetSpeed() > 3f)
-			{
-				ThrottleInput = (flag ? 1f : 0f);
-				BrakeInput = (flag2 ? 1f : 0f);
-			}
-			else
-			{
-				Bike bike = this;
-				float throttleInput;
-				if (flag)
-				{
-					throttleInput = 1f;
-				}
-				else
-				{
-					throttleInput = (flag2 ? (-1f) : 0f);
-				}
-				bike.ThrottleInput = throttleInput;
-			}
-			SprintInput = inputState.IsDown(BUTTON.SPRINT);
-			DuckInput = inputState.IsDown(BUTTON.DUCK);
-			if (engineController.IsOff && (inputState.WasJustPressed(BUTTON.FORWARD) || inputState.WasJustPressed(BUTTON.BACKWARD)))
-			{
-				engineController.TryStartEngine(player);
-			}
-			if (hasBell && inputState.WasJustPressed(BUTTON.FIRE_PRIMARY) && TimeSince.op_Implicit(timeSinceBellDing) > 1f)
-			{
-				ClientRPC(RpcTarget.NetworkGroup("RingBell"));
-				timeSinceBellDing = TimeSince.op_Implicit(0f);
-			}
-			if (hasBunnyhop && inputState.WasJustPressed(BUTTON.FIRE_SECONDARY) && CanBunnyHop())
-			{
-				DoBunnyHop();
-			}
+			ThrottleInput = throttleInput;
+		}
+		SprintInput = inputState.IsDown(BUTTON.SPRINT);
+		DuckInput = inputState.IsDown(BUTTON.DUCK);
+		if (engineController.IsOff && (inputState.WasJustPressed(BUTTON.FORWARD) || inputState.WasJustPressed(BUTTON.BACKWARD)))
+		{
+			engineController.TryStartEngine(player);
+		}
+		if (hasBell && inputState.WasJustPressed(BUTTON.FIRE_PRIMARY) && TimeSince.op_Implicit(timeSinceBellDing) > 1f)
+		{
+			ClientRPC(RpcTarget.NetworkGroup("RingBell"));
+			timeSinceBellDing = TimeSince.op_Implicit(0f);
+		}
+		if (hasBunnyhop && inputState.WasJustPressed(BUTTON.FIRE_SECONDARY) && CanBunnyHop())
+		{
+			DoBunnyHop();
 		}
 	}
 

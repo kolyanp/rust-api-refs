@@ -24,7 +24,6 @@ public class CinematicScenePlaybackEntity : BaseEntity, IFlattenKeepsChildren
 
 	private EntityRef<BasePlayer> currentPlayer;
 
-	[UnityEvent]
 	public void SignalKillPlayer()
 	{
 		if (!isServer)
@@ -42,7 +41,6 @@ public class CinematicScenePlaybackEntity : BaseEntity, IFlattenKeepsChildren
 		}
 	}
 
-	[UnityEvent]
 	public void SignalFadeToBlack()
 	{
 	}

@@ -272,7 +272,7 @@ public abstract class CardGameController : IDisposable
 
 	public bool PlayerIsInGame(BasePlayer player)
 	{
-		return PlayerData.Any((CardPlayerData data) => data.HasUserInGame && data.UserID == (ulong)player.userID);
+		return PlayerData.Any((CardPlayerData data) => data.HasUserInGame && data.UserID == player.userID);
 	}
 
 	public bool IsAtTable(BasePlayer player)
@@ -343,7 +343,7 @@ public abstract class CardGameController : IDisposable
 	{
 		for (int i = 0; i < PlayerData.Length; i++)
 		{
-			if (PlayerData[i].UserID == (ulong)forPlayer.userID)
+			if (PlayerData[i].UserID == forPlayer.userID)
 			{
 				cardPlayer = PlayerData[i];
 				return true;

@@ -467,7 +467,7 @@ public class ChickenCoop : StorageContainer
 					spawnedAnimal.Get(serverside: true).SaveToData(val2.data);
 					spawnedAnimal = animal.SpawnedAnimal;
 					val2.animal = spawnedAnimal.uid;
-					val2.viewerAuthoredName = (((Object)(object)player != (Object)null && (ulong)player.userID == farmableAnimal.NameAuthorId) ? farmableAnimal.AnimalName : null);
+					val2.viewerAuthoredName = (((Object)(object)player != (Object)null && player.userID == farmableAnimal.NameAuthorId) ? farmableAnimal.AnimalName : null);
 					val.animals.Add(val2);
 				}
 			}

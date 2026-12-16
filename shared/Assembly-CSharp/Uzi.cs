@@ -40,7 +40,7 @@ public class Uzi : BaseProjectile
 		}
 	}
 
-	private Action actionFinishStockChange => FinishStockChange;
+	private Action actionFinishStockChange => _actionFinishStockChange ?? (_actionFinishStockChange = FinishStockChange);
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{

@@ -648,7 +648,6 @@ public class ImageDatabaseModule : CarbonModule<ImageDatabaseConfig, EmptyModule
 				try
 				{
 					_003F val5 = val4;
-					int num = pixels;
 					Color color = (whiteMode ? Color.White : Color.Black);
 					Color color2;
 					if (transparent)
@@ -659,7 +658,7 @@ public class ImageDatabaseModule : CarbonModule<ImageDatabaseConfig, EmptyModule
 					{
 						color2 = (whiteMode ? Color.Black : Color.White);
 					}
-					Bitmap graphic = ((QRCode)val5).GetGraphic(num, color, color2, quietZones);
+					Bitmap graphic = ((QRCode)val5).GetGraphic(pixels, color, color2, quietZones);
 					using MemoryStream memoryStream = new MemoryStream();
 					((Image)graphic).Save((Stream)memoryStream, ImageFormat.Png);
 					((Image)graphic).Dispose();

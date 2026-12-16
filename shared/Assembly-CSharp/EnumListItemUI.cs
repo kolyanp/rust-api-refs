@@ -19,7 +19,6 @@ public class EnumListItemUI : MonoBehaviour
 		((TMP_Text)TextValue).text = valueText;
 	}
 
-	[UnityEvent]
 	public void Clicked()
 	{
 		list.ItemClicked(Value);

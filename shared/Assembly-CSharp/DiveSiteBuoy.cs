@@ -11,7 +11,7 @@ public class DiveSiteBuoy : BaseEntity
 
 	private Action _updateAction;
 
-	private Action updateAction => UpdateMovement;
+	private Action updateAction => _updateAction ?? (_updateAction = UpdateMovement);
 
 	public override void ServerInit()
 	{

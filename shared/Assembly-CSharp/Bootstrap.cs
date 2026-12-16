@@ -664,7 +664,6 @@ public class Bootstrap : SingletonComponent<Bootstrap>
 		isErrored = true;
 	}
 
-	[UnityEvent]
 	public void ExitGame()
 	{
 		Debug.Log((object)"Exiting due to Exit Game button on bootstrap error panel");

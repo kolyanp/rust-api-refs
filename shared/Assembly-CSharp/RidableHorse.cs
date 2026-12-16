@@ -3696,7 +3696,7 @@ public class RidableHorse : BaseVehicle, IInventoryProvider, IDetector, HitchTro
 
 	private void SendAuthoredNameTo(BasePlayer player)
 	{
-		if (!string.IsNullOrEmpty(AnimalName) && (ulong)player.userID == NameAuthorId)
+		if (!string.IsNullOrEmpty(AnimalName) && player.userID == NameAuthorId)
 		{
 			ClientRPC(RpcTarget.Player("Client_ReceiveAuthoredName", player), AnimalName);
 		}

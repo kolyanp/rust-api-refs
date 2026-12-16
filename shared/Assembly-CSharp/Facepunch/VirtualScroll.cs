@@ -59,7 +59,6 @@ public class VirtualScroll : MonoBehaviour
 		((UnityEvent<Vector2>)(object)ScrollRect.onValueChanged).RemoveListener((UnityAction<Vector2>)OnScrollChanged);
 	}
 
-	[UnityEvent]
 	private void OnScrollChanged(Vector2 pos)
 	{
 		Rebuild();

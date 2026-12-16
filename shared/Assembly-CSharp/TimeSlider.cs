@@ -18,7 +18,6 @@ public class TimeSlider : MonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	public void OnValue(float f)
 	{
 		if (!((Object)(object)TOD_Sky.Instance == (Object)null))

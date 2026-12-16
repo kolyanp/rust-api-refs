@@ -35,13 +35,11 @@ public class ToggleCookie : MonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	private void OnPressed()
 	{
 		OnChanged(v: true);
 	}
 
-	[UnityEvent]
 	private void OnReleased()
 	{
 		OnChanged(v: false);

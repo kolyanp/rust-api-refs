@@ -1825,7 +1825,7 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 		if (CanPlayerAdmin(player) && Interface.CallHook("OnVendingShopRename", this, text, player) == null && text != shopName)
 		{
 			shopName = text;
-			nameLastEditedBy = player.userID.Get();
+			nameLastEditedBy = player.userID;
 			UpdateMapMarker();
 			Facepunch.Rust.Analytics.Azure.OnUGCCreated(player, this, "vending_machine_name", text.Length);
 			SendNetworkUpdate();

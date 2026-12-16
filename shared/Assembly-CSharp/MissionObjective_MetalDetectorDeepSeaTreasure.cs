@@ -59,7 +59,7 @@ public class MissionObjective_MetalDetectorDeepSeaTreasure : MissionObjective
 		for (int i = 0; i < instance.persistentMissionEntities.Count; i++)
 		{
 			BaseEntity baseEntity = instance.persistentMissionEntities[i];
-			if (baseEntity.IsValid() && baseEntity.prefabID == treasurePrefab.resourceID && baseEntity is SingleUseMissionStorageContainer singleUseMissionStorageContainer && singleUseMissionStorageContainer.PermittedUserId == forPlayer.userID.Get())
+			if (baseEntity.IsValid() && baseEntity.prefabID == treasurePrefab.resourceID && baseEntity is SingleUseMissionStorageContainer singleUseMissionStorageContainer && singleUseMissionStorageContainer.PermittedUserId == forPlayer.userID)
 			{
 				flag = true;
 				break;

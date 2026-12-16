@@ -219,7 +219,7 @@ public class DiagnosticsConSys : ConsoleSystem
 			{
 				BasePlayer current = enumerator.Current;
 				stringBuilder.AppendLine("Name: " + current.displayName);
-				stringBuilder.AppendLine("SteamID: " + current.userID.Get());
+				stringBuilder.AppendLine("SteamID: " + current.userID);
 				stringBuilder.Append((current.net == null) ? "INVALID - NET IS NULL" : Net.sv.GetDebug(current.net.connection).Replace("\n", "\r\n"));
 				stringBuilder.AppendLine();
 				stringBuilder.AppendLine();

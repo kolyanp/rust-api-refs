@@ -74,9 +74,9 @@ public class State_Dead : FSMStateBase
 
 	public RootMotionData PlayedDeathAnimation { get; private set; }
 
-	private Action StartRagdollAction => StartRagdoll;
+	private Action StartRagdollAction => _startRagdollAction ?? (_startRagdollAction = StartRagdoll);
 
-	private Action KillOwnerAction => KillOwner;
+	private Action KillOwnerAction => _killOwnerAction ?? (_killOwnerAction = KillOwner);
 
 	public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 	{

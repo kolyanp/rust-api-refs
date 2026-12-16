@@ -85,7 +85,7 @@ public class WorldPositionGenerator : ScriptableObject
 
 	private static bool isPrecalculating;
 
-	private static Action<int, int> actionSlopeCheck => SlopeCheck;
+	private static Action<int, int> actionSlopeCheck => _actionSlopeCheck ?? (_actionSlopeCheck = SlopeCheck);
 
 	public bool TrySample(Vector3 origin, float minDist, float maxDist, float minDist_2x, float maxDist_2x, out Vector3 position)
 	{

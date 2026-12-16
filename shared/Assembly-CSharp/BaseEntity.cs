@@ -4429,9 +4429,9 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 
 	public void SignalBroadcast(Signal signal, string arg, Connection sourceConnection, string fallbackEffect, float maxDistance = 0f)
 	{
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = maxDistance > 0f;
 		if ((!flag || !ConVar.Server.long_distance_sounds) && !ServerOcclusion.OcclusionEnabled && !shouldFilterSubscribers)
 		{
@@ -4457,7 +4457,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 						{
 							if (subscriber.player is BasePlayer basePlayer && !((Object)(object)basePlayer == (Object)null))
 							{
-								((HashSet<ulong>)(object)val).Add(basePlayer.userID.Get());
+								((HashSet<ulong>)(object)val).Add(basePlayer.userID);
 								if (ShouldNetworkTo(basePlayer))
 								{
 									((List<Connection>)(object)val2).Add(subscriber);
@@ -4474,7 +4474,7 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 							{
 								foreach (Connection item in BaseNetworkable.GetConnectionsWithin(((Component)this).transform.position, maxDistance))
 								{
-									if (item.player is BasePlayer basePlayer2 && !((Object)(object)basePlayer2 == (Object)null) && !((HashSet<ulong>)(object)val).Contains(basePlayer2.userID.Get()) && IsEffectVisibleTo(basePlayer2))
+									if (item.player is BasePlayer basePlayer2 && !((Object)(object)basePlayer2 == (Object)null) && !((HashSet<ulong>)(object)val).Contains(basePlayer2.userID) && IsEffectVisibleTo(basePlayer2))
 									{
 										((List<Connection>)(object)val3).Add(item);
 									}

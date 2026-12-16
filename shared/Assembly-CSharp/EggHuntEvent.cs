@@ -318,11 +318,11 @@ public class EggHuntEvent : BaseHuntEvent
 
 	public void OnEggCollected(BasePlayer player, CollectableEasterEgg collectedEgg)
 	{
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
 		IncrementScore(player);
 		if (_spawnedEggs.TryGetValue(collectedEgg.ownerUserID, out var value))
 		{

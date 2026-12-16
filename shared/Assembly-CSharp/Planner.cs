@@ -598,8 +598,8 @@ public class Planner : HeldEntity
 
 	private GameObject SpawnConstruction(BaseEntity constructed, BasePlayer player, ulong inheritedSkinID = 0uL, float inheritedHealthFraction = 1f)
 	{
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 		float num = inheritedHealthFraction;
 		float num2 = 0f;
 		Item ownerItem = GetOwnerItem();

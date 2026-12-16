@@ -113,7 +113,7 @@ public class Recycler : StorageContainer, IPowergridEntity
 		}
 	}
 
-	private Action actionRecycleThink => RecycleThink;
+	private Action actionRecycleThink => _actionRecycleThink ?? (_actionRecycleThink = RecycleThink);
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{
@@ -650,12 +650,10 @@ public class Recycler : StorageContainer, IPowergridEntity
 		return zoneConfig.requiredPowergridStageToUse > 0;
 	}
 
-	[UnityEvent]
 	public void PlayAnim()
 	{
 	}
 
-	[UnityEvent]
 	public void StopAnim()
 	{
 	}

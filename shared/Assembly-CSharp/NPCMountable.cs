@@ -148,7 +148,7 @@ public class NPCMountable : EntityComponent<BaseEntity>
 		}
 	}
 
-	private Action CheckRideableAction => CheckRideable;
+	private Action CheckRideableAction => checkRideable ?? (checkRideable = CheckRideable);
 
 	private bool HasAnyOccupant
 	{

@@ -287,11 +287,11 @@ public class MarketTerminal : StorageContainer
 
 	private void RestrictToPlayer(BasePlayer player)
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_customerSteamId != (ulong)player.userID)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		if (_customerSteamId != player.userID)
 		{
 			if (_customerSteamId != 0L)
 			{
@@ -690,7 +690,7 @@ public class MarketTerminal : StorageContainer
 		{
 			return true;
 		}
-		return (ulong)player.userID == _customerSteamId;
+		return player.userID == _customerSteamId;
 	}
 
 	public override void Load(LoadInfo info)

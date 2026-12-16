@@ -19,11 +19,11 @@ public class State_CrocCharge : FSMStateBase
 
 	private double nextSurpriseTime;
 
-	private Action ReallowChargingAction => ResetStamina;
+	private Action ReallowChargingAction => _reallowChargingAction ?? (_reallowChargingAction = ResetStamina);
 
-	private Action SurpriseAction => Surprise;
+	private Action SurpriseAction => _surpriseAction ?? (_surpriseAction = Surprise);
 
-	private Action ResetSurpriseAction => ResetSurprise;
+	private Action ResetSurpriseAction => _resetSurpriseAction ?? (_resetSurpriseAction = ResetSurprise);
 
 	public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 	{

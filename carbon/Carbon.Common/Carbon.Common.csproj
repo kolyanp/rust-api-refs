@@ -22,10 +22,11 @@
     <Reference Include="Newtonsoft.Json" />
     <Reference Include="UnityEngine.CoreModule" />
     <Reference Include="System.Data">
-      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/System.Data.dll</HintPath>
+      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Data.dll</HintPath>
     </Reference>
+    <Reference Include="Rust.Data" />
     <Reference Include="System.Core">
-      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/System.Core.dll</HintPath>
+      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
     </Reference>
     <Reference Include="Facepunch.Console" />
     <Reference Include="Facepunch.Network" />
@@ -36,22 +37,21 @@
     <Reference Include="protobuf-net.Core" />
     <Reference Include="Microsoft.CodeAnalysis.CSharp" />
     <Reference Include="Microsoft.CodeAnalysis" />
-    <Reference Include="Rust.Data" />
     <Reference Include="Fleck" />
     <Reference Include="Carbon.Profiler">
       <HintPath>../../../../../../../tmp/carbon-extract/carbon/managed/Carbon.Profiler.dll</HintPath>
     </Reference>
     <Reference Include="Mono.Cecil" />
     <Reference Include="System.Collections.Immutable">
-      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/System.Collections.Immutable.dll</HintPath>
+      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Collections.Immutable.dll</HintPath>
     </Reference>
     <Reference Include="System.Reflection.Metadata">
-      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/System.Reflection.Metadata.dll</HintPath>
+      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Reflection.Metadata.dll</HintPath>
     </Reference>
     <Reference Include="Facepunch.Sqlite" />
     <Reference Include="Facepunch.Unity" />
     <Reference Include="System.IO.Compression">
-      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/System.IO.Compression.dll</HintPath>
+      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.IO.Compression.dll</HintPath>
     </Reference>
     <Reference Include="Rust.Localization" />
     <Reference Include="UnityEngine.PhysicsModule" />

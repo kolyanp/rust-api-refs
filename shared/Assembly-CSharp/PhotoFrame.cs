@@ -250,7 +250,7 @@ public class PhotoFrame : StorageContainer, ILOD, IImageReceiver, ISignage, IUGC
 		}
 		if (IsLocked())
 		{
-			return (ulong)player.userID == OwnerID;
+			return player.userID == OwnerID;
 		}
 		return true;
 	}

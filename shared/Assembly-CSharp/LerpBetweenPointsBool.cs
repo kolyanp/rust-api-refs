@@ -8,7 +8,6 @@ public class LerpBetweenPointsBool : MonoBehaviour, IClientComponent, IFlattenKe
 
 	public bool UseAsOffset;
 
-	[UnityEvent]
 	public void SetAtOffset(bool should)
 	{
 	}

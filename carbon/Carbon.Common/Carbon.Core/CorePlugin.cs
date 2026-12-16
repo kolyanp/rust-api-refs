@@ -4868,8 +4868,7 @@ public class CorePlugin : CarbonPlugin
 
 	private static object IOnCupboardAuthorize(ulong userID, BasePlayer player, BuildingPrivlidge privlidge)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		if (userID == EncryptedValue<ulong>.op_Implicit(player.userID))
+		if (userID == player.userID)
 		{
 			if (HookCaller.CallStaticHook(1460091328u, privlidge, player) != null)
 			{

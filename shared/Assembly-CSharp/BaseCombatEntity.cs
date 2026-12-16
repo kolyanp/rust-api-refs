@@ -218,7 +218,7 @@ public class BaseCombatEntity : BaseEntity
 	[Tooltip("The health threshold at which health info will be shown")]
 	public ShowHealthThreshold showHealthInfoThreshold = ShowHealthThreshold.ThreeQuarters;
 
-	[ReadOnly]
+	[NonSerialized]
 	public LifeState lifestate;
 
 	public bool sendsHitNotification;
@@ -386,12 +386,12 @@ public class BaseCombatEntity : BaseEntity
 	public virtual bool ShouldDropDeployableCorpse(BaseEntity lastAttackerEnt, DamageType damageType)
 	{
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
 		if (!StorageContainer.dropCorpseOnDeath)
 		{
 			return false;
@@ -419,7 +419,7 @@ public class BaseCombatEntity : BaseEntity
 					return false;
 				}
 			}
-			if ((Object)(object)lastAttackerEnt != (Object)null && lastAttackerEnt is BasePlayer basePlayer && ((ulong)basePlayer.userID == OwnerID || basePlayer.IsBuildingAuthed(((Component)this).transform.position, ((Component)this).transform.rotation, bounds)))
+			if ((Object)(object)lastAttackerEnt != (Object)null && lastAttackerEnt is BasePlayer basePlayer && (basePlayer.userID == OwnerID || basePlayer.IsBuildingAuthed(((Component)this).transform.position, ((Component)this).transform.rotation, bounds)))
 			{
 				return false;
 			}
@@ -434,7 +434,7 @@ public class BaseCombatEntity : BaseEntity
 							return false;
 						}
 						BasePlayer basePlayer2 = groundWatch.cachedGround.lastAttacker?.ToPlayer();
-						if ((Object)(object)basePlayer2 != (Object)null && ((ulong)basePlayer2.userID == OwnerID || basePlayer2.IsBuildingAuthed(((Component)this).transform.position, ((Component)this).transform.rotation, bounds)))
+						if ((Object)(object)basePlayer2 != (Object)null && (basePlayer2.userID == OwnerID || basePlayer2.IsBuildingAuthed(((Component)this).transform.position, ((Component)this).transform.rotation, bounds)))
 						{
 							return false;
 						}

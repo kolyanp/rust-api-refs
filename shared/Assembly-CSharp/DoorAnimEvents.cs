@@ -28,22 +28,18 @@ public class DoorAnimEvents : MonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	public void DoorOpenStart()
 	{
 	}
 
-	[UnityEvent]
 	public void DoorOpenEnd()
 	{
 	}
 
-	[UnityEvent]
 	public void DoorCloseStart()
 	{
 	}
 
-	[UnityEvent]
 	public void DoorCloseEnd()
 	{
 	}

@@ -7,7 +7,7 @@ public class RespawnAtBagHandler : BaseNexusRequestHandler<SleepingBagRespawnReq
 {
 	protected override void Handle()
 	{
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer basePlayer = BasePlayer.FindByID(Request.userId) ?? BasePlayer.FindSleeping(Request.userId);
 		if ((Object)(object)basePlayer != (Object)null)
 		{

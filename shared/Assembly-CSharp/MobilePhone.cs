@@ -25,6 +25,10 @@ public class MobilePhone : HeldEntity
 				{
 					using (TimeWarning.New("Conditions"))
 					{
+						if (!RPC_Server.CallsPerSecond.Test(1529322558u, "AnswerPhone", this, player, 5uL))
+						{
+							return true;
+						}
 						if (!RPC_Server.FromOwner.Test(1529322558u, "AnswerPhone", this, player))
 						{
 							return true;
@@ -99,6 +103,10 @@ public class MobilePhone : HeldEntity
 				{
 					using (TimeWarning.New("Conditions"))
 					{
+						if (!RPC_Server.CallsPerSecond.Test(1095090232u, "InitiateCall", this, player, 5uL))
+						{
+							return true;
+						}
 						if (!RPC_Server.FromOwner.Test(1095090232u, "InitiateCall", this, player))
 						{
 							return true;
@@ -633,6 +641,7 @@ public class MobilePhone : HeldEntity
 
 	[RPC_Server]
 	[RPC_Server.FromOwner]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public void InitiateCall(RPCMessage msg)
 	{
 		Controller.InitiateCall(msg);
@@ -640,6 +649,7 @@ public class MobilePhone : HeldEntity
 
 	[RPC_Server]
 	[RPC_Server.FromOwner]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public void AnswerPhone(RPCMessage msg)
 	{
 		Controller.AnswerPhone(msg);

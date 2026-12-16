@@ -237,10 +237,10 @@ public class BaseProjectile : AttackEntity
 	public const float maxDistance = 300f;
 
 	[NonSerialized]
-	private EncryptedValue<float> nextReloadTime = float.NegativeInfinity;
+	private float nextReloadTime = float.NegativeInfinity;
 
 	[NonSerialized]
-	private EncryptedValue<float> startReloadTime = float.NegativeInfinity;
+	private float startReloadTime = float.NegativeInfinity;
 
 	private float lastReloadTime = -10f;
 
@@ -835,7 +835,7 @@ public class BaseProjectile : AttackEntity
 	protected void StartReloadCooldown(float cooldown)
 	{
 		nextReloadTime = CalculateCooldownTime(nextReloadTime, cooldown, catchup: false, unscaledTime: true);
-		startReloadTime = (float)nextReloadTime - cooldown;
+		startReloadTime = nextReloadTime - cooldown;
 	}
 
 	protected void ResetReloadCooldown()
@@ -845,17 +845,17 @@ public class BaseProjectile : AttackEntity
 
 	protected bool HasReloadCooldown()
 	{
-		return Time.unscaledTime < (float)nextReloadTime;
+		return Time.unscaledTime < nextReloadTime;
 	}
 
 	protected float GetReloadCooldown()
 	{
-		return Mathf.Max((float)nextReloadTime - Time.unscaledTime, 0f);
+		return Mathf.Max(nextReloadTime - Time.unscaledTime, 0f);
 	}
 
 	protected float GetReloadIdle()
 	{
-		return Mathf.Max(Time.unscaledTime - (float)nextReloadTime, 0f);
+		return Mathf.Max(Time.unscaledTime - nextReloadTime, 0f);
 	}
 
 	private void OnDrawGizmos()
@@ -1814,14 +1814,14 @@ public class BaseProjectile : AttackEntity
 			reloadFinished = false;
 			return;
 		}
-		if (Time.unscaledTime < (float)startReloadTime + reloadStartDuration)
+		if (Time.unscaledTime < startReloadTime + reloadStartDuration)
 		{
 			AntiHack.Log(player, AntiHackType.ReloadHack, "Fractional reload too early (" + ShortPrefabName + ")");
 			player.stats.combat.LogInvalid(player, this, "reload_fraction_too_early");
 			reloadStarted = false;
 			reloadFinished = false;
 		}
-		if (Time.unscaledTime < (float)startReloadTime + reloadStartDuration + (float)fractionalInsertCounter * reloadFractionDuration)
+		if (Time.unscaledTime < startReloadTime + reloadStartDuration + (float)fractionalInsertCounter * reloadFractionDuration)
 		{
 			AntiHack.Log(player, AntiHackType.ReloadHack, "Fractional reload rate too high (" + ShortPrefabName + ")");
 			player.stats.combat.LogInvalid(player, this, "reload_fraction_rate");

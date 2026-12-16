@@ -64,16 +64,16 @@ public class MapMarkers : BasePlayerHandler<AppEmpty>
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		AppMarker val = Pool.Get<AppMarker>();
 		Vector2 val2 = Util.WorldToMap(((Component)player).transform.position);
-		ulong key = player.userID;
-		if (!_playerMarkerIds.TryGetValue(key, out var value))
+		ulong userID = player.userID;
+		if (!_playerMarkerIds.TryGetValue(userID, out var value))
 		{
 			value = NewMarkerId();
-			_playerMarkerIds.Add(key, value);
+			_playerMarkerIds.Add(userID, value);
 		}
 		val.id = value;
 		val.type = (AppMarkerType)1;

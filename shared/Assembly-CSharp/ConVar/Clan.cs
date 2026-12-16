@@ -273,7 +273,7 @@ public class Clan : ConsoleSystem
 				IClan clan = await GetPlayerClan(player.userID, player);
 				if (clan != null)
 				{
-					ClanResult val = await clan.Disband((ulong)player.userID);
+					ClanResult val = await clan.Disband(player.userID);
 					if ((int)val != 1)
 					{
 						player.ConsoleMessage($"Failed to disband clan: {val}");
@@ -328,7 +328,7 @@ public class Clan : ConsoleSystem
 						return i.SteamId != steamId;
 					}))
 					{
-						ClanResult val = await clan.Invite(steamId, (ulong)player.userID);
+						ClanResult val = await clan.Invite(steamId, player.userID);
 						if ((int)val != 1)
 						{
 							player.ConsoleMessage($"Failed to invite {steamId} to your clan: {val}");

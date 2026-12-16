@@ -36,7 +36,7 @@ public class SinglePlayerDartsGameController : IDartsGameController, IDisposable
 	{
 		if (HasGameInProgress && GetActivePlayerData().HasUser)
 		{
-			return GetActivePlayerData().UserID == (ulong)player.userID;
+			return GetActivePlayerData().UserID == player.userID;
 		}
 		return true;
 	}
@@ -54,7 +54,7 @@ public class SinglePlayerDartsGameController : IDartsGameController, IDisposable
 	{
 		if (HasGameInProgress)
 		{
-			return GetActivePlayerData().UserID == (ulong)player.userID;
+			return GetActivePlayerData().UserID == player.userID;
 		}
 		return false;
 	}

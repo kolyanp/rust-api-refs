@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
+using UnityEngine.Scripting;
 
 namespace TinyJSON;
 
@@ -92,6 +93,7 @@ public static class JSON
 		return null;
 	}
 
+	[Preserve]
 	private static T DecodeType<T>(Variant data)
 	{
 		if (data == null)
@@ -263,6 +265,7 @@ public static class JSON
 		return val;
 	}
 
+	[Preserve]
 	private static List<T> DecodeList<T>(Variant data)
 	{
 		List<T> list = new List<T>();
@@ -273,6 +276,7 @@ public static class JSON
 		return list;
 	}
 
+	[Preserve]
 	private static Dictionary<TKey, TValue> DecodeDictionary<TKey, TValue>(Variant data)
 	{
 		Dictionary<TKey, TValue> dictionary = new Dictionary<TKey, TValue>();
@@ -286,6 +290,7 @@ public static class JSON
 		return dictionary;
 	}
 
+	[Preserve]
 	private static T[] DecodeArray<T>(Variant data)
 	{
 		ProxyArray obj = (data as ProxyArray) ?? throw new DecodeException("Variant is expected to be a ProxyArray here, but it is not.");
@@ -298,6 +303,7 @@ public static class JSON
 		return array;
 	}
 
+	[Preserve]
 	private static void DecodeMultiRankArray<T>(ProxyArray arrayData, Array array, int arrayRank, int[] indices)
 	{
 		int count = arrayData.Count;

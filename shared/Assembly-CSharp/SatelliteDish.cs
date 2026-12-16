@@ -95,7 +95,7 @@ public class SatelliteDish : BaseEntity
 		}
 	}
 
-	private Action actionRotateTick => RotateTick;
+	private Action actionRotateTick => _actionRotateTick ?? (_actionRotateTick = RotateTick);
 
 	public float CurrentYaw => currentYaw;
 

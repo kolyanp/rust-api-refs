@@ -33,7 +33,6 @@ public class UIParty : BaseMonoBehaviour
 
 	public bool ShouldShowInvites = true;
 
-	[UnityEvent]
 	public void LeavePartyClicked()
 	{
 	}

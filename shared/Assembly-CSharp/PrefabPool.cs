@@ -3,11 +3,9 @@ using UnityEngine;
 
 public class PrefabPool
 {
-	private EncryptedValue<uint> prefabID = 0u;
-
 	public Stack<Poolable> stack = new Stack<Poolable>();
 
-	public uint PrefabID => prefabID.Get();
+	public uint PrefabID { get; }
 
 	public string PrefabName => StringPool.Get(PrefabID);
 
@@ -23,7 +21,7 @@ public class PrefabPool
 
 	public PrefabPool(uint prefabId, int targetCapacity)
 	{
-		prefabID = prefabId;
+		PrefabID = prefabId;
 		TargetCapacity = targetCapacity;
 	}
 

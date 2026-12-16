@@ -109,8 +109,8 @@ internal static class SimpleUpgrade
 
 	public static void DoUpgrade(BaseEntity entity, BasePlayer player, ItemDefinition upgradeItem)
 	{
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 		if (entity is ISimpleUpgradable simpleUpgradable && simpleUpgradable.CanUpgrade(player, upgradeItem))
 		{
 			PayForUpgrade(entity, upgradeItem, player);

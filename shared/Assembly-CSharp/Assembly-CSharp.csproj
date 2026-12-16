@@ -24,33 +24,31 @@
     <Reference Include="System.Core">
       <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Facepunch.Nexus" />
     <Reference Include="Facepunch.Unity" />
     <Reference Include="Facepunch.System" />
     <Reference Include="Rust.Global" />
     <Reference Include="UnityEngine.AnimationModule" />
-    <Reference Include="Facepunch.Console">
-      <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Facepunch.Console.dll</HintPath>
-    </Reference>
     <Reference Include="UnityEngine.ParticleSystemModule" />
     <Reference Include="Facepunch.Network">
       <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Facepunch.Network.dll</HintPath>
+    </Reference>
+    <Reference Include="Facepunch.Console">
+      <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Facepunch.Console.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UI" />
     <Reference Include="UnityEngine.UIModule" />
     <Reference Include="UnityEngine.VehiclesModule" />
     <Reference Include="Unity.TextMeshPro" />
-    <Reference Include="Assembly-CSharp-firstpass" />
     <Reference Include="UnityEngine.AIModule" />
     <Reference Include="Rust.Clans" />
     <Reference Include="UniTask" />
     <Reference Include="Unity.Collections" />
+    <Reference Include="Assembly-CSharp-firstpass" />
     <Reference Include="Unity.Mathematics" />
     <Reference Include="UnityEngine.AudioModule" />
-    <Reference Include="Newtonsoft.Json" />
     <Reference Include="CurvedTextMeshPro" />
-    <Reference Include="Rust.Platform.Common" />
     <Reference Include="Facepunch.Skeleton" />
+    <Reference Include="Rust.Platform.Common" />
     <Reference Include="Facepunch.BurstCloth" />
     <Reference Include="EZhex1991.EZSoftBone" />
     <Reference Include="Unity.RenderPipelines.Core.Runtime" />
@@ -59,10 +57,7 @@
     <Reference Include="Wardddev.FlexibleColorPicker" />
     <Reference Include="UnityEngine.VideoModule" />
     <Reference Include="Rust.Workshop" />
-    <Reference Include="Unity.Burst" />
-    <Reference Include="Unity.InputSystem" />
     <Reference Include="Facepunch.Raknet" />
-    <Reference Include="Facepunch.Input" />
     <Reference Include="NewAssembly" />
     <Reference Include="Facepunch.UnwrapBaker.Settings" />
     <Reference Include="UnityEngine.TerrainModule" />
@@ -74,15 +69,18 @@
     <Reference Include="Facepunch.Sqlite">
       <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Facepunch.Sqlite.dll</HintPath>
     </Reference>
+    <Reference Include="Unity.Burst" />
     <Reference Include="UnityEngine.TerrainPhysicsModule" />
     <Reference Include="UnityEngine.UnityWebRequestModule" />
     <Reference Include="Rust.RenderPipeline" />
-    <Reference Include="UnityEngine.WindModule" />
+    <Reference Include="Facepunch.Nexus" />
     <Reference Include="System.Net.Http">
       <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Net.Http.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json" />
     <Reference Include="UnityEngine.DirectorModule" />
     <Reference Include="Unity.Timeline" />
+    <Reference Include="Unity.InputSystem" />
     <Reference Include="UnityEngine.TextRenderingModule" />
     <Reference Include="RTLTMPro" />
     <Reference Include="UnityEngine.UIElementsModule" />
@@ -92,34 +90,36 @@
     </Reference>
     <Reference Include="ZString" />
     <Reference Include="Azure.Storage.Blobs" />
-    <Reference Include="Azure.Identity" />
     <Reference Include="Azure.Core" />
-    <Reference Include="Facepunch.Ping" />
-    <Reference Include="Rust.Harmony" />
     <Reference Include="UnityEngine.Physics2DModule" />
+    <Reference Include="UnityEngine.WindModule" />
     <Reference Include="Facepunch.Steamworks.Win64" />
-    <Reference Include="System.Numerics">
-      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Numerics.dll</HintPath>
-    </Reference>
     <Reference Include="UIEffect" />
+    <Reference Include="Facepunch.SteamNetworking" />
     <Reference Include="Rust.Clans.Local">
       <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Rust.Clans.Local.dll</HintPath>
     </Reference>
     <Reference Include="Rust.Platform" />
     <Reference Include="Rust.Demo" />
+    <Reference Include="BoomlagoonJSON" />
     <Reference Include="UnityEngine.ImageConversionModule" />
+    <Reference Include="Facepunch.Input" />
     <Reference Include="System.Runtime.CompilerServices.Unsafe">
       <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
     <Reference Include="TimeZoneConverter" />
     <Reference Include="LZ4" />
-    <Reference Include="Facepunch.SteamNetworking" />
     <Reference Include="UnityEngine.UnityWebRequestWWWModule" />
     <Reference Include="UnityEngine.JSONSerializeModule" />
+    <Reference Include="Facepunch.Ping" />
     <Reference Include="Rust.UI.Toolkit" />
+    <Reference Include="Azure.Identity" />
+    <Reference Include="Rust.Harmony" />
     <Reference Include="UnityEngine.InputLegacyModule" />
     <Reference Include="UnityEngine.TilemapModule" />
-    <Reference Include="BoomlagoonJSON" />
+    <Reference Include="System.Numerics">
+      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Numerics.dll</HintPath>
+    </Reference>
     <Reference Include="Oxide.Core">
       <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Oxide.Core.dll</HintPath>
     </Reference>

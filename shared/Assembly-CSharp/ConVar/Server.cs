@@ -1689,8 +1689,8 @@ public class Server : ConsoleSystem
 	{
 		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 		table.ResizeColumns(4);
 		table.AddColumn("SteamID");
 		table.AddColumn("DisplayName");
@@ -1703,7 +1703,7 @@ public class Server : ConsoleSystem
 			while (enumerator.MoveNext())
 			{
 				BasePlayer current = enumerator.Current;
-				table.AddValue(current.userID.Get());
+				table.AddValue(current.userID);
 				table.AddValue(current.displayName);
 				table.AddValue(((Component)current).transform.position);
 				table.AddValue(current.eyes.BodyForward());
@@ -2067,7 +2067,7 @@ public class Server : ConsoleSystem
 			if (item.State.numberOfTimesReported >= 1)
 			{
 				table.AddValue(item.State.numberOfTimesReported);
-				table.AddValue((ulong)item.userID);
+				table.AddValue(item.userID);
 				table.AddValue(item.displayName);
 				table.AddValue(item.IsConnected);
 			}

@@ -30,7 +30,6 @@ public class UIEscapeCapture : ListComponent<UIEscapeCapture>
 		}
 	}
 
-	[UnityEvent]
 	public static bool EscapePressed()
 	{
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)

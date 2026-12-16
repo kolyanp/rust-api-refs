@@ -61,7 +61,6 @@ public class ToggleGroupCookie : MonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	private void OnToggleChanged(bool b)
 	{
 		Toggle val = ((Component)this).GetComponentsInChildren<Toggle>().FirstOrDefault((Toggle x) => x.isOn);

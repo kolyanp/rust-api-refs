@@ -815,7 +815,7 @@ public class CopyPaste : ConsoleSystem
 	[ServerVar(Help = "(Generated) Undoes the most recent paste operation for the calling player by destroying all entities that were spawned in that paste; replies with 'History empty' if nothing to undo")]
 	public static void undopaste_sv(Arg args)
 	{
-		ulong steamId = ArgEx.Player(args)?.userID ?? ((EncryptedValue<ulong>)0uL);
+		ulong steamId = ArgEx.Player(args)?.userID ?? 0;
 		PasteResult pasteResult = playerHistory.Undo(steamId);
 		if (pasteResult == null)
 		{

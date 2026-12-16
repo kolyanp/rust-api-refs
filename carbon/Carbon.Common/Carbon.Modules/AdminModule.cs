@@ -60,11 +60,9 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 
 		public static List<Notification> GetOrCreateQueue(BasePlayer player)
 		{
-			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-			if (!Queue.TryGetValue(EncryptedValue<ulong>.op_Implicit(player.userID), out var value))
+			if (!Queue.TryGetValue(player.userID, out var value))
 			{
-				value = (Queue[EncryptedValue<ulong>.op_Implicit(player.userID)] = new List<Notification>());
+				value = (Queue[player.userID] = new List<Notification>());
 			}
 			return value;
 		}
@@ -2759,7 +2757,6 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 
 		internal static void DrawEntitySettings(Tab tab, int column = 1, PlayerSession ap3 = null)
 		{
-			//IL_07a5: Unknown result type (might be due to invalid IL or missing references)
 			List<BaseEntity> selectedEntitites = ap3.GetStorage<List<BaseEntity>>(tab, "selectedentities");
 			tab.ClearColumn(column);
 			if (selectedEntitites.Count == 0)
@@ -2885,8 +2882,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 				{
 					//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 					//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-					string result = ((!multiSelection) ? (((int)entity.flags != 0) ? $"{entity.flags}" : "None") : "-");
-					return result;
+					return (!multiSelection) ? (((int)entity.flags != 0) ? $"{entity.flags}" : "None") : "-";
 				});
 				tab.AddInput(column, "Skin", (PlayerSession playerSession) => (!multiSelection) ? entity.skinID.ToString() : "-", (PlayerSession session, object[] args) =>
 				{
@@ -2946,9 +2942,8 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 						});
 					}), new Tab.OptionButton("Teleport2OwnedItem", (PlayerSession playerSession) =>
 					{
-						//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-						BaseEntity[] array = Util.FindTargetsOwnedBy(EncryptedValue<ulong>.op_Implicit(player.userID), string.Empty);
+						//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+						BaseEntity[] array = Util.FindTargetsOwnedBy(player.userID, string.Empty);
 						if (array.Length != 0)
 						{
 							BaseEntity val12 = array[RandomEx.GetRandomInteger(0, array.Length)];
@@ -3446,13 +3441,12 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 		internal static void ViewCamera(BasePlayer player, ComputerStation station, CCTV_RC camera)
 		{
 			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 			((BaseNetworkable)player).net.SwitchSecondaryGroup(((BaseNetworkable)camera).net.group);
 			station.currentlyControllingEnt.uid = ((BaseNetworkable)camera).net.ID;
-			station.currentPlayerID = EncryptedValue<ulong>.op_Implicit(player.userID);
+			station.currentPlayerID = player.userID;
 			bool flag = ((PoweredRemoteControlEntity)camera).InitializeControl(new CameraViewerId(station.currentPlayerID, 0L));
 			FlagsUpdateScope val = ((BaseEntity)station).StartSetFlags((FlagsUpdateMode)3);
 			try
@@ -3930,7 +3924,6 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 
 		public static void GeneratePlayers(Tab tab, Permission perms, PlayerSession ap)
 		{
-			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
 			string filter = ap.GetStorage(tab, "playerfilter", string.Empty)?.Trim().ToLower();
 			tab.ClearColumn(1);
 			tab.AddName(1, "Players", (TextAnchor)3);
@@ -3943,11 +3936,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			{
 				Singleton.Modal.Open(playerSession.Player, "Create New User", new Dictionary<string, ModalModule.Modal.Field>
 				{
-					["steamid"] = ModalModule.Modal.Field.Make("Steam ID", ModalModule.Modal.Field.FieldTypes.String, required: true, null, isReadOnly: false, (ModalModule.Modal.Field field) =>
-					{
-						string result = (field.Get<string>().IsSteamId() ? ((!permission.UserExists(field.Get<string>())) ? string.Empty : "User with the same Steam ID already exists.") : "Not a valid Steam ID.");
-						return result;
-					}),
+					["steamid"] = ModalModule.Modal.Field.Make("Steam ID", ModalModule.Modal.Field.FieldTypes.String, required: true, null, isReadOnly: false, (ModalModule.Modal.Field field) => field.Get<string>().IsSteamId() ? ((!permission.UserExists(field.Get<string>())) ? string.Empty : "User with the same Steam ID already exists.") : "Not a valid Steam ID."),
 					["displayname"] = ModalModule.Modal.Field.Make("Display Name", ModalModule.Modal.Field.FieldTypes.String),
 					["language"] = ModalModule.Modal.Field.Make("Language", ModalModule.Modal.Field.FieldTypes.String)
 				}, (BasePlayer pl, ModalModule.Modal mod) =>
@@ -3960,7 +3949,6 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}, (PlayerSession playerSession) => Tab.OptionButton.Types.None));
 			IEnumerable<BasePlayer> enumerable = BasePlayer.allPlayerList.Where((BasePlayer x) =>
 			{
-				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				if (!x.userID.IsSteamId())
 				{
 					return false;
@@ -4440,11 +4428,8 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 				playerSession.SetStorage(tab, "playerfilter", args.Select((object x) => x as string).ToString(" "));
 				RefreshPlayers(tab, playerSession);
 			});
-			IOrderedEnumerable<BasePlayer> orderedEnumerable = from x in BasePlayer.allPlayerList.Distinct().Where((BasePlayer x) =>
-				{
-					//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-					return x.userID.IsSteamId() && x.IsConnected;
-				})
+			IOrderedEnumerable<BasePlayer> orderedEnumerable = from x in BasePlayer.allPlayerList.Distinct()
+				where x.userID.IsSteamId() && x.IsConnected
 				orderby x.Connection?.connectionTime
 				select x;
 			tab.AddName(0, $"Online ({orderedEnumerable.Count():n0})", (TextAnchor)3);
@@ -4456,11 +4441,9 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			{
 				tab.AddText(0, "No online players found.", 10, "1 1 1 0.4", (TextAnchor)4);
 			}
-			IEnumerable<BasePlayer> enumerable = BasePlayer.allPlayerList.Distinct().Where((BasePlayer x) =>
-			{
-				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-				return x.userID.IsSteamId() && !x.IsConnected;
-			});
+			IEnumerable<BasePlayer> enumerable = from x in BasePlayer.allPlayerList.Distinct()
+				where x.userID.IsSteamId() && !x.IsConnected
+				select x;
 			tab.AddName(0, $"Offline ({enumerable.Count():n0})", (TextAnchor)3);
 			foreach (BasePlayer item2 in enumerable)
 			{
@@ -4650,9 +4633,8 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 					});
 				}), new Tab.OptionButton("Teleport2OwnedItem", (PlayerSession ap) =>
 				{
-					//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-					BaseEntity[] array = Util.FindTargetsOwnedBy(EncryptedValue<ulong>.op_Implicit(player.userID), string.Empty);
+					//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+					BaseEntity[] array = Util.FindTargetsOwnedBy(player.userID, string.Empty);
 					if (array.Length != 0)
 					{
 						BaseEntity val = array[RandomEx.GetRandomInteger(0, array.Length)];
@@ -9174,14 +9156,13 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 		{
 			Tab.OptionChart.Cache.GetOrProcessCache(identifier, chart.Chart, (Tab.OptionChart.ChartCache chartCache) =>
 			{
-				//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+				//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 				using CUI cui2 = new CUI(Handler);
 				using CUI.Handler.UpdatePool updatePool = cui2.UpdatePool();
 				switch (chartCache.Status)
 				{
 				case Tab.OptionChart.ChartCache.StatusTypes.Finalized:
-					if (!chartCache.HasPlayerReceivedData(EncryptedValue<ulong>.op_Implicit(session.Player.userID)))
+					if (!chartCache.HasPlayerReceivedData(session.Player.userID))
 					{
 						((BaseEntity)CommunityEntity.ServerInstance).ClientRPC(RpcTarget.Player("CL_ReceiveFile", session.Player), (ulong)chartCache.Crc, chartCache.Crc, (uint)chartCache.Data.Length, (ReadOnlySpan<byte>)chartCache.Data);
 					}
@@ -9783,14 +9764,13 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 													updatePool2.Send(ap.Player);
 													Tab.OptionChart.Cache.GetOrProcessCache(empty2, optionChart.Chart, (Tab.OptionChart.ChartCache chartCache) =>
 													{
-														//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-														//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+														//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 														using CUI cui3 = new CUI(Handler);
 														using CUI.Handler.UpdatePool updatePool3 = cui3.UpdatePool();
 														switch (chartCache.Status)
 														{
 														case Tab.OptionChart.ChartCache.StatusTypes.Finalized:
-															if (!chartCache.HasPlayerReceivedData(EncryptedValue<ulong>.op_Implicit(ap.Player.userID)))
+															if (!chartCache.HasPlayerReceivedData(ap.Player.userID))
 															{
 																((BaseEntity)CommunityEntity.ServerInstance).ClientRPC(RpcTarget.Player("CL_ReceiveFile", ap.Player), (ulong)chartCache.Crc, chartCache.Crc, (uint)chartCache.Data.Length, (ReadOnlySpan<byte>)chartCache.Data);
 															}
@@ -9854,14 +9834,13 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 													updatePool.Send(ap.Player);
 													Tab.OptionChart.Cache.GetOrProcessCache(empty, optionChart.Chart, (Tab.OptionChart.ChartCache chartCache) =>
 													{
-														//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-														//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+														//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 														using CUI cui3 = new CUI(Handler);
 														using CUI.Handler.UpdatePool updatePool3 = cui3.UpdatePool();
 														switch (chartCache.Status)
 														{
 														case Tab.OptionChart.ChartCache.StatusTypes.Finalized:
-															if (!chartCache.HasPlayerReceivedData(EncryptedValue<ulong>.op_Implicit(ap.Player.userID)))
+															if (!chartCache.HasPlayerReceivedData(ap.Player.userID))
 															{
 																((BaseEntity)CommunityEntity.ServerInstance).ClientRPC(RpcTarget.Player("CL_ReceiveFile", ap.Player), (ulong)chartCache.Crc, chartCache.Crc, (uint)chartCache.Data.Length, (ReadOnlySpan<byte>)chartCache.Data);
 															}
@@ -10105,7 +10084,6 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 
 	public static void BanPlayer(BasePlayer player, BasePlayer target, string reason = "No reason given", string duration = "")
 	{
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		TimeSpan timeSpan = TimeSpan.Zero;
 		if (!string.IsNullOrEmpty(duration))
 		{
@@ -10116,7 +10094,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 		{
 			num = new DateTimeOffset(DateTime.UtcNow.Add(timeSpan)).ToUnixTimeSeconds();
 		}
-		ServerUsers.Set(EncryptedValue<ulong>.op_Implicit(target.userID), (UserGroup)3, target.displayName, reason, num);
+		ServerUsers.Set(target.userID, (UserGroup)3, target.displayName, reason, num);
 		ServerUsers.Save();
 		HookCaller.CallStaticHook(338697635u, player, target, reason, timeSpan);
 		KickPlayer(player, target, reason);
@@ -10124,8 +10102,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 
 	public static void UnbanPlayer(BasePlayer player, BasePlayer target)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		ServerUsers.Remove(EncryptedValue<ulong>.op_Implicit(target.userID));
+		ServerUsers.Remove(target.userID);
 		ServerUsers.Save();
 		HookCaller.CallStaticHook(1355418005u, player, target);
 	}
@@ -10275,8 +10252,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 	[Conditional("!MINIMAL")]
 	private void OnPlayerDisconnected(BasePlayer player)
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		Tab.OptionChart.Cache.ClearPlayerViewer(EncryptedValue<ulong>.op_Implicit(player.userID));
+		Tab.OptionChart.Cache.ClearPlayerViewer(player.userID);
 		if (PlayersTab.BlindedPlayers.Contains(player))
 		{
 			PlayersTab.BlindedPlayers.Remove(player);
@@ -11235,16 +11211,8 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 		if (!MonoProfiler.IsRecording)
 		{
 			Dictionary<string, ModalModule.Modal.Field> dictionary = Pool.Get<Dictionary<string, ModalModule.Modal.Field>>();
-			dictionary["duration"] = ModalModule.Modal.Field.Make("Duration", ModalModule.Modal.Field.FieldTypes.Float, required: true, 3f, isReadOnly: false, (ModalModule.Modal.Field field) =>
-			{
-				string result = ((!(field.Get<float>() <= 0f)) ? ((!(field.Get<float>() > 100f)) ? string.Empty : ("You cannot record above " + TimeEx.Format(100, shortName: false).ToLower() + ".")) : "Duration must be above zero.");
-				return result;
-			});
-			dictionary["rate"] = ModalModule.Modal.Field.Make("Rate", ModalModule.Modal.Field.FieldTypes.Float, required: true, 1f, isReadOnly: false, (ModalModule.Modal.Field field) =>
-			{
-				string result = ((!(field.Get<float>() < 1f)) ? ((!(field.Get<float>() > 10f)) ? string.Empty : "Rate must be under or equal to 10 seconds.") : "Rate must be above or equal to one second.");
-				return result;
-			});
+			dictionary["duration"] = ModalModule.Modal.Field.Make("Duration", ModalModule.Modal.Field.FieldTypes.Float, required: true, 3f, isReadOnly: false, (ModalModule.Modal.Field field) => (!(field.Get<float>() <= 0f)) ? ((!(field.Get<float>() > 100f)) ? string.Empty : ("You cannot record above " + TimeEx.Format(100, shortName: false).ToLower() + ".")) : "Duration must be above zero.");
+			dictionary["rate"] = ModalModule.Modal.Field.Make("Rate", ModalModule.Modal.Field.FieldTypes.Float, required: true, 1f, isReadOnly: false, (ModalModule.Modal.Field field) => (!(field.Get<float>() < 1f)) ? ((!(field.Get<float>() > 10f)) ? string.Empty : "Rate must be under or equal to 10 seconds.") : "Rate must be above or equal to one second.");
 			dictionary["calls"] = ModalModule.Modal.Field.Make("Calls", ModalModule.Modal.Field.FieldTypes.Boolean, required: false, true);
 			dictionary["advancedmemory"] = ModalModule.Modal.Field.Make("Advanced Memory", ModalModule.Modal.Field.FieldTypes.Boolean, required: false, true);
 			dictionary["callmemory"] = ModalModule.Modal.Field.Make("Call Memory", ModalModule.Modal.Field.FieldTypes.Boolean, required: false, true);

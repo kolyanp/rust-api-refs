@@ -28,22 +28,18 @@ public class ParticleSystemContainer : MonoBehaviour, IPrefabPreProcess, IFlatte
 	[HideInInspector]
 	private LightEx[] lightExs;
 
-	[UnityEvent]
 	public void Play()
 	{
 	}
 
-	[UnityEvent]
 	public void Pause()
 	{
 	}
 
-	[UnityEvent]
 	public void Stop()
 	{
 	}
 
-	[UnityEvent]
 	public void Clear()
 	{
 	}

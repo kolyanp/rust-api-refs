@@ -128,7 +128,7 @@ public class SprayCan : HeldEntity
 
 	private Action _actionClearBusy;
 
-	private Action actionClearBusy => ClearBusy;
+	private Action actionClearBusy => _actionClearBusy ?? (_actionClearBusy = ClearBusy);
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{

@@ -256,7 +256,7 @@ public class PartyBalloon : BaseCombatEntity
 		}
 		if (IsLocked())
 		{
-			return (ulong)player.userID == OwnerID;
+			return player.userID == OwnerID;
 		}
 		return true;
 	}

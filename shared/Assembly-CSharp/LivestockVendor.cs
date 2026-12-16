@@ -217,11 +217,11 @@ public class LivestockVendor : NPCTalking
 	public bool Server_SelectAnimal(BasePlayer player, NetworkableId animalId)
 	{
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)player == (Object)null)
 		{
 			return false;
@@ -255,10 +255,10 @@ public class LivestockVendor : NPCTalking
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)player == (Object)null || player.net == null || (Object)(object)woolItem == (Object)null)
 		{
 			return false;
@@ -438,7 +438,7 @@ public class LivestockVendor : NPCTalking
 	private bool TryGetSelected(BasePlayer player, out Negotiation negotiation, out NetworkableId subjectId)
 	{
 		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		negotiation = null;
 		subjectId = default;
 		if ((Object)(object)player == (Object)null || !selectedSubjects.TryGetValue(player.userID, out subjectId))
@@ -454,7 +454,7 @@ public class LivestockVendor : NPCTalking
 
 	private bool TryGetSelectedAnimal(BasePlayer player, out LivestockAnimal animal)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		animal = null;
 		if ((Object)(object)player != (Object)null && selectedSubjects.TryGetValue(player.userID, out var value))
 		{
@@ -533,8 +533,8 @@ public class LivestockVendor : NPCTalking
 	private void RememberOffer(BasePlayer player, NetworkableId subjectId, Negotiation negotiation)
 	{
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)player == (Object)null)
 		{
 			return;

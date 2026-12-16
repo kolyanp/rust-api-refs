@@ -84,7 +84,7 @@ public class MultiplayerDartsGameController : IDartsGameController, IDisposable
 	{
 		if (HasGameInProgress)
 		{
-			return GetActivePlayerData().UserID == (ulong)player.userID;
+			return GetActivePlayerData().UserID == player.userID;
 		}
 		return false;
 	}

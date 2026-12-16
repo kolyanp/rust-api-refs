@@ -15,7 +15,7 @@ public class PlayerEyes(BasePlayer owner) : EntityComponentProxy<BasePlayer>(own
 
 	public LazyAimProperties defaultLazyAim;
 
-	private EncryptedValue<Vector3> viewOffset = Vector3.zero;
+	private Vector3 viewOffset;
 
 	public Vector3 worldMountedPosition
 	{
@@ -145,9 +145,8 @@ public class PlayerEyes(BasePlayer owner) : EntityComponentProxy<BasePlayer>(own
 		get
 		{
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-			return transform.up * (EyeOffset.y + viewOffset.Get().y);
+			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+			return transform.up * (EyeOffset.y + viewOffset.y);
 		}
 	}
 
@@ -241,12 +240,11 @@ public class PlayerEyes(BasePlayer owner) : EntityComponentProxy<BasePlayer>(own
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		return pos + rot * Vector3.up * (EyeOffset.y + viewOffset.Get().y) + BodyLeanOffset;
+		return pos + rot * Vector3.up * (EyeOffset.y + viewOffset.y) + BodyLeanOffset;
 	}
 
 	public Vector3 GetUnmountedPos(Vector3 pos, Quaternion rot)
@@ -254,23 +252,26 @@ public class PlayerEyes(BasePlayer owner) : EntityComponentProxy<BasePlayer>(own
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		return pos + rot * (EyeOffset + (Vector3)viewOffset) + BodyLeanOffset;
+		return pos + rot * (EyeOffset + viewOffset) + BodyLeanOffset;
 	}
 
 	public void NetworkUpdate(Quaternion rot)
 	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		if (baseEntity.IsCrawling())
 		{
 			viewOffset = CrawlOffset;
@@ -278,22 +279,22 @@ public class PlayerEyes(BasePlayer owner) : EntityComponentProxy<BasePlayer>(own
 		else
 		{
 			viewOffset = Vector3.zero;
-			viewOffset = Vector3.Lerp((Vector3)viewOffset, DuckOffset, baseEntity.modelState.ducking);
+			viewOffset = Vector3.Lerp(viewOffset, DuckOffset, baseEntity.modelState.ducking);
 		}
 		bodyRotation = rot;
 	}
 
 	public Vector3 PositionWithOverride(Vector3 position)
 	{
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
@@ -301,11 +302,10 @@ public class PlayerEyes(BasePlayer owner) : EntityComponentProxy<BasePlayer>(own
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		if (Object.op_Implicit((Object)(object)baseEntity) && baseEntity.isMounted)
 		{
@@ -314,9 +314,9 @@ public class PlayerEyes(BasePlayer owner) : EntityComponentProxy<BasePlayer>(own
 			{
 				return val;
 			}
-			return position + transform.up * (EyeOffset.y + viewOffset.Get().y) + BodyLeanOffset;
+			return position + transform.up * (EyeOffset.y + viewOffset.y) + BodyLeanOffset;
 		}
-		return position + transform.rotation * (EyeOffset + (Vector3)viewOffset) + BodyLeanOffset;
+		return position + transform.rotation * (EyeOffset + viewOffset) + BodyLeanOffset;
 	}
 
 	public Vector3 MovementForward()

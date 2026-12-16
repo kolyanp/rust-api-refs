@@ -10,7 +10,7 @@ public class State_BringFoodBackToWater : State_GoBackToWater
 
 	private Action _updateCorpsePositionAction;
 
-	private Action UpdateCorpsePositionAction => OnStateFixedUpdate;
+	private Action UpdateCorpsePositionAction => _updateCorpsePositionAction ?? (_updateCorpsePositionAction = OnStateFixedUpdate);
 
 	public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 	{

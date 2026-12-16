@@ -1727,7 +1727,7 @@ public static class NexusServer
 			}
 			serializedEntities.Add(info.msg);
 			entitiesList.Add(entity);
-			if (entity is BasePlayer basePlayer && ((object)basePlayer).GetType() == typeof(BasePlayer) && (ulong)basePlayer.userID > uint.MaxValue)
+			if (entity is BasePlayer basePlayer && ((object)basePlayer).GetType() == typeof(BasePlayer) && basePlayer.userID > uint.MaxValue)
 			{
 				playerList.Add(basePlayer);
 				playerIdsList.Add(basePlayer.userID);

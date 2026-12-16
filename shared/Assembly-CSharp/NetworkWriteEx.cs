@@ -20,9 +20,9 @@ public static class NetworkWriteEx
 		//IL_0305: Unknown result type (might be due to invalid IL or missing references)
 		//IL_032d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_036f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03fa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_037d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0416: Unknown result type (might be due to invalid IL or missing references)
 		if (typeof(T) == typeof(Vector3))
 		{
 			write.Vector3(GenericsUtil.Cast<T, Vector3>(obj));
@@ -132,7 +132,7 @@ public static class NetworkWriteEx
 		if (typeof(T) == typeof(BasePlayer))
 		{
 			BasePlayer basePlayer = GenericsUtil.Cast<T, BasePlayer>(obj);
-			ulong val = (((Object)(object)basePlayer != (Object)null && basePlayer.net != null) ? basePlayer.userID.Get() : ulong.MaxValue);
+			ulong val = (((Object)(object)basePlayer != (Object)null && basePlayer.net != null) ? basePlayer.userID : ulong.MaxValue);
 			write.UInt64(val);
 			return;
 		}
@@ -158,7 +158,7 @@ public static class NetworkWriteEx
 
 	public static void Player(this NetWrite write, BasePlayer player)
 	{
-		ulong val = (((Object)(object)player != (Object)null && player.net != null) ? player.userID.Get() : ulong.MaxValue);
+		ulong val = (((Object)(object)player != (Object)null && player.net != null) ? player.userID : ulong.MaxValue);
 		write.UInt64(val);
 	}
 

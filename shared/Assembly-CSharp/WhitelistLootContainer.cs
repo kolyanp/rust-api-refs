@@ -60,8 +60,7 @@ public class WhitelistLootContainer : LootContainer
 
 	public override bool PlayerOpenLoot(BasePlayer player, string panelToOpen = "", bool doPositionChecks = true)
 	{
-		ulong item = player.userID.Get();
-		if (!whitelist.Contains(item))
+		if (!whitelist.Contains(player.userID))
 		{
 			player.ShowToast(GameTip.Styles.Red_Normal, CantLootToast, false);
 			return false;

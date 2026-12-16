@@ -14,14 +14,14 @@ public class Category_Clan
 	public class Clan_LocalClanDisbandd72
 	{
 		[Patch("OnClanDisbanded", "OnClanDisbanded", "LocalClan/<Disband>d__72", "MoveNext", new string[] { })]
-		[Identifier("55b1e97ab6024ee1840d7c267749c903")]
+		[Identifier("43a45172cb1d4e7b8a5d448472bbf5db")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "LocalClan", false)]
 		[Parameter("bySteamId", "System.UInt64", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Clan")]
 		[Assembly("Rust.Clans.Local.dll")]
-		public class Clan_LocalClanDisbandd72_55b1e97ab6024ee1840d7c267749c903 : Patch
+		public class Clan_LocalClanDisbandd72_43a45172cb1d4e7b8a5d448472bbf5db : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -54,14 +54,14 @@ public class Category_Clan
 	public class Clan_LocalClanBackendCreated11
 	{
 		[Patch("OnClanCreated", "OnClanCreated", "LocalClanBackend", "Create", new string[] { "System.UInt64", "System.String" })]
-		[Identifier("fea8d827b3a8417ba8e4aff230ec1dcc")]
+		[Identifier("7eccc71b34354ca29b4e12fed669220a")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("clan", "LocalClan", false)]
 		[Parameter("leaderSteamId", "System.UInt64", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Clan")]
 		[Assembly("Rust.Clans.Local.dll")]
-		public class Clan_LocalClanBackendCreated11_fea8d827b3a8417ba8e4aff230ec1dcc : Patch
+		public class Clan_LocalClanBackendCreated11_7eccc71b34354ca29b4e12fed669220a : Patch
 		{
 			public static void Postfix(ulong leaderSteamId, ref ValueTask<ClanValueResult<IClan>> __result)
 			{
@@ -88,12 +88,12 @@ public class Category_Clan
 	public class Clan_LocalClanDatabase
 	{
 		[Patch("OnClanMemberAdded", "OnClanMemberAdded", "LocalClanDatabase", "AcceptInvite", new string[] { "System.Int64", "System.UInt64" })]
-		[Identifier("a3dd72b317494ef1a7c4210176f329bc")]
+		[Identifier("14196c2705594ea8bc1618a3950b9f37")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Clan")]
 		[Assembly("Rust.Clans.Local.dll")]
-		public class Clan_LocalClanDatabase_a3dd72b317494ef1a7c4210176f329bc : Patch
+		public class Clan_LocalClanDatabase_14196c2705594ea8bc1618a3950b9f37 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -126,14 +126,14 @@ public class Category_Clan
 	public class Clan_LocalClanKickd65
 	{
 		[Patch("OnClanMemberLeft", "OnClanMemberLeft", "LocalClan/<Kick>d__65", "MoveNext", new string[] { })]
-		[Identifier("4696e71fa0684fb180db3cf969f2540e")]
+		[Identifier("e63cace49b234972a76a2ea8e579b4e6")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "LocalClan", false)]
 		[Parameter("steamId", "System.UInt64", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Clan")]
 		[Assembly("Rust.Clans.Local.dll")]
-		public class Clan_LocalClanKickd65_4696e71fa0684fb180db3cf969f2540e : Patch
+		public class Clan_LocalClanKickd65_e63cace49b234972a76a2ea8e579b4e6 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -163,7 +163,7 @@ public class Category_Clan
 		}
 
 		[Patch("OnClanMemberKicked", "OnClanMemberKicked", "LocalClan/<Kick>d__65", "MoveNext", new string[] { })]
-		[Identifier("7ae328083a9d4e31b4e35448cd30bbac")]
+		[Identifier("95bdb7aa748f4137a7c54093a6decb7c")]
 		[Dependencies(new string[] { "OnClanMemberLeft" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "LocalClan", false)]
@@ -172,7 +172,7 @@ public class Category_Clan
 		[Return(typeof(void), Discarded = true)]
 		[Category("Clan")]
 		[Assembly("Rust.Clans.Local.dll")]
-		public class Clan_LocalClanKickd65_7ae328083a9d4e31b4e35448cd30bbac : Patch
+		public class Clan_LocalClanKickd65_95bdb7aa748f4137a7c54093a6decb7c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -209,7 +209,7 @@ public class Category_Clan
 	public class Clan_LocalClanSetColord61
 	{
 		[Patch("OnClanColorChanged", "OnClanColorChanged", "LocalClan/<SetColor>d__61", "MoveNext", new string[] { })]
-		[Identifier("739cbcacb23644268231f69b9e1a9a27")]
+		[Identifier("6e7ac71e9c91499f846a6f3e9b7dbfc4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "LocalClan", false)]
 		[Parameter("newColor", "UnityEngine.Color32", false)]
@@ -217,7 +217,7 @@ public class Category_Clan
 		[Return(typeof(void), Discarded = true)]
 		[Category("Clan")]
 		[Assembly("Rust.Clans.Local.dll")]
-		public class Clan_LocalClanSetColord61_739cbcacb23644268231f69b9e1a9a27 : Patch
+		public class Clan_LocalClanSetColord61_6e7ac71e9c91499f846a6f3e9b7dbfc4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -254,7 +254,7 @@ public class Category_Clan
 	public class Clan_LocalClanSetLogod60
 	{
 		[Patch("OnClanLogoChanged", "OnClanLogoChanged", "LocalClan/<SetLogo>d__60", "MoveNext", new string[] { })]
-		[Identifier("f2fc269441ed4811a02d22cecad62c3d")]
+		[Identifier("ffe517478ace4b32806c81c7a1642799")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "LocalClan", false)]
 		[Parameter("newLogo", "System.Byte[]", false)]
@@ -262,7 +262,7 @@ public class Category_Clan
 		[Return(typeof(void), Discarded = true)]
 		[Category("Clan")]
 		[Assembly("Rust.Clans.Local.dll")]
-		public class Clan_LocalClanSetLogod60_f2fc269441ed4811a02d22cecad62c3d : Patch
+		public class Clan_LocalClanSetLogod60_ffe517478ace4b32806c81c7a1642799 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

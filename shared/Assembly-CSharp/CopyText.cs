@@ -6,7 +6,6 @@ public class CopyText : MonoBehaviour
 {
 	public RustText TargetText;
 
-	[UnityEvent]
 	public void TriggerCopy()
 	{
 		if ((Object)(object)TargetText != (Object)null)

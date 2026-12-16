@@ -20,7 +20,6 @@ public class ProjectileWeaponInformationPanel : ItemInformationPanel
 
 	public ItemIcon[] attachmentIcons;
 
-	[UnityEvent]
 	public void SetBypassModToggles(bool toggle)
 	{
 	}

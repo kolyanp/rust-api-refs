@@ -14,7 +14,7 @@ public class ElectricSwitch : IOEntity
 
 	private Action _actionUnBusy;
 
-	private Action actionUnBusy => UnBusy;
+	private Action actionUnBusy => _actionUnBusy ?? (_actionUnBusy = UnBusy);
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{

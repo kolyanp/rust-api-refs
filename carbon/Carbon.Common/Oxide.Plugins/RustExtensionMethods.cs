@@ -1,10 +1,18 @@
+using System;
+
 namespace Oxide.Plugins;
 
 public static class RustExtensionMethods
 {
-	public static bool IsSteamId(this EncryptedValue<ulong> userID)
+	[Obsolete("[Oxide] BasePlayer.userID is a ulong now, remove .Get(). This shim will be removed on 2027-07-01")]
+	public static ulong Get(this ulong value)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		return EncryptedValue<ulong>.op_Implicit(userID).IsSteamId();
+		return value;
+	}
+
+	[Obsolete("[Oxide] EntityRealm.entityList is no longer a HiddenValue, remove .Get(). This shim will be removed on 2027-07-01")]
+	public static ListDictionary<NetworkableId, BaseNetworkable> Get(this ListDictionary<NetworkableId, BaseNetworkable> list)
+	{
+		return list;
 	}
 }

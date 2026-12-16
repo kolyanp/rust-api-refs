@@ -65,7 +65,6 @@ public class UI_Window : BaseMonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	public virtual void Open()
 	{
 		if (!_opened)
@@ -80,7 +79,6 @@ public class UI_Window : BaseMonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	public virtual void Close()
 	{
 		if (_opened)

@@ -9,7 +9,7 @@ public class PlayerBelt
 
 	public static ItemId ClientAutoSelectItemId = default;
 
-	public static EncryptedValue<int> SelectedSlot = -1;
+	public static int SelectedSlot = -1;
 
 	protected BasePlayer player;
 
@@ -26,12 +26,12 @@ public class PlayerBelt
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
 		if (player.TryGetActiveShield(out var foundShield))
 		{
 			if (Interface.CallHook("OnPlayerActiveShieldDrop", player, foundShield) != null)

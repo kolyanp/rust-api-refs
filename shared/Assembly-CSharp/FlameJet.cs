@@ -59,13 +59,11 @@ public class FlameJet : MonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	public void SetOn(bool isOn)
 	{
 		on = isOn;
 	}
 
-	[UnityEvent]
 	private float curve(float x)
 	{
 		return x * x;

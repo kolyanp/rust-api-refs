@@ -19,12 +19,6 @@ public static class GlobalEx
 		return id > 76561197960265728L;
 	}
 
-	public static bool IsSteamId(this EncryptedValue<ulong> userID)
-	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		return EncryptedValue<ulong>.op_Implicit(userID).IsSteamId();
-	}
-
 	[Obsolete("This method is deprecated! Use effect.Clear() instead.")]
 	public static void Clear(this Effect effect, bool _)
 	{

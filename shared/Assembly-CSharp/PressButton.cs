@@ -22,9 +22,9 @@ public class PressButton : IOEntity
 
 	private Action _actionUnpowerTime;
 
-	private Action actionUnpress => Unpress;
+	private Action actionUnpress => _actionUnpress ?? (_actionUnpress = Unpress);
 
-	private Action actionUnpowerTime => UnpowerTime;
+	private Action actionUnpowerTime => _actionUnpowerTime ?? (_actionUnpowerTime = UnpowerTime);
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{

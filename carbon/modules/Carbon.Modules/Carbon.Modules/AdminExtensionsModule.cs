@@ -110,15 +110,14 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 	[Conditional("!MINIMAL")]
 	private void OnMapMarkerAdded(BasePlayer player, MapNote note)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		if (_tpmUsers.Contains(EncryptedValue<ulong>.op_Implicit(player.userID)))
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		if (_tpmUsers.Contains(player.userID))
 		{
 			Vector3 val = note.worldPosition + Vector3.up * (TerrainMeta.HeightMap.GetHeight(note.worldPosition) + 1f);
 			note.Dispose();
@@ -237,20 +236,17 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 	[Conditional("!MINIMAL")]
 	private void CmdTeleportMarker(BasePlayer player, string _, string[] args)
 	{
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		if (base.Permissions.UserHasPermission(player.UserIDString, base.ConfigInstance.TeleportMarker.Permission))
 		{
-			if (_tpmUsers.Contains(EncryptedValue<ulong>.op_Implicit(player.userID)))
+			if (_tpmUsers.Contains(player.userID))
 			{
 				player.ChatMessage("Teleport Marker disabled.");
-				_tpmUsers.Remove(EncryptedValue<ulong>.op_Implicit(player.userID));
+				_tpmUsers.Remove(player.userID);
 			}
 			else
 			{
 				player.ChatMessage("Teleport Marker enabled.");
-				_tpmUsers.Add(EncryptedValue<ulong>.op_Implicit(player.userID));
+				_tpmUsers.Add(player.userID);
 			}
 		}
 	}

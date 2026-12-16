@@ -40,11 +40,11 @@ public class State_CircleDynamic : FSMStateBase
 
 	private float randomAngle;
 
-	private Action UpdateBurstAction => UpdateBurst;
+	private Action UpdateBurstAction => _updateBurstAction ?? (_updateBurstAction = UpdateBurst);
 
-	private Action EndBurstAction => EndBurst;
+	private Action EndBurstAction => _endBurstAction ?? (_endBurstAction = EndBurst);
 
-	private Action UpdateAngleAction => UpdateAngle;
+	private Action UpdateAngleAction => _updateAngleAction ?? (_updateAngleAction = UpdateAngle);
 
 	public override EFSMStateStatus OnStateEnter(FSMPayload payload)
 	{

@@ -282,7 +282,7 @@ public class WorldItem : BaseEntity, PlayerInventory.ICanMoveFrom
 		{
 			return true;
 		}
-		if (looter.InSafeZone() && droppedItem.DroppedBy != (ulong)looter.userID && droppedItem.DroppedBy != 0L)
+		if (looter.InSafeZone() && droppedItem.DroppedBy != looter.userID && droppedItem.DroppedBy != 0L)
 		{
 			return false;
 		}

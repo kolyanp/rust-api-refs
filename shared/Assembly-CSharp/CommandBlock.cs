@@ -215,7 +215,7 @@ public class CommandBlock : IOEntity
 		{
 			string text = msg.read.String();
 			currentCommand = text;
-			lastPlayerID = player.userID.Get();
+			lastPlayerID = player.userID;
 		}
 	}
 

@@ -97,7 +97,7 @@ public static class RustRelayFakePlayer
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
 		if ((!((Object)(object)_player != (Object)null) || _player.IsDestroyed || _connection == null) && GameManager.server != null && Net.sv?.visibility != null)
 		{
 			Shutdown();

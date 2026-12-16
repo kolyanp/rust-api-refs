@@ -411,9 +411,9 @@ public class LootContainer : StorageContainer, ILootContainer, IFoodSpoilPause
 
 	public override bool OnStartBeingLooted(BasePlayer player)
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Invalid comparison between Unknown and I4
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Invalid comparison between Unknown and I4
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		if (FirstLooterId == 0L && !player.isInvisible)
 		{
 			FirstLooterId = player.userID;

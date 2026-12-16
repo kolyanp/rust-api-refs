@@ -212,7 +212,10 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void ClearCurrentUser(BaseEntity.RPCMessage msg)
 	{
-		ClearCurrentUser();
+		if (!((Object)(object)msg.player != (Object)(object)currentPlayer))
+		{
+			ClearCurrentUser();
+		}
 	}
 
 	public void ClearCurrentUser()
@@ -229,14 +232,43 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 	public void SetCurrentUser(BaseEntity.RPCMessage msg)
 	{
 		BasePlayer player = msg.player;
-		if (!((Object)(object)currentPlayer == (Object)(object)player))
+		if (!((Object)(object)currentPlayer == (Object)(object)player) && CanBecomeUser(player))
 		{
-			UpdateServerPlayer(player);
-			if (serverState == Telephone.CallState.Dialing || serverState == Telephone.CallState.Ringing || serverState == Telephone.CallState.InProcess)
+			if (serverState == Telephone.CallState.Dialing || serverState == Telephone.CallState.InProcess)
 			{
-				ServerHangUp(default);
+				ServerHangUp();
 			}
+			UpdateServerPlayer(player);
 		}
+	}
+
+	private bool CanBecomeUser(BasePlayer player)
+	{
+		if ((Object)(object)player == (Object)null)
+		{
+			return false;
+		}
+		if ((Object)(object)currentPlayer == (Object)(object)player || IsUserGone(currentPlayer))
+		{
+			return true;
+		}
+		if (baseEntity is HeldEntity heldEntity)
+		{
+			return (Object)(object)heldEntity.GetOwnerPlayer() == (Object)(object)player;
+		}
+		return false;
+	}
+
+	private bool IsUserGone(BasePlayer player)
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		if (!((Object)(object)player == (Object)null) && !player.IsSleeping() && !player.IsDead())
+		{
+			return Vector3.SqrMagnitude(((Component)this).transform.position - ((Component)player).transform.position) > 25f;
+		}
+		return true;
 	}
 
 	private void UpdateServerPlayer(BasePlayer newPlayer)
@@ -270,6 +302,10 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void CallPhone(int number)
 	{
+		if (serverState != Telephone.CallState.Idle)
+		{
+			return;
+		}
 		if (number == PhoneNumber)
 		{
 			OnDialFailed(Telephone.DialFailReason.CallSelf);
@@ -377,20 +413,17 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void AnswerPhone(BaseEntity.RPCMessage msg)
 	{
-		if (IsInvoking(TimeOutDialing))
+		if (serverState == Telephone.CallState.Ringing && !((Object)(object)activeOtherPhoneController == (Object)null) && activeOtherPhoneController.serverState == Telephone.CallState.Dialing && !((Object)(object)activeOtherPhoneController.activeOtherPhoneController != (Object)(object)this) && CanBecomeUser(msg.player) && Interface.CallHook("OnPhoneAnswer", this, activeOtherPhoneController) == null)
 		{
-			CancelInvoke(TimeOutDialing);
-		}
-		if (!((Object)(object)activeOtherPhoneController == (Object)null))
-		{
-			BasePlayer player = msg.player;
-			if (Interface.CallHook("OnPhoneAnswer", this, activeOtherPhoneController) == null)
+			if (IsInvoking(TimeOutDialing))
 			{
-				UpdateServerPlayer(player);
-				BeginCall();
-				activeOtherPhoneController.BeginCall();
-				Interface.CallHook("OnPhoneAnswered", this, activeOtherPhoneController);
+				CancelInvoke(TimeOutDialing);
 			}
+			BasePlayer player = msg.player;
+			UpdateServerPlayer(player);
+			BeginCall();
+			activeOtherPhoneController.BeginCall();
+			Interface.CallHook("OnPhoneAnswered", this, activeOtherPhoneController);
 		}
 	}
 
@@ -409,8 +442,9 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 			{
 				activeOtherPhoneController.ServerPlayAnsweringMessage(this);
 			}
-			SetPhoneState(Telephone.CallState.Idle);
 			Interface.CallHook("OnPhoneDialTimedOut", activeOtherPhoneController, this, activeOtherPhoneController.currentPlayer);
+			activeOtherPhoneController = null;
+			SetPhoneState(Telephone.CallState.Idle);
 		}
 	}
 
@@ -557,7 +591,7 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void OnReceivedVoiceFromUser(ReadOnlySpan<byte> data)
 	{
-		if ((Object)(object)activeOtherPhoneController != (Object)null)
+		if (serverState == Telephone.CallState.InProcess && (Object)(object)activeOtherPhoneController != (Object)null)
 		{
 			activeOtherPhoneController.OnReceivedDataFromConnectedPhone(data);
 		}
@@ -588,7 +622,7 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void RPC_UpdatePhoneName(BaseEntity.RPCMessage msg)
 	{
-		if (!((Object)(object)msg.player != (Object)(object)currentPlayer))
+		if (!((Object)(object)msg.player != (Object)(object)currentPlayer) && CanModifyPhoneName)
 		{
 			string newName = msg.read.String();
 			UpdatePhoneName(newName);
@@ -614,6 +648,7 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 		if (savedNumbers == null)
 		{
 			savedNumbers = Pool.Get<PhoneDirectory>();
+			savedNumbers.ShouldPool = false;
 		}
 		if (savedNumbers.entries == null)
 		{
@@ -642,7 +677,7 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void Server_AddSavedNumber(BaseEntity.RPCMessage msg)
 	{
-		if (!((Object)(object)msg.player != (Object)(object)currentPlayer))
+		if (!((Object)(object)msg.player != (Object)(object)currentPlayer) && CanSaveNumbers)
 		{
 			int number = msg.read.Int32();
 			string phoneName = msg.read.String();
@@ -671,7 +706,7 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void Server_RemoveSavedNumber(BaseEntity.RPCMessage msg)
 	{
-		if (!((Object)(object)msg.player != (Object)(object)currentPlayer))
+		if (!((Object)(object)msg.player != (Object)(object)currentPlayer) && CanSaveNumbers && savedNumbers?.entries != null)
 		{
 			uint number = msg.read.UInt32();
 			if (savedNumbers.entries.RemoveAll((DirectoryEntry p) => p.phoneNumber == number) > 0)
@@ -688,30 +723,7 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void WatchForDisconnects()
 	{
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		bool flag = false;
-		if ((Object)(object)currentPlayer != (Object)null)
-		{
-			if (currentPlayer.IsSleeping())
-			{
-				flag = true;
-			}
-			if (currentPlayer.IsDead())
-			{
-				flag = true;
-			}
-			if (Vector3.SqrMagnitude(((Component)this).transform.position - ((Component)currentPlayer).transform.position) > 25f)
-			{
-				flag = true;
-			}
-		}
-		else
-		{
-			flag = true;
-		}
-		if (flag)
+		if (IsUserGone(currentPlayer))
 		{
 			ServerHangUp();
 			ClearCurrentUser();

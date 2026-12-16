@@ -207,7 +207,7 @@ public class Shield : HeldEntity
 		if ((Object)(object)ownerPlayer != (Object)null)
 		{
 			BasePlayer initiatorPlayer = info.InitiatorPlayer;
-			ulong arg = ((initiatorPlayer != null && !initiatorPlayer.isInvisible) ? initiatorPlayer.userID.Get() : 0);
+			ulong arg = ((initiatorPlayer != null && !initiatorPlayer.isInvisible) ? initiatorPlayer.userID : 0);
 			bool arg2 = (Object)(object)info.Weapon != (Object)null && info.Weapon is BaseMelee;
 			ClientRPC(RpcTarget.NetworkGroup("ClientShieldHit"), arg2, arg);
 		}

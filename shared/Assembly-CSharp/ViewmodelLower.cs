@@ -10,7 +10,6 @@ public class ViewmodelLower : MonoBehaviour
 
 	public float lowerScale = 1f;
 
-	[UnityEvent]
 	public void SetShouldLower(bool shouldLower)
 	{
 	}

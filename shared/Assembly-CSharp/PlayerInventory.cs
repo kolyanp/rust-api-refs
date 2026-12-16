@@ -112,7 +112,7 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 
 	private bool defaultItemsAwaitingSkins;
 
-	private Action DeferredServerUpdateAction => DeferredServerUpdate;
+	private Action DeferredServerUpdateAction => _deferredServerUpdateAction ?? (_deferredServerUpdateAction = DeferredServerUpdate);
 
 	public event Action<float, bool> onRadioactivityChanged;
 
@@ -313,15 +313,18 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 	{
 		if (containerMain != null)
 		{
-			Pool.Free<ItemContainer>(ref containerMain);
+			Pool.Free<ItemContainer>(containerMain);
+			containerMain = null;
 		}
 		if (containerBelt != null)
 		{
-			Pool.Free<ItemContainer>(ref containerBelt);
+			Pool.Free<ItemContainer>(containerBelt);
+			containerBelt = null;
 		}
 		if (containerWear != null)
 		{
-			Pool.Free<ItemContainer>(ref containerWear);
+			Pool.Free<ItemContainer>(containerWear);
+			containerWear = null;
 		}
 	}
 
@@ -561,12 +564,12 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0203: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
 		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0226: Unknown result type (might be due to invalid IL or missing references)
 		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
 		//IL_019e: Unknown result type (might be due to invalid IL or missing references)

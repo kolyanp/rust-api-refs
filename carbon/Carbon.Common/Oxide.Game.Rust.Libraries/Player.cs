@@ -83,8 +83,7 @@ public class Player : Library
 
 	public bool IsAdmin(BasePlayer player)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		return IsAdmin(EncryptedValue<ulong>.op_Implicit(player.userID));
+		return IsAdmin(player.userID);
 	}
 
 	public bool IsBanned(ulong id)
@@ -99,8 +98,7 @@ public class Player : Library
 
 	public bool IsBanned(BasePlayer player)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		return IsBanned(EncryptedValue<ulong>.op_Implicit(player.userID));
+		return IsBanned(player.userID);
 	}
 
 	public bool IsConnected(BasePlayer player)
@@ -120,8 +118,7 @@ public class Player : Library
 
 	public bool IsSleeping(BasePlayer player)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		return IsSleeping(EncryptedValue<ulong>.op_Implicit(player.userID));
+		return IsSleeping(player.userID);
 	}
 
 	public void Ban(ulong id, string reason = "", long expiry = -1L)
@@ -170,9 +167,8 @@ public class Player : Library
 
 	public void Rename(BasePlayer player, string name)
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		name = (string.IsNullOrEmpty(name.Trim()) ? player.displayName : name);
-		SingletonComponent<ServerMgr>.Instance.persistance.SetPlayerName(EncryptedValue<ulong>.op_Implicit(player.userID), name);
+		SingletonComponent<ServerMgr>.Instance.persistance.SetPlayerName(player.userID, name);
 		Networkable net = ((BaseNetworkable)player).net;
 		if (((net != null) ? net.connection : null) != null)
 		{
@@ -262,8 +258,7 @@ public class Player : Library
 
 	public void Unban(BasePlayer player)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		Unban(EncryptedValue<ulong>.op_Implicit(player.userID));
+		Unban(player.userID);
 	}
 
 	public Vector3 Position(BasePlayer player)
@@ -322,14 +317,13 @@ public class Player : Library
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		Enumerator<BasePlayer> enumerator = Players.GetEnumerator();
 		try
 		{
 			while (enumerator.MoveNext())
 			{
 				BasePlayer current = enumerator.Current;
-				if (id.Equals(EncryptedValue<ulong>.op_Implicit(current.userID)))
+				if (id.Equals(current.userID))
 				{
 					return current;
 				}

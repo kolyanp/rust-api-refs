@@ -195,7 +195,7 @@ public class Landmine : BaseTrap
 	[RPC_Server.MaxDistance(3f)]
 	private void RPC_Disarm(RPCMessage rpc)
 	{
-		if ((ulong)rpc.player.userID == triggerPlayerID || !Armed() || Interface.CallHook("OnTrapDisarm", this, rpc.player) != null || !Triggered())
+		if (rpc.player.userID == triggerPlayerID || !Armed() || Interface.CallHook("OnTrapDisarm", this, rpc.player) != null || !Triggered())
 		{
 			return;
 		}

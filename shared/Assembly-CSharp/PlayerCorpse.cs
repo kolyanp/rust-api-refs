@@ -71,7 +71,7 @@ public class PlayerCorpse : LootableCorpse, IServerFileReceiver, ICensorableCont
 
 	public override bool OnStartBeingLooted(BasePlayer baseEntity)
 	{
-		if ((!Player.adminsafezonelooting || !baseEntity.IsAdmin) && (baseEntity.InSafeZone() || InSafeZone()) && (ulong)baseEntity.userID != playerSteamID && (!baseEntity.InVerifiedSafeCombatZone() || !InVerifiedSafeCombatZone()))
+		if ((!Player.adminsafezonelooting || !baseEntity.IsAdmin) && (baseEntity.InSafeZone() || InSafeZone()) && baseEntity.userID != playerSteamID && (!baseEntity.InVerifiedSafeCombatZone() || !InVerifiedSafeCombatZone()))
 		{
 			baseEntity.ShowToast(GameTip.Styles.Error, CantLootSafeZoneError, false);
 			return false;

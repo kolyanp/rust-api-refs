@@ -215,12 +215,10 @@ public class ProceduralLift : BaseEntity
 		}
 	}
 
-	[UnityEvent]
 	public void StartMovementSounds()
 	{
 	}
 
-	[UnityEvent]
 	public void StopMovementSounds()
 	{
 	}

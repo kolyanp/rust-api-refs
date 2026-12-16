@@ -281,7 +281,7 @@ public class CarvablePumpkin : BaseOven, ILOD, ISignage, IUGCBrowserEntity, ISer
 		}
 		if (IsLocked())
 		{
-			return (ulong)player.userID == OwnerID;
+			return player.userID == OwnerID;
 		}
 		return true;
 	}

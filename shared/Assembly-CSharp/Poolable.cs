@@ -16,7 +16,7 @@ public class Poolable : MonoBehaviour, IClientComponent, IPrefabPostProcess, ISe
 	private uint serializedPrefabID;
 
 	[NonSerialized]
-	private EncryptedValue<uint> prefabIDValue = 0u;
+	public uint prefabID;
 
 	[HideInInspector]
 	public Behaviour[] behaviours;
@@ -55,18 +55,6 @@ public class Poolable : MonoBehaviour, IClientComponent, IPrefabPostProcess, ISe
 	public bool[] childActiveStates;
 
 	private static HashSet<uint> thrownProjectilePrefabIds;
-
-	public uint prefabID
-	{
-		get
-		{
-			return prefabIDValue.Get();
-		}
-		set
-		{
-			prefabIDValue.Set(value);
-		}
-	}
 
 	public string PrefabName => StringPool.Get(prefabID);
 

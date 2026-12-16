@@ -7,7 +7,6 @@ public class SkinViewerEvents : MonoBehaviour
 
 	public UnityEvent OnExitFullScreenEvent = new UnityEvent();
 
-	[UnityEvent]
 	public void OnEnteredFullScreen()
 	{
 		UnityEvent onEnteredFullScreenEvent = OnEnteredFullScreenEvent;
@@ -17,7 +16,6 @@ public class SkinViewerEvents : MonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	public void OnExitFullScreen()
 	{
 		UnityEvent onExitFullScreenEvent = OnExitFullScreenEvent;

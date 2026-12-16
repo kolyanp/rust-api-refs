@@ -111,30 +111,25 @@ public abstract class BaseNetworkable : BaseMonoBehaviour, IPrefabPostProcess, I
 
 	public abstract class EntityRealm : IEnumerable<BaseNetworkable>, IEnumerable
 	{
-		public HiddenValue<ListDictionary<NetworkableId, BaseNetworkable>> entityList;
+		public readonly ListDictionary<NetworkableId, BaseNetworkable> entityList = new ListDictionary<NetworkableId, BaseNetworkable>();
 
-		public int Count => entityList.Get().Count;
+		public int Count => entityList.Count;
 
 		protected abstract Manager visibilityManager { get; }
 
-		public EntityRealm()
-		{
-			entityList = new HiddenValue<ListDictionary<NetworkableId, BaseNetworkable>>(new ListDictionary<NetworkableId, BaseNetworkable>());
-		}
-
 		public bool Contains(NetworkableId uid)
 		{
-			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-			return entityList.Get().Contains(uid);
+			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+			return entityList.Contains(uid);
 		}
 
 		public BaseNetworkable Find(NetworkableId uid)
 		{
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 			using (TimeWarning.New("BaseNetworkable.Find"))
 			{
 				BaseNetworkable result = null;
-				if (!entityList.Get().TryGetValue(uid, ref result))
+				if (!entityList.TryGetValue(uid, ref result))
 				{
 					return null;
 				}
@@ -174,12 +169,12 @@ public abstract class BaseNetworkable : BaseMonoBehaviour, IPrefabPostProcess, I
 
 		public void RegisterID(BaseNetworkable ent)
 		{
-			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 			if (ent.net != null)
 			{
-				ListDictionary<NetworkableId, BaseNetworkable> val = entityList.Get();
+				ListDictionary<NetworkableId, BaseNetworkable> val = entityList;
 				if (val.Contains(ent.net.ID))
 				{
 					val[ent.net.ID] = ent;
@@ -193,10 +188,10 @@ public abstract class BaseNetworkable : BaseMonoBehaviour, IPrefabPostProcess, I
 
 		public void UnregisterID(BaseNetworkable ent)
 		{
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 			if (ent.net != null)
 			{
-				entityList.Get().Remove(ent.net.ID);
+				entityList.Remove(ent.net.ID);
 			}
 		}
 
@@ -240,8 +235,8 @@ public abstract class BaseNetworkable : BaseMonoBehaviour, IPrefabPostProcess, I
 
 		public Enumerator<BaseNetworkable> GetEnumerator()
 		{
-			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-			return entityList.Get().Values.GetEnumerator();
+			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+			return entityList.Values.GetEnumerator();
 		}
 
 		IEnumerator<BaseNetworkable> IEnumerable<BaseNetworkable>.GetEnumerator()
@@ -258,7 +253,7 @@ public abstract class BaseNetworkable : BaseMonoBehaviour, IPrefabPostProcess, I
 
 		public virtual void Clear()
 		{
-			entityList.Get().Clear();
+			entityList.Clear();
 		}
 	}
 
@@ -319,7 +314,7 @@ public abstract class BaseNetworkable : BaseMonoBehaviour, IPrefabPostProcess, I
 	private uint serializedPrefabID;
 
 	[NonSerialized]
-	private EncryptedValue<uint> prefabIDValue = 0u;
+	public uint prefabID;
 
 	[Tooltip("If enabled the entity will send to everyone on the server - regardless of position")]
 	public bool globalBroadcast;
@@ -410,18 +405,6 @@ public abstract class BaseNetworkable : BaseMonoBehaviour, IPrefabPostProcess, I
 	public ServerOcclusion.Group OcclusionGroup => occlusionGroup;
 
 	public ListHashSet<BaseNetworkable> OcclusionGroupRefs => occlusionGroupRefs;
-
-	public uint prefabID
-	{
-		get
-		{
-			return prefabIDValue.Get();
-		}
-		set
-		{
-			prefabIDValue.Set(value);
-		}
-	}
 
 	public bool IsDestroyed { get; private set; }
 

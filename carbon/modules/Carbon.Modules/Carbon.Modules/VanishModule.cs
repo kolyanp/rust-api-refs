@@ -45,21 +45,21 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 		{
 			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 			this.player = player;
 			((Component)this).gameObject.layer = 3;
 			((Component)this).gameObject.transform.localPosition = Vector3.zero;
 			((Component)this).gameObject.transform.localRotation = Quaternion.identity;
-			CapsuleCollider val = player.colliderValue.Get();
-			CapsuleCollider val2 = ((Component)this).gameObject.AddComponent<CapsuleCollider>();
-			val2.center = val.center;
-			val2.radius = val.radius;
-			val2.height = val.height;
-			val2.direction = val.direction;
-			((Collider)val2).isTrigger = true;
+			CapsuleCollider playerCollider = player.playerCollider;
+			CapsuleCollider val = ((Component)this).gameObject.AddComponent<CapsuleCollider>();
+			val.center = playerCollider.center;
+			val.radius = playerCollider.radius;
+			val.height = playerCollider.height;
+			val.direction = playerCollider.direction;
+			((Collider)val).isTrigger = true;
 			List<Collider> list = Pool.Get<List<Collider>>();
-			Vis.Components<Collider>(((Component)this).gameObject.transform.position, val2.radius, list, -1, (QueryTriggerInteraction)2);
+			Vis.Components<Collider>(((Component)this).gameObject.transform.position, val.radius, list, -1, (QueryTriggerInteraction)2);
 			foreach (Collider item in list)
 			{
 				OnTriggerEnter(item);
@@ -348,10 +348,9 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 
 	public bool IsPlayerVanished(BasePlayer player)
 	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)player != (Object)null)
 		{
-			return _vanishedPlayers.ContainsKey(EncryptedValue<ulong>.op_Implicit(player.userID));
+			return _vanishedPlayers.ContainsKey(player.userID);
 		}
 		return false;
 	}
@@ -369,10 +368,9 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 
 	public Vector3 GetVanishedPlayerPosition(BasePlayer player)
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		if (!((Object)(object)player != (Object)null) || !_vanishedPlayers.TryGetValue(EncryptedValue<ulong>.op_Implicit(player.userID), out var value))
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if (!((Object)(object)player != (Object)null) || !_vanishedPlayers.TryGetValue(player.userID, out var value))
 		{
 			return Vector3.zero;
 		}
@@ -381,8 +379,7 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 
 	private object CanUseLockedEntity(BasePlayer player, BaseLock @lock)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		if (_vanishedPlayers.ContainsKey(EncryptedValue<ulong>.op_Implicit(player.userID)) && base.Permissions.UserHasPermission(player.UserIDString, base.ConfigInstance.VanishUnlockWhileVanishedPermission))
+		if (_vanishedPlayers.ContainsKey(player.userID) && base.Permissions.UserHasPermission(player.UserIDString, base.ConfigInstance.VanishUnlockWhileVanishedPermission))
 		{
 			return true;
 		}
@@ -391,15 +388,13 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 
 	private object OnPlayerAttack(BasePlayer player, HitInfo hit)
 	{
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		if (hit == null || (Object)(object)hit.Initiator == (Object)null || (Object)(object)hit.HitEntity == (Object)null)
 		{
 			return null;
 		}
 		BaseEntity initiator = hit.Initiator;
 		BasePlayer val = (BasePlayer)(object)((initiator is BasePlayer) ? initiator : null);
-		if (val != null && hit.HitEntity.OwnerID != EncryptedValue<ulong>.op_Implicit(val.userID) && !base.ConfigInstance.CanDamageWhenVanished && _vanishedPlayers.ContainsKey(EncryptedValue<ulong>.op_Implicit(val.userID)))
+		if (val != null && hit.HitEntity.OwnerID != val.userID && !base.ConfigInstance.CanDamageWhenVanished && _vanishedPlayers.ContainsKey(val.userID))
 		{
 			BasePlayer val2 = BasePlayer.FindByID(hit.HitEntity.OwnerID);
 			player.ChatMessage("You're vanished. You may not damage this entity owned by " + (((val2 != null) ? val2.displayName : null) ?? hit.HitEntity.OwnerID.ToString()) + ".");
@@ -410,8 +405,7 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 
 	private object CanBradleyApcTarget(BradleyAPC apc, BasePlayer player)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		if (_vanishedPlayers.ContainsKey(EncryptedValue<ulong>.op_Implicit(player.userID)))
+		if (_vanishedPlayers.ContainsKey(player.userID))
 		{
 			return false;
 		}
@@ -420,12 +414,11 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 
 	private void OnPlayerSleepEnded(BasePlayer self)
 	{
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		if (base.Permissions.UserHasPermission(self.UserIDString, base.ConfigInstance.PermanentVanishPermission))
 		{
 			DoVanish(self, wants: true);
 		}
-		else if (_vanishedPlayers.ContainsKey(EncryptedValue<ulong>.op_Implicit(self.userID)))
+		else if (_vanishedPlayers.ContainsKey(self.userID))
 		{
 			DoVanish(self, wants: true);
 		}
@@ -463,44 +456,40 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 
 	public void DoVanish(BasePlayer player, bool wants, bool withUI = true, bool toggleNoclip = true, bool ignorePermanentVanish = false)
 	{
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0379: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0389: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0393: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0398: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0517: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0270: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0552: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0375: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0384: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0503: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)player == (Object)null)
 		{
 			return;
 		}
-		bool flag = _vanishedPlayers.ContainsKey(EncryptedValue<ulong>.op_Implicit(player.userID));
+		bool flag = _vanishedPlayers.ContainsKey(player.userID);
 		if (!wants && !flag)
 		{
 			return;
 		}
-		if (!wants && _vanishedPlayers.TryGetValue(EncryptedValue<ulong>.op_Implicit(player.userID), out var value))
+		if (!wants && _vanishedPlayers.TryGetValue(player.userID, out var value))
 		{
 			if (!ignorePermanentVanish && base.Permissions.UserHasPermission(player.UserIDString, base.ConfigInstance.PermanentVanishPermission))
 			{
 				player.ChatMessage("You're permanently vanished due to your permission and/or group.");
 				return;
 			}
-			_vanishedPlayers.Remove(EncryptedValue<ulong>.op_Implicit(player.userID));
+			_vanishedPlayers.Remove(player.userID);
 			if (base.ConfigInstance.TeleportBackOnUnvanish)
 			{
 				player.Teleport(value);
@@ -508,7 +497,7 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 		}
 		else if (wants && !flag)
 		{
-			_vanishedPlayers.Add(EncryptedValue<ulong>.op_Implicit(player.userID), ((Component)player).transform.position);
+			_vanishedPlayers.Add(player.userID, ((Component)player).transform.position);
 		}
 		if (wants)
 		{
@@ -675,8 +664,7 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 
 	private void Vanish(BasePlayer player, string cmd, string[] args)
 	{
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		DoVanish(player, !_vanishedPlayers.ContainsKey(EncryptedValue<ulong>.op_Implicit(player.userID)));
+		DoVanish(player, !_vanishedPlayers.ContainsKey(player.userID));
 	}
 
 	private void _clearTriggers(BasePlayer player)

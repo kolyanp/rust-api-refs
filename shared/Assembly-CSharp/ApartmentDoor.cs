@@ -118,7 +118,7 @@ public class ApartmentDoor : Door
 	[RPC_Server.MaxDistance(3f)]
 	private void BreakIn(RPCMessage rpc)
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		RPCProgressBarState rPCProgressBarState = (RPCProgressBarState)rpc.read.Int32();
 		BasePlayer player = rpc.player;
 		if (!((Object)(object)player == (Object)null) && player.CanInteract())
@@ -173,8 +173,8 @@ public class ApartmentDoor : Door
 
 	private void CompleteBreakIn(BasePlayer player)
 	{
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 		if (!breakInStarts.TryGetValue(player.userID, out var value))
 		{
 			return;

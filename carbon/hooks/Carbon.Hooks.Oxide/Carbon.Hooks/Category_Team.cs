@@ -14,13 +14,13 @@ public class Category_Team
 	public class Team_RelationshipManager
 	{
 		[Patch("OnTeamCreate", "OnTeamCreate", "RelationshipManager", "TryCreateTeam", new string[] { "BasePlayer" })]
-		[Identifier("897481c667bc4c24a50db3d826cd5dce")]
+		[Identifier("9445be50c2164a00aba2b2f53fd72173")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_897481c667bc4c24a50db3d826cd5dce : Patch
+		public class Team_RelationshipManager_9445be50c2164a00aba2b2f53fd72173 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -50,14 +50,14 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamRejectInvite", "OnTeamRejectInvite", "RelationshipManager", "rejectinvite", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("4efaeb4e4387495a8f0de74384421297")]
+		[Identifier("77bbc0c8c1994a31a7759254a5c64daa")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("local2", "RelationshipManager+PlayerTeam", false)]
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_4efaeb4e4387495a8f0de74384421297 : Patch
+		public class Team_RelationshipManager_77bbc0c8c1994a31a7759254a5c64daa : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -89,14 +89,14 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamLeave", "OnTeamLeave", "RelationshipManager", "leaveteam", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("499b1ac7c8094ec7b4d09d6d93b5cabc")]
+		[Identifier("00ba115843154646beb30106f127df6f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "RelationshipManager+PlayerTeam", false)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_499b1ac7c8094ec7b4d09d6d93b5cabc : Patch
+		public class Team_RelationshipManager_00ba115843154646beb30106f127df6f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -128,7 +128,7 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamKick", "OnTeamKick", "RelationshipManager", "kickmember", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("da6e0fc480b849e9879f50953095cc84")]
+		[Identifier("151b16c73e1641d096c10e626e017589")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "RelationshipManager+PlayerTeam", false)]
 		[Parameter("local0", "BasePlayer", false)]
@@ -136,14 +136,14 @@ public class Category_Team
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_da6e0fc480b849e9879f50953095cc84 : Patch
+		public class Team_RelationshipManager_151b16c73e1641d096c10e626e017589 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
 				int x = 0;
 				foreach (CodeInstruction instruction in Instructions)
 				{
-					if (x++ != 34)
+					if (x++ != 33)
 					{
 						yield return instruction;
 						continue;
@@ -171,14 +171,14 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamAcceptInvite", "OnTeamAcceptInvite", "RelationshipManager", "acceptinvite", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("b875ca7fca264062be4c447ee9438a8b")]
+		[Identifier("aee5855b97c5407b8aeb7db1792ef1aa")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local2", "RelationshipManager+PlayerTeam", false)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_b875ca7fca264062be4c447ee9438a8b : Patch
+		public class Team_RelationshipManager_aee5855b97c5407b8aeb7db1792ef1aa : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -210,12 +210,12 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamDisband", "OnTeamDisband", "RelationshipManager", "DisbandTeam", new string[] { "RelationshipManager/PlayerTeam" })]
-		[Identifier("edfd5ec7a31048908e5659c5ef9586cf")]
+		[Identifier("553c6ddd16bc462683730e17bd54da4d")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_edfd5ec7a31048908e5659c5ef9586cf : Patch
+		public class Team_RelationshipManager_553c6ddd16bc462683730e17bd54da4d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -245,7 +245,7 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamCreated", "OnTeamCreated", "RelationshipManager", "TryCreateTeam", new string[] { "BasePlayer" })]
-		[Identifier("61c18d2e2a4141109cb7463c7ae68222")]
+		[Identifier("b93ba18e89564037b87f6c060ff034d4")]
 		[Dependencies(new string[] { "OnTeamCreate" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
@@ -253,14 +253,14 @@ public class Category_Team
 		[Return(typeof(void), Discarded = true)]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_61c18d2e2a4141109cb7463c7ae68222 : Patch
+		public class Team_RelationshipManager_b93ba18e89564037b87f6c060ff034d4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
 				int x = 0;
 				foreach (CodeInstruction instruction in Instructions)
 				{
-					if (x++ != 35)
+					if (x++ != 32)
 					{
 						yield return instruction;
 						continue;
@@ -281,13 +281,13 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamDisbanded", "OnTeamDisbanded", "RelationshipManager", "DisbandTeam", new string[] { "RelationshipManager/PlayerTeam" })]
-		[Identifier("cece91fdc4394bc6a66a24840f327b1b")]
+		[Identifier("04dc3e0028ce4779aa4bd37cfc9bed09")]
 		[Dependencies(new string[] { "OnTeamDisband" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_cece91fdc4394bc6a66a24840f327b1b : Patch
+		public class Team_RelationshipManager_04dc3e0028ce4779aa4bd37cfc9bed09 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -313,7 +313,7 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamMemberInvite", "OnTeamMemberInvite [sendofflineinvite]", "RelationshipManager", "sendofflineinvite", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("0af45d7f8adb45c08807de88f10728b5")]
+		[Identifier("6e195b9cd63c43efb43ad4af3ecdb0d8")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "RelationshipManager+PlayerTeam", false)]
 		[Parameter("local0", "BasePlayer", false)]
@@ -321,7 +321,7 @@ public class Category_Team
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_0af45d7f8adb45c08807de88f10728b5 : Patch
+		public class Team_RelationshipManager_6e195b9cd63c43efb43ad4af3ecdb0d8 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -358,11 +358,11 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamMemberInvite", "OnTeamMemberInvite [sendinvite]", "RelationshipManager", "sendinvite", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("53d16111b1044c6d87ba8576dc18f184")]
+		[Identifier("9fe3658a3871408a8a2bdb50151dad57")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManager_53d16111b1044c6d87ba8576dc18f184 : Patch
+		public class Team_RelationshipManager_9fe3658a3871408a8a2bdb50151dad57 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -370,20 +370,18 @@ public class Category_Team
 				//IL_00bf: Expected Obj, but got Unknown
 				//IL_0121: Unknown result type (might be due to invalid IL or missing references)
 				//IL_012b: Expected Obj, but got Unknown
-				//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0151: Expected Obj, but got Unknown
-				//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-				//IL_016b: Expected Obj, but got Unknown
-				//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-				//IL_017c: Expected Obj, but got Unknown
-				//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0196: Expected Obj, but got Unknown
+				//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0145: Expected Obj, but got Unknown
+				//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0156: Expected Obj, but got Unknown
+				//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0170: Expected Obj, but got Unknown
+				//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+				//IL_01dc: Expected Obj, but got Unknown
 				//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0202: Expected Obj, but got Unknown
-				//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0228: Expected Obj, but got Unknown
-				//IL_022f: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0239: Expected Obj, but got Unknown
+				//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0213: Expected Obj, but got Unknown
 				List<CodeInstruction> list = new List<CodeInstruction>();
 				List<CodeInstruction> list2 = new List<CodeInstruction>(Instructions);
 				MethodInfo objB = AccessTools.Method(AccessToolsEx.TypeByName("RelationshipManager+PlayerTeam"), "SendInvite", new Type[1] { AccessToolsEx.TypeByName("BasePlayer") }, (Type[])null);
@@ -404,8 +402,7 @@ public class Category_Team
 				list.Add(__GeneratorRuntime.CreateLoadLocalInstruction(Generator, Method, 1, typeof(object)));
 				list.Add(__GeneratorRuntime.CreateLoadLocalInstruction(Generator, Method, 0, typeof(object)));
 				list.Add(__GeneratorRuntime.CreateLoadLocalInstruction(Generator, Method, 3, typeof(object)));
-				list.Add(new CodeInstruction(OpCodes.Ldflda, (object)AccessTools.Field(AccessToolsEx.TypeByName("BasePlayer"), "userID")));
-				list.Add(new CodeInstruction(OpCodes.Call, (object)AccessTools.Method(AccessToolsEx.TypeByName("EncryptedValue`1[System.UInt64]"), "Get", (Type[])null, (Type[])null)));
+				list.Add(new CodeInstruction(OpCodes.Ldfld, (object)AccessTools.Field(AccessToolsEx.TypeByName("BasePlayer"), "userID")));
 				list.Add(new CodeInstruction(OpCodes.Box, (object)typeof(ulong)));
 				list.Add(new CodeInstruction(OpCodes.Ldc_I4_0, (object)null));
 				list.Add(new CodeInstruction(OpCodes.Box, (object)typeof(bool)));
@@ -435,7 +432,7 @@ public class Category_Team
 	public class Team_BasePlayer
 	{
 		[Patch("OnTeamUpdate", "OnTeamUpdate", "BasePlayer", "UpdateTeam", new string[] { "System.UInt64" })]
-		[Identifier("70c34e802cf2492bb9a87dd9da268694")]
+		[Identifier("a5d44ff2451c4e53b1cae9d89fc225b8")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("currentTeam", "System.UInt64", false)]
 		[Parameter("newTeam", "System.UInt64", false)]
@@ -443,7 +440,7 @@ public class Category_Team
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_BasePlayer_70c34e802cf2492bb9a87dd9da268694 : Patch
+		public class Team_BasePlayer_a5d44ff2451c4e53b1cae9d89fc225b8 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -480,7 +477,7 @@ public class Category_Team
 		}
 
 		[Patch("OnTeamUpdated", "OnTeamUpdated", "BasePlayer", "TeamUpdate", new string[] { "System.Boolean" })]
-		[Identifier("3befc1491732441d92baa4a9bfca9b9f")]
+		[Identifier("40f63bb6902b4c82a374f929cd2ccc8e")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("currentTeam", "System.UInt64", false)]
 		[Parameter("local3", "ProtoBuf.PlayerTeam", false)]
@@ -488,7 +485,7 @@ public class Category_Team
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_BasePlayer_3befc1491732441d92baa4a9bfca9b9f : Patch
+		public class Team_BasePlayer_40f63bb6902b4c82a374f929cd2ccc8e : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -529,13 +526,13 @@ public class Category_Team
 	public class Team_RelationshipManagerPlayerTeam
 	{
 		[Patch("OnTeamMemberPromote", "OnTeamMemberPromote", "RelationshipManager/PlayerTeam", "SetTeamLeader", new string[] { "System.UInt64" })]
-		[Identifier("b144d1b6238e41f6af1f18cd9a355062")]
+		[Identifier("e3af4e33b64249d9881969d72e4649b9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "RelationshipManager+PlayerTeam", false)]
 		[Return(typeof(void))]
 		[Category("Team")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Team_RelationshipManagerPlayerTeam_b144d1b6238e41f6af1f18cd9a355062 : Patch
+		public class Team_RelationshipManagerPlayerTeam_e3af4e33b64249d9881969d72e4649b9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

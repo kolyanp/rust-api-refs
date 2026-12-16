@@ -1072,7 +1072,7 @@ public class Admin : ConsoleSystem
 		ServerUsers.User user = ServerUsers.Get(player.userID);
 		if (user != null && user.group == ServerUsers.UserGroup.Banned)
 		{
-			arg.ReplyWith($"User {player.userID.Get()} is already banned");
+			arg.ReplyWith($"User {player.userID} is already banned");
 			return;
 		}
 		string text = arg.GetString(1, "No Reason Given");
@@ -1086,13 +1086,7 @@ public class Admin : ConsoleSystem
 				ServerUsers.Set(player.net.connection.ownerid, ServerUsers.UserGroup.Banned, player.displayName, arg.GetString(1, $"Family share owner of {player.net.connection.userid}"), -1L);
 			}
 			ServerUsers.Save();
-			arg.ReplyWith(string.Format("Kickbanned User{0}: {1} - {2}{3}", new object[4]
-			{
-				durationSuffix,
-				player.userID.Get(),
-				player.displayName,
-				text2
-			}));
+			arg.ReplyWith(string.Format("Kickbanned User{0}: {1} - {2}{3}", new object[4] { durationSuffix, player.userID, player.displayName, text2 }));
 			Chat.Broadcast("Kickbanning " + player.displayName + durationSuffix + " (" + text + ")", "SERVER", "#eee", 0uL);
 			Net.sv.Kick(player.net.connection, "Banned" + durationSuffix + ": " + text);
 		}
@@ -1426,7 +1420,7 @@ public class Admin : ConsoleSystem
 			while (enumerator.MoveNext())
 			{
 				BasePlayer current = enumerator.Current;
-				text = text + current.userID.Get() + ":\"" + current.displayName + "\"\n";
+				text = text + current.userID + ":\"" + current.displayName + "\"\n";
 				num++;
 			}
 		}
@@ -1451,7 +1445,7 @@ public class Admin : ConsoleSystem
 			while (enumerator.MoveNext())
 			{
 				BasePlayer current = enumerator.Current;
-				text += $"{current.userID.Get()}:{current.displayName}\n";
+				text += $"{current.userID}:{current.displayName}\n";
 				num++;
 			}
 		}
@@ -1498,7 +1492,7 @@ public class Admin : ConsoleSystem
 		list.Sort((BasePlayer player, BasePlayer basePlayer) => (!(player.Distance((BaseEntity)fromPlayer) < basePlayer.Distance((BaseEntity)fromPlayer))) ? 1 : (-1));
 		foreach (BasePlayer item in list)
 		{
-			text += $"{item.userID.Get()}:{item.displayName}:{item.Distance((BaseEntity)fromPlayer)}m\n";
+			text += $"{item.userID}:{item.displayName}:{item.Distance((BaseEntity)fromPlayer)}m\n";
 			num++;
 		}
 		Pool.FreeUnmanaged<BasePlayer>(ref list);
@@ -1541,7 +1535,7 @@ public class Admin : ConsoleSystem
 		list.Sort((BasePlayer player, BasePlayer basePlayer) => (!(player.Distance((BaseEntity)fromPlayer) < basePlayer.Distance((BaseEntity)fromPlayer))) ? 1 : (-1));
 		foreach (BasePlayer item in list)
 		{
-			text += $"{item.userID.Get()}:{item.displayName}:{item.Distance((BaseEntity)fromPlayer)}m\n";
+			text += $"{item.userID}:{item.displayName}:{item.Distance((BaseEntity)fromPlayer)}m\n";
 			num++;
 		}
 		Pool.FreeUnmanaged<BasePlayer>(ref list);
@@ -1580,7 +1574,7 @@ public class Admin : ConsoleSystem
 		list.Sort((BasePlayer player, BasePlayer basePlayer) => (!(player.Distance((BaseEntity)targetPlayer) < basePlayer.Distance((BaseEntity)targetPlayer))) ? 1 : (-1));
 		foreach (BasePlayer item in list)
 		{
-			text += $"{item.userID.Get()}:{item.displayName}:{item.Distance((BaseEntity)targetPlayer)}m\n";
+			text += $"{item.userID}:{item.displayName}:{item.Distance((BaseEntity)targetPlayer)}m\n";
 			num++;
 		}
 		Pool.FreeUnmanaged<BasePlayer>(ref list);
@@ -1752,7 +1746,7 @@ public class Admin : ConsoleSystem
 	[ServerVar(Help = "(Generated) Prints a table of all members in the team of the specified player showing Steam ID, username, online status, and whether they are team leader; supports --json")]
 	public static string teaminfo(Arg arg)
 	{
-		ulong num = ArgEx.GetPlayerOrSleeper(arg, 0)?.userID ?? ((EncryptedValue<ulong>)0uL);
+		ulong num = ArgEx.GetPlayerOrSleeper(arg, 0)?.userID ?? 0;
 		if (num == 0L)
 		{
 			num = arg.GetULong(0, 0uL);
@@ -2093,17 +2087,17 @@ public class Admin : ConsoleSystem
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_082c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0855: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0827: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0850: Unknown result type (might be due to invalid IL or missing references)
+		//IL_088f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0894: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0899: Unknown result type (might be due to invalid IL or missing references)
-		//IL_089b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_089d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_088b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0896: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0898: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0886: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08de: Unknown result type (might be due to invalid IL or missing references)
 		BaseEntity baseEntity = BaseNetworkable.serverEntities.Find(ArgEx.GetEntityID(arg, 1)) as BaseEntity;
 		if ((Object)(object)baseEntity == (Object)null)
 		{
@@ -2119,7 +2113,7 @@ public class Admin : ConsoleSystem
 			Debug.Log((object)string.Format("[ENTCMD] {0}/{1} used *{2}* on ent [{3}/{4}] at position {5}", new object[6]
 			{
 				ArgEx.Player(arg).displayName,
-				ArgEx.Player(arg).userID.Get(),
+				ArgEx.Player(arg).userID,
 				text,
 				((Object)baseEntity).name,
 				baseEntity.net.ID,
@@ -2520,7 +2514,7 @@ public class Admin : ConsoleSystem
 
 	public static string GetPlayerName(ulong steamId)
 	{
-		BasePlayer basePlayer = BasePlayer.allPlayerList.FirstOrDefault((BasePlayer p) => (ulong)p.userID == steamId);
+		BasePlayer basePlayer = BasePlayer.allPlayerList.FirstOrDefault((BasePlayer p) => p.userID == steamId);
 		string text;
 		if (!((Object)(object)basePlayer != (Object)null))
 		{
@@ -3018,10 +3012,10 @@ public class Admin : ConsoleSystem
 	[ServerVar(Help = "(Generated) Clears UGC content from all entities that have the specified player (by name or Steam ID) in their editing history")]
 	public static void clearUGCByPlayer(Arg arg)
 	{
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer playerOrSleeper = ArgEx.GetPlayerOrSleeper(arg, 0);
-		ulong num = (((Object)(object)playerOrSleeper == (Object)null) ? arg.GetULong(0, 0uL) : playerOrSleeper.userID.Get());
+		ulong num = (((Object)(object)playerOrSleeper == (Object)null) ? arg.GetULong(0, 0uL) : playerOrSleeper.userID);
 		int num2 = 0;
 		Enumerator<BaseNetworkable> enumerator = BaseNetworkable.serverEntities.GetEnumerator();
 		try
@@ -3069,9 +3063,9 @@ public class Admin : ConsoleSystem
 	[ServerVar(Help = "Returns all entities that the provided player is authed to (TC's, locks, etc), supports --json")]
 	public static void authcount(Arg arg)
 	{
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		ulong num = ArgEx.GetPlayerOrSleeper(arg, 0)?.userID ?? ((EncryptedValue<ulong>)0uL);
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		ulong num = ArgEx.GetPlayerOrSleeper(arg, 0)?.userID ?? 0;
 		if (num == 0L)
 		{
 			num = arg.GetULong(0, 0uL);
@@ -3125,9 +3119,9 @@ public class Admin : ConsoleSystem
 	[ServerVar(Help = "Returns all entities that the provided player has placed, supports --json")]
 	public static void entcount(Arg arg)
 	{
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		ulong num = ArgEx.GetPlayerOrSleeper(arg, 0)?.userID ?? ((EncryptedValue<ulong>)0uL);
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		ulong num = ArgEx.GetPlayerOrSleeper(arg, 0)?.userID ?? 0;
 		if (num == 0L)
 		{
 			num = arg.GetULong(0, 0uL);

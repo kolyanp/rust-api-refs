@@ -15,7 +15,7 @@ public class XORSwitch : IOEntity
 
 	private Action _actionUpdateFlagsDelayed;
 
-	private Action actionUpdateFlagsDelayed => UpdateFlags_Delayed;
+	private Action actionUpdateFlagsDelayed => _actionUpdateFlagsDelayed ?? (_actionUpdateFlagsDelayed = UpdateFlags_Delayed);
 
 	public override int ConsumptionAmount()
 	{

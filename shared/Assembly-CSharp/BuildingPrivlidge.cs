@@ -347,7 +347,7 @@ public class BuildingPrivlidge : StorageContainer, IPrivilege
 
 	public static List<Vector3> GetToolCupboardPositions(BasePlayer player)
 	{
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		if (player.IsInTutorial)
 		{
 			return null;

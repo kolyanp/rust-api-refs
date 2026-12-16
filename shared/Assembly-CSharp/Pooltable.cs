@@ -517,8 +517,8 @@ public class Pooltable : BaseCombatEntity
 
 	private void BeginGame(BasePlayer player, bool solo)
 	{
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		if (!((Object)(object)player == (Object)null) && (gameController == null || !gameController.HasGame))
 		{
 			if (gameController == null)
@@ -579,8 +579,8 @@ public class Pooltable : BaseCombatEntity
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
 		if (!((Object)(object)worldSpline == (Object)null) && (physicsEngine == null || !physicsEngine.HasMovingBalls()) && playerMountables.Count <= 0)
 		{
 			CancelInvoke(DismountAllSeatedPlayers);
@@ -605,16 +605,16 @@ public class Pooltable : BaseCombatEntity
 	[RPC_Server.MaxDistance(3f)]
 	public void RPC_RequestShoot(RPCMessage msg)
 	{
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)msg.player == (Object)null || IsInvoking(DismountAllSeatedPlayers) || gameController == null || !gameController.CanShoot(msg.player.userID))
 		{
 			return;

@@ -334,15 +334,15 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 
 	public double lastShotTime { get; private set; }
 
-	private Action actionSetOnline => SetOnline;
+	private Action actionSetOnline => _actionSetOnline ?? (_actionSetOnline = SetOnline);
 
-	private Action actionServerThink => ServerThink;
+	private Action actionServerThink => _actionServerThink ?? (_actionServerThink = ServerThink);
 
-	private Action actionServerDo => ServerDo;
+	private Action actionServerDo => _actionServerDo ?? (_actionServerDo = ServerDo);
 
-	private Action actionSendAimDir => SendAimDir;
+	private Action actionSendAimDir => _actionSendAimDir ?? (_actionSendAimDir = SendAimDir);
 
-	private Action actionUpdateAttachedWeapon => UpdateAttachedWeapon;
+	private Action actionUpdateAttachedWeapon => _actionUpdateAttachedWeapon ?? (_actionUpdateAttachedWeapon = UpdateAttachedWeapon);
 
 	protected override bool PreventDuplicatesInQueue
 	{
@@ -1113,7 +1113,7 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 							else
 							{
 								ResetBurstFireState();
-								num2 = Mathf.Max(baseProjectile.TimeBetweenBursts(), Player.clientTickInterval.Get() * 2f);
+								num2 = Mathf.Max(baseProjectile.TimeBetweenBursts(), Player.clientTickInterval * 2f);
 							}
 						}
 						else

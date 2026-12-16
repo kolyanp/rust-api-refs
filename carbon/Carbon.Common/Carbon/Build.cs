@@ -10,15 +10,15 @@ public class Build
 
 		public static readonly string Comment = "Merged from main";
 
-		public static readonly string Date = "2026-12-03 17:33:12 +0100";
+		public static readonly string Date = "2026-12-15 15:45:13 +0100";
 
 		public static readonly string Tag = "production_build";
 
-		public static readonly string HashShort = "9934c71";
+		public static readonly string HashShort = "f715215";
 
-		public static readonly string HashLong = "9934c716e89eb64b2681ae3202df2e719c204cfc";
+		public static readonly string HashLong = "f7152153f29b6758a1cf9d2816ca802eb9f8b920";
 
-		public static readonly string Url = "https://github.com/CarbonCommunity/Carbon/commit/9934c716e89eb64b2681ae3202df2e719c204cfc";
+		public static readonly string Url = "https://github.com/CarbonCommunity/Carbon/commit/f7152153f29b6758a1cf9d2816ca802eb9f8b920";
 	}
 
 	public static bool IsDebug => false;

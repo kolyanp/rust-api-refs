@@ -254,16 +254,13 @@ public static class CustomVitalManager
 
 	public static T AddVital<T>(BasePlayer player, CustomVitalInfo vital, float expiry = 0f, bool sendUpdate = true) where T : PlayerIdentifiableVital
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		VitalDictionary<PlayerIdentifiableVital> vitalDictionary = default;
-		if (!playerVitals.TryGetValue(EncryptedValue<ulong>.op_Implicit(player.userID), ref vitalDictionary))
+		if (!playerVitals.TryGetValue(player.userID, ref vitalDictionary))
 		{
-			playerVitals.Add(EncryptedValue<ulong>.op_Implicit(player.userID), vitalDictionary = new VitalDictionary<PlayerIdentifiableVital>());
+			playerVitals.Add(player.userID, vitalDictionary = new VitalDictionary<PlayerIdentifiableVital>());
 		}
 		PlayerIdentifiableVital playerIdentifiableVital = vitalDictionary.AddVital(vital, expiry);
-		playerIdentifiableVital.playerId = EncryptedValue<ulong>.op_Implicit(player.userID);
+		playerIdentifiableVital.playerId = player.userID;
 		if (sendUpdate)
 		{
 			SendVitals(player);
@@ -308,8 +305,7 @@ public static class CustomVitalManager
 
 	public static VitalDictionary<PlayerIdentifiableVital> GetPlayerVitals(BasePlayer player)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		return GetPlayerVitals(EncryptedValue<ulong>.op_Implicit(player.userID));
+		return GetPlayerVitals(player.userID);
 	}
 
 	public static int GetTotalPlayerVitalCount(ulong playerId)
@@ -382,9 +378,8 @@ public static class CustomVitalManager
 
 	public static bool RemoveVital(BasePlayer player, uint id, bool sendUpdate = true)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		VitalDictionary<PlayerIdentifiableVital> vitalDictionary = default;
-		if (!BaseNetworkableEx.IsValid((BaseNetworkable)(object)player) || !playerVitals.TryGetValue(EncryptedValue<ulong>.op_Implicit(player.userID), ref vitalDictionary))
+		if (!BaseNetworkableEx.IsValid((BaseNetworkable)(object)player) || !playerVitals.TryGetValue(player.userID, ref vitalDictionary))
 		{
 			return false;
 		}
@@ -419,9 +414,8 @@ public static class CustomVitalManager
 
 	public static void ClearVitals(BasePlayer player, bool sendUpdate = true)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		VitalDictionary<PlayerIdentifiableVital> vitalDictionary = default;
-		if (BaseNetworkableEx.IsValid((BaseNetworkable)(object)player) && playerVitals.TryGetValue(EncryptedValue<ulong>.op_Implicit(player.userID), ref vitalDictionary))
+		if (BaseNetworkableEx.IsValid((BaseNetworkable)(object)player) && playerVitals.TryGetValue(player.userID, ref vitalDictionary))
 		{
 			vitalDictionary.ClearVitals();
 			if (sendUpdate)
@@ -442,13 +436,12 @@ public static class CustomVitalManager
 
 	public static void SendVitals(BasePlayer player)
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		if (BaseNetworkableEx.IsValid((BaseNetworkable)(object)player))
 		{
 			CustomVitals val = Pool.Get<CustomVitals>();
 			val.vitals = Pool.Get<List<CustomVitalInfo>>();
 			VitalDictionary<PlayerIdentifiableVital> vitalDictionary = default;
-			if (playerVitals.TryGetValue(EncryptedValue<ulong>.op_Implicit(player.userID), ref vitalDictionary))
+			if (playerVitals.TryGetValue(player.userID, ref vitalDictionary))
 			{
 				vitalDictionary.AppendVitals(val);
 			}

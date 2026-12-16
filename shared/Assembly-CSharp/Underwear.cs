@@ -67,14 +67,13 @@ public class Underwear : ScriptableObject
 
 	public static bool IsFemale(BasePlayer player)
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		ulong steamid = player.userID.Get();
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		if (player.isServer)
 		{
-			return CharacterAppearanceGame.ResolveIsFemale(steamid, player.Appearance);
+			return CharacterAppearanceGame.ResolveIsFemale(player.userID, player.Appearance);
 		}
-		return CharacterAppearanceGame.DeriveIsFemale(steamid);
+		return CharacterAppearanceGame.DeriveIsFemale(player.userID);
 	}
 
 	public static bool Validate(Underwear underwear, BasePlayer player)

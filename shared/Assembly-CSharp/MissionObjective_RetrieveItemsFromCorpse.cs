@@ -29,7 +29,7 @@ public class MissionObjective_RetrieveItemsFromCorpse : MissionObjective
 	public override void ProcessMissionEvent(BasePlayer playerFor, BaseMission.MissionInstance instance, int index, BaseMission.MissionEventType type, BaseMission.MissionEventPayload payload, float amount)
 	{
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		base.ProcessMissionEvent(playerFor, instance, index, type, payload, amount);
 		if (type != BaseMission.MissionEventType.OPEN_STORAGE || IsCompleted(index, instance) || !CanProgress(index, instance))
 		{
@@ -38,8 +38,8 @@ public class MissionObjective_RetrieveItemsFromCorpse : MissionObjective
 		BaseNetworkable baseNetworkable = BaseNetworkable.serverEntities.Find(payload.NetworkIdentifier);
 		if ((Object)(object)baseNetworkable != (Object)null)
 		{
-			bool flag = baseNetworkable is PlayerCorpse playerCorpse && playerCorpse.playerSteamID == (ulong)playerFor.userID;
-			if (!flag && baseNetworkable is DroppedItemContainer droppedItemContainer && droppedItemContainer.playerSteamID == (ulong)playerFor.userID)
+			bool flag = baseNetworkable is PlayerCorpse playerCorpse && playerCorpse.playerSteamID == playerFor.userID;
+			if (!flag && baseNetworkable is DroppedItemContainer droppedItemContainer && droppedItemContainer.playerSteamID == playerFor.userID)
 			{
 				flag = true;
 			}

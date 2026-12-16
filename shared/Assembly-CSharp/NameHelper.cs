@@ -30,6 +30,6 @@ public static class NameHelper
 		{
 			return target.displayName;
 		}
-		return RandomUsernames.Get((ulong)target.userID);
+		return RandomUsernames.Get(target.userID);
 	}
 }

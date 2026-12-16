@@ -913,15 +913,15 @@ public class RustCore : CSPlugin
 	{
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 		Enumerator<BasePlayer> enumerator = BasePlayer.activePlayerList.GetEnumerator();
 		try
 		{
 			while (enumerator.MoveNext())
 			{
 				BasePlayer current = enumerator.Current;
-				if ((ulong)current.userID == id)
+				if (current.userID == id)
 				{
 					return current;
 				}
@@ -937,7 +937,7 @@ public class RustCore : CSPlugin
 			while (enumerator.MoveNext())
 			{
 				BasePlayer current2 = enumerator.Current;
-				if ((ulong)current2.userID == id)
+				if (current2.userID == id)
 				{
 					return current2;
 				}
@@ -1445,7 +1445,7 @@ public class RustCore : CSPlugin
 	[HookMethod("IOnCupboardAuthorize")]
 	private object IOnCupboardAuthorize(ulong userID, BasePlayer player, BuildingPrivlidge privlidge)
 	{
-		if (userID == (ulong)player.userID)
+		if (userID == player.userID)
 		{
 			if (Interface.CallHook("OnCupboardAuthorize", privlidge, player) != null)
 			{

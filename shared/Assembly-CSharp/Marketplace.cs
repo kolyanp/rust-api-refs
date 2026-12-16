@@ -59,7 +59,7 @@ public class Marketplace : BaseEntity
 		}
 	}
 
-	private Action actionChargeTick => ServerChargeTick;
+	private Action actionChargeTick => _actionChargeTick ?? (_actionChargeTick = ServerChargeTick);
 
 	public override void ServerInit()
 	{
@@ -198,7 +198,7 @@ public class Marketplace : BaseEntity
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)sourceTerminal == (Object)null || (Object)(object)vendingMachine == (Object)null)

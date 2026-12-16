@@ -458,7 +458,7 @@ public static class WebControlPanel
 			if ((Object)(object)playerEntity != (Object)null)
 			{
 				NetworkWriteEx.WriteObject<string>((NetWrite)(object)write, playerEntity.displayName);
-				NetworkWriteEx.WriteObject<ulong>((NetWrite)(object)write, playerEntity.userID.Get());
+				NetworkWriteEx.WriteObject<ulong>((NetWrite)(object)write, playerEntity.userID);
 				NetworkWriteEx.WriteObject<float>((NetWrite)(object)write, (float)Math.Round(((BaseMetabolism<BasePlayer>)(object)playerEntity.metabolism).hydration.value, 2));
 				NetworkWriteEx.WriteObject<float>((NetWrite)(object)write, (float)Math.Round(((BaseMetabolism<BasePlayer>)(object)playerEntity.metabolism).hydration.max, 2));
 				NetworkWriteEx.WriteObject<float>((NetWrite)(object)write, (float)Math.Round(((BaseMetabolism<BasePlayer>)(object)playerEntity.metabolism).calories.value, 2));
@@ -862,7 +862,7 @@ public static class WebControlPanel
 
 	public struct PlayerInfo(BasePlayer player)
 	{
-		private ulong steamId = EncryptedValue<ulong>.op_Implicit(player.userID);
+		private ulong steamId = player.userID;
 
 		private ulong ownerSteamId = ((BaseEntity)player).OwnerID;
 
@@ -1502,7 +1502,6 @@ public static class WebControlPanel
 	{
 		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007b: Expected I4, but got Unknown
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
 		if (server == null)
 		{
 			return;
@@ -1525,7 +1524,7 @@ public static class WebControlPanel
 				NetworkWriteEx.WriteObject<string>((NetWrite)(object)bridgeWrite, message);
 				NetworkWriteEx.WriteObject<string>((NetWrite)(object)bridgeWrite, player.UserIDString);
 				NetworkWriteEx.WriteObject<string>((NetWrite)(object)bridgeWrite, player.displayName);
-				NetworkWriteEx.WriteObject<string>((NetWrite)(object)bridgeWrite, Chat.GetNameColor(EncryptedValue<ulong>.op_Implicit(player.userID), player));
+				NetworkWriteEx.WriteObject<string>((NetWrite)(object)bridgeWrite, Chat.GetNameColor(player.userID, player));
 				NetworkWriteEx.WriteObject<int>((NetWrite)(object)bridgeWrite, Epoch.Current);
 				SendRpcResponse((List<BridgeConnection>)(object)val, bridgeWrite);
 			}
@@ -1867,8 +1866,6 @@ public static class WebControlPanel
 	[WebCall.Condition.Permission(PermissionTypes.MapEntities)]
 	private static void RPC_RequestMapEntities(BridgeRead read)
 	{
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 		if (!MAPINFO_CACHE.IsValid())
 		{
 			return;
@@ -1878,7 +1875,7 @@ public static class WebControlPanel
 		try
 		{
 			EntityRealm serverEntities = BaseNetworkable.serverEntities;
-			BufferList<BaseNetworkable> values = serverEntities.entityList.Get().Values;
+			BufferList<BaseNetworkable> values = serverEntities.entityList.Values;
 			bool flag = Account.HasPermission(read.Connection, PermissionTypes.PlayersView);
 			for (int i = 0; i < num; i++)
 			{

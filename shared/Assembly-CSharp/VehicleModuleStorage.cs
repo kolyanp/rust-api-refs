@@ -209,7 +209,6 @@ public class VehicleModuleStorage : VehicleModuleSeating
 		info.msg.simpleUID.uid = storageUnitInstance.uid;
 	}
 
-	[UnityEvent]
 	public void CreateStorageEntity()
 	{
 		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
@@ -229,7 +228,6 @@ public class VehicleModuleStorage : VehicleModuleSeating
 		container.onItemAddedRemoved = (Action<Item, bool, BasePlayer>)Delegate.Combine(container.onItemAddedRemoved, new Action<Item, bool, BasePlayer>(OnItemAddedRemoved));
 	}
 
-	[UnityEvent]
 	public void DestroyStorageEntity()
 	{
 		if (!IsFullySpawned() || !isServer)

@@ -23,7 +23,7 @@ public class SteamDLCItem : ScriptableObject
 		{
 			return false;
 		}
-		return PlatformService.Instance.PlayerOwnsDownloadableContent((ulong)player.userID, dlcAppID);
+		return PlatformService.Instance.PlayerOwnsDownloadableContent(player.userID, dlcAppID);
 	}
 
 	public bool CanUse(BasePlayer player)
@@ -40,7 +40,7 @@ public class SteamDLCItem : ScriptableObject
 		{
 			if (!HasLicense(player))
 			{
-				return (ulong)player.userID < 10000000;
+				return player.userID < 10000000;
 			}
 			return true;
 		}

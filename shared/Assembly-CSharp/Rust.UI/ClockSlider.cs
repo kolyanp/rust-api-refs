@@ -50,7 +50,6 @@ public class ClockSlider : RustSlider
 		}
 	}
 
-	[UnityEvent]
 	public void OnEndEdit(string text)
 	{
 		if (isUpdatingText)
@@ -73,7 +72,6 @@ public class ClockSlider : RustSlider
 		UpdateValue(text, updateText: true);
 	}
 
-	[UnityEvent]
 	public void TextChanged(string text)
 	{
 		if (isUpdatingText)

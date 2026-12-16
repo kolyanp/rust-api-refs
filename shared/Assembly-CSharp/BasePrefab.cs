@@ -10,22 +10,10 @@ public class BasePrefab : BaseMonoBehaviour, IPrefabPreProcess, ISerializationCa
 	private uint serializedPrefabID;
 
 	[NonSerialized]
-	private EncryptedValue<uint> prefabIDValue = 0u;
+	public uint prefabID;
 
 	[HideInInspector]
 	public bool isClient;
-
-	public uint prefabID
-	{
-		get
-		{
-			return prefabIDValue.Get();
-		}
-		set
-		{
-			prefabIDValue.Set(value);
-		}
-	}
 
 	public string PrefabName => StringPool.Get(prefabID);
 

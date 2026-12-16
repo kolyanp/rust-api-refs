@@ -125,7 +125,7 @@ public class OrnateFrame : PhotoFrame
 		}
 		if (IsLocked())
 		{
-			return (ulong)player.userID == OwnerID;
+			return player.userID == OwnerID;
 		}
 		return true;
 	}

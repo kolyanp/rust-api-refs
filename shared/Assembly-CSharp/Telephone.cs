@@ -89,6 +89,10 @@ public class Telephone : ContainerIOEntity, ICassettePlayer
 				{
 					using (TimeWarning.New("Conditions"))
 					{
+						if (!RPC_Server.CallsPerSecond.Test(1529322558u, "AnswerPhone", this, player, 5uL))
+						{
+							return true;
+						}
 						if (!RPC_Server.MaxDistance.Test(1529322558u, "AnswerPhone", this, player, 3f))
 						{
 							return true;
@@ -163,6 +167,10 @@ public class Telephone : ContainerIOEntity, ICassettePlayer
 				{
 					using (TimeWarning.New("Conditions"))
 					{
+						if (!RPC_Server.CallsPerSecond.Test(1095090232u, "InitiateCall", this, player, 5uL))
+						{
+							return true;
+						}
 						if (!RPC_Server.MaxDistance.Test(1095090232u, "InitiateCall", this, player, 3f))
 						{
 							return true;
@@ -647,6 +655,7 @@ public class Telephone : ContainerIOEntity, ICassettePlayer
 
 	[RPC_Server]
 	[RPC_Server.MaxDistance(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public void InitiateCall(RPCMessage msg)
 	{
 		Controller.InitiateCall(msg);
@@ -654,6 +663,7 @@ public class Telephone : ContainerIOEntity, ICassettePlayer
 
 	[RPC_Server]
 	[RPC_Server.MaxDistance(3f)]
+	[RPC_Server.CallsPerSecond(5uL)]
 	public void AnswerPhone(RPCMessage msg)
 	{
 		Controller.AnswerPhone(msg);

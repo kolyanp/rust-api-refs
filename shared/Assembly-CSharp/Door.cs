@@ -1194,7 +1194,6 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		SetOpen(open: false);
 	}
 
-	[UnityEvent]
 	public void SetOpen(bool open, bool suppressBlockageChecks = false)
 	{
 		bool flag = IsOpen();
@@ -1209,7 +1208,6 @@ public class Door : AnimatedBuildingBlock, INotifyTrigger, ISimpleUpgradable
 		}
 	}
 
-	[UnityEvent]
 	public void SetLocked(bool locked)
 	{
 		SetFlagLocal(Flags.Locked, b: false);

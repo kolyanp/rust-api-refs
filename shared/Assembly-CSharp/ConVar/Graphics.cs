@@ -78,7 +78,7 @@ public class Graphics : ConsoleSystem
 	[ClientVar(Saved = true, Help = "(Generated) Maximum camera draw distance in metres; objects beyond this distance are culled; lower values improve GPU performance at the cost of view distance")]
 	public static float drawdistance = 2500f;
 
-	private static EncryptedValue<float> _fov = 75f;
+	private static float _fov = 75f;
 
 	[ClientVar(Help = "(Generated) When enabled, the in-game HUD is visible; disable to hide all HUD elements (health bar, hotbar, etc.) for screenshots")]
 	public static bool hud = true;

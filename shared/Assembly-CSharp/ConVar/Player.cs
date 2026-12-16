@@ -30,9 +30,9 @@ public class Player : ConsoleSystem
 
 	public const int clientTickRateMax = 128;
 
-	public static EncryptedValue<int> clientTickRate = 32;
+	public static int clientTickRate = 32;
 
-	public static EncryptedValue<float> clientTickInterval = 1f / 32f;
+	public static float clientTickInterval = 1f / 32f;
 
 	private static bool _infiniteAmmo = false;
 
@@ -75,7 +75,7 @@ public class Player : ConsoleSystem
 		set
 		{
 			clientTickRate = Mathf.Clamp(value, 16, 128);
-			clientTickInterval = 1f / (float)(int)clientTickRate;
+			clientTickInterval = 1f / (float)clientTickRate;
 		}
 	}
 

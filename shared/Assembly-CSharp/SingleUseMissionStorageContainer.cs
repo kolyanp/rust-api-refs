@@ -167,7 +167,7 @@ public class SingleUseMissionStorageContainer : LootContainer
 
 	public override bool CanBeLooted(BasePlayer player)
 	{
-		if ((ulong)player.userID == permittedUserId)
+		if (player.userID == permittedUserId)
 		{
 			return base.CanBeLooted(player);
 		}
@@ -176,7 +176,7 @@ public class SingleUseMissionStorageContainer : LootContainer
 
 	public override void PlayerStoppedLooting(BasePlayer player)
 	{
-		if ((ulong)player.userID == permittedUserId)
+		if (player.userID == permittedUserId)
 		{
 			Cleanup_DropItems();
 		}

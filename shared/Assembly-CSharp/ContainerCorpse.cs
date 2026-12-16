@@ -388,7 +388,7 @@ public class ContainerCorpse : ConstructableEntity
 
 	public bool IsOwner(BasePlayer player)
 	{
-		if ((ulong)player.userID == OwnerID)
+		if (player.userID == OwnerID)
 		{
 			return true;
 		}

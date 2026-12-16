@@ -12,6 +12,8 @@
   <PropertyGroup />
   <ItemGroup />
   <ItemGroup>
+    <Reference Include="Facepunch.System" />
+    <Reference Include="Rust.Data" />
     <Reference Include="Assembly-CSharp">
       <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Assembly-CSharp.dll</HintPath>
     </Reference>
@@ -21,7 +23,6 @@
     <Reference Include="Oxide.Core">
       <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Oxide.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Facepunch.System" />
     <Reference Include="System.Core">
       <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Core.dll</HintPath>
     </Reference>
@@ -42,7 +43,6 @@
     <Reference Include="UnityEngine.TextRenderingModule" />
     <Reference Include="UnityEngine.UI" />
     <Reference Include="Rust.Global" />
-    <Reference Include="Rust.Data" />
     <Reference Include="Facepunch.Steamworks.Win64" />
     <Reference Include="Facepunch.UnityEngine">
       <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Facepunch.UnityEngine.dll</HintPath>

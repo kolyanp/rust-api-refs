@@ -426,7 +426,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 	{
 		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer.SpawnPoint spawnPoint = FindSpawnPoint(null, 0uL);
 		BasePlayer basePlayer = GameManager.server.CreateEntity("assets/prefabs/player/player.prefab", spawnPoint.pos, spawnPoint.rot).ToPlayer();
 		if (Interface.CallHook("OnPlayerSpawn", basePlayer, connection) != null)
@@ -458,11 +458,11 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 			DebugEx.Log(string.Format("{0} with steamid {1} joined from ip {2} with platform {3}", new object[4]
 			{
 				basePlayer.displayName,
-				basePlayer.userID.Get(),
+				basePlayer.userID,
 				basePlayer.net.connection.ipaddress,
 				basePlayer.net.connection.os
 			}), (StackTraceLogType)0);
-			DebugEx.Log($"\tNetworkId {basePlayer.userID.Get()} is {basePlayer.net.ID} ({basePlayer.displayName})", (StackTraceLogType)0);
+			DebugEx.Log($"\tNetworkId {basePlayer.userID} is {basePlayer.net.ID} ({basePlayer.displayName})", (StackTraceLogType)0);
 			if (basePlayer.net.connection.ownerid != 0L && basePlayer.net.connection.ownerid != basePlayer.net.connection.userid)
 			{
 				DebugEx.Log($"\t{basePlayer} is sharing the account {basePlayer.net.connection.ownerid}", (StackTraceLogType)0);
@@ -590,7 +590,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 		if (!((Object)(object)basePlayer == (Object)null))
 		{
 			ArraySegment<byte> arraySegment = packet.read.BytesSegmentWithSize(1048576u);
-			if (arraySegment.Count <= ConVar.Server.maxpacketsize_voicedata && Interface.CallHook("OnPlayerVoice", basePlayer, arraySegment) == null)
+			if (arraySegment.Count != 0 && arraySegment.Count <= ConVar.Server.maxpacketsize_voicedata && Interface.CallHook("OnPlayerVoice", basePlayer, arraySegment) == null)
 			{
 				basePlayer.OnReceivedVoice(arraySegment);
 			}

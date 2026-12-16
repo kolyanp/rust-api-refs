@@ -16,7 +16,6 @@ public class UI_SettingsTweakDropdownItem : MonoBehaviour
 
 	public RustButton Button;
 
-	[UnityEvent]
 	public void SetSelected(bool selected)
 	{
 		((RustControl)Button).Styles = (selected ? SelectedStyle : DefaultStyle);

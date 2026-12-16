@@ -951,36 +951,63 @@ public class GenerateDungeonGrid : ProceduralComponent
 					foreach (Prefab<DungeonGridCell> prefab6 in array6)
 					{
 						Prefab<DungeonGridCell> prefab7 = ((num11 > gridMin) ? grid[num11 - 1, num12] : null);
-						if (!((prefab7 != null) ? (prefab6.Component.West == prefab7.Component.East) : (dungeonGridConnectionHash3.West ? (prefab6.Component.West != DungeonGridConnectionType.None) : (prefab6.Component.West == DungeonGridConnectionType.None))))
+						bool flag9;
+						if (prefab7 != null)
+						{
+							flag9 = prefab6.Component.West == prefab7.Component.East;
+						}
+						else
+						{
+							flag9 = (dungeonGridConnectionHash3.West ? (prefab6.Component.West != DungeonGridConnectionType.None) : (prefab6.Component.West == DungeonGridConnectionType.None));
+						}
+						if (!flag9)
 						{
 							continue;
 						}
 						Prefab<DungeonGridCell> prefab8 = ((num11 < gridMax) ? grid[num11 + 1, num12] : null);
-						if (!((prefab8 != null) ? (prefab6.Component.East == prefab8.Component.West) : (dungeonGridConnectionHash3.East ? (prefab6.Component.East != DungeonGridConnectionType.None) : (prefab6.Component.East == DungeonGridConnectionType.None))))
+						bool flag10;
+						if (prefab8 != null)
+						{
+							flag10 = prefab6.Component.East == prefab8.Component.West;
+						}
+						else
+						{
+							flag10 = (dungeonGridConnectionHash3.East ? (prefab6.Component.East != DungeonGridConnectionType.None) : (prefab6.Component.East == DungeonGridConnectionType.None));
+						}
+						if (!flag10)
 						{
 							continue;
 						}
 						Prefab<DungeonGridCell> prefab9 = ((num12 > gridMin) ? grid[num11, num12 - 1] : null);
-						if (!((prefab9 != null) ? (prefab6.Component.South == prefab9.Component.North) : (dungeonGridConnectionHash3.South ? (prefab6.Component.South != DungeonGridConnectionType.None) : (prefab6.Component.South == DungeonGridConnectionType.None))))
+						bool flag11;
+						if (prefab9 != null)
+						{
+							flag11 = prefab6.Component.South == prefab9.Component.North;
+						}
+						else
+						{
+							flag11 = (dungeonGridConnectionHash3.South ? (prefab6.Component.South != DungeonGridConnectionType.None) : (prefab6.Component.South == DungeonGridConnectionType.None));
+						}
+						if (!flag11)
 						{
 							continue;
 						}
 						Prefab<DungeonGridCell> prefab10 = ((num12 < gridMax) ? grid[num11, num12 + 1] : null);
-						bool flag9;
+						bool flag12;
 						if (prefab10 != null)
 						{
-							flag9 = prefab6.Component.North == prefab10.Component.South;
+							flag12 = prefab6.Component.North == prefab10.Component.South;
 						}
 						else
 						{
-							flag9 = (dungeonGridConnectionHash3.North ? (prefab6.Component.North != DungeonGridConnectionType.None) : (prefab6.Component.North == DungeonGridConnectionType.None));
+							flag12 = (dungeonGridConnectionHash3.North ? (prefab6.Component.North != DungeonGridConnectionType.None) : (prefab6.Component.North == DungeonGridConnectionType.None));
 						}
-						if (flag9 && (prefab6.Component.West == DungeonGridConnectionType.None || prefab7 == null || !prefab6.Component.ShouldAvoid(prefab7.ID)) && (prefab6.Component.East == DungeonGridConnectionType.None || prefab8 == null || !prefab6.Component.ShouldAvoid(prefab8.ID)) && (prefab6.Component.South == DungeonGridConnectionType.None || prefab9 == null || !prefab6.Component.ShouldAvoid(prefab9.ID)) && (prefab6.Component.North == DungeonGridConnectionType.None || prefab10 == null || !prefab6.Component.ShouldAvoid(prefab10.ID)))
+						if (flag12 && (prefab6.Component.West == DungeonGridConnectionType.None || prefab7 == null || !prefab6.Component.ShouldAvoid(prefab7.ID)) && (prefab6.Component.East == DungeonGridConnectionType.None || prefab8 == null || !prefab6.Component.ShouldAvoid(prefab8.ID)) && (prefab6.Component.South == DungeonGridConnectionType.None || prefab9 == null || !prefab6.Component.ShouldAvoid(prefab9.ID)) && (prefab6.Component.North == DungeonGridConnectionType.None || prefab10 == null || !prefab6.Component.ShouldAvoid(prefab10.ID)))
 						{
 							grid[num11, num12] = prefab6;
 							bool num13 = prefab7 == null || prefab6.Component.WestVariant == prefab7.Component.EastVariant;
-							bool flag10 = prefab9 == null || prefab6.Component.SouthVariant == prefab9.Component.NorthVariant;
-							if (num13 & flag10)
+							bool flag13 = prefab9 == null || prefab6.Component.SouthVariant == prefab9.Component.NorthVariant;
+							if (num13 & flag13)
 							{
 								break;
 							}
@@ -1031,8 +1058,8 @@ public class GenerateDungeonGrid : ProceduralComponent
 					int num17 = 0;
 					while (val8.magnitude > 1f && (num16 < 8 || num17 < 8))
 					{
-						bool flag11 = num16 > 2 && num17 > 2;
-						bool flag12 = num16 > 4 && num17 > 4;
+						bool flag14 = num16 > 2 && num17 > 2;
+						bool flag15 = num16 > 4 && num17 > 4;
 						Prefab<DungeonGridLink> prefab12 = null;
 						Vector3 val10 = Vector3.zero;
 						int num18 = int.MinValue;
@@ -1053,7 +1080,7 @@ public class GenerateDungeonGrid : ProceduralComponent
 							switch (component.DownType)
 							{
 							case DungeonGridLinkType.Elevator:
-								if (flag11 || val9.x != 0f || val9.z != 0f)
+								if (flag14 || val9.x != 0f || val9.z != 0f)
 								{
 									continue;
 								}
@@ -1065,7 +1092,7 @@ public class GenerateDungeonGrid : ProceduralComponent
 								}
 								break;
 							}
-							int num20 = ((!flag11) ? component.Priority : 0);
+							int num20 = ((!flag14) ? component.Priority : 0);
 							if (num18 > num20)
 							{
 								continue;
@@ -1105,23 +1132,23 @@ public class GenerateDungeonGrid : ProceduralComponent
 							{
 								continue;
 							}
-							if (Mathf.Abs(val22.x) - Mathf.Abs(val21.x) > 0.01f || (Mathf.Abs(val22.x) > 0.01f && val19.x * val20.x < 0f) || Mathf.Abs(val22.y) - Mathf.Abs(val21.y) > 0.01f || (Mathf.Abs(val22.y) > 0.01f && val19.y * val20.y < 0f) || Mathf.Abs(val22.z) - Mathf.Abs(val21.z) > 0.01f || (Mathf.Abs(val22.z) > 0.01f && val19.z * val20.z < 0f) || (flag11 && val9.x == 0f && val9.z == 0f && component.DownType == DungeonGridLinkType.Default && ((Mathf.Abs(val20.x) > 0.01f && Mathf.Abs(val20.x) < LinkRadius * 2f - 0.1f) || (Mathf.Abs(val20.z) > 0.01f && Mathf.Abs(val20.z) < LinkRadius * 2f - 0.1f))))
+							if (Mathf.Abs(val22.x) - Mathf.Abs(val21.x) > 0.01f || (Mathf.Abs(val22.x) > 0.01f && val19.x * val20.x < 0f) || Mathf.Abs(val22.y) - Mathf.Abs(val21.y) > 0.01f || (Mathf.Abs(val22.y) > 0.01f && val19.y * val20.y < 0f) || Mathf.Abs(val22.z) - Mathf.Abs(val21.z) > 0.01f || (Mathf.Abs(val22.z) > 0.01f && val19.z * val20.z < 0f) || (flag14 && val9.x == 0f && val9.z == 0f && component.DownType == DungeonGridLinkType.Default && ((Mathf.Abs(val20.x) > 0.01f && Mathf.Abs(val20.x) < LinkRadius * 2f - 0.1f) || (Mathf.Abs(val20.z) > 0.01f && Mathf.Abs(val20.z) < LinkRadius * 2f - 0.1f))))
 							{
 								continue;
 							}
 							num18 = num20;
 							if (val9.x == 0f && val9.z == 0f)
 							{
-								if (!flag11 && Mathf.Abs(val20.y) < LinkTransition - 0.1f)
+								if (!flag14 && Mathf.Abs(val20.y) < LinkTransition - 0.1f)
 								{
 									continue;
 								}
 							}
-							else if ((!flag11 && magnitude4 > 0.01f && (Mathf.Abs(val20.x) < LinkRadius * 2f - 0.1f || Mathf.Abs(val20.z) < LinkRadius * 2f - 0.1f)) || (!flag12 && magnitude4 > 0.01f && (Mathf.Abs(val20.x) < LinkRadius * 1f - 0.1f || Mathf.Abs(val20.z) < LinkRadius * 1f - 0.1f)))
+							else if ((!flag14 && magnitude4 > 0.01f && (Mathf.Abs(val20.x) < LinkRadius * 2f - 0.1f || Mathf.Abs(val20.z) < LinkRadius * 2f - 0.1f)) || (!flag15 && magnitude4 > 0.01f && (Mathf.Abs(val20.x) < LinkRadius * 1f - 0.1f || Mathf.Abs(val20.z) < LinkRadius * 1f - 0.1f)))
 							{
 								continue;
 							}
-							if (!flag11 || !(magnitude4 < 0.01f) || !(magnitude2 < 0.01f) || !(Quaternion.Angle(val15, val14) > 10f))
+							if (!flag14 || !(magnitude4 < 0.01f) || !(magnitude2 < 0.01f) || !(Quaternion.Angle(val15, val14) > 10f))
 							{
 								prefab12 = prefab13;
 								val10 = val18;
@@ -1167,7 +1194,7 @@ public class GenerateDungeonGrid : ProceduralComponent
 								switch (component2.DownType)
 								{
 								case DungeonGridLinkType.Elevator:
-									if (flag11 || val9.x != 0f || val9.z != 0f)
+									if (flag14 || val9.x != 0f || val9.z != 0f)
 									{
 										continue;
 									}
@@ -1179,7 +1206,7 @@ public class GenerateDungeonGrid : ProceduralComponent
 									}
 									break;
 								}
-								int num23 = ((!flag11) ? component2.Priority : 0);
+								int num23 = ((!flag14) ? component2.Priority : 0);
 								if (num21 > num23)
 								{
 									continue;
@@ -1219,23 +1246,23 @@ public class GenerateDungeonGrid : ProceduralComponent
 								{
 									continue;
 								}
-								if (Mathf.Abs(val35.x) - Mathf.Abs(val34.x) > 0.01f || (Mathf.Abs(val35.x) > 0.01f && val32.x * val33.x < 0f) || Mathf.Abs(val35.y) - Mathf.Abs(val34.y) > 0.01f || (Mathf.Abs(val35.y) > 0.01f && val32.y * val33.y < 0f) || Mathf.Abs(val35.z) - Mathf.Abs(val34.z) > 0.01f || (Mathf.Abs(val35.z) > 0.01f && val32.z * val33.z < 0f) || (flag11 && val9.x == 0f && val9.z == 0f && component2.UpType == DungeonGridLinkType.Default && ((Mathf.Abs(val33.x) > 0.01f && Mathf.Abs(val33.x) < LinkRadius * 2f - 0.1f) || (Mathf.Abs(val33.z) > 0.01f && Mathf.Abs(val33.z) < LinkRadius * 2f - 0.1f))))
+								if (Mathf.Abs(val35.x) - Mathf.Abs(val34.x) > 0.01f || (Mathf.Abs(val35.x) > 0.01f && val32.x * val33.x < 0f) || Mathf.Abs(val35.y) - Mathf.Abs(val34.y) > 0.01f || (Mathf.Abs(val35.y) > 0.01f && val32.y * val33.y < 0f) || Mathf.Abs(val35.z) - Mathf.Abs(val34.z) > 0.01f || (Mathf.Abs(val35.z) > 0.01f && val32.z * val33.z < 0f) || (flag14 && val9.x == 0f && val9.z == 0f && component2.UpType == DungeonGridLinkType.Default && ((Mathf.Abs(val33.x) > 0.01f && Mathf.Abs(val33.x) < LinkRadius * 2f - 0.1f) || (Mathf.Abs(val33.z) > 0.01f && Mathf.Abs(val33.z) < LinkRadius * 2f - 0.1f))))
 								{
 									continue;
 								}
 								num21 = num23;
 								if (val9.x == 0f && val9.z == 0f)
 								{
-									if (!flag11 && Mathf.Abs(val33.y) < LinkTransition - 0.1f)
+									if (!flag14 && Mathf.Abs(val33.y) < LinkTransition - 0.1f)
 									{
 										continue;
 									}
 								}
-								else if ((!flag11 && magnitude8 > 0.01f && (Mathf.Abs(val33.x) < LinkRadius * 2f - 0.1f || Mathf.Abs(val33.z) < LinkRadius * 2f - 0.1f)) || (!flag12 && magnitude8 > 0.01f && (Mathf.Abs(val33.x) < LinkRadius * 1f - 0.1f || Mathf.Abs(val33.z) < LinkRadius * 1f - 0.1f)))
+								else if ((!flag14 && magnitude8 > 0.01f && (Mathf.Abs(val33.x) < LinkRadius * 2f - 0.1f || Mathf.Abs(val33.z) < LinkRadius * 2f - 0.1f)) || (!flag15 && magnitude8 > 0.01f && (Mathf.Abs(val33.x) < LinkRadius * 1f - 0.1f || Mathf.Abs(val33.z) < LinkRadius * 1f - 0.1f)))
 								{
 									continue;
 								}
-								if (!flag11 || !(magnitude8 < 0.01f) || !(magnitude6 < 0.01f) || !(Quaternion.Angle(val28, val27) > 10f))
+								if (!flag14 || !(magnitude8 < 0.01f) || !(magnitude6 < 0.01f) || !(Quaternion.Angle(val28, val27) > 10f))
 								{
 									prefab14 = prefab15;
 									val23 = val31;

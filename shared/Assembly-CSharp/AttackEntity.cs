@@ -52,9 +52,7 @@ public class AttackEntity : HeldEntity
 
 	public bool noHeadshots;
 
-	public EncryptedValue<float> nextAttackTime = float.NegativeInfinity;
-
-	public float NextAttackTime => nextAttackTime;
+	public float NextAttackTime { get; private set; } = float.NegativeInfinity;
 
 	protected bool VerifyMountedClientRPC(BasePlayer player)
 	{
@@ -133,32 +131,32 @@ public class AttackEntity : HeldEntity
 
 	public void StartAttackCooldownRaw(float cooldown)
 	{
-		nextAttackTime = Time.time + cooldown;
+		NextAttackTime = Time.time + cooldown;
 	}
 
 	public void StartAttackCooldown(float cooldown)
 	{
-		nextAttackTime = CalculateCooldownTime(nextAttackTime, cooldown, catchup: true, unscaledTime: false);
+		NextAttackTime = CalculateCooldownTime(NextAttackTime, cooldown, catchup: true, unscaledTime: false);
 	}
 
 	public void ResetAttackCooldown()
 	{
-		nextAttackTime = float.NegativeInfinity;
+		NextAttackTime = float.NegativeInfinity;
 	}
 
 	public bool HasAttackCooldown()
 	{
-		return Time.time < (float)nextAttackTime;
+		return Time.time < NextAttackTime;
 	}
 
 	protected float GetAttackCooldown()
 	{
-		return Mathf.Max((float)nextAttackTime - Time.time, 0f);
+		return Mathf.Max(NextAttackTime - Time.time, 0f);
 	}
 
 	protected float GetAttackIdle()
 	{
-		return Mathf.Max(Time.time - (float)nextAttackTime, 0f);
+		return Mathf.Max(Time.time - NextAttackTime, 0f);
 	}
 
 	protected float CalculateCooldownTime(float nextTime, float cooldown, bool catchup, bool unscaledTime)

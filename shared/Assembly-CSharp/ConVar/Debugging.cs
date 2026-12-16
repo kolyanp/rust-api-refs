@@ -1642,7 +1642,7 @@ public class Debugging : ConsoleSystem
 					BasePlayer basePlayer = current.ForPlayer.Get(serverside: true);
 					val.AddRow(new string[5]
 					{
-						num++.ToString(),
+						(num++).ToString(),
 						(current.net.group.ID - 1).ToString(),
 						((Object)(object)basePlayer != (Object)null) ? basePlayer.displayName : "NULL",
 						TimeSpanEx.ToShortString(current.TutorialDuration),

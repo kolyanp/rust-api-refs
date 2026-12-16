@@ -45,9 +45,9 @@ public class ClanManager : BaseEntity
 			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -66,7 +66,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0177;
+					goto IL_0172;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -86,7 +86,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_0177:
+				IL_0172:
 				ClanResult result = valueTaskAwaiter2.GetResult();
 				ClanActionResult val = BuildActionResult(_003CrequestId_003E5__2, result);
 				try
@@ -106,7 +106,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out _003Cclan_003E5__3))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__3.AcceptInvite((ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__3.AcceptInvite(msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -114,7 +114,7 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_AcceptInvitation_003Ed__14>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_0177;
+					goto IL_0172;
 				}
 				end_IL_000e:;
 			}
@@ -172,9 +172,9 @@ public class ClanManager : BaseEntity
 			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -193,7 +193,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0184;
+					goto IL_017a;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -213,7 +213,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_0184:
+				IL_017a:
 				ClanResult result = valueTaskAwaiter2.GetResult();
 				ClanActionResult val = BuildActionResult(_003CrequestId_003E5__2, result);
 				try
@@ -232,7 +232,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out var clan))
 				{
-					valueTaskAwaiter2 = clan.CancelInvite((ulong)msg.player.userID, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = clan.CancelInvite(msg.player.userID, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -240,7 +240,7 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_CancelInvitation_003Ed__15>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_0184;
+					goto IL_017a;
 				}
 				end_IL_000e:;
 			}
@@ -300,9 +300,9 @@ public class ClanManager : BaseEntity
 			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -321,7 +321,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0191;
+					goto IL_018c;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -341,7 +341,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_0191:
+				IL_018c:
 				ClanResult result = valueTaskAwaiter2.GetResult();
 				ClanActionResult val = BuildActionResult(_003CrequestId_003E5__2, result, _003Cclan_003E5__4);
 				try
@@ -360,7 +360,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out _003Cclan_003E5__4))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__4.CancelInvite(_003CsteamId_003E5__3, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__4.CancelInvite(_003CsteamId_003E5__3, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -368,7 +368,7 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_CancelInvite_003Ed__13>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_0191;
+					goto IL_018c;
 				}
 				end_IL_000e:;
 			}
@@ -423,9 +423,9 @@ public class ClanManager : BaseEntity
 
 		private void MoveNext()
 		{
+			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
@@ -440,7 +440,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0136;
+					goto IL_0131;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -449,7 +449,7 @@ public class ClanManager : BaseEntity
 					if (val.Success)
 					{
 						_003Cplayer_003E5__3 = msg.player;
-						valueTaskAwaiter = clanManager.Backend.Create((ulong)_003Cplayer_003E5__3.userID, val.Value).GetAwaiter();
+						valueTaskAwaiter = clanManager.Backend.Create(_003Cplayer_003E5__3.userID, val.Value).GetAwaiter();
 						if (!valueTaskAwaiter.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -457,7 +457,7 @@ public class ClanManager : BaseEntity
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanValueResult<IClan>>, _003CServer_CreateClan_003Ed__1>(ref valueTaskAwaiter, ref this);
 							return;
 						}
-						goto IL_0136;
+						goto IL_0131;
 					}
 					ClanActionResult val2 = BuildActionResult(_003CrequestId_003E5__2, ClanValidator.ToClanResult(val.Error));
 					try
@@ -473,7 +473,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_0136:
+				IL_0131:
 				ClanValueResult<IClan> result = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, _003Cplayer_003E5__3, result, out var clan))
 				{
@@ -549,15 +549,15 @@ public class ClanManager : BaseEntity
 
 		private void MoveNext()
 		{
-			//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0266: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
 			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0199: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_020f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0214: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0295: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0217: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0290: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
@@ -583,7 +583,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_020d;
+					goto IL_0208;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -627,7 +627,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result, out _003Cclan_003E5__4))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__4.CreateRole(_003Crole_003E5__3, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__4.CreateRole(_003Crole_003E5__3, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -635,10 +635,10 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_CreateRole_003Ed__19>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_020d;
+					goto IL_0208;
 				}
 				goto end_IL_000e;
-				IL_020d:
+				IL_0208:
 				ClanResult result2 = valueTaskAwaiter2.GetResult();
 				ClanActionResult val3 = BuildActionResult(_003CrequestId_003E5__2, result2, _003Cclan_003E5__4);
 				try
@@ -714,9 +714,9 @@ public class ClanManager : BaseEntity
 			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -735,7 +735,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0191;
+					goto IL_018c;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -755,7 +755,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_0191:
+				IL_018c:
 				ClanResult result = valueTaskAwaiter2.GetResult();
 				ClanActionResult val = BuildActionResult(_003CrequestId_003E5__2, result, _003Cclan_003E5__4);
 				try
@@ -774,7 +774,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out _003Cclan_003E5__4))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__4.DeleteRole(_003CroleId_003E5__3, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__4.DeleteRole(_003CroleId_003E5__3, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -782,7 +782,7 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_DeleteRole_003Ed__21>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_0191;
+					goto IL_018c;
 				}
 				end_IL_000e:;
 			}
@@ -957,10 +957,10 @@ public class ClanManager : BaseEntity
 
 		private void MoveNext()
 		{
-			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -971,12 +971,12 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00b3;
+					goto IL_00ab;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
 					_003CrequestId_003E5__2 = msg.read.Int32();
-					valueTaskAwaiter = clanManager.Backend.ListInvitations((ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter = clanManager.Backend.ListInvitations(msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -984,10 +984,10 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanValueResult<List<ClanInvitation>>>, _003CServer_GetInvitations_003Ed__5>(ref valueTaskAwaiter, ref this);
 						return;
 					}
-					goto IL_00b3;
+					goto IL_00ab;
 				}
 				goto end_IL_000e;
-				IL_00b3:
+				IL_00ab:
 				ClanValueResult<List<ClanInvitation>> result = valueTaskAwaiter.GetResult();
 				if (result.IsSuccess)
 				{
@@ -1199,11 +1199,11 @@ public class ClanManager : BaseEntity
 			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
 			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -1222,7 +1222,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0159;
+					goto IL_0154;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -1242,7 +1242,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result, out _003Cclan_003E5__3))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__3.GetLogs(100, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__3.GetLogs(100, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -1250,10 +1250,10 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanValueResult<ClanLogs>>, _003CServer_GetLogs_003Ed__3>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_0159;
+					goto IL_0154;
 				}
 				goto end_IL_000e;
-				IL_0159:
+				IL_0154:
 				ClanValueResult<ClanLogs> result2 = valueTaskAwaiter2.GetResult();
 				if (result2.IsSuccess)
 				{
@@ -1340,11 +1340,11 @@ public class ClanManager : BaseEntity
 			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
 			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -1363,7 +1363,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0159;
+					goto IL_0154;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -1383,7 +1383,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result, out _003Cclan_003E5__3))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__3.GetScoreEvents(100, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__3.GetScoreEvents(100, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -1391,10 +1391,10 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanValueResult<ClanScoreEvents>>, _003CServer_GetScoreEvents_003Ed__4>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_0159;
+					goto IL_0154;
 				}
 				goto end_IL_000e;
-				IL_0159:
+				IL_0154:
 				ClanValueResult<ClanScoreEvents> result2 = valueTaskAwaiter2.GetResult();
 				if (result2.IsSuccess)
 				{
@@ -1483,9 +1483,9 @@ public class ClanManager : BaseEntity
 			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -1504,7 +1504,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0191;
+					goto IL_018c;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -1524,7 +1524,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_0191:
+				IL_018c:
 				ClanResult result = valueTaskAwaiter2.GetResult();
 				ClanActionResult val = BuildActionResult(_003CrequestId_003E5__2, result, _003Cclan_003E5__4);
 				try
@@ -1543,7 +1543,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out _003Cclan_003E5__4))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__4.Invite(_003CsteamId_003E5__3, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__4.Invite(_003CsteamId_003E5__3, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -1551,7 +1551,7 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_Invite_003Ed__12>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_0191;
+					goto IL_018c;
 				}
 				end_IL_000e:;
 			}
@@ -1610,12 +1610,12 @@ public class ClanManager : BaseEntity
 
 		private void MoveNext()
 		{
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
 			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -1626,7 +1626,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_013b;
+					goto IL_0136;
 				}
 				ValueTaskAwaiter<ClanResult> valueTaskAwaiter2;
 				if (num == 1)
@@ -1634,13 +1634,13 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01e3;
+					goto IL_01d9;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
 					_003CrequestId_003E5__2 = msg.read.Int32();
 					_003CsteamId_003E5__3 = msg.read.UInt64();
-					if ((ulong)msg.player.userID == _003CsteamId_003E5__3 || msg.player.CanModifyClan())
+					if (msg.player.userID == _003CsteamId_003E5__3 || msg.player.CanModifyClan())
 					{
 						valueTaskAwaiter = clanManager.Backend.Get(msg.player.clanId).GetAwaiter();
 						if (!valueTaskAwaiter.IsCompleted)
@@ -1650,7 +1650,7 @@ public class ClanManager : BaseEntity
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanValueResult<IClan>>, _003CServer_Kick_003Ed__16>(ref valueTaskAwaiter, ref this);
 							return;
 						}
-						goto IL_013b;
+						goto IL_0136;
 					}
 					ClanActionResult val = BuildActionResult(_003CrequestId_003E5__2, (ClanResult)20);
 					try
@@ -1666,7 +1666,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_01e3:
+				IL_01d9:
 				ClanResult result = valueTaskAwaiter2.GetResult();
 				ClanActionResult val2 = BuildActionResult(_003CrequestId_003E5__2, result, _003Cclan_003E5__4);
 				try
@@ -1682,11 +1682,11 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_013b:
+				IL_0136:
 				ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out _003Cclan_003E5__4))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__4.Kick(_003CsteamId_003E5__3, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__4.Kick(_003CsteamId_003E5__3, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -1694,7 +1694,7 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_Kick_003Ed__16>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_01e3;
+					goto IL_01d9;
 				}
 				end_IL_000e:;
 			}
@@ -1757,9 +1757,9 @@ public class ClanManager : BaseEntity
 			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -1780,7 +1780,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01e4;
+					goto IL_01df;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -1819,7 +1819,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result, out _003Cclan_003E5__4))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__4.SetColor(_003CnewColor_003E5__3, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__4.SetColor(_003CnewColor_003E5__3, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -1827,10 +1827,10 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_SetColor_003Ed__10>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_01e4;
+					goto IL_01df;
 				}
 				goto end_IL_000e;
-				IL_01e4:
+				IL_01df:
 				ClanResult result2 = valueTaskAwaiter2.GetResult();
 				ClanActionResult val2 = BuildActionResult(_003CrequestId_003E5__2, result2, _003Cclan_003E5__4);
 				try
@@ -1904,9 +1904,9 @@ public class ClanManager : BaseEntity
 			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
 			//IL_014e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -1925,7 +1925,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01ef;
+					goto IL_01ea;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -1964,7 +1964,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result, out _003Cclan_003E5__4))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__4.SetLogo(_003CnewLogo_003E5__3, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__4.SetLogo(_003CnewLogo_003E5__3, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -1972,10 +1972,10 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_SetLogo_003Ed__9>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_01ef;
+					goto IL_01ea;
 				}
 				goto end_IL_000e;
-				IL_01ef:
+				IL_01ea:
 				ClanResult result2 = valueTaskAwaiter2.GetResult();
 				ClanActionResult val2 = BuildActionResult(_003CrequestId_003E5__2, result2, _003Cclan_003E5__4, includeLogo: true);
 				try
@@ -2050,16 +2050,16 @@ public class ClanManager : BaseEntity
 
 		private void MoveNext()
 		{
-			//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
 			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0212: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0217: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024f: Invalid comparison between Unknown and I4
+			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0247: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024a: Invalid comparison between Unknown and I4
 			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
@@ -2082,7 +2082,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0210;
+					goto IL_020b;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -2123,7 +2123,7 @@ public class ClanManager : BaseEntity
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result, out _003Cclan_003E5__4))
 				{
 					_003CpreviousTimestamp_003E5__5 = _003Cclan_003E5__4.MotdTimestamp;
-					valueTaskAwaiter2 = _003Cclan_003E5__4.SetMotd(_003CvalidatedMotd_003E5__3.Value, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__4.SetMotd(_003CvalidatedMotd_003E5__3.Value, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -2131,10 +2131,10 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_SetMotd_003Ed__11>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_0210;
+					goto IL_020b;
 				}
 				goto end_IL_000e;
-				IL_0210:
+				IL_020b:
 				ClanResult result2 = valueTaskAwaiter2.GetResult();
 				ClanActionResult val2 = BuildActionResult(_003CrequestId_003E5__2, result2, _003Cclan_003E5__4);
 				try
@@ -2213,14 +2213,14 @@ public class ClanManager : BaseEntity
 
 		private void MoveNext()
 		{
-			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0274: Unknown result type (might be due to invalid IL or missing references)
 			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0218: Unknown result type (might be due to invalid IL or missing references)
 			//IL_021d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0222: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
@@ -2243,7 +2243,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_021b;
+					goto IL_0216;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -2284,7 +2284,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result, out _003Cclan_003E5__5))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__5.SetPlayerNotes(_003CsteamId_003E5__3, _003CvalidatedNotes_003E5__4.Value, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__5.SetPlayerNotes(_003CsteamId_003E5__3, _003CvalidatedNotes_003E5__4.Value, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -2292,10 +2292,10 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_SetPlayerNotes_003Ed__18>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_021b;
+					goto IL_0216;
 				}
 				goto end_IL_000e;
-				IL_021b:
+				IL_0216:
 				ClanResult result2 = valueTaskAwaiter2.GetResult();
 				ClanActionResult val2 = BuildActionResult(_003CrequestId_003E5__2, result2, _003Cclan_003E5__5);
 				try
@@ -2373,9 +2373,9 @@ public class ClanManager : BaseEntity
 			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -2394,7 +2394,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01ad;
+					goto IL_01a8;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -2415,7 +2415,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_01ad:
+				IL_01a8:
 				ClanResult result = valueTaskAwaiter2.GetResult();
 				ClanActionResult val = BuildActionResult(_003CrequestId_003E5__2, result, _003Cclan_003E5__5);
 				try
@@ -2434,7 +2434,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out _003Cclan_003E5__5))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__5.SetPlayerRole(_003CsteamId_003E5__3, _003CnewRoleId_003E5__4, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__5.SetPlayerRole(_003CsteamId_003E5__3, _003CnewRoleId_003E5__4, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -2442,7 +2442,7 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_SetPlayerRole_003Ed__17>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_01ad;
+					goto IL_01a8;
 				}
 				end_IL_000e:;
 			}
@@ -2506,9 +2506,9 @@ public class ClanManager : BaseEntity
 			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ClanManager clanManager = _003C_003E4__this;
 			try
@@ -2527,7 +2527,7 @@ public class ClanManager : BaseEntity
 					valueTaskAwaiter2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01ad;
+					goto IL_01a8;
 				}
 				if (Clan.enabled && clanManager.Backend != null)
 				{
@@ -2548,7 +2548,7 @@ public class ClanManager : BaseEntity
 					}
 				}
 				goto end_IL_000e;
-				IL_01ad:
+				IL_01a8:
 				ClanResult result = valueTaskAwaiter2.GetResult();
 				ClanActionResult val = BuildActionResult(_003CrequestId_003E5__2, result, _003Cclan_003E5__5);
 				try
@@ -2567,7 +2567,7 @@ public class ClanManager : BaseEntity
 				ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 				if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out _003Cclan_003E5__5))
 				{
-					valueTaskAwaiter2 = _003Cclan_003E5__5.SwapRoleRanks(_003CroleIdA_003E5__3, _003CroleIdB_003E5__4, (ulong)msg.player.userID).GetAwaiter();
+					valueTaskAwaiter2 = _003Cclan_003E5__5.SwapRoleRanks(_003CroleIdA_003E5__3, _003CroleIdB_003E5__4, msg.player.userID).GetAwaiter();
 					if (!valueTaskAwaiter2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -2575,7 +2575,7 @@ public class ClanManager : BaseEntity
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_SwapRoles_003Ed__22>(ref valueTaskAwaiter2, ref this);
 						return;
 					}
-					goto IL_01ad;
+					goto IL_01a8;
 				}
 				end_IL_000e:;
 			}
@@ -2640,9 +2640,9 @@ public class ClanManager : BaseEntity
 			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0210: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0222: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -2680,7 +2680,7 @@ public class ClanManager : BaseEntity
 						valueTaskAwaiter2 = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0213;
+						goto IL_020e;
 					}
 					ClanValidatorResult val = ClanValidator.ValidateRoleName(_003Crole_003E5__3.name);
 					if (val.Success)
@@ -2709,7 +2709,7 @@ public class ClanManager : BaseEntity
 						}
 					}
 					goto end_IL_0072;
-					IL_0213:
+					IL_020e:
 					ClanResult result = valueTaskAwaiter2.GetResult();
 					ClanActionResult val3 = BuildActionResult(_003CrequestId_003E5__2, result, _003Cclan_003E5__4);
 					try
@@ -2728,7 +2728,7 @@ public class ClanManager : BaseEntity
 					ClanValueResult<IClan> result2 = valueTaskAwaiter.GetResult();
 					if (clanManager.CheckClanResult(_003CrequestId_003E5__2, msg.player, result2, out _003Cclan_003E5__4))
 					{
-						valueTaskAwaiter2 = _003Cclan_003E5__4.UpdateRole(ClanInfoExtensions.FromProto(_003Crole_003E5__3), (ulong)msg.player.userID).GetAwaiter();
+						valueTaskAwaiter2 = _003Cclan_003E5__4.UpdateRole(ClanInfoExtensions.FromProto(_003Crole_003E5__3), msg.player.userID).GetAwaiter();
 						if (!valueTaskAwaiter2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 1);
@@ -2736,7 +2736,7 @@ public class ClanManager : BaseEntity
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<ValueTaskAwaiter<ClanResult>, _003CServer_UpdateRole_003Ed__20>(ref valueTaskAwaiter2, ref this);
 							return;
 						}
-						goto IL_0213;
+						goto IL_020e;
 					}
 					end_IL_0072:;
 				}
@@ -4181,7 +4181,7 @@ public class ClanManager : BaseEntity
 			}
 			try
 			{
-				ClanValueResult<IClan> val = await Backend.GetByMember((ulong)player.userID);
+				ClanValueResult<IClan> val = await Backend.GetByMember(player.userID);
 				if (val.IsSuccess)
 				{
 					IClan value = val.Value;
@@ -4208,7 +4208,7 @@ public class ClanManager : BaseEntity
 				}
 				else
 				{
-					Debug.LogError((object)$"Failed to find clan for {player.userID.Get()}: {val.Result}");
+					Debug.LogError((object)$"Failed to find clan for {player.userID}: {val.Result}");
 					Invoke(() =>
 					{
 						player.LoadClanInfo();
@@ -4217,7 +4217,7 @@ public class ClanManager : BaseEntity
 			}
 			catch (Exception ex)
 			{
-				DebugEx.Log($"Exception was thrown while loading clan info for {player.userID.Get()}:", (StackTraceLogType)0);
+				DebugEx.Log($"Exception was thrown while loading clan info for {player.userID}:", (StackTraceLogType)0);
 				Debug.LogException(ex);
 			}
 		}

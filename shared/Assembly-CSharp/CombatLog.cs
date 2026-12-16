@@ -247,7 +247,7 @@ public class CombatLog
 						distance = item.health_new;
 						string text9 = distance.ToString("0.0");
 						string text10 = item.info;
-						if (!player.IsDestroyed && (ulong)player.userID == requestingUser && item.attacker_dead)
+						if (!player.IsDestroyed && player.userID == requestingUser && item.attacker_dead)
 						{
 							text10 = "you died first (" + text10 + ")";
 						}

@@ -142,7 +142,7 @@ public class KeyLock : BaseLock
 		{
 			return false;
 		}
-		if ((ulong)player.userID == OwnerID)
+		if (player.userID == OwnerID)
 		{
 			return true;
 		}

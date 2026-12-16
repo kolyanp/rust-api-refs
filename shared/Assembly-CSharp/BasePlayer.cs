@@ -1125,9 +1125,9 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 								continue;
 							}
 							CachedState cachedState = cachedStates[current];
-							for (int i = 0; i < (int)Player.clientTickRate; i++)
+							for (int i = 0; i < Player.clientTickRate; i++)
 							{
-								EACTickState tickState = tickStates[current * (int)Player.clientTickRate + i];
+								EACTickState tickState = tickStates[current * Player.clientTickRate + i];
 								if (tickState.Timestamp == 0L)
 								{
 									break;
@@ -2447,9 +2447,8 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	[NonSerialized]
 	public PlayerFlags playerFlags;
 
-	private HiddenValue<PlayerEyes> eyesValue = Pool.Get<HiddenValue<PlayerEyes>>();
-
-	private HiddenValue<PlayerInventory> inventoryValue = Pool.Get<HiddenValue<PlayerInventory>>();
+	[NonSerialized]
+	public PlayerEyes eyes;
 
 	[NonSerialized]
 	public PlayerBlueprints blueprints;
@@ -2460,7 +2459,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	[NonSerialized]
 	public PlayerModifiers modifiers;
 
-	private HiddenValue<CapsuleCollider> colliderValue = Pool.Get<HiddenValue<CapsuleCollider>>();
+	private CapsuleCollider playerCollider;
 
 	[NonSerialized]
 	public PlayerBelt Belt;
@@ -2468,7 +2467,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	public Rigidbody playerRigidbody;
 
 	[NonSerialized]
-	public EncryptedValue<ulong> userID = 0uL;
+	public ulong userID;
 
 	[NonSerialized]
 	public string UserIDString;
@@ -2579,13 +2578,13 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	{
 		get
 		{
-			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 			if (!CharacterCreatorManifest.Enabled || !ConVar.Server.charactercustomisation || !PremiumSubscription.IsSubscribed(userID))
 			{
 				return CharacterAppearance.Empty;
@@ -2832,15 +2831,15 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 	}
 
-	private Action actionTimeoutGestureServer => TimeoutGestureServer;
+	private Action actionTimeoutGestureServer => _actionTimeoutGestureServer ?? (_actionTimeoutGestureServer = TimeoutGestureServer);
 
-	private Action actionMonitorLoopingGesture => MonitorLoopingGesture;
+	private Action actionMonitorLoopingGesture => _actionMonitorLoopingGesture ?? (_actionMonitorLoopingGesture = MonitorLoopingGesture);
 
-	private Action actionBotRPSRandomise => BotRPSRandomise;
+	private Action actionBotRPSRandomise => _actionBotRPSRandomise ?? (_actionBotRPSRandomise = BotRPSRandomise);
 
-	private Action actionMonitorRPSGame => MonitorRPSGame;
+	private Action actionMonitorRPSGame => _actionMonitorRPSGame ?? (_actionMonitorRPSGame = MonitorRPSGame);
 
-	public Action actionServer_CancelGesture => Server_CancelGesture;
+	public Action actionServer_CancelGesture => _actionServer_CancelGesture ?? (_actionServer_CancelGesture = Server_CancelGesture);
 
 	public RelationshipManager.PlayerTeam Team
 	{
@@ -2929,7 +2928,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	{
 		get
 		{
-			if ((ulong)userID == 0L)
+			if (userID == 0L)
 			{
 				throw new InvalidOperationException("Cannot get player state without a SteamID");
 			}
@@ -3194,7 +3193,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 	}
 
-	private Action actionMonitorServerDemoRecording => MonitorServerDemoRecording;
+	private Action actionMonitorServerDemoRecording => _actionMonitorServerDemoRecording ?? (_actionMonitorServerDemoRecording = MonitorServerDemoRecording);
 
 	public PersistantPlayer PersistantPlayerInfo
 	{
@@ -3422,47 +3421,9 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 	}
 
-	public bool IsBot => (ulong)userID < 10000000;
+	public bool IsBot => userID < 10000000;
 
-	public PlayerEyes eyes
-	{
-		get
-		{
-			if (eyesValue == null)
-			{
-				return null;
-			}
-			return eyesValue.Get();
-		}
-		set
-		{
-			eyesValue.Set(value);
-		}
-	}
-
-	public PlayerInventory inventory
-	{
-		get
-		{
-			if (inventoryValue == null)
-			{
-				return null;
-			}
-			return inventoryValue.Get();
-		}
-	}
-
-	public CapsuleCollider playerCollider
-	{
-		get
-		{
-			if (colliderValue == null)
-			{
-				return null;
-			}
-			return colliderValue.Get();
-		}
-	}
+	public PlayerInventory inventory { get; private set; }
 
 	public virtual string displayName
 	{
@@ -6236,9 +6197,9 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		PlayerState state = State;
 		if (CharacterAppearanceGame.LockForWipe(state, SaveRestore.WipeId, RequestedAppearance))
 		{
@@ -6294,12 +6255,12 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		{
 			try
 			{
-				ClanValueResult<IClan> val = await clanManager.Backend.GetByMember((ulong)userID);
+				ClanValueResult<IClan> val = await clanManager.Backend.GetByMember(userID);
 				if (!val.IsSuccess)
 				{
 					if ((int)val.Result != 3)
 					{
-						Debug.LogError((object)$"Failed to find clan for {userID.Get()}: {val.Result}");
+						Debug.LogError((object)$"Failed to find clan for {userID}: {val.Result}");
 						Invoke(LoadClanInfo, 45 + Random.Range(0, 30));
 						return;
 					}
@@ -6348,16 +6309,16 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 				}
 				else
 				{
-					ClanResult val2 = await val.Value.UpdateLastSeen((ulong)userID);
+					ClanResult val2 = await val.Value.UpdateLastSeen(userID);
 					if ((int)val2 != 1)
 					{
-						Debug.LogWarning((object)$"Couldn't update clan last seen for {userID.Get()}: {val2}");
+						Debug.LogWarning((object)$"Couldn't update clan last seen for {userID}: {val2}");
 					}
 				}
 			}
 			catch (Exception arg)
 			{
-				Debug.LogError((object)$"Failed to update clan last seen for {userID.Get()}: {arg}");
+				Debug.LogError((object)$"Failed to update clan last seen for {userID}: {arg}");
 			}
 		}
 	}
@@ -6376,7 +6337,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
 		ClanManager serverInstance = ClanManager.ServerInstance;
 		if ((Object)(object)serverInstance == (Object)null || serverClan == null || IsBot || IsNpc || multiplier == 0)
 		{
@@ -8105,7 +8066,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 		if (Team == null)
 		{
-			Debug.LogWarning((object)$"currentTeam on ({((Object)this).name}), userID ({userID.Get()}) is {currentTeam} but Team is null", (Object)(object)this);
+			Debug.LogWarning((object)$"currentTeam on ({((Object)this).name}), userID ({userID}) is {currentTeam} but Team is null", (Object)(object)this);
 			return false;
 		}
 		return true;
@@ -9795,7 +9756,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			if (playerTeam != null)
 			{
 				val.teamId = playerTeam.teamID;
-				val.isTeamLeader = playerTeam.teamLeader == (ulong)userID;
+				val.isTeamLeader = playerTeam.teamLeader == userID;
 			}
 		}
 		val.relationships = Pool.Get<List<RelationshipData>>();
@@ -9809,7 +9770,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		return val;
 		ArraySegment<byte> GetPoolableMugshotData(RelationshipManager.PlayerRelationshipInfo relationshipInfo)
 		{
-			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 			if (relationshipInfo.mugshotCrc == 0)
 			{
 				return default;
@@ -9836,14 +9797,14 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public void LoadSecondaryData(PlayerSecondaryData data)
 	{
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
 		if (data == null)
 		{
 			return;
 		}
-		if (data.userId != (ulong)userID)
+		if (data.userId != userID)
 		{
-			Debug.LogError((object)$"Attempted to load secondary data with an incorrect userID! Expected {data.userId} but player has {userID.Get()}, not loading it.");
+			Debug.LogError((object)$"Attempted to load secondary data with an incorrect userID! Expected {data.userId} but player has {userID}, not loading it.");
 			return;
 		}
 		if (data.playerState != null)
@@ -10049,9 +10010,9 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public void SendClientPetLink()
 	{
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)PetEntity == (Object)null && BasePet.ActivePetByOwnerID.TryGetValue(userID, out var value) && (Object)(object)value.Brain != (Object)null)
 		{
 			value.Brain.SetOwningPlayer(this);
@@ -13138,18 +13099,18 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public override void Save(SaveInfo info)
 	{
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ff: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0404: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0409: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0394: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0399: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0533: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0515: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03cc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
 		base.Save(info);
 		BasePlayer basePlayer = ((info.forConnection != null && info.forConnection.player is BasePlayer basePlayer2) ? basePlayer2 : null);
 		bool flag = (Object)(object)basePlayer != (Object)null;
@@ -13281,32 +13242,32 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public override void Load(LoadInfo info)
 	{
-		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0298: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030b: Unknown result type (might be due to invalid IL or missing references)
 		base.Load(info);
 		if (info.msg.basePlayer == null)
 		{
 			return;
 		}
 		BasePlayer basePlayer = info.msg.basePlayer;
-		if (info.fromDisk && IsBot && (ulong)userID != basePlayer.userid)
+		if (info.fromDisk && IsBot && userID != basePlayer.userid)
 		{
 			freeBotIds.Add(userID);
 		}
 		ulong num = userID;
 		userID = basePlayer.userid;
-		UserIDString = userID.Get().ToString();
+		UserIDString = userID.ToString();
 		if (basePlayer.name != null)
 		{
 			displayName = basePlayer.name;
 		}
 		_ = playerFlags;
 		playerFlags = (PlayerFlags)basePlayer.playerFlags;
-		if ((ulong)userID != num)
+		if (userID != num)
 		{
 			UpdateGender();
 		}
@@ -13903,9 +13864,9 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public override void ServerInit()
 	{
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
 		stats = new PlayerStatistics(this);
-		if ((ulong)userID == 0L)
+		if (userID == 0L)
 		{
 			if (!CollectionEx.IsEmpty(freeBotIds))
 			{
@@ -13921,7 +13882,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 				userID = (ulong)Random.Range(0, 10000000);
 				Debug.LogError((object)"Exhausted all bot user IDs! This can cause unexpected issues");
 			}
-			UserIDString = userID.Get().ToString();
+			UserIDString = userID.ToString();
 			displayName = UserIDString;
 			bots.Add(this);
 			((PersistentObjectWorkQueue<BasePlayer>)botColliderWorkQueue).Add(this);
@@ -14035,7 +13996,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		playerStates.TickNeedsFinalizing[player.ActivePlayerInd] = false;
 		if (EACServer.CanSendAnalytics)
 		{
-			NativeArrayEx.Expand(ref EACTickStates, count * (int)Player.clientTickRate, (NativeArrayOptions)1);
+			NativeArrayEx.Expand(ref EACTickStates, count * Player.clientTickRate, (NativeArrayOptions)1);
 		}
 		if (EACServer.ValidInterface)
 		{
@@ -14083,9 +14044,9 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			playerStates.TickNeedsFinalizing[indexForSyncRemove] = playerStates.TickNeedsFinalizing[count];
 			if (EACServer.CanSendAnalytics)
 			{
-				for (int i = 0; i < (int)Player.clientTickRate; i++)
+				for (int i = 0; i < Player.clientTickRate; i++)
 				{
-					EACTickStates[indexForSyncRemove * (int)Player.clientTickRate + i] = EACTickStates[count * (int)Player.clientTickRate + i];
+					EACTickStates[indexForSyncRemove * Player.clientTickRate + i] = EACTickStates[count * Player.clientTickRate + i];
 				}
 			}
 			if (EACServer.ValidInterface)
@@ -14810,11 +14771,11 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public void PlayerInit(Network.Connection c)
 	{
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("PlayerInit", 10))
 		{
 			CancelInvoke(KillMessage);
@@ -14826,7 +14787,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			bots.Remove(this);
 			((PersistentObjectWorkQueue<BasePlayer>)botColliderWorkQueue).Remove(this);
 			userID = c.userid;
-			UserIDString = userID.Get().ToString();
+			UserIDString = userID.ToString();
 			displayName = c.username;
 			c.player = (MonoBehaviour)(object)this;
 			secondsConnected = 0;
@@ -14988,7 +14949,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 		void SendToPlayer(List<SpawnOptions> spawnOptions, bool loading)
 		{
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 			RespawnInformation val = Pool.Get<RespawnInformation>();
 			try
 			{
@@ -15337,8 +15298,8 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public virtual void EndSleeping()
 	{
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
 		if (IsSleeping() && Interface.CallHook("OnPlayerSleepEnd", this) == null)
 		{
 			if (IsRestrained)
@@ -15350,7 +15311,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			sleepingPlayerList.Remove(this);
 			sleepingPlayerLookup.Remove(userID);
 			parentedSleepers.Remove(this);
-			if ((ulong)userID < 10000000 && !bots.Contains(this))
+			if (userID < 10000000 && !bots.Contains(this))
 			{
 				bots.Add(this);
 				((PersistentObjectWorkQueue<BasePlayer>)botColliderWorkQueue).Add(this);
@@ -15582,14 +15543,14 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public virtual BaseCorpse CreateCorpse(PlayerFlags flagsOnDeath, Vector3 posOnDeath, Quaternion rotOnDeath, List<TriggerBase> triggersOnDeath, bool forceServerSide = false)
 	{
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
 		if (Interface.CallHook("OnPlayerCorpseSpawn", this) != null)
 		{
 			return null;
@@ -15624,7 +15585,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					playerCorpse.TakeFrom(this, inventory.containerMain, inventory.containerWear, inventory.containerBelt);
 				}
 				playerCorpse.playerName = displayName;
-				playerCorpse.streamerName = RandomUsernames.Get((ulong)userID);
+				playerCorpse.streamerName = RandomUsernames.Get(userID);
 				playerCorpse.playerSteamID = userID;
 				playerCorpse.underwearSkin = GetUnderwearSkin(Time.time);
 				playerCorpse.appearance = Appearance;
@@ -15688,14 +15649,14 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0331: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0332: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0945: Unknown result type (might be due to invalid IL or missing references)
-		//IL_094a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_093c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0941: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05c2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_088e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0893: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0885: Unknown result type (might be due to invalid IL or missing references)
+		//IL_088a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0694: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0699: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
@@ -15709,7 +15670,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		//IL_03f7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03f9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0ada: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0ad1: Unknown result type (might be due to invalid IL or missing references)
 		PlayerFlags flagsOnDeath = playerFlags;
 		Vector3 position = ((Component)this).transform.position;
 		List<TriggerBase> list = Pool.Get<List<TriggerBase>>();
@@ -15903,7 +15864,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					val4 = ((Component)this).transform.position;
 					array2[4] = ((object)val4/*cast due to constrained. prefix*/).ToString();
 					text = string.Concat(array2);
-					text2 = "You died: killed by " + killerplayer.displayName + " (" + killerplayer.userID.Get() + ")";
+					text2 = "You died: killed by " + killerplayer.displayName + " (" + killerplayer.userID + ")";
 					killerplayer.stats.Add("kill_player", 1, Stats.All);
 					killerplayer.LifeStoryKill(this);
 					OnKilledByPlayer(killerplayer);
@@ -16122,16 +16083,16 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public void Respawn()
 	{
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		RelationshipManager.PlayerTeam playerTeam = (hasPreviousLife ? null : RelationshipManager.ServerInstance.FindPlayersTeam(userID.Get()));
+		RelationshipManager.PlayerTeam playerTeam = (hasPreviousLife ? null : RelationshipManager.ServerInstance.FindPlayersTeam(userID));
 		SpawnPoint spawnPoint = ServerMgr.FindSpawnPoint(this, playerTeam?.teamID ?? 0);
 		if (ConVar.Server.respawnAtDeathPosition && ServerCurrentDeathNote != null)
 		{
@@ -16369,7 +16330,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			while (enumerator.MoveNext())
 			{
 				BasePlayer current = enumerator.Current;
-				if ((ulong)current.userID == userId)
+				if (current.userID == userId)
 				{
 					return current;
 				}
@@ -17095,7 +17056,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					TargetName = text4,
 					Type = type
 				};
-				DebugEx.Log("[OnPlayerReported to endpoint] " + await Feedback.ServerReport(ConVar.Server.reportsServerEndpoint, (ulong)userID, ConVar.Server.reportsServerEndpointKey, val), (StackTraceLogType)0);
+				DebugEx.Log("[OnPlayerReported to endpoint] " + await Feedback.ServerReport(ConVar.Server.reportsServerEndpoint, userID, ConVar.Server.reportsServerEndpointKey, val), (StackTraceLogType)0);
 			}
 			BasePlayer basePlayer = FindAwakeOrSleeping(targetId);
 			if ((Object)(object)basePlayer != (Object)null)
@@ -17145,7 +17106,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					Subject = text
 				};
 				val2.AppInfo.Image = image;
-				DebugEx.Log("[OnFeedbackReport to endpoint] " + await Feedback.ServerReport(ConVar.Server.reportsServerEndpoint, (ulong)userID, ConVar.Server.reportsServerEndpointKey, val2), (StackTraceLogType)0);
+				DebugEx.Log("[OnFeedbackReport to endpoint] " + await Feedback.ServerReport(ConVar.Server.reportsServerEndpoint, userID, ConVar.Server.reportsServerEndpointKey, val2), (StackTraceLogType)0);
 			}
 		}
 		catch (Exception ex)
@@ -17159,10 +17120,10 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	{
 		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 		if (net != null && net.connection != null && !net.connection.IsRecording)
 		{
 			string text = $"demos/{UserIDString}/{DateTime.Now:yyyy-MM-dd-hhmmss}.dem";
@@ -18745,7 +18706,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			while (enumerator.MoveNext())
 			{
 				BasePlayer current = enumerator.Current;
-				if ((Object)(object)current != (Object)null && (ulong)current.userID == id)
+				if ((Object)(object)current != (Object)null && current.userID == id)
 				{
 					spectateFilter = string.Empty;
 					SpectatePlayer(current);
@@ -19747,7 +19708,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					tutorialKickTime += Time.deltaTime;
 					if (tutorialKickTime > 3f)
 					{
-						Debug.LogWarning((object)$"Killing player {displayName}/{userID.Get()} as they are on a tutorial island that doesn't belong them");
+						Debug.LogWarning((object)$"Killing player {displayName}/{userID} as they are on a tutorial island that doesn't belong them");
 						Hurt(999f);
 						tutorialKickTime = 0f;
 					}
@@ -19770,7 +19731,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					tutorialKickTime += Time.deltaTime;
 					if (tutorialKickTime > 3f)
 					{
-						Debug.LogWarning((object)$"Killing player {displayName}/{userID.Get()} as they are no longer on a tutorial island and are marked as being in a tutorial");
+						Debug.LogWarning((object)$"Killing player {displayName}/{userID} as they are no longer on a tutorial island and are marked as being in a tutorial");
 						Hurt(999f);
 						tutorialKickTime = 0f;
 					}
@@ -19839,8 +19800,8 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
 		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0286: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0230: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0236: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 val = tick.position;
@@ -19900,8 +19861,8 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		{
 			tickOptions.PlayerMovementState = (AntiCheatCommonPlayerMovementState)(tickOptions.PlayerMovementState | 6);
 		}
-		int num = Mathf.Min(lastEACTickIndex++, (int)Player.clientTickRate - 1);
-		int num2 = ActivePlayerInd * (int)Player.clientTickRate + num;
+		int num = Mathf.Min(lastEACTickIndex++, Player.clientTickRate - 1);
+		int num2 = ActivePlayerInd * Player.clientTickRate + num;
 		EACTickState eACTickState = new EACTickState
 		{
 			TickOptions = tickOptions
@@ -21781,23 +21742,23 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public override void PreInitShared()
 	{
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 		base.PreInitShared();
 		cachedProtection = ScriptableObject.CreateInstance<ProtectionProperties>();
 		baseProtection = ScriptableObject.CreateInstance<ProtectionProperties>();
 		protectionAgainstNPCs = ScriptableObject.CreateInstance<ProtectionProperties>();
-		inventoryValue.Set(new PlayerInventory(this));
+		inventory = new PlayerInventory(this);
 		blueprints = ((Component)this).GetComponent<PlayerBlueprints>();
 		metabolism = ((Component)this).GetComponent<PlayerMetabolism>();
 		modifiers = ((Component)this).GetComponent<PlayerModifiers>();
-		colliderValue.Set(((Component)this).GetComponent<CapsuleCollider>());
-		eyesValue.Set(new PlayerEyes(this));
+		playerCollider = ((Component)this).GetComponent<CapsuleCollider>();
+		eyes = new PlayerEyes(this);
 		playerColliderStanding = new CapsuleColliderInfo(playerCollider.height, playerCollider.radius, playerCollider.center);
 		playerColliderDucked = new CapsuleColliderInfo(1.5f, playerCollider.radius, Vector3.up * 0.75f);
 		playerColliderCrawling = new CapsuleColliderInfo(playerCollider.radius, playerCollider.radius, Vector3.up * playerCollider.radius);
@@ -21816,21 +21777,9 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	public override void ResetState()
 	{
 		base.ResetState();
-		if (eyesValue != null)
-		{
-			eyesValue.Dispose();
-			eyesValue = null;
-		}
-		if (inventoryValue != null)
-		{
-			inventoryValue.Dispose();
-			inventoryValue = null;
-		}
-		if (colliderValue != null)
-		{
-			colliderValue.Dispose();
-			colliderValue = null;
-		}
+		eyes = null;
+		inventory = null;
+		playerCollider = null;
 	}
 
 	public override bool InSafeZone()
@@ -21952,7 +21901,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 				return false;
 			}
 		}
-		else if ((!Player.adminsafezonelooting || !baseEntity.IsAdmin) && (baseEntity.InSafeZone() || InSafeZone() || ManuallyCheckSafezone()) && (ulong)baseEntity.userID != (ulong)userID)
+		else if ((!Player.adminsafezonelooting || !baseEntity.IsAdmin) && (baseEntity.InSafeZone() || InSafeZone() || ManuallyCheckSafezone()) && baseEntity.userID != userID)
 		{
 			return false;
 		}
@@ -22767,7 +22716,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			{
 				return ShortPrefabName;
 			}
-			_name = $"{displayName}[{userID.Get()}]";
+			_name = $"{displayName}[{userID}]";
 		}
 		return _name;
 	}
@@ -22777,7 +22726,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.AppendFormat("Entity: {0}\n", ((object)this).ToString());
 		stringBuilder.AppendFormat("Name: {0}\n", displayName);
-		stringBuilder.AppendFormat("SteamID: {0}\n", userID.Get());
+		stringBuilder.AppendFormat("SteamID: {0}\n", userID);
 		foreach (PlayerFlags value in Enum.GetValues(typeof(PlayerFlags)))
 		{
 			stringBuilder.AppendFormat("{1}: {0}\n", HasPlayerFlag(value), value);

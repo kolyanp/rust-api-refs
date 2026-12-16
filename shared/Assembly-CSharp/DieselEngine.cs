@@ -207,7 +207,7 @@ public class DieselEngine : StorageContainer
 		info.msg.dieselEngine.fuelTime = cachedFuelTime;
 		if (info.forDisk)
 		{
-			info.msg.dieselEngine.startedByPlayer = (((Object)(object)startedByPlayer != (Object)null) ? startedByPlayer.userID : ((EncryptedValue<ulong>)0uL));
+			info.msg.dieselEngine.startedByPlayer = (((Object)(object)startedByPlayer != (Object)null) ? startedByPlayer.userID : 0);
 		}
 	}
 

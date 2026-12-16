@@ -12,7 +12,6 @@ public class UI_SettingsTabButton : MonoBehaviour
 
 	public RustText searchResultCountText;
 
-	[UnityEvent]
 	public void SetSearchResult(int matchCount)
 	{
 		canvasGroup.alpha = ((matchCount != 0) ? 1f : 0.3f);
@@ -23,7 +22,6 @@ public class UI_SettingsTabButton : MonoBehaviour
 		}
 	}
 
-	[UnityEvent]
 	public void CancelSearch()
 	{
 		canvasGroup.alpha = 1f;

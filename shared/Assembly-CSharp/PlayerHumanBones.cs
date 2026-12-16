@@ -41,7 +41,7 @@ public static class PlayerHumanBones
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e2: Expected I4, but got Unknown
-		return (int)bone switch
+		return ((int)bone) switch
 		{
 			0 => "pelvis", 
 			7 => "spine1", 

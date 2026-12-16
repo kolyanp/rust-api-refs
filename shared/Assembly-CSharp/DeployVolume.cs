@@ -72,8 +72,8 @@ public abstract class DeployVolume : PrefabAttribute
 
 	public static bool Check(Vector3 position, Quaternion rotation, DeployVolume[] volumes, Socket_Base maleSocket, int mask = -1)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		string value = StringPool.Get(maleSocket.socketID);
 		for (int i = 0; i < volumes.Length; i++)
 		{

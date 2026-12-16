@@ -40,7 +40,6 @@ public class ch47Animator : MonoBehaviour
 		animator.SetBool("rotorblade_stop", false);
 	}
 
-	[UnityEvent]
 	public void SetDropDoorOpen(bool isOpen)
 	{
 		bottomDoorOpen = isOpen;

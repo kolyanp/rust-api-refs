@@ -8,7 +8,7 @@ public class BowWeapon : ArrowWeapon
 {
 	private Action _updateFireFlagAction;
 
-	private Action UpdateFireFlagAction => UpdateFireFlag;
+	private Action UpdateFireFlagAction => _updateFireFlagAction ?? (_updateFireFlagAction = UpdateFireFlag);
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{

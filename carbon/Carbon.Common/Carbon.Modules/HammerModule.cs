@@ -651,9 +651,6 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 
 	public void TickCheck()
 	{
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeMeasure.New("Hammer.TickCheck"))
 		{
 			bool flag = ShouldSubscribeToOnPlayerInput();
@@ -687,14 +684,14 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 				for (int i = 0; i < BasePlayer.activePlayerList.Count; i++)
 				{
 					BasePlayer val2 = BasePlayer.activePlayerList[i];
-					HammerEditor orCreateEditor2 = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(val2.userID));
+					HammerEditor orCreateEditor2 = DataInstance.GetOrCreateEditor(val2.userID);
 					if (ShouldShowUI(orCreateEditor2, out var entity2) && !orCreateEditor2.showExtra)
 					{
-						if (!lastLastCreativeModePlayers.TryGetValue(EncryptedValue<ulong>.op_Implicit(val2.userID), out var value) || (Object)(object)value != (Object)(object)entity2)
+						if (!lastLastCreativeModePlayers.TryGetValue(val2.userID, out var value) || (Object)(object)value != (Object)(object)entity2)
 						{
 							ApplyGUI(val2, entity2, showExtra: false);
 						}
-						lastCreativeModePlayers[EncryptedValue<ulong>.op_Implicit(val2.userID)] = entity2;
+						lastCreativeModePlayers[val2.userID] = entity2;
 					}
 				}
 				for (int j = 0; j < ((List<HammerEditor>)(object)val).Count; j++)
@@ -757,60 +754,58 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 
 	public void ApplyGUI(BasePlayer player, BaseEntity entity, bool showExtra)
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_053f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0545: Invalid comparison between Unknown and I4
-		//IL_0406: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0433: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0555: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0520: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_056c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0501: Unknown result type (might be due to invalid IL or missing references)
-		//IL_059e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0540: Invalid comparison between Unknown and I4
+		//IL_0401: Unknown result type (might be due to invalid IL or missing references)
+		//IL_042e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0550: Unknown result type (might be due to invalid IL or missing references)
+		//IL_051b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0567: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0599: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05e5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05fa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0604: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0655: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0619: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0650: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0614: Unknown result type (might be due to invalid IL or missing references)
+		//IL_066c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0671: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0676: Unknown result type (might be due to invalid IL or missing references)
-		//IL_067a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0635: Unknown result type (might be due to invalid IL or missing references)
-		//IL_069a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_074e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0779: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0723: Unknown result type (might be due to invalid IL or missing references)
-		//IL_083f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_081f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0675: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0630: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0695: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0749: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0774: Unknown result type (might be due to invalid IL or missing references)
+		//IL_079b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_071e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_083a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_081a: Unknown result type (might be due to invalid IL or missing references)
 		if (!BaseNetworkableEx.IsValid((BaseNetworkable)(object)entity))
 		{
 			ClearGUI(player);
@@ -818,7 +813,7 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 		}
 		using (CUI cUI = new CUI(Community.Runtime.Core.CuiHandler))
 		{
-			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID));
+			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(player.userID);
 			float offset = 0f;
 			Vector2 coordinates = orCreateEditor.GetCoordinates();
 			CuiElementContainer cuiElementContainer = cUI.CreateContainer("hammereditor.cui", Cache.CUI.BlackColor, coordinates.x, coordinates.x, coordinates.y, coordinates.y, -150f, 150f, 0f, 0f, 0f, 0f, showExtra, showExtra, CUI.ClientPanels.Hud, "hammereditor.cui");
@@ -1038,44 +1033,38 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 
 	private void OnPlayerInput(BasePlayer player, InputState state)
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0376: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0228: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0257: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0293: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0298: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f8: Invalid comparison between Unknown and I4
-		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
-		if (lastCreativeModePlayers.TryGetValue(EncryptedValue<ulong>.op_Implicit(player.userID), out var value) && state.WasJustPressed((BUTTON)134217728) && CanBeToggled(value))
+		//IL_0297: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f3: Invalid comparison between Unknown and I4
+		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
+		if (lastCreativeModePlayers.TryGetValue(player.userID, out var value) && state.WasJustPressed((BUTTON)134217728) && CanBeToggled(value))
 		{
 			bool flag = state.IsDown((BUTTON)128);
 			Flags val = (Flags)(flag ? 16 : 8);
@@ -1197,33 +1186,32 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 				((Component)value).transform.rotation = Quaternion.LookRotation(-((Component)value).transform.forward, ((Component)value).transform.up);
 				((BaseNetworkable)value).SendNetworkUpdate((NetworkQueue)0);
 			}
-			lastCreativeModePlayers.Remove(EncryptedValue<ulong>.op_Implicit(player.userID));
+			lastCreativeModePlayers.Remove(player.userID);
 		}
 		if (state.WasJustPressed((BUTTON)2048) && player.Connection.authLevel >= MinimumAuthLevel)
 		{
-			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID));
+			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(player.userID);
 			if (orCreateEditor.isMovingEntity)
 			{
 				orCreateEditor.isMovingEntity = false;
-				lastCreativeModePlayers.Remove(EncryptedValue<ulong>.op_Implicit(player.userID));
+				lastCreativeModePlayers.Remove(player.userID);
 			}
 			else if (CanBeMoved(player, value))
 			{
 				orCreateEditor.isMovingEntity = true;
-				lastCreativeModePlayers.Remove(EncryptedValue<ulong>.op_Implicit(player.userID));
-				((MonoBehaviour)player).StartCoroutine(MoveEntityRoutine(DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID)), value));
+				lastCreativeModePlayers.Remove(player.userID);
+				((MonoBehaviour)player).StartCoroutine(MoveEntityRoutine(DataInstance.GetOrCreateEditor(player.userID), value));
 			}
 		}
 	}
 
 	private object OnHammerHit(BasePlayer player, HitInfo info)
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		if (player.Connection.authLevel < MinimumAuthLevel)
 		{
 			return null;
 		}
-		HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID));
+		HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(player.userID);
 		if ((!player.IsInCreativeMode && !orCreateEditor.bypassCreativeMode) || info == null)
 		{
 			return null;
@@ -1263,12 +1251,11 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 
 	private void OnActiveItemChanged(BasePlayer player, Item oldItem)
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		if (!BaseNetworkableEx.IsValid((BaseNetworkable)(object)player) || !player.IsConnected || player.Connection.authLevel < MinimumAuthLevel)
 		{
 			return;
 		}
-		HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID));
+		HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(player.userID);
 		if (!orCreateEditor.bypassHammer)
 		{
 			if (oldItem == null)
@@ -1287,10 +1274,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 
 	private void OnPlayerSleep(BasePlayer player)
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		if (BaseNetworkableEx.IsValid((BaseNetworkable)(object)player) && player.IsConnected && player.Connection.authLevel >= MinimumAuthLevel)
 		{
-			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID));
+			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(player.userID);
 			orCreateEditor.Reset();
 			ClearGUI(player);
 		}
@@ -1298,10 +1284,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 
 	private void OnPlayerDeath(BasePlayer player)
 	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		if (player.IsConnected && player.Connection.authLevel >= MinimumAuthLevel)
 		{
-			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID));
+			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(player.userID);
 			orCreateEditor.Reset();
 			ClearGUI(player);
 		}
@@ -1309,10 +1294,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 
 	private void OnPlayerConnected(BasePlayer player)
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		if (BaseNetworkableEx.IsValid((BaseNetworkable)(object)player) && player.Connection != null && player.Connection.authLevel < MinimumAuthLevel)
 		{
-			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID));
+			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(player.userID);
 			orCreateEditor.bypassCreativeMode = false;
 			orCreateEditor.bypassHammer = false;
 			orCreateEditor.bypassImmovableEntityDestroyConfirmations = false;
@@ -1321,10 +1305,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 
 	private void OnPlayerDisconnected(BasePlayer player)
 	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		if (BaseNetworkableEx.IsValid((BaseNetworkable)(object)player) && player.Connection.authLevel >= MinimumAuthLevel)
 		{
-			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID));
+			HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(player.userID);
 			orCreateEditor.Reset();
 		}
 	}
@@ -1333,12 +1316,11 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Invalid comparison between Unknown and I4
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		if (name.Equals("hammereditor.cui") && (int)type == 1)
 		{
-			DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(player.userID)).SetCoordinates(Vector2.op_Implicit(position));
+			DataInstance.GetOrCreateEditor(player.userID).SetCoordinates(Vector2.op_Implicit(position));
 		}
 	}
 
@@ -1350,12 +1332,11 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 	[ProtectedCommand("ezeditor.editoption")]
 	private void EditOption(Arg arg)
 	{
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer val = ArgEx.Player(arg);
-		HammerEditor editor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(val.userID));
+		HammerEditor editor = DataInstance.GetOrCreateEditor(val.userID);
 		int num = arg.GetInt(0, 0);
 		BaseNetworkable val2 = BaseNetworkable.serverEntities.Find(ArgEx.GetEntityID(arg, 1, default(NetworkableId)));
 		BaseEntity entity = (BaseEntity)(object)((val2 is BaseEntity) ? val2 : null);
@@ -1750,7 +1731,6 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 	[ConsoleCommand("hammer", "Player-specific configuration editing for the Hammer UI and its behaviour")]
 	public void Hammer(Arg arg)
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		BasePlayer val = ArgEx.Player(arg);
 		if ((Object)(object)val == (Object)null)
 		{
@@ -1762,7 +1742,7 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			arg.ReplyWith("Low auth level");
 			return;
 		}
-		HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(EncryptedValue<ulong>.op_Implicit(val.userID));
+		HammerEditor orCreateEditor = DataInstance.GetOrCreateEditor(val.userID);
 		string text = arg.GetString(0, "");
 		bool flag = true;
 		object arg2 = null;

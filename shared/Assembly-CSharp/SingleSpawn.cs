@@ -5,7 +5,6 @@ public class SingleSpawn : SpawnGroup
 		return false;
 	}
 
-	[UnityEvent]
 	public void FillDelay(float delay)
 	{
 		Invoke(Fill, delay);

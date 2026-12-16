@@ -87,22 +87,23 @@ public class HealthThresholdToggle : FacepunchBehaviour, IPrefabPreProcess
 		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		if (info != null && !(info.HitPositionWorld == Vector3.zero))
+		if (info == null || info.HitPositionWorld == Vector3.zero)
 		{
-			Vector3 val = vehicle.InverseTransformPoint(info.HitPositionWorld);
-			if (!(val.sqrMagnitude < 0.01f))
+			return;
+		}
+		Vector3 val = vehicle.InverseTransformPoint(info.HitPositionWorld);
+		if (!(val.sqrMagnitude < 0.01f))
+		{
+			PanelSide panelSide;
+			if (Mathf.Abs(val.x) > Mathf.Abs(val.z))
 			{
-				PanelSide panelSide;
-				if (Mathf.Abs(val.x) > Mathf.Abs(val.z))
-				{
-					panelSide = ((val.x < 0f) ? PanelSide.Left : PanelSide.Right);
-				}
-				else
-				{
-					panelSide = ((!(val.z >= 0f)) ? PanelSide.Back : PanelSide.Front);
-				}
-				sideDamage[(int)panelSide] += info.damageTypes.Total();
+				panelSide = ((val.x < 0f) ? PanelSide.Left : PanelSide.Right);
 			}
+			else
+			{
+				panelSide = ((!(val.z >= 0f)) ? PanelSide.Back : PanelSide.Front);
+			}
+			sideDamage[(int)panelSide] += info.damageTypes.Total();
 		}
 	}
 

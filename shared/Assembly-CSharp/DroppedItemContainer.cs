@@ -123,12 +123,12 @@ public class DroppedItemContainer : BaseCombatEntity, IHasLootPanel, IContainerS
 	public override bool OnStartBeingLooted(BasePlayer baseEntity)
 	{
 		bool flag = Player.adminsafezonelooting && baseEntity.IsAdmin;
-		if (playerSteamID != 0L && !flag && (baseEntity.InSafeZone() || InSafeZone()) && (ulong)baseEntity.userID != playerSteamID && (!baseEntity.InVerifiedSafeCombatZone() || !InVerifiedSafeCombatZone()))
+		if (playerSteamID != 0L && !flag && (baseEntity.InSafeZone() || InSafeZone()) && baseEntity.userID != playerSteamID && (!baseEntity.InVerifiedSafeCombatZone() || !InVerifiedSafeCombatZone()))
 		{
 			baseEntity.ShowToast(GameTip.Styles.Error, PlayerCorpse.CantLootSafeZoneError, false);
 			return false;
 		}
-		if (!flag && onlyOwnerLoot && (ulong)baseEntity.userID != playerSteamID)
+		if (!flag && onlyOwnerLoot && baseEntity.userID != playerSteamID)
 		{
 			return false;
 		}

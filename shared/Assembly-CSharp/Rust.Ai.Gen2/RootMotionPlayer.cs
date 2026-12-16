@@ -288,7 +288,7 @@ public class RootMotionPlayer : EntityComponent<BaseEntity>, IServerComponent
 		}
 	}
 
-	private Action PlayServerTickAction => PlayServerTick;
+	private Action PlayServerTickAction => _playServerTickAction ?? (_playServerTickAction = PlayServerTick);
 
 	public PlayServerState PlayServerAndTakeFromPool(RootMotionData data)
 	{

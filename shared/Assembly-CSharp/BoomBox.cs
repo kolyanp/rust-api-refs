@@ -188,8 +188,7 @@ public class BoomBox : EntityComponent<BaseEntity>, INotifyLOD
 		{
 			if ((Object)(object)msg.player != (Object)null)
 			{
-				ulong assignedRadioBy = msg.player.userID.Get();
-				AssignedRadioBy = assignedRadioBy;
+				AssignedRadioBy = msg.player.userID;
 			}
 			CurrentRadioIp = text;
 			baseEntity.ClientRPC(RpcTarget.NetworkGroup("OnRadioIPChanged"), CurrentRadioIp);

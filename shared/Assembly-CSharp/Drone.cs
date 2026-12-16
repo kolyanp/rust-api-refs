@@ -807,7 +807,7 @@ public class Drone : RemoteControlEntity, IRemoteControllableClientCallbacks, IR
 
 	public override bool CanChangeID(BasePlayer player)
 	{
-		if ((Object)(object)player != (Object)null && OwnerID == (ulong)player.userID)
+		if ((Object)(object)player != (Object)null && OwnerID == player.userID)
 		{
 			return !HasFlag(Flags.Reserved2);
 		}
@@ -844,7 +844,7 @@ public class Drone : RemoteControlEntity, IRemoteControllableClientCallbacks, IR
 	public override void OnPickedUpPreItemMove(Item createdItem, BasePlayer player)
 	{
 		base.OnPickedUpPreItemMove(createdItem, player);
-		if ((Object)(object)player != (Object)null && (ulong)player.userID == OwnerID)
+		if ((Object)(object)player != (Object)null && player.userID == OwnerID)
 		{
 			createdItem.text = GetIdentifier();
 		}
