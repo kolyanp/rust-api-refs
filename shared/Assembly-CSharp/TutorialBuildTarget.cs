@@ -112,9 +112,9 @@ public class TutorialBuildTarget : MonoBehaviour
 		}
 		BaseMission.MissionInstance activeMissionInstance = p.GetActiveMissionInstance();
 		bool flag = activeMissionInstance != null && activeMissionInstance.GetMission() == RequiredMission;
-		if (flag && RequiredMissionStage >= 0 && RequiredMissionStage <= activeMissionInstance.objectiveStatuses.Count && !activeMissionInstance.objectiveStatuses[RequiredMissionStage].started)
+		if (flag && RequiredMissionStage >= 0)
 		{
-			flag = false;
+			flag = RequiredMissionStage < activeMissionInstance.objectiveStatuses.Count && activeMissionInstance.objectiveStatuses[RequiredMissionStage].IsObjectiveActive();
 		}
 		((Component)this).gameObject.SetActive(flag && !HasTargetBeenBuilt());
 	}

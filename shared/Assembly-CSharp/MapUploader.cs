@@ -50,8 +50,7 @@ public static class MapUploader
 		}
 		try
 		{
-			using FileStream fs = File.OpenRead(fullPath);
-			string text = await UploadMapImpl(fs, SeedlessMapFileName);
+			string text = await UploadMapImpl(await File.ReadAllBytesAsync(fullPath), SeedlessMapFileName);
 			if (text != null)
 			{
 				OriginalName = World.Name;
@@ -69,31 +68,23 @@ public static class MapUploader
 		}
 	}
 
-	private static async Task<string> UploadMapImpl(Stream stream, string mapFileName)
+	private static async Task<string> UploadMapImpl(byte[] map, string mapFileName)
 	{
-		if (stream == null)
+		if (map == null)
 		{
-			throw new ArgumentNullException("stream");
+			throw new ArgumentNullException("map");
 		}
 		if (string.IsNullOrWhiteSpace(mapFileName))
 		{
 			throw new ArgumentNullException("mapFileName");
-		}
-		if (!stream.CanRead || !stream.CanSeek)
-		{
-			throw new ArgumentException("Stream must be readable and seekable.", "stream");
 		}
 		string requestUri = "https://api.facepunch.com/api/public/rust-map-upload/" + mapFileName;
 		for (int i = 0; i < 10; i++)
 		{
 			try
 			{
-				stream.Seek(0L, SeekOrigin.Begin);
-				using MemoryStream streamCopy = new MemoryStream();
-				await stream.CopyToAsync(streamCopy);
-				streamCopy.Position = 0L;
 				using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Put, requestUri);
-				request.Content = new StreamContent(streamCopy);
+				request.Content = new ByteArrayContent(map);
 				using HttpResponseMessage response = await Http.SendAsync(request);
 				if (response.IsSuccessStatusCode)
 				{

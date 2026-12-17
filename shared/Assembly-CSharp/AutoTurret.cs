@@ -154,6 +154,8 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 
 	public Transform socketTransform;
 
+	private const int MaxAuthorizedPlayers = 200;
+
 	public const float ServerTickRateSeconds = 0.2f;
 
 	public bool authDirty;
@@ -360,6 +362,47 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 	{
 		using (TimeWarning.New("AutoTurret.OnRpcMessage"))
 		{
+			if (rpc == 277554898 && (Object)(object)player != (Object)null)
+			{
+				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
+				if (Global.developer > 2)
+				{
+					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - AddAuthorizeList"));
+				}
+				using (TimeWarning.New("AddAuthorizeList"))
+				{
+					using (TimeWarning.New("Conditions"))
+					{
+						if (!RPC_Server.CallsPerSecond.Test(277554898u, "AddAuthorizeList", this, player, 10uL))
+						{
+							return true;
+						}
+						if (!RPC_Server.IsVisible.Test(277554898u, "AddAuthorizeList", this, player, 3f))
+						{
+							return true;
+						}
+					}
+					try
+					{
+						using (TimeWarning.New("Call"))
+						{
+							RPCMessage rpc2 = new RPCMessage
+							{
+								connection = msg.connection,
+								player = player,
+								read = msg.read
+							};
+							AddAuthorizeList(rpc2);
+						}
+					}
+					catch (Exception ex)
+					{
+						Debug.LogException(ex);
+						player.Kick("RPC Error in AddAuthorizeList");
+					}
+				}
+				return true;
+			}
 			if (rpc == 1092560690 && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
@@ -380,18 +423,18 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc2 = new RPCMessage
+							RPCMessage rpc3 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							AddSelfAuthorize(rpc2);
+							AddSelfAuthorize(rpc3);
 						}
 					}
-					catch (Exception ex)
+					catch (Exception ex2)
 					{
-						Debug.LogException(ex);
+						Debug.LogException(ex2);
 						player.Kick("RPC Error in AddSelfAuthorize");
 					}
 				}
@@ -426,9 +469,9 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 							AssignToFriend(msg2);
 						}
 					}
-					catch (Exception ex2)
+					catch (Exception ex3)
 					{
-						Debug.LogException(ex2);
+						Debug.LogException(ex3);
 						player.Kick("RPC Error in AssignToFriend");
 					}
 				}
@@ -445,6 +488,10 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 				{
 					using (TimeWarning.New("Conditions"))
 					{
+						if (!RPC_Server.CallsPerSecond.Test(253307592u, "ClearList", this, player, 1uL))
+						{
+							return true;
+						}
 						if (!RPC_Server.IsVisible.Test(253307592u, "ClearList", this, player, 3f))
 						{
 							return true;
@@ -454,18 +501,18 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc3 = new RPCMessage
+							RPCMessage rpc4 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							ClearList(rpc3);
+							ClearList(rpc4);
 						}
 					}
-					catch (Exception ex3)
+					catch (Exception ex4)
 					{
-						Debug.LogException(ex3);
+						Debug.LogException(ex4);
 						player.Kick("RPC Error in ClearList");
 					}
 				}
@@ -491,18 +538,18 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc4 = new RPCMessage
+							RPCMessage rpc5 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							FlipAim(rpc4);
+							FlipAim(rpc5);
 						}
 					}
-					catch (Exception ex4)
+					catch (Exception ex5)
 					{
-						Debug.LogException(ex4);
+						Debug.LogException(ex5);
 						player.Kick("RPC Error in FlipAim");
 					}
 				}
@@ -528,18 +575,18 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc5 = new RPCMessage
+							RPCMessage rpc6 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RemoveSelfAuthorize(rpc5);
+							RemoveSelfAuthorize(rpc6);
 						}
 					}
-					catch (Exception ex5)
+					catch (Exception ex6)
 					{
-						Debug.LogException(ex5);
+						Debug.LogException(ex6);
 						player.Kick("RPC Error in RemoveSelfAuthorize");
 					}
 				}
@@ -574,9 +621,9 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 							Server_AdminUpdateIdentifier(msg3);
 						}
 					}
-					catch (Exception ex6)
+					catch (Exception ex7)
 					{
-						Debug.LogException(ex6);
+						Debug.LogException(ex7);
 						player.Kick("RPC Error in Server_AdminUpdateIdentifier");
 					}
 				}
@@ -602,18 +649,18 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc6 = new RPCMessage
+							RPCMessage rpc7 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							SERVER_AttackAll(rpc6);
+							SERVER_AttackAll(rpc7);
 						}
 					}
-					catch (Exception ex7)
+					catch (Exception ex8)
 					{
-						Debug.LogException(ex7);
+						Debug.LogException(ex8);
 						player.Kick("RPC Error in SERVER_AttackAll");
 					}
 				}
@@ -639,18 +686,18 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc7 = new RPCMessage
+							RPCMessage rpc8 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							SERVER_Peacekeeper(rpc7);
+							SERVER_Peacekeeper(rpc8);
 						}
 					}
-					catch (Exception ex8)
+					catch (Exception ex9)
 					{
-						Debug.LogException(ex8);
+						Debug.LogException(ex9);
 						player.Kick("RPC Error in SERVER_Peacekeeper");
 					}
 				}
@@ -693,9 +740,9 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 							SERVER_RequestOpenRCPanel(msg4);
 						}
 					}
-					catch (Exception ex9)
+					catch (Exception ex10)
 					{
-						Debug.LogException(ex9);
+						Debug.LogException(ex10);
 						player.Kick("RPC Error in SERVER_RequestOpenRCPanel");
 					}
 				}
@@ -730,9 +777,9 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 							Server_SetID(msg5);
 						}
 					}
-					catch (Exception ex10)
+					catch (Exception ex11)
 					{
-						Debug.LogException(ex10);
+						Debug.LogException(ex11);
 						player.Kick("RPC Error in Server_SetID");
 					}
 				}
@@ -1550,6 +1597,7 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 
 	[RPC_Server]
 	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(1uL)]
 	private void ClearList(RPCMessage rpc)
 	{
 		BasePlayer player = rpc.player;
@@ -1577,6 +1625,42 @@ public class AutoTurret : ContainerIOEntity, IRemoteControllable, IHostileWarnin
 				UpdateMaxAuthCapacity();
 				SendNetworkUpdate();
 				Interface.CallHook("OnTurretAssigned", this, num, msg.player);
+			}
+		}
+	}
+
+	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(10uL)]
+	private void AddAuthorizeList(RPCMessage rpc)
+	{
+		if (!rpc.player.CanInteract() || !CanChangeSettings(rpc.player))
+		{
+			return;
+		}
+		using (rpc.read.UseRepeatedElementLimit(100))
+		{
+			Whitelist val = rpc.read.Proto<Whitelist>((Whitelist)null);
+			try
+			{
+				foreach (ulong user in val.users)
+				{
+					if (AtMaxAuthCapacity())
+					{
+						break;
+					}
+					if (user != 0L && !IsAuthed(user))
+					{
+						Facepunch.Rust.Analytics.Azure.OnEntityAuthChanged(this, rpc.player, authorizedPlayers, "added", user);
+						authorizedPlayers.Add(user);
+						UpdateMaxAuthCapacity();
+					}
+				}
+				SendNetworkUpdate();
+			}
+			finally
+			{
+				((IDisposable)val)?.Dispose();
 			}
 		}
 	}

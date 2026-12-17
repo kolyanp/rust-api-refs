@@ -28,14 +28,23 @@ public class UI_PremiumWindow : UI_Window
 	private GameObject ownedGroup;
 
 	[SerializeField]
+	private GameObject premiumLogo;
+
+	[SerializeField]
 	private RustText ownedTimeLeftText;
 
 	[SerializeField]
 	private RustText monthsRemainingText;
 
+	[SerializeField]
+	private GameObject monthsRemainingStrip;
+
 	[Header("Pack")]
 	[SerializeField]
 	private HttpImage packBranding;
+
+	[SerializeField]
+	private HttpImage teaserBranding;
 
 	[SerializeField]
 	private UIGradient backgroundAccent;
@@ -95,6 +104,39 @@ public class UI_PremiumWindow : UI_Window
 	[Header("Locked")]
 	[SerializeField]
 	private GameObject lockedGroup;
+
+	[Header("Next Month")]
+	[Tooltip("Everything that belongs to the month on show, slides out and back in when switching months")]
+	[SerializeField]
+	private RectTransform monthPage;
+
+	[SerializeField]
+	private CanvasGroup monthPageGroup;
+
+	[SerializeField]
+	private CanvasGroup nextMonthVignette;
+
+	[SerializeField]
+	private RustButton thisMonthTab;
+
+	[SerializeField]
+	private RustButton nextMonthTab;
+
+	[SerializeField]
+	private GameObject previousMonthButton;
+
+	[SerializeField]
+	private GameObject nextMonthButton;
+
+	[Tooltip("Under the branding: when next month's pack arrives")]
+	[SerializeField]
+	private GameObject availability;
+
+	[SerializeField]
+	private RustText availabilityText;
+
+	[SerializeField]
+	private RustText teaserAvailabilityText;
 
 	public static UI_PremiumWindow Instance { get; private set; }
 }

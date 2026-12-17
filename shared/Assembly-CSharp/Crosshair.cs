@@ -3,35 +3,31 @@ using UnityEngine.UI;
 
 public class Crosshair : BaseMonoBehaviour
 {
+	public enum HitKind
+	{
+		Hit,
+		Kill
+	}
+
 	public static bool Enabled = true;
 
 	public Image Image;
 
 	public bool IsSettingsPreview;
 
-	public Canvas reticleCanvas;
+	public GameObject hitPreviewButton;
 
-	public RectTransform reticleTransform;
+	public Canvas reticleCanvas;
 
 	public CanvasGroup reticleAlpha;
 
-	public Image imageCenter;
-
-	public Image imageCenterOutline;
-
-	public Image imageTop;
-
-	public Image imageBottom;
-
-	public Image imageLeft;
-
-	public Image imageRight;
-
-	public Outline[] outlineComponents;
+	public CrosshairGraphic reticleGraphic;
 
 	public RectTransform hitNotifyMarker;
 
 	public CanvasGroup hitNotifyAlpha;
+
+	public CrosshairGraphic hitNotifyGraphic;
 
 	public static Crosshair instance;
 

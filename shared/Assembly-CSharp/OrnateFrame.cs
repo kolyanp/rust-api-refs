@@ -13,6 +13,8 @@ public class OrnateFrame : PhotoFrame
 	[Header("Ornate Frame Dependencies")]
 	public TextMeshPro frameTextComponent;
 
+	public PanelsWorldText printedFrameText;
+
 	public GameObjectRef configureFrameDialog;
 
 	private string __sync_FrameText;

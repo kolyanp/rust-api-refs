@@ -413,17 +413,20 @@ public class PhoneController : EntityComponent<BaseEntity>, IServerFileReceiver
 
 	public void AnswerPhone(BaseEntity.RPCMessage msg)
 	{
-		if (serverState == Telephone.CallState.Ringing && !((Object)(object)activeOtherPhoneController == (Object)null) && activeOtherPhoneController.serverState == Telephone.CallState.Dialing && !((Object)(object)activeOtherPhoneController.activeOtherPhoneController != (Object)(object)this) && CanBecomeUser(msg.player) && Interface.CallHook("OnPhoneAnswer", this, activeOtherPhoneController) == null)
+		if (serverState == Telephone.CallState.Ringing && !((Object)(object)activeOtherPhoneController == (Object)null) && activeOtherPhoneController.serverState == Telephone.CallState.Dialing && !((Object)(object)activeOtherPhoneController.activeOtherPhoneController != (Object)(object)this) && CanBecomeUser(msg.player))
 		{
 			if (IsInvoking(TimeOutDialing))
 			{
 				CancelInvoke(TimeOutDialing);
 			}
 			BasePlayer player = msg.player;
-			UpdateServerPlayer(player);
-			BeginCall();
-			activeOtherPhoneController.BeginCall();
-			Interface.CallHook("OnPhoneAnswered", this, activeOtherPhoneController);
+			if (Interface.CallHook("OnPhoneAnswer", this, activeOtherPhoneController) == null)
+			{
+				UpdateServerPlayer(player);
+				BeginCall();
+				activeOtherPhoneController.BeginCall();
+				Interface.CallHook("OnPhoneAnswered", this, activeOtherPhoneController);
+			}
 		}
 	}
 

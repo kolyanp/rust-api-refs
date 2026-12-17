@@ -8,6 +8,8 @@ public class SkullTrophy : StorageContainer
 {
 	public RustText NameText;
 
+	public PanelsWorldText PrintedName;
+
 	public TextProOnACircle CircleModifier;
 
 	public int AngleModifierMinCharCount = 3;

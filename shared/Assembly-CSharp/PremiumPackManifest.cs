@@ -45,6 +45,11 @@ public class PremiumPackManifest : ScriptableObject
 		return Application.Manifest?.PremiumPass?.Items ?? Array.Empty<ItemInfo>();
 	}
 
+	public static ItemInfo[] GetNextMonthItems(UpcomingCycleInfo nextMonth)
+	{
+		return nextMonth?.Items ?? Array.Empty<ItemInfo>();
+	}
+
 	public static SteamInventoryAsset FindMonthItemAsset(int itemId)
 	{
 		SteamInventoryAsset steamInventoryAsset = ItemSkinDirectory.FindByInventoryDefinitionId(itemId).invItem;

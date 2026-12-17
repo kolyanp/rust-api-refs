@@ -952,7 +952,8 @@ public class Entity : ConsoleSystem
 				{
 					if (destroy)
 					{
-						baseEntity.Invoke(baseEntity.KillMessage, (float)num * 0.2f);
+						Action action = ((baseEntity is BoatBuildingBlock || baseEntity is IBoatBuildingPiece) ? KillWithBoat(baseEntity) : new Action(baseEntity.KillMessage));
+						baseEntity.Invoke(action, (float)num * 0.2f);
 					}
 					num++;
 				}
@@ -963,6 +964,14 @@ public class Entity : ConsoleSystem
 		{
 			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 		}
+	}
+
+	private static Action KillWithBoat(BaseEntity piece)
+	{
+		return () =>
+		{
+			PlayerBoat.KillPieceWithBoat(piece);
+		};
 	}
 
 	private static void ParseUserIds(Arg arg, List<ulong> ids)

@@ -24,16 +24,8 @@ public class UICameraOverlayUGui : SingletonComponent<UICameraOverlayUGui>
 
 	protected override void Awake()
 	{
-		if (!StartOnPanels())
-		{
-			base.Awake();
-			Hide();
-		}
-	}
-
-	private bool StartOnPanels()
-	{
-		return false;
+		base.Awake();
+		Hide();
 	}
 
 	public void Show()

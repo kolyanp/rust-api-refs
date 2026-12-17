@@ -4,8 +4,6 @@ public class BackpackInventoryPanel : MonoBehaviour
 {
 	private ItemIcon icon;
 
-	private PanelsItemSlot panelsSlot;
-
 	public GameObject[] ShowWhenSelected;
 
 	public GameObject[] HideWhenSelected;

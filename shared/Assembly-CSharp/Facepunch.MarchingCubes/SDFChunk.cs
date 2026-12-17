@@ -265,6 +265,20 @@ public class SDFChunk : FacepunchBehaviour, IDisposable
 		UnsafeUtility.MemSet(NativeArrayUnsafeUtility.GetUnsafePtr<byte>(strokeField.FlatArray), byte.MaxValue, (long)strokeField.FlatArray.Length);
 	}
 
+	public unsafe void RestartStroke()
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		Owner.CompleteDataJobs();
+		UnsafeUtility.MemSet(NativeArrayUnsafeUtility.GetUnsafePtr<byte>(strokeField.FlatArray), byte.MaxValue, (long)strokeField.FlatArray.Length);
+	}
+
+	public void RevertStroke()
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		Owner.CompleteDataJobs();
+		DataArray.FlatArray.CopyFrom(strokeBase.FlatArray);
+	}
+
 	public void InitGrabPayload(in FixedList128Bytes<GrabHandle> handles, float radius)
 	{
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)

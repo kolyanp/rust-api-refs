@@ -65,7 +65,7 @@ public class RCMenu : ComputerMenu
 
 	public float autoTurretDotGrowScale = 4f;
 
-	public PingManager PingManager;
+	public PingManagerUGui PingManager;
 
 	public ScrollRectSettable scrollRect;
 

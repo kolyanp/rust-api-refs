@@ -90,6 +90,12 @@ public class StagedResourceEntity : ResourceEntity
 		return stages.Length - 1;
 	}
 
+	public override void OnDied(HitInfo info)
+	{
+		isKilled = true;
+		Kill(DestroyMode.Gib);
+	}
+
 	private StagedDestructionEntityInfo GetInfo()
 	{
 		if (cachedInfo != null)

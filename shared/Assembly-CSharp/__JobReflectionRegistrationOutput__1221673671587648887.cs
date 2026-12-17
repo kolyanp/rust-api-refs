@@ -47,6 +47,7 @@ internal class __JobReflectionRegistrationOutput__1221673671587648887
 			IJobExtensions.EarlyJobInit<FishShoal.FishCollisionProcessJob>();
 			IJobParallelForExtensions.EarlyJobInit<FishShoal.FishUpdateJob>();
 			IJobExtensions.EarlyJobInit<FishShoal.KillFish>();
+			IJobExtensions.EarlyJobInit<TattooCompositor.IsEmptyJob>();
 			IJobParallelForExtensions.EarlyJobInit<TattooCompositor.PremultiplyJob>();
 			IJobParallelForExtensions.EarlyJobInit<TattooCompositor.AgeJob>();
 			IJobParallelForExtensions.EarlyJobInit<TattooCompositor.MergeJob>();
@@ -220,7 +221,12 @@ internal class __JobReflectionRegistrationOutput__1221673671587648887
 			IJobExtensions.EarlyJobInit<PopulateArraysJob>();
 			IJobExtensions.EarlyJobInit<SimplifyMeshJob>();
 			IJobParallelForExtensions.EarlyJobInit<DualContourCellJob>();
-			IJobExtensions.EarlyJobInit<DualContourMeshJob>();
+			IJobExtensions.EarlyJobInit<DualContourPrepareJob>();
+			IJobParallelForExtensions.EarlyJobInit<DualContourNumberJob>();
+			IJobParallelForExtensions.EarlyJobInit<DualContourJoinJob>();
+			IJobParallelForExtensions.EarlyJobInit<DualContourGroupJob>();
+			IJobParallelForExtensions.EarlyJobInit<DualContourFoldJob>();
+			IJobExtensions.EarlyJobInit<DualContourFinishJob>();
 			IJobExtensions.EarlyJobInit<FindMaxYLayerJob>();
 			IJobParallelForBatchExtensions.EarlyJobInit<DownsampleJob>();
 			IJobExtensions.EarlyJobInit<WriteMeshDataJob>();

@@ -25,6 +25,8 @@ public class SprayCanSpray_Freehand : SprayCanSpray
 
 	public const int MaxLinePointLength = 60;
 
+	public const int MaxFinishedLinePointLength = 70;
+
 	public const float SimplifyTolerance = 0.008f;
 
 	private bool AcceptingChanges => editingPlayer.IsValid(serverside: true);
@@ -87,7 +89,7 @@ public class SprayCanSpray_Freehand : SprayCanSpray
 				}
 				using (TimeWarning.New("Server_FinishEditing"))
 				{
-					using (msg.read.UseRepeatedElementLimit(60))
+					using (msg.read.UseRepeatedElementLimit(70))
 					{
 						try
 						{
@@ -222,7 +224,7 @@ public class SprayCanSpray_Freehand : SprayCanSpray
 	}
 
 	[RPC_Server]
-	[RPC_Server.MaxRepeatedElements(60)]
+	[RPC_Server.MaxRepeatedElements(70)]
 	private void Server_FinishEditing(RPCMessage msg)
 	{
 		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)

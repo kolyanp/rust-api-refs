@@ -1,24 +1,9 @@
-using System;
 using Rust.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LookAtIOEnt : MonoBehaviour
 {
-	[Serializable]
-	public struct HandleSet
-	{
-		public IOEntity.IOType ForIO;
-
-		public GameObjectRef handlePrefab;
-
-		public GameObjectRef handleOccupiedPrefab;
-
-		public GameObjectRef selectedHandlePrefab;
-
-		public GameObjectRef pluggedHandlePrefab;
-	}
-
 	public RustText objectTitle;
 
 	public RectTransform slotToolTip;
@@ -69,8 +54,6 @@ public class LookAtIOEnt : MonoBehaviour
 
 	[Space]
 	public CanvasGroup group;
-
-	public HandleSet[] handleSets;
 
 	public RectTransform clearNotification;
 

@@ -775,9 +775,9 @@ public class ModularCarGarage : ContainerIOEntity
 	public override void PlayerStoppedLooting(BasePlayer player)
 	{
 		base.PlayerStoppedLooting(player);
+		lootingPlayers.Remove(player);
 		if (!IsEnteringKeycode)
 		{
-			lootingPlayers.Remove(player);
 			RefreshLiftState();
 		}
 	}

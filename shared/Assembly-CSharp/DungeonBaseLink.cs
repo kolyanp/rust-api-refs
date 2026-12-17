@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DungeonBaseLink : MonoBehaviour, IFlattenKeepsDescendants
+public class DungeonBaseLink : MonoBehaviour, IFlattenKeepsDescendants, IPrefabPreProcess
 {
 	public DungeonBaseLinkType Type;
 
@@ -19,6 +19,9 @@ public class DungeonBaseLink : MonoBehaviour, IFlattenKeepsDescendants
 	public DungeonBaseInfo Dungeon;
 
 	public RendererLOD[] MapRendererLods = new RendererLOD[0];
+
+	[HideInInspector]
+	public uint PrefabID;
 
 	private List<DungeonBaseSocket> sockets;
 
@@ -56,6 +59,11 @@ public class DungeonBaseLink : MonoBehaviour, IFlattenKeepsDescendants
 		{
 			TerrainMeta.Path.DungeonBaseLinks.Add(this);
 		}
+	}
+
+	public void PreProcess(IPrefabProcessor preProcess, GameObject rootObj, string name, bool serverside, bool clientside, bool bundling)
+	{
+		PrefabID = StringPool.Get(name);
 	}
 
 	internal void Initialize()

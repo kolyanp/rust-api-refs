@@ -35,8 +35,6 @@ public class AdventCalendar : BaseCombatEntity
 
 	public static List<AdventCalendar> all = new List<AdventCalendar>();
 
-	public static Dictionary<ulong, List<int>> playerRewardHistory = new Dictionary<ulong, List<int>>();
-
 	public static readonly Phrase CheckLater = new Phrase("adventcalendar.checklater", "You've already claimed today's gift. Come back tomorrow.");
 
 	public static readonly Phrase EventOver = new Phrase("adventcalendar.eventover", "The Advent Calendar event is over. See you next year.");
@@ -114,36 +112,35 @@ public class AdventCalendar : BaseCombatEntity
 
 	public void AwardGift(BasePlayer player)
 	{
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
 		if (Interface.CallHook("OnAdventGiftAward", this, player) != null)
 		{
 			return;
 		}
 		DateTime now = DateTime.Now;
-		int num = ((overrideAdventCalendarDay > 0) ? overrideAdventCalendarDay : now.Day) - startDay;
-		if (((overrideAdventCalendarMonth > 0) ? overrideAdventCalendarMonth : now.Month) != startMonth || num < 0 || num >= days.Length)
+		int num = ((overrideAdventCalendarDay > 0) ? overrideAdventCalendarDay : now.Day);
+		int num2 = num - startDay;
+		if (((overrideAdventCalendarMonth > 0) ? overrideAdventCalendarMonth : now.Month) != startMonth || num2 < 0 || num2 >= days.Length)
 		{
 			return;
 		}
-		if (!playerRewardHistory.ContainsKey(player.userID))
-		{
-			playerRewardHistory.Add(player.userID, new List<int>());
-		}
-		playerRewardHistory[player.userID].Add(num);
+		player.State.adventCalendarLastClaimedDay = num;
+		player.DirtyPlayerState();
+		player.SavePlayerState();
 		Effect.server.Run(giftEffect.resourcePath, ((Component)player).transform.position);
 		Effect.server.Run(boxCloseEffect.resourcePath, ((Component)this).transform.position + Vector3.up * 1.5f);
-		DayReward dayReward = days[num];
+		DayReward dayReward = days[num2];
 		ItemAmount[] rewards = dayReward.rewards;
 		if ((int)ConVar.Server.Era != 0 && dayReward.alternativeRewards != null)
 		{
@@ -174,7 +171,8 @@ public class AdventCalendar : BaseCombatEntity
 		{
 			return !(bool)obj;
 		}
-		if (!playerRewardHistory.ContainsKey(player.userID))
+		int adventCalendarLastClaimedDay = player.State.adventCalendarLastClaimedDay;
+		if (adventCalendarLastClaimedDay == 0)
 		{
 			return false;
 		}
@@ -183,16 +181,13 @@ public class AdventCalendar : BaseCombatEntity
 		{
 			return true;
 		}
-		int num = ((overrideAdventCalendarDay > 0) ? overrideAdventCalendarDay : now.Day) - startDay;
-		if (num < 0 || num >= days.Length)
+		int num = ((overrideAdventCalendarDay > 0) ? overrideAdventCalendarDay : now.Day);
+		int num2 = num - startDay;
+		if (num2 < 0 || num2 >= days.Length)
 		{
 			return true;
 		}
-		if (playerRewardHistory[player.userID].Contains(num))
-		{
-			return true;
-		}
-		return false;
+		return adventCalendarLastClaimedDay == num;
 	}
 
 	[RPC_Server]
@@ -213,9 +208,9 @@ public class AdventCalendar : BaseCombatEntity
 
 	static AdventCalendar()
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Expected Obj, but got Unknown
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Expected Obj, but got Unknown
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Expected Obj, but got Unknown
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Expected Obj, but got Unknown
 	}
 }

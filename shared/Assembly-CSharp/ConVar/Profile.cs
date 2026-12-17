@@ -21,6 +21,10 @@ public class Profile : ConsoleSystem
 
 	private const string PerfSnapshotHelp = "profile.perfsnapshot [delay=15, int] [name='Profile', str, no extension, max 32chars] [frames=10, int, max 10] [debug=false, dumps a binary snapshot as well]\nWill produce a JSON perf snapshot of <frames> that can be viewed in Perfetto or similar tools";
 
+	private const string PerfSnapshot_InstrumentHelp = "Instruments the server ahead of perf snapshots, in builds whose profiler needs it, so its code has settled by the time they're taken. Costs a little every frame until profile.perfsnapshot_revert";
+
+	private const string PerfSnapshot_RevertHelp = "Reverts what profile.perfsnapshot_instrument did";
+
 	private const string PerfSnapshot_StreamHelp = "profile.perfsnapshot_stream [name='Profile', str, no extension, max 32chars] [MainCap=32, int, max 256, buffer size for Main thread in Megabytes] [WorkerCap=8, int, max 256, buffer size for each Worker thread in Megabytes] [debug=false, dumps a binary snapshot as well]\nWill stream <mainCap>MB worth of data and generate a JSON snapshot that can be viewed in Perfetto or similar tools";
 
 	private const string WatchAllocsHelp = "Params: [Name = 'Allocs'] [maxStackDepth = 16].\nStarts tracking of allocs, dumping a [Name].json.gz record once conditions are met";
@@ -287,6 +291,18 @@ public class Profile : ConsoleSystem
 		};
 		InvokeHandler.InvokeRepeating((Behaviour)(object)SingletonComponent<InvokeHandler>.Instance, delayedTakeSnapshot, 0f, 1f);
 		arg.ReplyWith("ServerProfiler will record a perf snapshot after a delay");
+	}
+
+	[ServerVar(Help = "Instruments the server ahead of perf snapshots, in builds whose profiler needs it, so its code has settled by the time they're taken. Costs a little every frame until profile.perfsnapshot_revert")]
+	public static void PerfSnapshot_Instrument(Arg arg)
+	{
+		arg.ReplyWith("Perf snapshots need no instrumenting in this build");
+	}
+
+	[ServerVar(Help = "Reverts what profile.perfsnapshot_instrument did")]
+	public static void PerfSnapshot_Revert(Arg arg)
+	{
+		arg.ReplyWith("Perf snapshots need no instrumenting in this build");
 	}
 
 	[ServerVar(Help = "profile.perfsnapshot_stream [name='Profile', str, no extension, max 32chars] [MainCap=32, int, max 256, buffer size for Main thread in Megabytes] [WorkerCap=8, int, max 256, buffer size for each Worker thread in Megabytes] [debug=false, dumps a binary snapshot as well]\nWill stream <mainCap>MB worth of data and generate a JSON snapshot that can be viewed in Perfetto or similar tools")]

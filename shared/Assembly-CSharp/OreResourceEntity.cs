@@ -30,6 +30,8 @@ public class OreResourceEntity : StagedResourceEntity
 
 	private Nullable spawnBonusHitRay;
 
+	private const int BonusSpotAttempts = 5;
+
 	private Action actionRespawnBonus
 	{
 		get
@@ -263,76 +265,35 @@ public class OreResourceEntity : StagedResourceEntity
 
 	public OreHotSpot SpawnBonusSpot(Vector3 lastDirection)
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0228: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
 		if (isClient)
 		{
 			return null;
@@ -345,12 +306,89 @@ public class OreResourceEntity : StagedResourceEntity
 		{
 			return null;
 		}
-		Vector3 zero = Vector3.zero;
 		MeshCollider val = ResourceMeshColliders[0];
+		Vector3 val2 = lastNodeDir;
+		Bounds val3 = ((Collider)val).bounds;
+		bool flag = ResourceEntity.IsAboveTerrain(val3.center);
+		bonusesSpawned++;
+		RaycastHit val5 = default;
+		for (int i = 1; i <= 5; i++)
+		{
+			lastNodeDir = val2;
+			Vector3 bonusSpotRayStart = GetBonusSpotRayStart(lastDirection, val);
+			val3 = ((Collider)val).bounds;
+			Vector3 val4 = val3.center - bonusSpotRayStart;
+			Vector3 normalized = val4.normalized;
+			if (((Collider)val).Raycast(new Ray(bonusSpotRayStart, normalized), ref val5, 15f) && (!flag || i >= 5 || ResourceEntity.IsAboveTerrain(val5.point)))
+			{
+				OreHotSpot obj = GameManager.server.CreateEntity(bonusPrefab.resourcePath, val5.point - normalized * 0.025f, Quaternion.LookRotation(val5.normal, Vector3.up)) as OreHotSpot;
+				obj.Spawn();
+				obj.OreOwner(this);
+				return obj;
+			}
+		}
+		return null;
+	}
+
+	private Vector3 GetBonusSpotRayStart(Vector3 lastDirection, MeshCollider meshCollider)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		Vector3 zero = Vector3.zero;
 		Transform transform = ((Component)this).transform;
-		Bounds val2 = ((Collider)val).bounds;
-		Vector3 val3 = transform.InverseTransformPoint(val2.center);
-		Vector3 val7;
+		Bounds val = ((Collider)meshCollider).bounds;
+		Vector3 val2 = transform.InverseTransformPoint(val.center);
 		if (lastDirection == Vector3.zero)
 		{
 			float num = 0.5f;
@@ -358,35 +396,19 @@ public class OreResourceEntity : StagedResourceEntity
 			{
 				num = heightOffset;
 			}
-			Vector3 val4 = RandomCircle();
-			Vector3 val5 = (lastNodeDir = ((Component)this).transform.TransformDirection(val4.normalized));
-			val4 = ((Component)this).transform.position + ((Component)this).transform.up * (val3.y + num) + val5.normalized * 5f;
-			zero = val4;
+			Vector3 result = RandomCircle();
+			Vector3 val3 = (lastNodeDir = ((Component)this).transform.TransformDirection(result.normalized));
+			result = ((Component)this).transform.position + ((Component)this).transform.up * (val2.y + num) + val3.normalized * 5f;
+			return result;
 		}
-		else
-		{
-			Vector3 val6 = Vector3.Cross(lastNodeDir, Vector3.up);
-			float num2 = Random.Range(0.25f, 0.5f) + (float)stage * 0.25f;
-			float num3 = ((Random.Range(0, 2) == 0) ? (-1f) : 1f);
-			val7 = lastNodeDir + val6 * (num2 * num3);
-			Vector3 val8 = (lastNodeDir = val7.normalized);
-			zero = ((Component)this).transform.position + ((Component)this).transform.TransformDirection(val8) * 2f;
-			float num4 = Random.Range(1f, 1.5f);
-			zero += ((Component)this).transform.up * (val3.y + num4);
-		}
-		bonusesSpawned++;
-		val2 = ((Collider)val).bounds;
-		val7 = val2.center - zero;
-		Vector3 normalized = val7.normalized;
-		RaycastHit val9 = default;
-		if (((Collider)val).Raycast(new Ray(zero, normalized), ref val9, 15f))
-		{
-			OreHotSpot obj = GameManager.server.CreateEntity(bonusPrefab.resourcePath, val9.point - normalized * 0.025f, Quaternion.LookRotation(val9.normal, Vector3.up)) as OreHotSpot;
-			obj.Spawn();
-			obj.OreOwner(this);
-			return obj;
-		}
-		return null;
+		Vector3 val4 = Vector3.Cross(lastNodeDir, Vector3.up);
+		float num2 = Random.Range(0.25f, 0.5f) + (float)stage * 0.25f;
+		float num3 = ((Random.Range(0, 2) == 0) ? (-1f) : 1f);
+		Vector3 val5 = lastNodeDir + val4 * (num2 * num3);
+		Vector3 val6 = (lastNodeDir = val5.normalized);
+		zero = ((Component)this).transform.position + ((Component)this).transform.TransformDirection(val6) * 2f;
+		float num4 = Random.Range(1f, 1.5f);
+		return zero + ((Component)this).transform.up * (val2.y + num4);
 	}
 
 	public Vector3 RandomCircle(float distance = 1f, bool allowInside = false)

@@ -24,7 +24,7 @@ public class TechTreeSelectedNodeUI : FacepunchBehaviour
 
 	public GameObject unlockPathButton;
 
-	public TechTreeDialog dialog;
+	public TechTreeDialogUGui dialog;
 
 	public Color ColorAfford;
 

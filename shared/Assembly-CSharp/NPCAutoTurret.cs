@@ -20,6 +20,8 @@ public class NPCAutoTurret : AutoTurret
 
 	private Matrix4x4 toCenterMuzzleFromPitch;
 
+	protected virtual bool HostilityRequiresSafeZonesEnabled => true;
+
 	public override void ServerInit()
 	{
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
@@ -114,7 +116,11 @@ public class NPCAutoTurret : AutoTurret
 				}
 				if (basePlayer is BasePet)
 				{
-					return base.IsEntityHostile(basePlayer);
+					if (!IgnoresHostility())
+					{
+						return base.IsEntityHostile(basePlayer);
+					}
+					return false;
 				}
 				return true;
 			}
@@ -122,8 +128,21 @@ public class NPCAutoTurret : AutoTurret
 			{
 				return true;
 			}
+			if (IgnoresHostility())
+			{
+				return false;
+			}
 		}
 		return base.IsEntityHostile(ent);
+	}
+
+	private bool IgnoresHostility()
+	{
+		if (HostilityRequiresSafeZonesEnabled && BaseGameMode.TryGetActiveGameMode(serverside: true, out var gameMode))
+		{
+			return !gameMode.safeZone;
+		}
+		return false;
 	}
 
 	protected override bool ShouldApplyInterference()

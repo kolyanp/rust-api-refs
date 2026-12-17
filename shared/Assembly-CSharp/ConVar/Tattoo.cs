@@ -99,7 +99,7 @@ public class Tattoo
 				pendingBotTattoos.RemoveAt(i);
 				if (basePlayer.IsValid() && !task.IsFaulted)
 				{
-					basePlayer.ApplyTattoo(basePlayer, task.Result.Item1, task.Result.Item2, moderate: false);
+					basePlayer.ApplyTattoo(basePlayer, task.Result.Item1, task.Result.Item2, null, null, moderate: false);
 				}
 				break;
 			}

@@ -33,6 +33,8 @@ public class SculptingDialogue : UIDialog
 
 	public RustButton baseplateViewButton;
 
+	public RustText brushHardnessLabel;
+
 	public SculptMeshPaintController sculptMeshPaintController;
 
 	[Header("Layout")]

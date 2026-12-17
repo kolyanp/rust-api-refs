@@ -11,6 +11,8 @@ public class Graphics : ConsoleSystem
 	[ClientVar(Help = "(Generated) When enabled, outputs detailed per-pass profiling data for the post-processing stack to the profiler; useful for identifying expensive post-processing passes")]
 	public static bool detailed_postprocessing_profiling = false;
 
+	private static int chosenVsyncMode = 2;
+
 	[ClientVar(Saved = true, Help = "(Generated) Shadow quality mode: 1 = hard, 2 = soft (PCF), 3 = high quality (PCSS), 4 = very high quality; higher modes are more expensive")]
 	public static int shadowmode = 2;
 
@@ -148,6 +150,20 @@ public class Graphics : ConsoleSystem
 		set
 		{
 			QualitySettings.vSyncCount = Mathf.Clamp(value, 0, 4);
+		}
+	}
+
+	[ClientVar(Saved = true, Help = "0 = off, 1 = vsync, 2 = frame pacing, vsync with less input delay")]
+	public static int vsyncmode
+	{
+		get
+		{
+			return chosenVsyncMode;
+		}
+		set
+		{
+			chosenVsyncMode = Mathf.Clamp(value, 0, 2);
+			ApplyVsyncMode();
 		}
 	}
 
@@ -337,6 +353,10 @@ public class Graphics : ConsoleSystem
 		{
 			WorkshopSkin.DownloadTimeout = value;
 		}
+	}
+
+	public static void ApplyVsyncMode()
+	{
 	}
 
 	[ClientVar(ClientAdmin = true, Help = "(Generated) Sets a player or entity as the live depth-of-field focus target by name/entity ID; the DoF focus distance tracks the target while set")]

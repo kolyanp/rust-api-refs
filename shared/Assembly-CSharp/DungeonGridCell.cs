@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DungeonGridCell : MonoBehaviour
+public class DungeonGridCell : MonoBehaviour, IPrefabPreProcess
 {
 	public DungeonGridConnectionType North;
 
@@ -24,6 +24,9 @@ public class DungeonGridCell : MonoBehaviour
 
 	public bool Replaceable;
 
+	[HideInInspector]
+	public uint PrefabID;
+
 	public bool ShouldAvoid(uint id)
 	{
 		GameObjectRef[] avoidNeighbours = AvoidNeighbours;
@@ -43,5 +46,10 @@ public class DungeonGridCell : MonoBehaviour
 		{
 			TerrainMeta.Path.DungeonGridCells.Add(this);
 		}
+	}
+
+	public void PreProcess(IPrefabProcessor preProcess, GameObject rootObj, string name, bool serverside, bool clientside, bool bundling)
+	{
+		PrefabID = StringPool.Get(name);
 	}
 }

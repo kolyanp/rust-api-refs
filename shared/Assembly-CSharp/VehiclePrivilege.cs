@@ -5,6 +5,7 @@ using Facepunch;
 using Facepunch.Rust;
 using Network;
 using Oxide.Core;
+using ProtoBuf;
 using UnityEngine;
 using UnityEngine.Assertions;
 
@@ -79,6 +80,47 @@ public class VehiclePrivilege : SimplePrivilege
 				}
 				return true;
 			}
+			if (rpc == 277554898 && (Object)(object)player != (Object)null)
+			{
+				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
+				if (Global.developer > 2)
+				{
+					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - AddAuthorizeList"));
+				}
+				using (TimeWarning.New("AddAuthorizeList"))
+				{
+					using (TimeWarning.New("Conditions"))
+					{
+						if (!RPC_Server.CallsPerSecond.Test(277554898u, "AddAuthorizeList", this, player, 10uL))
+						{
+							return true;
+						}
+						if (!RPC_Server.MaxDistance.Test(277554898u, "AddAuthorizeList", this, player, 3f))
+						{
+							return true;
+						}
+					}
+					try
+					{
+						using (TimeWarning.New("Call"))
+						{
+							RPCMessage rpc3 = new RPCMessage
+							{
+								connection = msg.connection,
+								player = player,
+								read = msg.read
+							};
+							AddAuthorizeList(rpc3);
+						}
+					}
+					catch (Exception ex2)
+					{
+						Debug.LogException(ex2);
+						player.Kick("RPC Error in AddAuthorizeList");
+					}
+				}
+				return true;
+			}
 			if (rpc == 1092560690 && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
@@ -103,18 +145,18 @@ public class VehiclePrivilege : SimplePrivilege
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc3 = new RPCMessage
+							RPCMessage rpc4 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							AddSelfAuthorize(rpc3);
+							AddSelfAuthorize(rpc4);
 						}
 					}
-					catch (Exception ex2)
+					catch (Exception ex3)
 					{
-						Debug.LogException(ex2);
+						Debug.LogException(ex3);
 						player.Kick("RPC Error in AddSelfAuthorize");
 					}
 				}
@@ -131,7 +173,7 @@ public class VehiclePrivilege : SimplePrivilege
 				{
 					using (TimeWarning.New("Conditions"))
 					{
-						if (!RPC_Server.CallsPerSecond.Test(253307592u, "ClearList", this, player, 5uL))
+						if (!RPC_Server.CallsPerSecond.Test(253307592u, "ClearList", this, player, 1uL))
 						{
 							return true;
 						}
@@ -144,18 +186,18 @@ public class VehiclePrivilege : SimplePrivilege
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc4 = new RPCMessage
+							RPCMessage rpc5 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							ClearList(rpc4);
+							ClearList(rpc5);
 						}
 					}
-					catch (Exception ex3)
+					catch (Exception ex4)
 					{
-						Debug.LogException(ex3);
+						Debug.LogException(ex4);
 						player.Kick("RPC Error in ClearList");
 					}
 				}
@@ -185,18 +227,18 @@ public class VehiclePrivilege : SimplePrivilege
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc5 = new RPCMessage
+							RPCMessage rpc6 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RemoveSelfAuthorize(rpc5);
+							RemoveSelfAuthorize(rpc6);
 						}
 					}
-					catch (Exception ex4)
+					catch (Exception ex5)
 					{
-						Debug.LogException(ex4);
+						Debug.LogException(ex5);
 						player.Kick("RPC Error in RemoveSelfAuthorize");
 					}
 				}
@@ -285,6 +327,38 @@ public class VehiclePrivilege : SimplePrivilege
 		}
 	}
 
+	[RPC_Server]
+	[RPC_Server.MaxDistance(3f)]
+	[RPC_Server.CallsPerSecond(10uL)]
+	private void AddAuthorizeList(RPCMessage rpc)
+	{
+		if (!SupportFriendListAdd || !rpc.player.CanInteract() || !IsAuthed(rpc.player) || !CanModifyAuth(rpc.player))
+		{
+			return;
+		}
+		using (rpc.read.UseRepeatedElementLimit(100))
+		{
+			Whitelist val = rpc.read.Proto<Whitelist>((Whitelist)null);
+			try
+			{
+				foreach (ulong user in val.users)
+				{
+					if (AtMaxAuthCapacity())
+					{
+						rpc.player.ShowToast(GameTip.Styles.Red_Normal, BuildingPrivlidge.authLimitReachedPhrase, false);
+						break;
+					}
+					AddPlayer(rpc.player, user);
+				}
+				SendNetworkUpdate();
+			}
+			finally
+			{
+				((IDisposable)val)?.Dispose();
+			}
+		}
+	}
+
 	public void AddPlayer(BasePlayer granter, ulong targetPlayerId)
 	{
 		if (!AtMaxAuthCapacity() && authorizedPlayers.Add(targetPlayerId))
@@ -316,7 +390,7 @@ public class VehiclePrivilege : SimplePrivilege
 
 	[RPC_Server]
 	[RPC_Server.MaxDistance(3f)]
-	[RPC_Server.CallsPerSecond(5uL)]
+	[RPC_Server.CallsPerSecond(1uL)]
 	private void ClearList(RPCMessage rpc)
 	{
 		if (!rpc.player.CanInteract() || !CanModifyAuth(rpc.player) || Interface.CallHook("OnCupboardClearList", this, rpc.player) != null)

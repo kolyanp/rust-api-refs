@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ConVar;
+using Facepunch;
 using Rust;
 using UnityEngine;
 
@@ -59,15 +60,20 @@ public abstract class BaseModifiers<T> : EntityComponent<T> where T : BaseCombat
 
 	protected void Add(ModifierDefintion def, float effectScale = 1f, float durationScale = 1f)
 	{
-		Modifier modifier = new Modifier();
+		Modifier modifier = Pool.Get<Modifier>();
 		modifier.Init(def.type, def.source, def.value * effectScale, def.duration * durationScale, def.duration * durationScale);
 		Add(modifier);
 	}
 
 	protected void Add(Modifier modifier)
 	{
+		if (All.Contains(modifier))
+		{
+			return;
+		}
 		if (!CanAdd(modifier))
 		{
+			Pool.Free<Modifier>(ref modifier);
 			return;
 		}
 		int maxModifierCount = GetMaxModifierCount(modifier);
@@ -76,6 +82,7 @@ public abstract class BaseModifiers<T> : EntityComponent<T> where T : BaseCombat
 			Modifier shortestLifeModifier = GetShortestLifeModifier(modifier.Type, modifier.Source);
 			if (shortestLifeModifier == null)
 			{
+				Pool.Free<Modifier>(ref modifier);
 				return;
 			}
 			Remove(shortestLifeModifier);
@@ -116,10 +123,6 @@ public abstract class BaseModifiers<T> : EntityComponent<T> where T : BaseCombat
 
 	private bool CanAdd(Modifier modifier)
 	{
-		if (All.Contains(modifier))
-		{
-			return false;
-		}
 		if (modifier.HasNegativeSource() && (Object)(object)owner != (Object)null && owner is BasePlayer basePlayer && basePlayer.IsGod())
 		{
 			return false;
@@ -216,11 +219,17 @@ public abstract class BaseModifiers<T> : EntityComponent<T> where T : BaseCombat
 				totalValues.Remove(toRemove.Type);
 			}
 			SetDirty(flag: true);
+			Pool.Free<Modifier>(ref toRemove);
 		}
 	}
 
 	public void RemoveAll()
 	{
+		for (int i = 0; i < All.Count; i++)
+		{
+			Modifier modifier = All[i];
+			Pool.Free<Modifier>(ref modifier);
+		}
 		All.Clear();
 		totalValues.Clear();
 		sourceCounts.Clear();
@@ -267,20 +276,20 @@ public abstract class BaseModifiers<T> : EntityComponent<T> where T : BaseCombat
 
 	public void SetValue(Modifier.ModifierSource source, Modifier.ModifierType type, float value)
 	{
-		Modifier modifier = new Modifier();
-		bool flag = false;
+		Modifier modifier = null;
 		foreach (Modifier item in All)
 		{
 			if (item != null && item.Source == source && item.Type == type)
 			{
-				modifier.Init(item.Type, item.Source, value, item.Duration, item.TimeRemaining);
-				flag = true;
+				modifier = item;
 				break;
 			}
 		}
-		if (flag)
+		if (modifier != null)
 		{
-			Add(modifier);
+			Modifier modifier2 = Pool.Get<Modifier>();
+			modifier2.Init(modifier.Type, modifier.Source, value, modifier.Duration, modifier.TimeRemaining);
+			Add(modifier2);
 		}
 	}
 
@@ -314,6 +323,7 @@ public abstract class BaseModifiers<T> : EntityComponent<T> where T : BaseCombat
 	{
 		if (!Application.isQuitting)
 		{
+			RemoveAll();
 			owner = null;
 		}
 	}

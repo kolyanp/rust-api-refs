@@ -4,6 +4,7 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 
 [BurstCompile]
@@ -21,35 +22,61 @@ public static class TattooCompositor
 
 		private readonly Material skinMaterial;
 
-		public AgedBase(NativeArray<Color32> argb, Nullable readback = null, Texture2D baseTexture = null, float fade = 0f, Material skinMaterial = null)
+		public AgedBase(NativeArray<Color32> argb, Texture2D baseTexture = null, float fade = 0f, Material skinMaterial = null)
 		{
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 			this.argb = argb;
-			this.readback = readback;
 			this.baseTexture = baseTexture;
 			this.fade = fade;
 			this.skinMaterial = skinMaterial;
 		}
 
+		public void ReadBack(RenderTexture target)
+		{
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			readback = AsyncGPUReadback.Request((Texture)(object)target, 0, (Action<AsyncGPUReadbackRequest>)((AsyncGPUReadbackRequest request) =>
+			{
+				//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+				Receive(request);
+				RenderTexture.ReleaseTemporary(target);
+			}));
+		}
+
 		public NativeArray<Color32> Complete()
 		{
-			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 			Nullable val = readback;
 			if (val.HasValue)
 			{
 				AsyncGPUReadbackRequest valueOrDefault = val.GetValueOrDefault();
-				readback = null;
 				valueOrDefault.WaitForCompletion();
-				if (valueOrDefault.hasError)
+				Receive(valueOrDefault);
+			}
+			return argb;
+		}
+
+		private void Receive(AsyncGPUReadbackRequest request)
+		{
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			if (readback.HasValue && argb.IsCreated)
+			{
+				readback = null;
+				if (request.hasError)
 				{
 					AgeOnCpu(baseTexture, fade, skinMaterial, argb);
 				}
+				else
+				{
+					request.GetData<Color32>(0).CopyTo(argb);
+				}
 			}
-			return argb;
 		}
 
 		public void Dispose()
@@ -126,6 +153,30 @@ public static class TattooCompositor
 			float3 val = math.lerp(ink, float3.op_Implicit(math.dot(ink, new float3(0.2126f, 0.7152f, 0.0722f))), desaturation);
 			float3 val2 = 1f - (1f - val) * (1f - color);
 			return math.lerp(ink, math.lerp(val, val2, tint), num);
+		}
+	}
+
+	[BurstCompile]
+	private struct IsEmptyJob : IJob
+	{
+		[ReadOnly]
+		public NativeArray<Color32> rgba;
+
+		[WriteOnly]
+		public NativeArray<bool> empty;
+
+		public void Execute()
+		{
+			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+			empty[0] = true;
+			for (int i = 0; i < rgba.Length; i++)
+			{
+				if (rgba[i].a > 5)
+				{
+					empty[0] = false;
+					break;
+				}
+			}
 		}
 	}
 
@@ -395,7 +446,7 @@ public static class TattooCompositor
 		public NativeArray<byte> restoreMask;
 
 		[WriteOnly]
-		public NativeArray<Color32> outputArgb;
+		public NativeArray<Color32> outputRgba;
 
 		private const float PaintRounding = 5f;
 
@@ -408,12 +459,12 @@ public static class TattooCompositor
 			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
@@ -424,12 +475,12 @@ public static class TattooCompositor
 			float num3 = num2 + num * (1f - num2);
 			if (num3 <= 0f)
 			{
-				outputArgb[index] = default;
+				outputRgba[index] = default;
 				return;
 			}
 			float num4 = num2 / num3;
 			float num5 = num * (1f - num2) / num3;
-			outputArgb[index] = new Color32((byte)math.round(num3 * 255f), (byte)math.round((float)(int)val2.r * num4 + (float)(int)val.g * num5), (byte)math.round((float)(int)val2.g * num4 + (float)(int)val.b * num5), (byte)math.round((float)(int)val2.b * num4 + (float)(int)val.a * num5));
+			outputRgba[index] = new Color32((byte)math.round((float)(int)val2.r * num4 + (float)(int)val.g * num5), (byte)math.round((float)(int)val2.g * num4 + (float)(int)val.b * num5), (byte)math.round((float)(int)val2.b * num4 + (float)(int)val.a * num5), (byte)math.round(num3 * 255f));
 		}
 
 		private float GetRestored(int index, byte paintAlpha)
@@ -470,24 +521,19 @@ public static class TattooCompositor
 
 	private static readonly int FadeId = Shader.PropertyToID("_TattooFade");
 
-	private static Texture2D mergeTexture;
-
 	private static Material ageMaterial;
 
 	public static AgedBase BuildAgedBase(Texture2D baseTexture, float fade, int width, int height, Material skinMaterial, Shader ageShader)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00be: Expected Obj, but got Unknown
-		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Expected Obj, but got Unknown
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
 		NativeArray<Color32> val = new NativeArray<Color32>(width * height, (Allocator)4, (NativeArrayOptions)1);
 		if (!HasMatchingBase(baseTexture, width, height))
 		{
@@ -514,13 +560,11 @@ public static class TattooCompositor
 		ageMaterial.SetFloat(FadeId, fade);
 		SetKeyword(ageMaterial, "_TATTOOIRRITATIONSPREAD_LOW", HasKeyword(skinMaterial, "_TATTOOIRRITATIONSPREAD_LOW"));
 		SetKeyword(ageMaterial, "_TATTOOIRRITATIONSPREAD_HIGH", HasKeyword(skinMaterial, "_TATTOOIRRITATIONSPREAD_HIGH"));
-		RenderTexture target = RenderTexture.GetTemporary(width, height, 0, (RenderTextureFormat)0, (RenderTextureReadWrite)1);
-		Graphics.Blit((Texture)(object)baseTexture, target, ageMaterial);
-		AsyncGPUReadbackRequest value = AsyncGPUReadback.RequestIntoNativeArray<Color32>(ref val, (Texture)(object)target, 0, (Action<AsyncGPUReadbackRequest>)((AsyncGPUReadbackRequest _) =>
-		{
-			RenderTexture.ReleaseTemporary(target);
-		}));
-		return new AgedBase(val, value, baseTexture, fade, skinMaterial);
+		RenderTexture temporary = RenderTexture.GetTemporary(width, height, 0, (RenderTextureFormat)0, (RenderTextureReadWrite)1);
+		Graphics.Blit((Texture)(object)baseTexture, temporary, ageMaterial);
+		AgedBase agedBase = new AgedBase(val, baseTexture, fade, skinMaterial);
+		agedBase.ReadBack(temporary);
+		return agedBase;
 	}
 
 	private static void AgeOnCpu(Texture2D baseTexture, float fade, Material skinMaterial, NativeArray<Color32> agedBase)
@@ -602,67 +646,103 @@ public static class TattooCompositor
 
 	public static byte[] MergeToPng(NativeArray<Color32> agedBaseArgb, Texture2D paintTexture, NativeArray<Color32> restoreSource, Texture2D restoreMask)
 	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		NativeArray<Color32> mergedRgba = Merge(agedBaseArgb, paintTexture, restoreSource, restoreMask);
+		byte[] result = EncodeToPng(mergedRgba, ((Texture)paintTexture).width, ((Texture)paintTexture).height);
+		if (mergedRgba.IsCreated)
+		{
+			mergedRgba.Dispose();
+		}
+		return result;
+	}
+
+	public static NativeArray<Color32> Merge(NativeArray<Color32> agedBaseArgb, Texture2D paintTexture, NativeArray<Color32> restoreSource, Texture2D restoreMask)
+	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Expected Obj, but got Unknown
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 		NativeArray<Color32> pixelData = paintTexture.GetPixelData<Color32>(0);
-		int width = ((Texture)paintTexture).width;
-		int height = ((Texture)paintTexture).height;
-		if ((Object)(object)mergeTexture == (Object)null || ((Texture)mergeTexture).width != width || ((Texture)mergeTexture).height != height)
-		{
-			if ((Object)(object)mergeTexture != (Object)null)
-			{
-				Object.Destroy((Object)(object)mergeTexture);
-			}
-			mergeTexture = new Texture2D(width, height, (TextureFormat)5, false);
-		}
+		NativeArray<Color32> val = new NativeArray<Color32>(agedBaseArgb.Length, (Allocator)4, (NativeArrayOptions)0);
+		NativeArray<bool> empty = new NativeArray<bool>(1, (Allocator)3, (NativeArrayOptions)1);
 		MergeJob mergeJob = new MergeJob
 		{
 			baseArgb = agedBaseArgb,
 			paintRgba = pixelData,
 			restoreRgba = (restoreSource.IsCreated ? restoreSource : pixelData),
 			restoreMask = restoreMask.GetPixelData<byte>(0),
-			outputArgb = mergeTexture.GetPixelData<Color32>(0)
+			outputRgba = val
 		};
-		int num = width * height;
-		JobHandle val = default;
-		val = IJobParallelForExtensions.Schedule<MergeJob>(mergeJob, num, 1024, val);
-		val.Complete();
-		if (!IsEmpty(mergeTexture.GetPixelData<Color32>(0)))
+		int length = val.Length;
+		JobHandle val2 = default;
+		JobHandle val3 = IJobParallelForExtensions.Schedule<MergeJob>(mergeJob, length, 1024, val2);
+		val2 = IJobExtensions.Schedule<IsEmptyJob>(new IsEmptyJob
 		{
-			return ImageConversion.EncodeToPNG(mergeTexture);
+			rgba = val,
+			empty = empty
+		}, val3);
+		val2.Complete();
+		if (empty[0])
+		{
+			val.Dispose();
 		}
-		return Array.Empty<byte>();
+		empty.Dispose();
+		return val;
 	}
 
-	private static bool IsEmpty(NativeArray<Color32> argb)
+	public static byte[] EncodeToPng(NativeArray<Color32> mergedRgba, int width, int height)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		for (int i = 0; i < argb.Length; i++)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		if (!mergedRgba.IsCreated)
 		{
-			if (argb[i].r > 5)
-			{
-				return false;
-			}
+			return Array.Empty<byte>();
 		}
-		return true;
+		if (mergedRgba.Length != width * height)
+		{
+			throw new ArgumentException("Tattoo size doesn't match its pixels");
+		}
+		NativeArray<byte> val = ImageConversion.EncodeNativeArrayToPNG<Color32>(mergedRgba, (GraphicsFormat)4, (uint)width, (uint)height, 0u);
+		try
+		{
+			if (!val.IsCreated)
+			{
+				throw new InvalidOperationException("Couldn't encode the tattoo");
+			}
+			return val.ToArray();
+		}
+		finally
+		{
+			((IDisposable)val/*cast due to constrained. prefix*/).Dispose();
+		}
 	}
 
 	public static NativeArray<Color32> BuildRestoreSource(Texture2D baseTexture, int width, int height)

@@ -102,7 +102,7 @@ public class GlobalNetworkHandler : PointEntity
 				val.grade = (int)buildingBlock.grade;
 				val.modelState = buildingBlock.modelState;
 				val.skin = buildingBlock.skinID;
-				val.customColor = (int)buildingBlock.customColour;
+				val.customColor = (int)buildingBlock.colorId;
 			}
 			if (entity is Door door)
 			{

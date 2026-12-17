@@ -34,9 +34,4 @@ public class GameTipUGui : SingletonComponent<GameTipUGui>
 	public RustText text;
 
 	public Theme[] themes;
-
-	protected override void Awake()
-	{
-		base.Awake();
-	}
 }

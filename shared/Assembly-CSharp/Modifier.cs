@@ -4,7 +4,7 @@ using Development.Attributes;
 using Facepunch;
 using ProtoBuf;
 
-public class Modifier
+public class Modifier : IPooled
 {
 	public enum ModifierType
 	{
@@ -133,6 +133,20 @@ public class Modifier
 		Duration = duration;
 		Expired = false;
 		TimeRemaining = remaining;
+	}
+
+	public void EnterPool()
+	{
+		Type = ModifierType.Wood_Yield;
+		Source = ModifierSource.Tea;
+		Value = 1f;
+		Duration = 10f;
+		TimeRemaining = 0.0;
+		Expired = false;
+	}
+
+	public void LeavePool()
+	{
 	}
 
 	public void Tick(BaseCombatEntity ownerEntity, double delta)

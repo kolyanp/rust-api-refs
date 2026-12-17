@@ -121,6 +121,8 @@ public class SculptMeshPaintController : MonoBehaviour, IClientComponent
 
 	public RustButton ApplyPlacementButton;
 
+	public RustButton LivePreviewButton;
+
 	public ObjectRotation ViewRotation;
 
 	public float AutoSaveTimeInterval = 30f;

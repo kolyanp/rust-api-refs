@@ -39,29 +39,18 @@ public class TreeMarkerData : PrefabAttribute, IServerComponent
 
 	public float HotspotPadding;
 
-	private const float MinHeightAboveTerrain = 0.1f;
+	public const int RecentMarkerCount = 4;
 
 	protected override Type GetIndexedType()
 	{
 		return typeof(TreeMarkerData);
 	}
 
-	public static bool IsAboveTerrain(Vector3 worldPos)
-	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		if (!((Object)(object)TerrainMeta.HeightMap == (Object)null))
-		{
-			return worldPos.y >= TerrainMeta.HeightMap.GetHeight(worldPos) + 0.1f;
-		}
-		return true;
-	}
-
 	private bool IsMarkerAboveTerrain(int index, Transform tree)
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		return IsAboveTerrain(tree.TransformPoint(Markers[index].LocalPosition));
+		return ResourceEntity.IsAboveTerrain(tree.TransformPoint(Markers[index].LocalPosition));
 	}
 
 	private bool IsValidMarker(int index, Transform tree)
@@ -73,43 +62,54 @@ public class TreeMarkerData : PrefabAttribute, IServerComponent
 		return false;
 	}
 
-	public bool TryGetNearbyPoint(Vector3 fromWorldPos, TreeEntity hitEntity, ref int ignoreIndex, out Vector3 point, out Vector3 normal)
+	private static void RememberMarker(int[] recentIndices, int index)
 	{
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		int num = Array.IndexOf(recentIndices, index);
+		for (int num2 = ((num >= 0) ? num : (recentIndices.Length - 1)); num2 > 0; num2--)
+		{
+			recentIndices[num2] = recentIndices[num2 - 1];
+		}
+		recentIndices[0] = index;
+	}
+
+	public bool TryGetNearbyPoint(Vector3 fromWorldPos, TreeEntity hitEntity, int[] recentIndices, out Vector3 point, out Vector3 normal)
+	{
 		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
 		int num = Markers.Length;
 		Transform transform = ((Component)hitEntity).transform;
-		if (ignoreIndex != -1 && ProcessAngleChecks)
+		int num2 = recentIndices[0];
+		if (num2 != -1 && ProcessAngleChecks)
 		{
 			for (int i = 1; i <= num; i++)
 			{
-				int num2 = (ignoreIndex + i) % num;
-				if (IsMarkerAboveTerrain(num2, transform))
+				int num3 = (num2 + i) % num;
+				if (IsMarkerAboveTerrain(num3, transform))
 				{
-					ignoreIndex = num2;
-					point = Markers[num2].LocalPosition;
-					normal = Markers[num2].LocalNormal;
+					RememberMarker(recentIndices, num3);
+					point = Markers[num3].LocalPosition;
+					normal = Markers[num3].LocalNormal;
 					return true;
 				}
 			}
@@ -117,36 +117,42 @@ public class TreeMarkerData : PrefabAttribute, IServerComponent
 			normal = default;
 			return false;
 		}
-		int num3 = Random.Range(0, num);
+		int num4 = Random.Range(0, num);
 		Vector3 val = transform.InverseTransformPoint(fromWorldPos);
-		float num4 = float.MaxValue;
-		int num5 = -1;
+		float num5 = float.MaxValue;
+		int num6 = -1;
 		for (int j = 0; j < num; j++)
 		{
-			int num6 = (num3 + j) % num;
-			if (num6 != ignoreIndex && IsValidMarker(num6, transform))
+			int num7 = (num4 + j) % num;
+			if (Array.IndexOf(recentIndices, num7) < 0 && IsValidMarker(num7, transform))
 			{
-				Vector3 val2 = Markers[num6].LocalPosition;
+				Vector3 val2 = Markers[num7].LocalPosition;
 				val2.y = Mathf.Lerp(val2.y, val.y, 0.5f);
 				Vector3 val3 = val2 - val;
 				float sqrMagnitude = val3.sqrMagnitude;
 				sqrMagnitude *= Random.Range(0.95f, 1.05f);
-				if (sqrMagnitude < num4)
+				if (sqrMagnitude < num5)
 				{
-					num4 = sqrMagnitude;
-					num5 = num6;
+					num5 = sqrMagnitude;
+					num6 = num7;
 				}
 			}
 		}
-		if (num5 == -1 && ignoreIndex != -1 && IsValidMarker(ignoreIndex, transform))
+		int num8 = recentIndices.Length - 1;
+		while (num6 == -1 && num8 >= 0)
 		{
-			num5 = ignoreIndex;
+			int num9 = recentIndices[num8];
+			if (num9 != -1 && IsValidMarker(num9, transform))
+			{
+				num6 = num9;
+			}
+			num8--;
 		}
-		if (num5 > -1)
+		if (num6 > -1)
 		{
-			ignoreIndex = num5;
-			point = Markers[num5].LocalPosition;
-			normal = Markers[num5].LocalNormal;
+			RememberMarker(recentIndices, num6);
+			point = Markers[num6].LocalPosition;
+			normal = Markers[num6].LocalNormal;
 			return true;
 		}
 		point = default;

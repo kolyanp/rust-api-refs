@@ -160,6 +160,9 @@ public class UI_Settings : UI_Page
 	private GameObject gestureGroup;
 
 	[SerializeField]
+	private GameObject crosshairGroup;
+
+	[SerializeField]
 	private CanvasGroup tooltipGroup;
 
 	[SerializeField]
@@ -201,4 +204,7 @@ public class UI_Settings : UI_Page
 
 	[SerializeField]
 	private UI_Popup_CrosshairImportExport crosshairExportPopupPrefab;
+
+	[SerializeField]
+	private UI_Popup crosshairResetPopupPrefab;
 }

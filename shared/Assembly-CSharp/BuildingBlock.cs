@@ -11,7 +11,7 @@ using Rust;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-public class BuildingBlock : StabilityEntity
+public class BuildingBlock : StabilityEntity, ISprayCanColorable
 {
 	public static class BlockFlags
 	{
@@ -46,9 +46,9 @@ public class BuildingBlock : StabilityEntity
 
 	public ulong lastModelState;
 
-	private uint lastCustomColour;
+	private uint lastColorId;
 
-	private uint playerCustomColourToApply;
+	private uint playerColorIdToApply;
 
 	public BuildingGrade.Enum grade;
 
@@ -105,9 +105,21 @@ public class BuildingBlock : StabilityEntity
 
 	private static Vector3[] outsideLookupOffsets;
 
+	public EntityColorSwapLookup.ColorDataset colorDataset
+	{
+		get
+		{
+			if (!(currentSkin is ConstructionSkin_CustomDetail constructionSkin_CustomDetail))
+			{
+				return null;
+			}
+			return constructionSkin_CustomDetail.colorDataset;
+		}
+	}
+
 	public ulong modelState { get; set; }
 
-	public uint customColour { get; private set; }
+	public uint colorId { get; private set; }
 
 	public ConstructionGrade currentGrade
 	{
@@ -349,7 +361,7 @@ public class BuildingBlock : StabilityEntity
 				buildingBlock.blockDefinition = PrefabAttribute.server.Find<Construction>(buildingBlock.prefabID);
 				buildingBlock.SetGrade(grade);
 				buildingBlock.skinID = skinID;
-				buildingBlock.playerCustomColourToApply = customColour;
+				buildingBlock.playerColorIdToApply = colorId;
 				buildingBlock.ResetLifeStateOnSpawn = false;
 				buildingBlock.InitializeHealth(health, buildingBlock.StartMaxHealth());
 				buildingBlock.OwnerID = OwnerID;
@@ -542,8 +554,8 @@ public class BuildingBlock : StabilityEntity
 
 	private void TryUpgradeToGrade(ConstructionGrade g, BasePlayer player, bool requireOwnedSkin = true)
 	{
-		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028a: Unknown result type (might be due to invalid IL or missing references)
 		if (!CanChangeToGrade(g.gradeBase.type, g.gradeBase.skin, player))
 		{
 			if (!((Object)(object)DeployVolume.LastDeployHit != (Object)null))
@@ -578,15 +590,18 @@ public class BuildingBlock : StabilityEntity
 				return;
 			}
 			PayForUpgrade(g, player);
-			if ((Object)(object)player != (Object)null)
+			ConstructionSkin targetSkin = GetTargetSkin(g);
+			uint num = (((Object)(object)targetSkin != (Object)null) ? targetSkin.GetPreferredColorId(player) : 0u);
+			playerColorIdToApply = (((Object)(object)targetSkin != (Object)null) ? targetSkin.GetStartingDetailColor(num) : 0u);
+			if (g.gradeBase.type == grade && g.gradeBase.skin == skinID)
 			{
-				playerCustomColourToApply = GetShippingContainerBlockColourForPlayer(player);
+				playerColorIdToApply = colorId;
 			}
-			ClientRPC(RpcTarget.NetworkGroup("DoUpgradeEffect"), (int)g.gradeBase.type, g.gradeBase.skin);
+			ClientRPC(RpcTarget.NetworkGroup("DoUpgradeEffect"), (int)g.gradeBase.type, g.gradeBase.skin, playerColorIdToApply);
 			BuildingGrade.Enum obj = grade;
 			OnSkinChanged(skinID, g.gradeBase.skin);
 			ChangeGrade(g.gradeBase.type, playEffect: true);
-			Facepunch.Rust.Analytics.Azure.OnBuildingBlockUpgraded(player, this, g.gradeBase.type, playerCustomColourToApply, g.gradeBase.skin, (Object)(object)((Component)this).GetComponentInChildren<ConstructionSkin_CustomDetail>() != (Object)null);
+			Facepunch.Rust.Analytics.Azure.OnBuildingBlockUpgraded(player, this, g.gradeBase.type, num, g.gradeBase.skin, (Object)(object)((Component)this).GetComponentInChildren<ConstructionSkin_CustomDetail>() != (Object)null);
 			if ((Object)(object)player != (Object)null && obj != g.gradeBase.type)
 			{
 				player.ProcessMissionEvent(BaseMission.MissionEventType.UPGRADE_BUILDING_GRADE, new BaseMission.MissionEventPayload
@@ -600,25 +615,20 @@ public class BuildingBlock : StabilityEntity
 		}
 	}
 
-	public static uint GetShippingContainerBlockColourForPlayer(BasePlayer player)
+	private static ConstructionSkin GetTargetSkin(ConstructionGrade targetGrade)
 	{
-		if ((Object)(object)player == (Object)null)
+		if (!targetGrade.skinObject.isValid)
 		{
-			return 0u;
+			return null;
 		}
-		int infoInt = player.GetInfoInt("client.SelectedShippingContainerBlockColour", 0);
-		if (infoInt >= 0)
-		{
-			return (uint)infoInt;
-		}
-		return 0u;
+		return targetGrade.skinObject.Get().GetComponent<ConstructionSkin>();
 	}
 
-	public void ChangeGradeAndSkin(BuildingGrade.Enum targetGrade, ulong skin, bool playEffect = false, bool updateSkin = true, uint? color = null)
+	public void ChangeGradeAndSkin(BuildingGrade.Enum targetGrade, ulong skin, bool playEffect = false, bool updateSkin = true, BasePlayer colorPreferenceFrom = null)
 	{
 		OnSkinChanged(skinID, skin);
 		ChangeGrade(targetGrade, playEffect, updateSkin);
-		customColour = (color.HasValue ? currentSkin.GetStartingDetailColour(color.Value) : 0u);
+		colorId = (((Object)(object)colorPreferenceFrom != (Object)null) ? currentSkin.GetStartingDetailColor(currentSkin.GetPreferredColorId(colorPreferenceFrom)) : 0u);
 	}
 
 	public void ChangeGrade(BuildingGrade.Enum targetGrade, bool playEffect = false, bool updateSkin = true)
@@ -660,11 +670,11 @@ public class BuildingBlock : StabilityEntity
 		}
 	}
 
-	public void SetCustomColour(uint newColour)
+	public void SetColorId(uint newColorId)
 	{
-		if (newColour != customColour)
+		if (newColorId != colorId)
 		{
-			customColour = newColour;
+			colorId = newColorId;
 			SendNetworkUpdateImmediate();
 			ClientRPC(RpcTarget.NetworkGroup("RefreshSkin"));
 			GlobalNetworkHandler.server.TrySendNetworkUpdate(this);
@@ -811,7 +821,7 @@ public class BuildingBlock : StabilityEntity
 			currentSkin = val.GetComponent<ConstructionSkin>();
 			if ((Object)(object)currentSkin != (Object)null && isServer && !Application.isLoading)
 			{
-				customColour = currentSkin.GetStartingDetailColour(playerCustomColourToApply);
+				colorId = currentSkin.GetStartingDetailColor(playerColorIdToApply);
 			}
 			Model component = ((Component)currentSkin).GetComponent<Model>();
 			SetModel(component);
@@ -827,8 +837,8 @@ public class BuildingBlock : StabilityEntity
 		}
 		bool flag2 = lastModelState != modelState;
 		lastModelState = modelState;
-		bool flag3 = lastCustomColour != customColour;
-		lastCustomColour = customColour;
+		bool flag3 = lastColorId != colorId;
+		lastColorId = colorId;
 		if (((flag | flag2) || forceSkinRefresh) | flag3)
 		{
 			currentSkin.Refresh(this);
@@ -1132,20 +1142,20 @@ public class BuildingBlock : StabilityEntity
 		info.msg.buildingBlock.wallpaperHealth2 = Mathf.Max(wallpaperHealth2, 0f);
 		info.msg.buildingBlock.wallpaperRotation = wallpaperRotation;
 		info.msg.buildingBlock.wallpaperRotation2 = wallpaperRotation2;
-		if (customColour != 0)
+		if (colorId != 0)
 		{
 			info.msg.simpleUint = Pool.Get<SimpleUInt>();
-			info.msg.simpleUint.value = customColour;
+			info.msg.simpleUint.value = colorId;
 		}
 	}
 
 	public override void Load(LoadInfo info)
 	{
 		base.Load(info);
-		customColour = 0u;
+		colorId = 0u;
 		if (info.msg.simpleUint != null)
 		{
-			customColour = info.msg.simpleUint.value;
+			colorId = info.msg.simpleUint.value;
 		}
 		if (info.msg.buildingBlock != null)
 		{

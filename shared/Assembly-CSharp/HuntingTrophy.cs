@@ -90,9 +90,35 @@ public class HuntingTrophy : StorageContainer
 
 	public RustText NameText;
 
+	public PanelsWorldText PrintedName;
+
 	public TrophyRoot[] Trophies;
 
 	public HeadData TrophyData => CurrentTrophyData;
+
+	private BasePlayer TattooOwner
+	{
+		get
+		{
+			HeadData currentTrophyData = CurrentTrophyData;
+			if (currentTrophyData == null || currentTrophyData.playerId == 0L)
+			{
+				return null;
+			}
+			return BasePlayer.FindAwakeOrSleepingByID(CurrentTrophyData.playerId);
+		}
+	}
+
+	protected override NetworkableId FileStorageId
+	{
+		get
+		{
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+			return TattooOwner?.net.ID ?? default(NetworkableId);
+		}
+	}
 
 	public override bool OnRpcMessage(BasePlayer player, uint rpc, Message msg)
 	{
@@ -242,11 +268,24 @@ public class HuntingTrophy : StorageContainer
 
 	public override void Save(SaveInfo info)
 	{
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		base.Save(info);
-		if (CurrentTrophyData != null)
+		if (CurrentTrophyData == null)
 		{
-			info.msg.headData = Pool.Get<HeadData>();
-			CurrentTrophyData.CopyTo(info.msg.headData);
+			return;
+		}
+		info.msg.headData = Pool.Get<HeadData>();
+		CurrentTrophyData.CopyTo(info.msg.headData);
+		if (!info.forDisk)
+		{
+			BasePlayer tattooOwner = TattooOwner;
+			if (tattooOwner != null && !tattooOwner.HasFlag(Flags.Reserved15))
+			{
+				info.msg.headData.tattooOwnerId = tattooOwner.net.ID;
+				info.msg.headData.tattooHeadCrc = tattooOwner.tattooHeadCrc;
+				info.msg.headData.tattooFade = tattooOwner.tattooFade;
+			}
 		}
 	}
 

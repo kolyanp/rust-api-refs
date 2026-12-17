@@ -7,4 +7,8 @@ public static class PanelsGameHooks
 	public const string BuildScreensFolder = "panels/screens";
 
 	public const string BuildFontsFolder = "panels/fonts";
+
+	public const string ShadersFolder = "Panels/Shaders";
+
+	public const string BuildShadersFolder = "panels/shaders";
 }

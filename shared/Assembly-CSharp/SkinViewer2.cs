@@ -43,6 +43,18 @@ public class SkinViewer2 : SingletonComponent<SkinViewer2>
 	private SkinViewerRenderSettings tattooTemplateSettings;
 
 	[SerializeField]
+	private SkinViewerRenderSettings wallTemplateSettings;
+
+	[SerializeField]
+	private SkinViewerRenderSettings floorTemplateSettings;
+
+	[SerializeField]
+	private SkinViewerRenderSettings ceilingTemplateSettings;
+
+	[SerializeField]
+	private SkinViewerRenderSettings emojiTemplateSettings;
+
+	[SerializeField]
 	private Vector3 charmSpawnPos;
 
 	[SerializeField]
@@ -87,6 +99,10 @@ public class SkinViewer2 : SingletonComponent<SkinViewer2>
 	private GameObject currentCharmWorldModel;
 
 	private readonly List<TattooStencilItem> currentTattooStencils = new List<TattooStencilItem>();
+
+	private readonly List<ItemSkin> currentSprays = new List<ItemSkin>();
+
+	private RustEmojiConfig currentEmoji;
 
 	private bool currentItemIsMelee;
 

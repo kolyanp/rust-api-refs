@@ -7,6 +7,8 @@ public sealed class SettingsTab
 {
 	public string name;
 
+	public bool hidden;
+
 	public Phrase title;
 
 	public Icons icon;

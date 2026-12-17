@@ -20,7 +20,12 @@ public class DeepSeaFloatingCity : BaseEntity
 		}
 		if (MapMarker.isValid)
 		{
-			gameManager.CreateEntity(MapMarker.resourcePath, ((Component)this).transform.position, ((Component)this).transform.rotation).Spawn();
+			BaseEntity baseEntity = gameManager.CreateEntity(MapMarker.resourcePath, ((Component)this).transform.position, ((Component)this).transform.rotation);
+			if (baseEntity is DeepSeaFloatingCityMapMarker deepSeaFloatingCityMapMarker)
+			{
+				deepSeaFloatingCityMapMarker.CityPrefabID = prefabID;
+			}
+			baseEntity.Spawn();
 		}
 	}
 

@@ -631,7 +631,7 @@ public static class Analytics
 			dictionary["changeset"] = ((current != null) ? current.Scm.ChangeId : null) ?? "editor";
 			BuildInfo current2 = BuildInfo.Current;
 			dictionary["branch"] = ((current2 != null) ? current2.Scm.Branch : null) ?? "editor";
-			dictionary["network_version"] = 2637.ToString();
+			dictionary["network_version"] = 2638.ToString();
 			dictionary["eos_sdk"] = GetEosSdkVersion();
 			return dictionary;
 		}
@@ -1012,7 +1012,7 @@ public static class Analytics
 					.AddField("ip_convar", Net.sv.ip)
 					.AddField("port_convar", Net.sv.port)
 					.AddField("net_protocol", Net.sv.ProtocolId)
-					.AddField("protocol_network", 2637)
+					.AddField("protocol_network", 2638)
 					.AddField("protocol_save", 291);
 				BuildInfo current = BuildInfo.Current;
 				EventRecord eventRecord2 = eventRecord.AddField("changeset", ((current != null) ? current.Scm.ChangeId : null) ?? "0").AddField("unity_version", Application.unityVersion);
@@ -1770,7 +1770,7 @@ public static class Analytics
 					.AddField("message", message);
 				if (BuildInfo.Current != null)
 				{
-					eventRecord.AddField("changeset", BuildInfo.Current.Scm.ChangeId).AddField("network", 2637);
+					eventRecord.AddField("changeset", BuildInfo.Current.Scm.ChangeId).AddField("network", 2638);
 				}
 				switch (type)
 				{

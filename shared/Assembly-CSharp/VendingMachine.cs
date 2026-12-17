@@ -16,7 +16,7 @@ using UnityEngine.Assertions;
 
 public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilModifier, IIndustrialStorageCallbackReceiver, PlayerInventory.ICanMoveFrom
 {
-	private enum HistoryCategory
+	public enum HistoryCategory
 	{
 		History,
 		BestSold,
@@ -1493,8 +1493,8 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 	[RPC_Server.CallsPerSecond(5uL)]
 	public void BuyItem(RPCMessage rpc)
 	{
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		if (!OccupiedCheck(rpc.player))
 		{
 			return;
@@ -1512,6 +1512,7 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 				return;
 			}
 			int num3 = 0;
+			int num4 = -1;
 			for (int i = 0; i < sellOrders.sellOrders.Count; i++)
 			{
 				ItemDefinition itemDefinition = ItemManager.FindItemDefinition(sellOrders.sellOrders[i].itemToSellID);
@@ -1520,14 +1521,17 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 				{
 					if (num3 == num)
 					{
-						num = i;
+						num4 = i;
 						break;
 					}
 					num3++;
 				}
 			}
-			SetPendingOrder(rpc.player, num, num2);
-			Invoke(CompletePendingOrder, GetBuyDuration());
+			if (num4 >= 0)
+			{
+				SetPendingOrder(rpc.player, num4, num2);
+				Invoke(CompletePendingOrder, GetBuyDuration());
+			}
 		}
 	}
 
@@ -2028,6 +2032,7 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 			ClearPendingOrder();
 			RefreshSellOrderStockLevel();
 			UpdateMapMarker();
+			SendNetworkUpdate();
 			SendSellOrders(player);
 		}
 	}
@@ -2050,6 +2055,7 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 		ClearPendingOrder();
 		RefreshSellOrderStockLevel();
 		UpdateMapMarker();
+		SendNetworkUpdate();
 		SendSellOrders(player);
 	}
 
@@ -2069,6 +2075,7 @@ public class VendingMachine : ContainerIOEntity, IUGCBrowserEntity, IFoodSpoilMo
 				sellOrders.sellOrders.RemoveAt(num);
 				sellOrders.sellOrders.Insert(num2, item);
 				ClearPendingOrder();
+				SendNetworkUpdate();
 				SendSellOrders(player);
 			}
 		}

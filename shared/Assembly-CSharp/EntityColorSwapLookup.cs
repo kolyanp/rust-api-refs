@@ -6,14 +6,6 @@ using UnityEngine;
 public class EntityColorSwapLookup : BaseScriptableObject
 {
 	[Serializable]
-	public class EntityColorData
-	{
-		public BaseEntityRef entityPrefab;
-
-		public string colorDatasetIdentifier;
-	}
-
-	[Serializable]
 	public class ColorDataset
 	{
 		public string identifier;
@@ -22,6 +14,42 @@ public class EntityColorSwapLookup : BaseScriptableObject
 		public string clientConVar;
 
 		public ColorDataEntry[] colorDataEntries = Array.Empty<ColorDataEntry>();
+
+		public int count => colorDataEntries.Length;
+
+		public bool IsValidId(uint colorId)
+		{
+			if (colorId >= 1)
+			{
+				return colorId <= count;
+			}
+			return false;
+		}
+
+		public bool TryGetEntry(uint colorId, out ColorDataEntry entry)
+		{
+			entry = (IsValidId(colorId) ? colorDataEntries[colorId - 1] : null);
+			return entry != null;
+		}
+
+		public uint GetShownColorId(uint colorId)
+		{
+			return (uint)Mathf.Clamp((int)colorId, 1, count);
+		}
+
+		public uint GetPlayerPreference(BasePlayer player)
+		{
+			if ((Object)(object)player == (Object)null || string.IsNullOrEmpty(clientConVar))
+			{
+				return 0u;
+			}
+			int infoInt = player.GetInfoInt(clientConVar, 0);
+			if (infoInt <= 0 || !IsValidId((uint)infoInt))
+			{
+				return 0u;
+			}
+			return (uint)infoInt;
+		}
 	}
 
 	[Serializable]
@@ -39,12 +67,7 @@ public class EntityColorSwapLookup : BaseScriptableObject
 	private static EntityColorSwapLookup _instance;
 
 	[SerializeField]
-	private EntityColorData[] entityEntries = Array.Empty<EntityColorData>();
-
-	[SerializeField]
 	private ColorDataset[] colorDatasets = Array.Empty<ColorDataset>();
-
-	private Dictionary<uint, ColorDataset> _entityColorDataLookup;
 
 	private Dictionary<string, ColorDataset> _colorDatasetLookup;
 
@@ -64,37 +87,7 @@ public class EntityColorSwapLookup : BaseScriptableObject
 		}
 	}
 
-	private Dictionary<uint, ColorDataset> entityColorDataLookup
-	{
-		get
-		{
-			if (_entityColorDataLookup == null)
-			{
-				_entityColorDataLookup = new Dictionary<uint, ColorDataset>();
-				EntityColorData[] array = entityEntries;
-				foreach (EntityColorData entityColorData in array)
-				{
-					if (!entityColorData.entityPrefab.isValid)
-					{
-						continue;
-					}
-					BaseEntity baseEntity = entityColorData.entityPrefab.Get();
-					if (!((Object)(object)baseEntity == (Object)null))
-					{
-						if (!colorDatasetLookup.TryGetValue(entityColorData.colorDatasetIdentifier, out var value))
-						{
-							Debug.LogError((object)("Failed to retrieve a colour dataset for identifier: (" + entityColorData.colorDatasetIdentifier + ") for deployable prefab " + ((Object)baseEntity).name + " in EntityColorSwapLookup"), (Object)(object)this);
-						}
-						else
-						{
-							_entityColorDataLookup.Add(baseEntity.prefabID, value);
-						}
-					}
-				}
-			}
-			return _entityColorDataLookup;
-		}
-	}
+	public IReadOnlyList<ColorDataset> datasets => colorDatasets;
 
 	private Dictionary<string, ColorDataset> colorDatasetLookup
 	{
@@ -116,18 +109,18 @@ public class EntityColorSwapLookup : BaseScriptableObject
 		}
 	}
 
-	public bool EntityHasColorData(BaseEntity entity)
-	{
-		return entityColorDataLookup.ContainsKey(entity.prefabID);
-	}
-
-	public bool TryGetEntityColorDataset(BaseEntity decorDeployable, out ColorDataset colorDataset)
-	{
-		return entityColorDataLookup.TryGetValue(decorDeployable.prefabID, out colorDataset);
-	}
-
 	public bool TryGetColorDataset(string identifier, out ColorDataset colorDataset)
 	{
-		return colorDatasetLookup.TryGetValue(identifier, out colorDataset);
+		colorDataset = null;
+		if (!string.IsNullOrEmpty(identifier))
+		{
+			return colorDatasetLookup.TryGetValue(identifier, out colorDataset);
+		}
+		return false;
+	}
+
+	private void OnValidate()
+	{
+		_colorDatasetLookup = null;
 	}
 }

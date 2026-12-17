@@ -862,6 +862,10 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 			{
 				num2 = Mathf.Clamp(num2, 1, itemContainer.maxStackSize);
 			}
+			if (itemContainer == containerWear && num >= 0)
+			{
+				num = GetConflictingWearSlot(item, num);
+			}
 			bool flag = (!itemContainer.PlayerItemInputBlocked() && item.parent != null && !item.parent.PlayerItemInputBlocked()) || (itemContainer.HasFlag(ItemContainer.Flag.Clothing) && item.parent != null && item.parent.HasFlag(ItemContainer.Flag.DroppedItemContainer) && item.info.category == ItemCategory.Attire);
 			if (flag && num >= 0)
 			{
@@ -912,6 +916,41 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 				ServerUpdate(0f);
 			}
 		}
+	}
+
+	private int GetConflictingWearSlot(Item item, int targetSlot)
+	{
+		if (Inventory.disableAttireLimitations || targetSlot == 7)
+		{
+			return targetSlot;
+		}
+		if ((Object)(object)item.GetOwnerPlayer() != (Object)(object)baseEntity)
+		{
+			return targetSlot;
+		}
+		ItemModWearable component = ((Component)item.info).GetComponent<ItemModWearable>();
+		Item slot = containerWear.GetSlot(targetSlot);
+		if ((Object)(object)component == (Object)null || slot == null || slot == item)
+		{
+			return targetSlot;
+		}
+		ItemModWearable component2 = ((Component)slot.info).GetComponent<ItemModWearable>();
+		if ((Object)(object)component2 == (Object)null || !component.CanExistWith(component2))
+		{
+			return targetSlot;
+		}
+		foreach (Item item2 in containerWear.itemList)
+		{
+			if (item2 != item && item2.position != 7)
+			{
+				ItemModWearable component3 = ((Component)item2.info).GetComponent<ItemModWearable>();
+				if ((Object)(object)component3 != (Object)null && !component.CanExistWith(component3))
+				{
+					return item2.CanMoveTo(baseEntity, item.parent, item.position) ? item2.position : targetSlot;
+				}
+			}
+		}
+		return targetSlot;
 	}
 
 	[BaseEntity.RPC_Server]
@@ -1579,11 +1618,12 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 		return null;
 	}
 
-	public Item FindBySubEntityID(NetworkableId subEntityID)
+	public Item FindBySubEntityID(NetworkableId subEntityID, bool includeBackpack = true)
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 		if (containerMain != null)
 		{
 			Item item = containerMain.FindBySubEntityID(subEntityID);
@@ -1606,6 +1646,15 @@ public class PlayerInventory : EntityComponentProxy<BasePlayer>, IAmmoContainer
 			if (item3 != null && item3.IsValid())
 			{
 				return item3;
+			}
+		}
+		ItemContainer itemContainer = (includeBackpack ? GetContainer(Type.BackpackContents) : null);
+		if (itemContainer != null)
+		{
+			Item item4 = itemContainer.FindBySubEntityID(subEntityID);
+			if (item4 != null && item4.IsValid())
+			{
+				return item4;
 			}
 		}
 		return null;

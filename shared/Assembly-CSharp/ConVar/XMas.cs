@@ -8,7 +8,7 @@ public class XMas : ConsoleSystem
 	private const string path = "assets/prefabs/misc/xmas/xmasrefill.prefab";
 
 	[ServerVar(Help = "(Generated) Enables the Christmas event on the server, activating Christmas-themed loot spawns, trees, and holiday gift mechanics")]
-	public static bool enabled = false;
+	public static bool enabled = true;
 
 	[ServerVar(Help = "(Generated) Radius in metres around each player within which Christmas gift entities are spawned during the xmas event refill")]
 	public static float spawnRange = 40f;

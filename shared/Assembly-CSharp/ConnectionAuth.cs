@@ -68,7 +68,7 @@ public class ConnectionAuth : MonoBehaviour
 			Reject(connection, "Invalid SteamID");
 			return;
 		}
-		if (connection.protocol != 2637)
+		if (connection.protocol != 2638)
 		{
 			if (!DeveloperList.Contains(connection.userid))
 			{

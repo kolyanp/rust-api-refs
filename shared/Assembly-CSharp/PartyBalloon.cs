@@ -17,6 +17,10 @@ public class PartyBalloon : BaseCombatEntity
 
 	public RustText backsideBalloonTextComponent;
 
+	public PanelsWorldText printedBalloonText;
+
+	public PanelsWorldText printedBacksideBalloonText;
+
 	public TextProOnACircle textProOnACircleComponent;
 
 	public TextProOnACircle backsideTextProOnACircleComponent;

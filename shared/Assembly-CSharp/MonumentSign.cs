@@ -8,4 +8,6 @@ public class MonumentSign : LODComponent
 	public GameObject uiRoot;
 
 	public RustText signText;
+
+	public PanelsWorldText printedSignText;
 }

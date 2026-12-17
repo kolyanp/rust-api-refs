@@ -4,8 +4,6 @@ public struct MeshRendererInstance
 {
 	public Renderer renderer;
 
-	public OBB bounds;
-
 	public Vector3 position;
 
 	public Quaternion rotation;

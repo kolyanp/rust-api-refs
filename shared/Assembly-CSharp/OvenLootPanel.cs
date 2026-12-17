@@ -46,6 +46,12 @@ public class OvenLootPanel : MonoBehaviour
 
 	public GameObject[] ElectricDisableRoots = new GameObject[0];
 
+	[Tooltip("Composters only: fills towards the next fertilizer")]
+	public RectTransform FertilizerProgressFill;
+
+	[Tooltip("Composters only: how many fertilizer the composting items have earned but not made yet")]
+	public Text FertilizerPendingText;
+
 	public OvenLootPanel()
 	{
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)

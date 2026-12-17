@@ -1204,17 +1204,13 @@ public class DeepSeaManager : PointEntity<DeepSeaManager>
 
 	private static void RestorePlayersLocalPosition(BaseEntity entity, PooledList<BasePlayer> passengers)
 	{
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		foreach (BasePlayer item in (List<BasePlayer>)(object)passengers)
 		{
-			if (item.isMounted || (Object)(object)item.GetParentEntity() != (Object)null)
-			{
-				break;
-			}
-			if (playerPassengerMoveLookup.TryGetValue(item, out var value))
+			if (!item.isMounted && !((Object)(object)item.GetParentEntity() != (Object)null) && playerPassengerMoveLookup.TryGetValue(item, out var value))
 			{
 				Vector3 newPos = ((Component)entity).transform.TransformPoint(value);
 				item.MovePosition(newPos);
@@ -1226,11 +1222,11 @@ public class DeepSeaManager : PointEntity<DeepSeaManager>
 	{
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		playerPassengerMoveLookup.Clear();
 		if (!DeepSea.strictTransitionReposition)
 		{
 			return;
 		}
-		playerPassengerMoveLookup.Clear();
 		foreach (BasePlayer item in (List<BasePlayer>)(object)passengers)
 		{
 			playerPassengerMoveLookup.TryAdd(item, ((Component)entity).transform.InverseTransformPoint(((Component)item).transform.position));
@@ -1342,8 +1338,8 @@ public class DeepSeaManager : PointEntity<DeepSeaManager>
 			if ((Object)(object)mounted != (Object)null)
 			{
 				dictionary[passenger] = mounted;
+				mounted.DismountPlayer(passenger, lite: true);
 			}
-			passenger.EnsureDismounted();
 			passenger.SendNetworkUpdateImmediate();
 			if (GameInfo.HasAchievements)
 			{
@@ -1500,7 +1496,6 @@ public class DeepSeaManager : PointEntity<DeepSeaManager>
 		ActivateEntrancePortal(EntrancePortalDirection);
 		SpawnExitPortal();
 		SpawnBillboards();
-		NetworkTreesScale();
 		SpawnGhostShipHackableCrate();
 		CreateRadVolumes();
 		using (FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate))
@@ -1512,6 +1507,10 @@ public class DeepSeaManager : PointEntity<DeepSeaManager>
 		DoOpenNotification();
 		PlanterBoxStatic.OnDeepSeaSpawned();
 		SeagullGroup.OnDeepSeaSpawned();
+		if (BaseGameMode.TryGetActiveGameMode(serverside: true, out var gameMode))
+		{
+			gameMode.OnDeepSeaSpawned();
+		}
 		Facepunch.Rust.Analytics.Azure.OnDeepSeaToggled(toggle: true);
 		Log("Done!");
 		Interface.CallHook("OnDeepSeaOpened", this);
@@ -1775,49 +1774,6 @@ public class DeepSeaManager : PointEntity<DeepSeaManager>
 			return true;
 		}
 		return PointEntity<DeepSeaManager>.ServerInstance.vehiclePrefabWhitelist.Contains(standingOnEnt.prefabID);
-	}
-
-	private void NetworkTreesScale()
-	{
-		HashSet<TreeEntity> hashSet = Pool.Get<HashSet<TreeEntity>>();
-		GetAllDeepSeaTrees(hashSet);
-		foreach (TreeEntity item in hashSet)
-		{
-			item.networkEntityScale = true;
-			item.SendNetworkUpdate();
-		}
-		Pool.FreeUnmanaged<TreeEntity>(ref hashSet);
-		static void GetAllDeepSeaTrees(HashSet<TreeEntity> trees)
-		{
-			Net.sv.visibility.ForEachGroup(5, ProcessGroup);
-			void ProcessGroup(Group group)
-			{
-				//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-				//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-				if (CollectionEx.IsNullOrEmpty((ICollection<Networkable>)group.networkables))
-				{
-					return;
-				}
-				Enumerator<Networkable> enumerator2 = group.networkables.GetEnumerator();
-				try
-				{
-					while (enumerator2.MoveNext())
-					{
-						Networkable current2 = enumerator2.Current;
-						TreeEntity treeEntity = BaseNetworkable.serverEntities.Find(current2.ID) as TreeEntity;
-						if (!((Object)(object)treeEntity == (Object)null) && treeEntity.isServer)
-						{
-							trees.Add(treeEntity);
-						}
-					}
-				}
-				finally
-				{
-					((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
-				}
-			}
-		}
 	}
 
 	public static (bool, Phrase) CanTeleportToMainIsland(BaseEntity entity)

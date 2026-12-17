@@ -9,6 +9,8 @@ public sealed class Tweak
 
 	public string convar;
 
+	public bool hidden;
+
 	public Phrase label;
 
 	public Phrase tooltip;

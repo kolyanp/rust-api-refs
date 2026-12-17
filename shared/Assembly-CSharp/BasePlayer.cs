@@ -941,7 +941,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed : IAsyncStateMachine
+	private struct _003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1095_1_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -985,7 +985,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1095_1_003Ed>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1055,7 +1055,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed : IAsyncStateMachine
+	private struct _003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1095_0_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1098,7 +1098,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1095_0_003Ed>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2354,6 +2354,10 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	private byte[] pendingBodyTattoo;
 
+	private byte[] pendingHeadOriginal;
+
+	private byte[] pendingBodyOriginal;
+
 	private RealTimeSince tattooSessionStarted;
 
 	public float lastUpdateTime = float.NegativeInfinity;
@@ -3452,7 +3456,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		//IL_1f82: Unknown result type (might be due to invalid IL or missing references)
 		//IL_1f9b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_2302: Unknown result type (might be due to invalid IL or missing references)
-		//IL_3b0f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_3c14: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("BasePlayer.OnRpcMessage"))
 		{
 			if (rpc == 935768323 && (Object)(object)player != (Object)null)
@@ -5572,6 +5576,43 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 				}
 				return true;
 			}
+			if (rpc == 3358647252u && (Object)(object)player != (Object)null)
+			{
+				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
+				if (Global.developer > 2)
+				{
+					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - SV_UploadTattooOriginal"));
+				}
+				using (TimeWarning.New("SV_UploadTattooOriginal"))
+				{
+					using (TimeWarning.New("Conditions"))
+					{
+						if (!RPC_Server.CallsPerSecond.Test(3358647252u, "SV_UploadTattooOriginal", this, player, 2uL))
+						{
+							return true;
+						}
+					}
+					try
+					{
+						using (TimeWarning.New("Call"))
+						{
+							RPCMessage msg48 = new RPCMessage
+							{
+								connection = msg.connection,
+								player = player,
+								read = msg.read
+							};
+							SV_UploadTattooOriginal(msg48);
+						}
+					}
+					catch (Exception ex56)
+					{
+						Debug.LogException(ex56);
+						player.Kick("RPC Error in SV_UploadTattooOriginal");
+					}
+				}
+				return true;
+			}
 			if (rpc == 1361044246 && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
@@ -5602,18 +5643,18 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg48 = new RPCMessage
+							RPCMessage msg49 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							UpdateSpectatePositionFromDebugCamera(msg48);
+							UpdateSpectatePositionFromDebugCamera(msg49);
 						}
 					}
-					catch (Exception ex56)
+					catch (Exception ex57)
 					{
-						Debug.LogException(ex56);
+						Debug.LogException(ex57);
 						player.Kick("RPC Error in UpdateSpectatePositionFromDebugCamera");
 					}
 				}
@@ -8655,7 +8696,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	{
 		if (n.label != null)
 		{
-			n.label = StringExtensions.Truncate(n.label, 10, (string)null).ToUpperInvariant();
+			n.label = StringExtensions.Truncate(n.label, 10, (string)null);
 		}
 	}
 
@@ -9343,10 +9384,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	public void SetActiveMissionIndex(int index)
 	{
 		_activeMissionIndex = index;
-		if (IsInTutorial && (Object)(object)GetCurrentTutorialIsland() != (Object)null)
-		{
-			GetCurrentTutorialIsland().OnPlayerStartedMission(this);
-		}
+		GetCurrentTutorialIsland()?.OnPlayerStartedMission(this);
 	}
 
 	public int GetActiveMissionIndex()
@@ -10368,15 +10406,12 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0250: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0335: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0346: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0480: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0491: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0284: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0389: Unknown result type (might be due to invalid IL or missing references)
+		//IL_039a: Unknown result type (might be due to invalid IL or missing references)
 		if (State == null || TimeSince.op_Implicit(lastResourcePingUpdate) < 3f || !IsInTutorial)
 		{
 			return;
@@ -10395,59 +10430,68 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 				PooledList<BaseEntity> val3 = Pool.Get<PooledList<BaseEntity>>();
 				try
 				{
-					ResourceDispenser resourceDispenser = default;
 					foreach (var item2 in tutorialDesiredResource)
 					{
+						(ItemDefinition item, PingType pingType) desiredResource = item2;
 						((List<BaseEntity>)(object)val3).Clear();
-						if (net.group.networkables != null)
-						{
-							Enumerator<Networkable> enumerator2 = net.group.networkables.GetEnumerator();
-							try
-							{
-								while (enumerator2.MoveNext())
-								{
-									Networkable current2 = enumerator2.Current;
-									BaseEntity baseEntity = BaseNetworkable.serverEntities.Find(current2.ID) as BaseEntity;
-									if ((Object)(object)baseEntity != (Object)null && Distance(baseEntity) < 128f && baseEntity.isServer)
-									{
-										if (((Component)baseEntity).TryGetComponent<ResourceDispenser>(ref resourceDispenser) && resourceDispenser.HasItemToDispense(item2.item))
-										{
-											((List<BaseEntity>)(object)val3).Add(baseEntity);
-										}
-										else if (baseEntity is CollectibleEntity collectibleEntity && collectibleEntity.HasItem(item2.item))
-										{
-											((List<BaseEntity>)(object)val3).Add(baseEntity);
-										}
-										else if (baseEntity is StorageContainer { inventory: not null } storageContainer && storageContainer.inventory.HasItem(item2.item))
-										{
-											((List<BaseEntity>)(object)val3).Add(baseEntity);
-										}
-									}
-								}
-							}
-							finally
-							{
-								((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
-							}
-						}
+						AddCandidates(net.group, val3);
 						if (((List<BaseEntity>)(object)val3).Count <= 0)
 						{
 							continue;
 						}
 						float num = float.MaxValue;
-						BaseEntity baseEntity2 = null;
+						BaseEntity baseEntity = null;
 						foreach (BaseEntity item3 in (List<BaseEntity>)(object)val3)
 						{
 							float num2 = Distance(item3);
 							if (num2 < num)
 							{
 								num = num2;
-								baseEntity2 = item3;
+								baseEntity = item3;
 							}
 						}
-						if ((Object)(object)baseEntity2 != (Object)null)
+						if ((Object)(object)baseEntity != (Object)null)
 						{
-							((List<(BaseEntity, PingType)>)(object)val2).Add((baseEntity2, item2.pingType));
+							((List<(BaseEntity, PingType)>)(object)val2).Add((baseEntity, desiredResource.pingType));
+						}
+						void AddCandidates(Group group, PooledList<BaseEntity> options)
+						{
+							//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+							//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+							//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+							if (group.networkables == null)
+							{
+								return;
+							}
+							Enumerator<Networkable> enumerator7 = group.networkables.GetEnumerator();
+							try
+							{
+								ResourceDispenser resourceDispenser = default;
+								while (enumerator7.MoveNext())
+								{
+									Networkable current9 = enumerator7.Current;
+									BaseEntity baseEntity2 = BaseNetworkable.serverEntities.Find(current9.ID) as BaseEntity;
+									if ((Object)(object)baseEntity2 != (Object)null && Distance(baseEntity2) < 128f && baseEntity2.isServer)
+									{
+										if (((Component)baseEntity2).TryGetComponent<ResourceDispenser>(ref resourceDispenser) && resourceDispenser.HasItemToDispense(desiredResource.item))
+										{
+											((List<BaseEntity>)(object)options).Add(baseEntity2);
+										}
+										else if (baseEntity2 is CollectibleEntity collectibleEntity && collectibleEntity.HasItem(desiredResource.item))
+										{
+											((List<BaseEntity>)(object)options).Add(baseEntity2);
+										}
+										else if (baseEntity2 is StorageContainer { inventory: not null } storageContainer && storageContainer.inventory.HasItem(desiredResource.item))
+										{
+											((List<BaseEntity>)(object)options).Add(baseEntity2);
+										}
+									}
+								}
+							}
+							finally
+							{
+								((IDisposable)enumerator7/*cast due to constrained. prefix*/).Dispose();
+							}
 						}
 					}
 					PooledList<(NetworkableId, PingType)> val4 = Pool.Get<PooledList<(NetworkableId, PingType)>>();
@@ -10644,7 +10688,6 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 		DirtyPlayerState();
 		SavePlayerState();
-		AdventCalendar.playerRewardHistory.Remove(userID);
 	}
 
 	public static void RecordToastToPlayOnReconnect(GameTip.Styles style, Phrase phrase, ulong playerId)
@@ -15988,8 +16031,8 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
 		BaseGameMode activeGameMode = BaseGameMode.GetActiveGameMode(serverside: true);
 		if (Object.op_Implicit((Object)(object)activeGameMode) && !activeGameMode.CanPlayerRespawn(this))
 		{
@@ -16052,6 +16095,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		{
 			inventory.GiveDefaultItems();
 		}
+		lastUpdateTime = float.NegativeInfinity;
 		SendNetworkUpdateImmediate();
 		ClientRPC(RpcTarget.Player("StartLoading", this));
 		if (DeepSea.enabled && (Object)(object)PointEntity<DeepSeaManager>.ServerInstance != (Object)null)
@@ -19130,6 +19174,11 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		return 64uL + (ulong)part;
 	}
 
+	private static ulong GetTattooOriginalFilePart(TattooPart part)
+	{
+		return 66uL + (ulong)part;
+	}
+
 	private uint GetTattooCrc(TattooPart part)
 	{
 		if (part != TattooPart.Head)
@@ -19137,6 +19186,12 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			return tattooBodyCrc;
 		}
 		return tattooHeadCrc;
+	}
+
+	public byte[] GetStoredTattooFile(TattooPart part)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		return FileStorage.server.Get(net.ID, GetTattooFilePart(part), GetTattooCrc(part));
 	}
 
 	bool ICensorableContent.IsCensorableFile(ulong part)
@@ -19150,8 +19205,10 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	public bool StartTattooSession(BasePlayer artist)
 	{
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)tattooArtist != (Object)null)
 		{
 			return false;
@@ -19164,8 +19221,12 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		tattooArtist = artist;
 		pendingHeadTattoo = null;
 		pendingBodyTattoo = null;
+		pendingHeadOriginal = null;
+		pendingBodyOriginal = null;
 		tattooSessionStarted = RealTimeSince.op_Implicit(0f);
-		ClientRPC(RpcTarget.Player("CL_OpenTattooEditor", artist), tattooFade);
+		byte[] array = FileStorage.server.Get(net.ID, GetTattooOriginalFilePart(TattooPart.Head)) ?? Array.Empty<byte>();
+		byte[] array2 = FileStorage.server.Get(net.ID, GetTattooOriginalFilePart(TattooPart.Body)) ?? Array.Empty<byte>();
+		ClientRPC(RpcTarget.Player("CL_OpenTattooEditor", artist), tattooFade, (uint)array.Length, array, (uint)array2.Length, array2);
 		InvokeRepeating(CheckTattooArtist, 1f, 1f);
 		Facepunch.Rust.Analytics.Azure.OnTattooSessionStarted(artist, this, tattooHeadCrc != 0 || tattooBodyCrc != 0);
 		return true;
@@ -19187,7 +19248,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 
 	private void EndTattooSession(string reason)
 	{
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
 		if (tattooArtist != null)
 		{
 			CancelInvoke(EndTattooSessionOnDismount);
@@ -19201,13 +19262,15 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			bool flag = pendingHeadTattoo != null || pendingBodyTattoo != null;
 			if (flag)
 			{
-				ApplyTattoo(artist, pendingHeadTattoo, pendingBodyTattoo);
+				ApplyTattoo(artist, pendingHeadTattoo, pendingBodyTattoo, pendingHeadOriginal, pendingBodyOriginal);
 			}
 			int headLength = ((flag && tattooHeadCrc != 0) ? pendingHeadTattoo.Length : 0);
 			int bodyLength = ((flag && tattooBodyCrc != 0) ? pendingBodyTattoo.Length : 0);
 			Facepunch.Rust.Analytics.Azure.OnTattooSessionEnded(artist, this, reason, RealTimeSince.op_Implicit(tattooSessionStarted), flag, headLength, bodyLength);
 			pendingHeadTattoo = null;
 			pendingBodyTattoo = null;
+			pendingHeadOriginal = null;
+			pendingBodyOriginal = null;
 			if (GetMounted() is TattooChair tattooChair)
 			{
 				tattooChair.UpdateTattooSessionFlag();
@@ -19261,6 +19324,17 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 	}
 
 	[RPC_Server]
+	[RPC_Server.CallsPerSecond(2uL)]
+	private void SV_UploadTattooOriginal(RPCMessage msg)
+	{
+		if (!((Object)(object)msg.player != (Object)(object)tattooArtist))
+		{
+			pendingHeadOriginal = msg.read.BytesWithSize();
+			pendingBodyOriginal = msg.read.BytesWithSize();
+		}
+	}
+
+	[RPC_Server]
 	private void SV_StopTattoo(RPCMessage msg)
 	{
 		if (!((Object)(object)msg.player != (Object)(object)tattooArtist))
@@ -19281,6 +19355,8 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		{
 			pendingHeadTattoo = null;
 			pendingBodyTattoo = null;
+			pendingHeadOriginal = null;
+			pendingBodyOriginal = null;
 			EndTattooSession("discarded");
 		}
 	}
@@ -19299,12 +19375,14 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 	}
 
-	public void ApplyTattoo(BasePlayer artist, byte[] headPng, byte[] bodyPng, bool moderate = true)
+	public void ApplyTattoo(BasePlayer artist, byte[] headPng, byte[] bodyPng, byte[] headOriginal = null, byte[] bodyOriginal = null, bool moderate = true)
 	{
 		uint num = tattooHeadCrc;
 		uint num2 = tattooBodyCrc;
 		tattooHeadCrc = ReplaceTattooFile(TattooPart.Head, IsLoadableTattoo(headPng, TattooPart.Head) ? headPng : Array.Empty<byte>());
 		tattooBodyCrc = ReplaceTattooFile(TattooPart.Body, IsLoadableTattoo(bodyPng, TattooPart.Body) ? bodyPng : Array.Empty<byte>());
+		ReplaceTattooOriginalFile(TattooPart.Head, (tattooHeadCrc != 0) ? headPng : null, headOriginal);
+		ReplaceTattooOriginalFile(TattooPart.Body, (tattooBodyCrc != 0) ? bodyPng : null, bodyOriginal);
 		tattooFade = 0f;
 		SendNetworkUpdate();
 		if (moderate)
@@ -19318,7 +19396,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 				UGCModeration.Send(artist, this, "tattoo", tattooBodyCrc, FileStorage.Type.png, 1, debounce: false);
 			}
 		}
-		Interface.CallHook("OnTattooApplied", this, artist, headPng, bodyPng, moderate);
+		Interface.CallHook("OnTattooApplied", this, artist, headPng, bodyPng, moderate, headOriginal, bodyOriginal);
 	}
 
 	private static bool IsLoadableTattoo(byte[] png, TattooPart part)
@@ -19341,6 +19419,20 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 		}
 		FileStorage.server.Remove(net.ID, GetTattooFilePart(part));
 		return 0u;
+	}
+
+	private void ReplaceTattooOriginalFile(TattooPart part, byte[] savedPng, byte[] originalPng)
+	{
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		if (savedPng != null && IsLoadableTattoo(originalPng, part) && !savedPng.AsSpan().SequenceEqual(originalPng))
+		{
+			FileStorage.server.Store(net.ID, GetTattooOriginalFilePart(part), FileStorage.Type.png, originalPng);
+		}
+		else
+		{
+			FileStorage.server.Remove(net.ID, GetTattooOriginalFilePart(part));
+		}
 	}
 
 	private void SaveTattoosToState()
@@ -19397,6 +19489,8 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			{
 				tattooHeadCrc = ReplaceTattooFile(TattooPart.Head, Array.Empty<byte>());
 				tattooBodyCrc = ReplaceTattooFile(TattooPart.Body, Array.Empty<byte>());
+				ReplaceTattooOriginalFile(TattooPart.Head, null, null);
+				ReplaceTattooOriginalFile(TattooPart.Body, null, null);
 				tattooFade = 0f;
 				SendNetworkUpdate();
 				Facepunch.Rust.Analytics.Azure.OnTattoosFaded(this);
@@ -20339,7 +20433,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 				((IDisposable)val2)?.Dispose();
 			}
 		}
-		[AsyncStateMachine(typeof(_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed))]
+		[AsyncStateMachine(typeof(_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1095_1_003Ed))]
 		static UniTask UpdateAnalytics(StableObjectArray<BasePlayer> playerCache2, ReadOnly<int> toBroadcast, ReadOnly<CachedState> cachedStates, ReadOnly<Vector3> playerPos, ReadOnly<bool> isMounted)
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -20353,7 +20447,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed obj = default;
+			_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1095_1_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj.playerCache = playerCache2;
 			obj.toBroadcast = toBroadcast;
@@ -20361,10 +20455,10 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			obj.playerPos = playerPos;
 			obj.isMounted = isMounted;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1089_1_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CFinalizeTickParallel_003Eg__UpdateAnalytics_007C1095_1_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
-		[AsyncStateMachine(typeof(_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed))]
+		[AsyncStateMachine(typeof(_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1095_0_003Ed))]
 		static UniTask UpdateEAC(StableObjectArray<BasePlayer> playerCache2, ReadOnly<int> validPlayers, ReadOnly<CachedState> cachedStates, ReadOnly<EACTickState> tickStates, ReadOnly<PositionChange> positionChanges)
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -20378,7 +20472,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed obj = default;
+			_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1095_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj.playerCache = playerCache2;
 			obj.validPlayers = validPlayers;
@@ -20386,7 +20480,7 @@ public class BasePlayer : BaseCombatEntity, IHasLootPanel, IIdealSlotEntity, IIn
 			obj.tickStates = tickStates;
 			obj.positionChanges = positionChanges;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1089_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CFinalizeTickParallel_003Eg__UpdateEAC_007C1095_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 	}

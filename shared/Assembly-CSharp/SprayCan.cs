@@ -6,7 +6,6 @@ using Network;
 using Oxide.Core;
 using UnityEngine;
 using UnityEngine.Assertions;
-using UnityEngine.Serialization;
 
 public class SprayCan : HeldEntity
 {
@@ -53,17 +52,13 @@ public class SprayCan : HeldEntity
 
 	public static readonly Phrase FreeSprayDescPhrase = new Phrase("freespray_radial_desc", "Spray shapes freely with various colors");
 
-	public static readonly Phrase BuildingSkinColourPhrase = new Phrase("buildingskin_colour", "Set colour");
-
-	public static readonly Phrase BuildingSkinColourDescPhrase = new Phrase("buildingskin_colour_desc", "Set the block to the highlighted colour");
-
 	public static readonly Phrase EntityChangeSkinPhrase = new Phrase("entity_changeskin", "Change skin");
 
 	public static readonly Phrase EntityChangeSkinDescPhrase = new Phrase("entity_changeskin_desc", "Open skin selection");
 
-	public static readonly Phrase EntityChangeColourPhrase = new Phrase("entity_changecolour", "Change colour");
+	public static readonly Phrase EntityChangeColorPhrase = new Phrase("entity_changecolour", "Change colour");
 
-	public static readonly Phrase EntityChangeColourDescPhrase = new Phrase("entity_changecolour_desc", "Open colour selection");
+	public static readonly Phrase EntityChangeColorDescPhrase = new Phrase("entity_changecolour_desc", "Open colour selection");
 
 	public static readonly Phrase DoorMustBeClosed = new Phrase("error_doormustbeclosed", "Door must be closed");
 
@@ -118,9 +113,6 @@ public class SprayCan : HeldEntity
 	public MinMaxGradient DecalSprayGradient;
 
 	public SoundDefinition SprayLoopDef;
-
-	[FormerlySerializedAs("ShippingCOntainerColourLookup")]
-	public ConstructionSkin_ColourLookup ShippingContainerColourLookup;
 
 	public const string ENEMY_BASE_STAT = "sprayed_enemy_base";
 
@@ -326,22 +318,22 @@ public class SprayCan : HeldEntity
 				}
 				return true;
 			}
-			if (rpc == 3288478393u && (Object)(object)player != (Object)null)
+			if (rpc == 1189216819 && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
 				if (Global.developer > 2)
 				{
-					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - Server_SetEntityColour"));
+					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - Server_SetEntityColor"));
 				}
-				using (TimeWarning.New("Server_SetEntityColour"))
+				using (TimeWarning.New("Server_SetEntityColor"))
 				{
 					using (TimeWarning.New("Conditions"))
 					{
-						if (!RPC_Server.CallsPerSecond.Test(3288478393u, "Server_SetEntityColour", this, player, 3uL))
+						if (!RPC_Server.CallsPerSecond.Test(1189216819u, "Server_SetEntityColor", this, player, 3uL))
 						{
 							return true;
 						}
-						if (!RPC_Server.IsActiveItem.Test(3288478393u, "Server_SetEntityColour", this, player))
+						if (!RPC_Server.IsActiveItem.Test(1189216819u, "Server_SetEntityColor", this, player))
 						{
 							return true;
 						}
@@ -356,13 +348,13 @@ public class SprayCan : HeldEntity
 								player = player,
 								read = msg.read
 							};
-							Server_SetEntityColour(msg6);
+							Server_SetEntityColor(msg6);
 						}
 					}
 					catch (Exception ex5)
 					{
 						Debug.LogException(ex5);
-						player.Kick("RPC Error in Server_SetEntityColour");
+						player.Kick("RPC Error in Server_SetEntityColor");
 					}
 				}
 				return true;
@@ -455,7 +447,7 @@ public class SprayCan : HeldEntity
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
 		NetworkableId uid = msg.read.EntityID();
 		int num = msg.read.Int32();
 		BaseNetworkable baseNetworkable = BaseNetworkable.serverEntities.Find(uid);
@@ -465,8 +457,7 @@ public class SprayCan : HeldEntity
 		{
 			return;
 		}
-		LastReskinError = Phrase.op_Implicit(string.Empty);
-		LastReskinErrorEntity = null;
+		ClearLastReskinError();
 		if (!ValidateReskin(player, baseEntity, num))
 		{
 			ShowLastReskinError(player);
@@ -499,6 +490,10 @@ public class SprayCan : HeldEntity
 					return;
 				}
 				baseEntity = DoRedirectSwap(baseEntity, resourcePath, num2);
+				if (baseEntity.TryGetSprayCanColorable(out var colorable) && colorable is SprayCanColorChangeEntityComponent sprayCanColorChangeEntityComponent)
+				{
+					sprayCanColorChangeEntityComponent.ApplyPlayerPreference(player);
+				}
 			}
 			if (baseEntity is IReskinCallback reskinCallback)
 			{
@@ -543,16 +538,30 @@ public class SprayCan : HeldEntity
 
 	private bool ValidateReskin(BasePlayer player, BaseEntity targetEnt, int targetSkin)
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 		if (IsBusy())
 		{
 			return false;
 		}
+		if (!ValidatePlayerCanSpray(player, targetEnt))
+		{
+			return false;
+		}
+		if (targetSkin != 0 && !player.blueprints.CheckSkinOwnership(targetSkin, player))
+		{
+			LastReskinError = ConstructionErrors.SkinNotOwned;
+			return false;
+		}
+		return targetEnt.CanBeReskinned(player);
+	}
+
+	private static bool ValidatePlayerCanSpray(BasePlayer player, BaseEntity targetEnt)
+	{
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)player == (Object)null)
 		{
 			return false;
@@ -560,11 +569,6 @@ public class SprayCan : HeldEntity
 		if (!player.IsOnGround() && !player.IsFlying)
 		{
 			LastReskinError = PlayerInAir;
-			return false;
-		}
-		if (targetSkin != 0 && !player.blueprints.CheckSkinOwnership(targetSkin, player))
-		{
-			LastReskinError = ConstructionErrors.SkinNotOwned;
 			return false;
 		}
 		OBB val = targetEnt.WorldSpaceBounds();
@@ -583,7 +587,7 @@ public class SprayCan : HeldEntity
 			LastReskinError = CannotReskinInMonument;
 			return false;
 		}
-		return targetEnt.CanBeReskinned(player);
+		return true;
 	}
 
 	private bool ValidateRedirectSwap(BaseEntity entity, ItemDefinition targetRedirect, BasePlayer player)
@@ -616,7 +620,14 @@ public class SprayCan : HeldEntity
 		return true;
 	}
 
-	public void ShowLastReskinError(BasePlayer player)
+	private static void ClearLastReskinError()
+	{
+		LastReskinError = Phrase.op_Implicit(string.Empty);
+		LastReskinErrorEntity = null;
+		LastReskinErrorArgString = string.Empty;
+	}
+
+	public static void ShowLastReskinError(BasePlayer player)
 	{
 		if (!LastReskinError.IsEmpty())
 		{
@@ -655,6 +666,7 @@ public class SprayCan : HeldEntity
 			buildingBlock.SetWallpaper(id, side);
 			Facepunch.Rust.Analytics.Azure.OnWallpaperPlaced(msg.player, buildingBlock, id, side, reskin: true);
 			ClientRPC(RpcTarget.NetworkGroup("Client_ReskinResult"), 1, buildingBlock.net.ID);
+			ClientRPC(RpcTarget.NetworkGroup("Client_ChangeSprayColour"), -1);
 			using (FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate))
 			{
 				flagsUpdateScope.Set(Flags.Busy, b: true);
@@ -907,14 +919,12 @@ public class SprayCan : HeldEntity
 	[RPC_Server]
 	[RPC_Server.IsActiveItem]
 	[RPC_Server.CallsPerSecond(3uL)]
-	private void Server_SetEntityColour(RPCMessage msg)
+	private void Server_SetEntityColor(RPCMessage msg)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		NetworkableId uid = msg.read.EntityID();
 		uint num = msg.read.UInt32();
 		BasePlayer player = msg.player;
@@ -923,32 +933,33 @@ public class SprayCan : HeldEntity
 			flagsUpdateScope.Set(Flags.Busy, b: true);
 		}
 		Invoke(actionClearBusy, 0.1f);
-		if ((Object)(object)player == (Object)null || !player.CanBuild())
-		{
-			return;
-		}
 		BaseEntity baseEntity = BaseNetworkable.serverEntities.Find(uid) as BaseEntity;
-		if (!((Object)(object)baseEntity != (Object)null) || Vector3.SqrMagnitude(((Component)player).transform.position - ((Component)baseEntity).transform.position) > 16f)
+		if (TrySetEntityColor(player, baseEntity, num))
 		{
-			return;
+			ClientRPC(RpcTarget.NetworkGroup("Client_RecolorResult"), baseEntity.net.ID, num);
 		}
-		if (baseEntity is BuildingBlock { customColour: var customColour } buildingBlock)
+	}
+
+	public static bool TrySetEntityColor(BasePlayer player, BaseEntity targetEntity, uint colorId)
+	{
+		if (!targetEntity.TryGetSprayCanColorable(out var colorable) || !colorable.colorDataset.IsValidId(colorId))
 		{
-			buildingBlock.SetCustomColour(num);
-			Facepunch.Rust.Analytics.Azure.OnEntityColorChanged(player, buildingBlock, customColour, num);
-			return;
+			return false;
 		}
-		int i = 0;
-		for (int count = baseEntity.Components.Count; i < count; i++)
+		ClearLastReskinError();
+		if (!ValidatePlayerCanSpray(player, targetEntity))
 		{
-			EntityComponentBase entityComponentBase = baseEntity.Components[i];
-			if (entityComponentBase is SprayCanColorChangeEntityComponent { currentColorIndex: var currentColorIndex } sprayCanColorChangeEntityComponent)
-			{
-				sprayCanColorChangeEntityComponent.Server_UpdateColor(num);
-				Facepunch.Rust.Analytics.Azure.OnEntityColorChanged(player, entityComponentBase.GetBaseEntity(), currentColorIndex, num);
-				break;
-			}
+			ShowLastReskinError(player);
+			return false;
 		}
+		uint colorId2 = colorable.colorId;
+		if (colorId2 == colorId)
+		{
+			return false;
+		}
+		colorable.SetColorId(colorId);
+		Facepunch.Rust.Analytics.Azure.OnEntityColorChanged(player, targetEntity, colorId2, colorId);
+		return true;
 	}
 
 	static SprayCan()
@@ -989,9 +1000,5 @@ public class SprayCan : HeldEntity
 		//IL_0173: Expected Obj, but got Unknown
 		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0187: Expected Obj, but got Unknown
-		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019b: Expected Obj, but got Unknown
-		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01af: Expected Obj, but got Unknown
 	}
 }

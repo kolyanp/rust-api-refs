@@ -805,18 +805,18 @@ public class PlayerBoat : BaseBoat, Anchor.IAnchorable, TriggerHurtNotChild.IHur
 
 	public override void PostServerLoad()
 	{
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 		base.PostServerLoad();
 		if (!isServer)
 		{
 			return;
 		}
-		if (health <= 0f || HasFlag(Flags.Broken))
+		if (health <= 0f || HasFlag(Flags.Broken) || BoatBuildingBlocks.Cached.Count == 0)
 		{
 			Kill();
 			return;
@@ -828,6 +828,21 @@ public class PlayerBoat : BaseBoat, Anchor.IAnchorable, TriggerHurtNotChild.IHur
 			((Component)this).transform.localEulerAngles = new Vector3(0f, ((Component)this).transform.localEulerAngles.y, 0f);
 		}
 		Init(BoatBuildingBlocks.Cached, null, halfExtents, loading: true);
+	}
+
+	public static void KillPieceWithBoat(BaseEntity piece)
+	{
+		if (!piece.IsDestroyed)
+		{
+			if (piece.GetParentEntity() is PlayerBoat playerBoat)
+			{
+				playerBoat.Kill();
+			}
+			else
+			{
+				piece.Kill();
+			}
+		}
 	}
 
 	public void ResetTimeSinceUsed()

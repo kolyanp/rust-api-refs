@@ -1017,8 +1017,9 @@ public class BatteringRam : BaseSiegeWeapon, IEngineControllerUser, IEntity, Veh
 				flagsUpdateScope.Set(Flags.Reserved15, b: true);
 			}
 			SpawnDoorGib();
+			DisableDoor();
 		}
-		if ((Object)(object)doorRigidBody != (Object)null)
+		if ((Object)(object)doorRigidBody != (Object)null && HasDoor())
 		{
 			if (rigidBody.isKinematic != doorRigidBody.isKinematic)
 			{

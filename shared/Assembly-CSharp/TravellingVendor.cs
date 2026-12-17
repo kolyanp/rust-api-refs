@@ -485,18 +485,18 @@ public class TravellingVendor : BaseEntity, VehicleChassisVisuals<TravellingVend
 		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0273: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0291: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0272: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
 		RuntimePath runtimePath = new RuntimePath();
 		PathList pathList = null;
 		if (TerrainMeta.Path.MainRoads.Count == 0)
@@ -555,7 +555,8 @@ public class TravellingVendor : BaseEntity, VehicleChassisVisuals<TravellingVend
 		if (spawnPoint.Item1)
 		{
 			int item = spawnPoint.Item2;
-			Vector3 val = pathList.Path.Points[(item + 1) % pathList.Path.Points.Length] - pathList.Path.Points[item];
+			int num6 = (item + 1) % runtimePath.Nodes.Length;
+			Vector3 val = pathList.Path.Points[num6] - pathList.Path.Points[item];
 			Vector3 normalized = val.normalized;
 			BaseEntity baseEntity = GameManager.server.CreateEntity("assets/prefabs/npc/travelling vendor/travellingvendor.prefab", pathList.Path.Points[item] + Vector3.up * 2f, Quaternion.LookRotation(normalized));
 			TravellingVendor travellingVendor = null;
@@ -565,7 +566,7 @@ public class TravellingVendor : BaseEntity, VehicleChassisVisuals<TravellingVend
 				if (Object.op_Implicit((Object)(object)travellingVendor))
 				{
 					travellingVendor.Spawn();
-					travellingVendor.InstallPath(runtimePath, (item + 1) % pathList.Path.Points.Length);
+					travellingVendor.InstallPath(runtimePath, num6);
 				}
 				else
 				{

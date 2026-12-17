@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Facepunch;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -27,6 +29,38 @@ public class UIEscapeCapture : ListComponent<UIEscapeCapture>
 			{
 				ListComponent<UIEscapeCapture>.InstanceList.Add(this);
 			}
+		}
+	}
+
+	public override void Clear()
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		PooledList<UIEscapeCapture> val = Pool.Get<PooledList<UIEscapeCapture>>();
+		try
+		{
+			Enumerator<UIEscapeCapture> enumerator = ListComponent<UIEscapeCapture>.InstanceList.GetEnumerator();
+			try
+			{
+				while (enumerator.MoveNext())
+				{
+					UIEscapeCapture current = enumerator.Current;
+					if ((Object)(object)current != (Object)(object)this)
+					{
+						((List<UIEscapeCapture>)(object)val).Add(current);
+					}
+				}
+			}
+			finally
+			{
+				((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+			}
+			ListComponent<UIEscapeCapture>.InstanceList.Clear();
+			ListComponent<UIEscapeCapture>.InstanceList.AddRange((List<UIEscapeCapture>)(object)val);
+		}
+		finally
+		{
+			((IDisposable)val)?.Dispose();
 		}
 	}
 

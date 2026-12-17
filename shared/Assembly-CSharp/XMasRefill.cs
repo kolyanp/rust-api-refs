@@ -105,11 +105,11 @@ public class XMasRefill : BaseEntity
 	protected bool DropToGround(ref Vector3 pos)
 	{
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 		int num = 1235288065;
 		int num2 = 8454144;
@@ -120,9 +120,9 @@ public class XMasRefill : BaseEntity
 		if (Object.op_Implicit((Object)(object)TerrainMeta.HeightMap) && Object.op_Implicit((Object)(object)TerrainMeta.Collision) && !TerrainMeta.Collision.GetIgnore(pos))
 		{
 			float height = TerrainMeta.HeightMap.GetHeight(pos);
-			pos.y = Mathf.Max(pos.y, height);
+			pos.y = height + 100f;
 		}
-		if (!TransformUtil.GetGroundInfo(pos, out var hitOut, 80f, LayerMask.op_Implicit(num)))
+		if (!TransformUtil.GetGroundInfo(pos, out var hitOut, 105f, LayerMask.op_Implicit(num)))
 		{
 			return false;
 		}

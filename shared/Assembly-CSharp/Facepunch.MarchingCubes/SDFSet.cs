@@ -100,6 +100,8 @@ public class SDFSet : FacepunchBehaviour, IDisposable
 		}
 	}
 
+	public bool IsPreviewing { get; private set; }
+
 	public float3 GrabCentre
 	{
 		get
@@ -205,6 +207,8 @@ public class SDFSet : FacepunchBehaviour, IDisposable
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		Modifications = new NativeList<Shape>(AllocatorHandle.op_Implicit((Allocator)4));
 		Chunks = new List<SDFChunk>();
+		stroke = StrokeKind.None;
+		IsPreviewing = false;
 		iso = 128f;
 		IsCreated = true;
 	}
@@ -380,6 +384,40 @@ public class SDFSet : FacepunchBehaviour, IDisposable
 		BeginStroke(StrokeKind.Shape);
 		strokeIsAdditive = isAdditive;
 		strokeSmoothing = smoothing;
+	}
+
+	public void BeginShapePreview(bool isAdditive, float smoothing)
+	{
+		if (IsPreviewing)
+		{
+			foreach (SDFChunk chunk in Chunks)
+			{
+				chunk.RestartStroke();
+			}
+			stroke = StrokeKind.Shape;
+		}
+		else
+		{
+			BeginStroke(StrokeKind.Shape);
+			IsPreviewing = true;
+		}
+		strokeIsAdditive = isAdditive;
+		strokeSmoothing = smoothing;
+	}
+
+	public void EndPreview()
+	{
+		if (!IsPreviewing)
+		{
+			return;
+		}
+		IsPreviewing = false;
+		stroke = StrokeKind.None;
+		ClearAllMods();
+		foreach (SDFChunk chunk in Chunks)
+		{
+			chunk.RevertStroke();
+		}
 	}
 
 	public void BeginGrab(float3 blockSpacePos, float radius)

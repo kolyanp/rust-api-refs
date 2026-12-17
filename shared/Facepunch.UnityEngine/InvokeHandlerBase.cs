@@ -15,6 +15,8 @@ public abstract class InvokeHandlerBase<T> : SingletonComponent<T> where T : Mon
 	[NonSerialized]
 	public InvokeProfiler profiler;
 
+	protected Dictionary<Behaviour, int> curCountBySender = new Dictionary<Behaviour, int>(1024);
+
 	protected int nullIndex;
 
 	protected const int nullChecks = 50;
@@ -176,11 +178,36 @@ public abstract class InvokeHandlerBase<T> : SingletonComponent<T> where T : Mon
 		for (int i = 0; i < count; i++)
 		{
 			InvokeAction invokeAction = buffer[i];
-			curList.Remove(invokeAction);
+			if (curList.Remove(invokeAction))
+			{
+				RemoveSenderCount(invokeAction.sender);
+			}
 			curList.Add(invokeAction, time + invokeAction.initial);
+			AddSenderCount(invokeAction.sender);
 			invokeAction.TrackingData.InvokeCount++;
 		}
 		addList.Clear();
+	}
+
+	private void AddSenderCount(Behaviour sender)
+	{
+		curCountBySender.TryGetValue(sender, out var value);
+		curCountBySender[sender] = value + 1;
+	}
+
+	private void RemoveSenderCount(Behaviour sender)
+	{
+		if (curCountBySender.TryGetValue(sender, out var value))
+		{
+			if (value > 1)
+			{
+				curCountBySender[sender] = value - 1;
+			}
+			else
+			{
+				curCountBySender.Remove(sender);
+			}
+		}
 	}
 
 	protected void ApplyRemoves()
@@ -191,7 +218,10 @@ public abstract class InvokeHandlerBase<T> : SingletonComponent<T> where T : Mon
 		for (int i = 0; i < count; i++)
 		{
 			InvokeAction invokeAction = buffer[i];
-			curList.Remove(invokeAction);
+			if (curList.Remove(invokeAction))
+			{
+				RemoveSenderCount(invokeAction.sender);
+			}
 			invokeAction.TrackingData.InvokeCount--;
 		}
 		delList.Clear();
@@ -211,20 +241,33 @@ public abstract class InvokeHandlerBase<T> : SingletonComponent<T> where T : Mon
 		{
 			return;
 		}
+		int num = 0;
+		foreach (Behaviour sender in senders)
+		{
+			if (curCountBySender.TryGetValue(sender, out var value))
+			{
+				num += value;
+			}
+		}
 		InvokeAction[] buffer = curList.Keys.Buffer;
 		int count = curList.Count;
 		for (int i = 0; i < count; i++)
 		{
+			if (num <= 0)
+			{
+				break;
+			}
 			InvokeAction invoke = buffer[i];
 			if (senders.Contains(invoke.sender))
 			{
 				QueueRemove(invoke);
+				num--;
 			}
 		}
 		InvokeAction[] buffer2 = addList.Values.Buffer;
-		for (int num = addList.Count - 1; num >= 0; num--)
+		for (int num2 = addList.Count - 1; num2 >= 0; num2--)
 		{
-			InvokeAction invoke2 = buffer2[num];
+			InvokeAction invoke2 = buffer2[num2];
 			if (senders.Contains(invoke2.sender))
 			{
 				QueueRemove(invoke2);

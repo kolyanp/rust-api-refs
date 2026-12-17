@@ -71,7 +71,7 @@ public class State_Hurt : State_PlayAnimationRM
 		{
 			Animation = WeakHit;
 		}
-		if (payload.hitInfo.Initiator is BaseCombatEntity baseCombatEntity)
+		if (payload.hitInfo.Initiator is BaseCombatEntity baseCombatEntity && baseCombatEntity.IsValid())
 		{
 			bool flag = true;
 			if (Senses.FindTarget(out var target))

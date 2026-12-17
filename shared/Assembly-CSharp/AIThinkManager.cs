@@ -99,8 +99,8 @@ public class AIThinkManager : BaseMonoBehaviour, IServerComponent
 
 	private static void DoProcessing(ListHashSet<IThinker> process, float budgetSeconds, ref int last)
 	{
-		float realtimeSinceStartup = Time.realtimeSinceStartup;
-		while (last < process.Count && Time.realtimeSinceStartup < realtimeSinceStartup + budgetSeconds)
+		double realtimeSinceStartupAsDouble = Time.realtimeSinceStartupAsDouble;
+		while (last < process.Count && Time.realtimeSinceStartupAsDouble < realtimeSinceStartupAsDouble + (double)budgetSeconds)
 		{
 			IThinker thinker = process[last];
 			if (thinker != null)

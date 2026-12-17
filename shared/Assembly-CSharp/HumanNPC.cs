@@ -17,6 +17,8 @@ public class HumanNPC : NPCPlayer, IAISenses, IAIAttack, IThinker
 	[Header("Damage")]
 	public float aimConeScale = 2f;
 
+	public float mountedDamageScale = 1f;
+
 	public float lastDismountTime;
 
 	[NonSerialized]
@@ -221,7 +223,7 @@ public class HumanNPC : NPCPlayer, IAISenses, IAIAttack, IThinker
 	{
 		if (isMounted)
 		{
-			info.damageTypes.ScaleAll(0.1f);
+			info.damageTypes.ScaleAll(mountedDamageScale);
 		}
 		base.Hurt(info);
 		BaseEntity initiator = info.Initiator;
@@ -634,7 +636,7 @@ public class HumanNPC : NPCPlayer, IAISenses, IAIAttack, IThinker
 
 	public HumanNPC()
 	{
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

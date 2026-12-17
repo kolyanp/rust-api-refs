@@ -68,7 +68,12 @@ public class ConstructionSkin : BasePrefab
 		parent.gameManager.Retire(((Component)this).gameObject);
 	}
 
-	public virtual uint GetStartingDetailColour(uint playerColourIndex)
+	public virtual uint GetStartingDetailColor(uint preferredColorId)
+	{
+		return 0u;
+	}
+
+	public virtual uint GetPreferredColorId(BasePlayer player)
 	{
 		return 0u;
 	}

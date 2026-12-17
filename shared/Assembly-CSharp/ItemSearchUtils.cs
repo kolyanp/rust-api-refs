@@ -16,7 +16,7 @@ public static class ItemSearchUtils
 			select y;
 	}
 
-	public static bool IsValidSearchResult(string search, ItemDefinition target, bool checkItemIsValid)
+	public static bool IsValidSearchResult(string search, ItemDefinition target, bool checkItemIsValid, bool searchesDescriptions = true)
 	{
 		if (checkItemIsValid && (!((Object)(object)target.isRedirectOf != (Object)null) || target.redirectVendingBehaviour != ItemDefinition.RedirectVendingBehaviour.ListAsUniqueItem) && target.Hidden())
 		{
@@ -27,7 +27,7 @@ public static class ItemSearchUtils
 			return false;
 		}
 		string translated = target.displayDescription.translated;
-		bool flag = !string.IsNullOrEmpty(translated);
+		bool flag = searchesDescriptions && !string.IsNullOrEmpty(translated);
 		if (!StringEx.Contains(target.shortname, search, CompareOptions.IgnoreCase) && !StringEx.Contains(target.displayName.translated, search, CompareOptions.IgnoreCase) && (!flag || !StringEx.Contains(translated, search, CompareOptions.IgnoreCase)) && CultureInfo.CurrentCulture.CompareInfo.IndexOf(target.displayName.translated, search, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) < 0)
 		{
 			if (flag)

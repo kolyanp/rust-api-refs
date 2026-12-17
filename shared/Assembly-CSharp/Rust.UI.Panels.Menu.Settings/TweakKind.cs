@@ -5,5 +5,6 @@ public enum TweakKind
 	Toggle,
 	Slider,
 	Dropdown,
-	Keybind
+	Keybind,
+	Colour
 }

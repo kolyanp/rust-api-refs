@@ -13,7 +13,20 @@ public class InstancedScheduler : SingletonComponent<InstancedScheduler>
 
 	public ComputeShader CopyMeshShader;
 
-	public ConstructionSkin_ColourLookup ContainerColorLookup;
+	[ColorDatasetIdentifier]
+	public string coloredSkinsColorDatasetIdentifier;
 
 	public List<BuildingGrade> coloredSkins;
+
+	public EntityColorSwapLookup.ColorDataset coloredSkinsDataset
+	{
+		get
+		{
+			if (!EntityColorSwapLookup.instance.TryGetColorDataset(coloredSkinsColorDatasetIdentifier, out var colorDataset))
+			{
+				return null;
+			}
+			return colorDataset;
+		}
+	}
 }

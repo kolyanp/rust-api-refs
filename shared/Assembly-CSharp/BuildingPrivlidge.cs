@@ -170,22 +170,22 @@ public class BuildingPrivlidge : StorageContainer, IPrivilege
 				}
 				return true;
 			}
-			if (rpc == 253307592 && (Object)(object)player != (Object)null)
+			if (rpc == 277554898 && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
 				if (Global.developer > 2)
 				{
-					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - ClearList"));
+					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - AddAuthorizeList"));
 				}
-				using (TimeWarning.New("ClearList"))
+				using (TimeWarning.New("AddAuthorizeList"))
 				{
 					using (TimeWarning.New("Conditions"))
 					{
-						if (!RPC_Server.CallsPerSecond.Test(253307592u, "ClearList", this, player, 5uL))
+						if (!RPC_Server.CallsPerSecond.Test(277554898u, "AddAuthorizeList", this, player, 10uL))
 						{
 							return true;
 						}
-						if (!RPC_Server.IsVisible.Test(253307592u, "ClearList", this, player, 3f))
+						if (!RPC_Server.IsVisible.Test(277554898u, "AddAuthorizeList", this, player, 3f))
 						{
 							return true;
 						}
@@ -200,12 +200,53 @@ public class BuildingPrivlidge : StorageContainer, IPrivilege
 								player = player,
 								read = msg.read
 							};
-							ClearList(rpc3);
+							AddAuthorizeList(rpc3);
 						}
 					}
 					catch (Exception ex2)
 					{
 						Debug.LogException(ex2);
+						player.Kick("RPC Error in AddAuthorizeList");
+					}
+				}
+				return true;
+			}
+			if (rpc == 253307592 && (Object)(object)player != (Object)null)
+			{
+				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
+				if (Global.developer > 2)
+				{
+					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - ClearList"));
+				}
+				using (TimeWarning.New("ClearList"))
+				{
+					using (TimeWarning.New("Conditions"))
+					{
+						if (!RPC_Server.CallsPerSecond.Test(253307592u, "ClearList", this, player, 1uL))
+						{
+							return true;
+						}
+						if (!RPC_Server.IsVisible.Test(253307592u, "ClearList", this, player, 3f))
+						{
+							return true;
+						}
+					}
+					try
+					{
+						using (TimeWarning.New("Call"))
+						{
+							RPCMessage rpc4 = new RPCMessage
+							{
+								connection = msg.connection,
+								player = player,
+								read = msg.read
+							};
+							ClearList(rpc4);
+						}
+					}
+					catch (Exception ex3)
+					{
+						Debug.LogException(ex3);
 						player.Kick("RPC Error in ClearList");
 					}
 				}
@@ -235,18 +276,18 @@ public class BuildingPrivlidge : StorageContainer, IPrivilege
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage rpc4 = new RPCMessage
+							RPCMessage rpc5 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							RemoveSelfAuthorize(rpc4);
+							RemoveSelfAuthorize(rpc5);
 						}
 					}
-					catch (Exception ex3)
+					catch (Exception ex4)
 					{
-						Debug.LogException(ex3);
+						Debug.LogException(ex4);
 						player.Kick("RPC Error in RemoveSelfAuthorize");
 					}
 				}
@@ -281,9 +322,9 @@ public class BuildingPrivlidge : StorageContainer, IPrivilege
 							RPC_Rotate(msg2);
 						}
 					}
-					catch (Exception ex4)
+					catch (Exception ex5)
 					{
-						Debug.LogException(ex4);
+						Debug.LogException(ex5);
 						player.Kick("RPC Error in RPC_Rotate");
 					}
 				}
@@ -1505,13 +1546,49 @@ public class BuildingPrivlidge : StorageContainer, IPrivilege
 		}
 	}
 
-	public void AddPlayer(BasePlayer granter, ulong targetPlayerId)
+	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(10uL)]
+	private void AddAuthorizeList(RPCMessage rpc)
+	{
+		if (!rpc.player.CanInteract() || !CanAdministrate(rpc.player))
+		{
+			return;
+		}
+		using (rpc.read.UseRepeatedElementLimit(100))
+		{
+			Whitelist val = rpc.read.Proto<Whitelist>((Whitelist)null);
+			try
+			{
+				foreach (ulong user in val.users)
+				{
+					if (AtMaxAuthCapacity())
+					{
+						rpc.player.ShowToast(GameTip.Styles.Red_Normal, authLimitReachedPhrase, false);
+						break;
+					}
+					AddPlayer(rpc.player, user, recalculateUpkeep: false);
+				}
+				RecalculateGroupUpkeep();
+				SendNetworkUpdate();
+			}
+			finally
+			{
+				((IDisposable)val)?.Dispose();
+			}
+		}
+	}
+
+	public void AddPlayer(BasePlayer granter, ulong targetPlayerId, bool recalculateUpkeep = true)
 	{
 		if (!AtMaxAuthCapacity() && authorizedPlayers.Add(targetPlayerId))
 		{
 			recentGroupMembers.Remove(targetPlayerId);
 			Facepunch.Rust.Analytics.Azure.OnEntityAuthChanged(this, granter, authorizedPlayers, "added", targetPlayerId);
-			RecalculateGroupUpkeep();
+			if (recalculateUpkeep)
+			{
+				RecalculateGroupUpkeep();
+			}
 			UpdateMaxAuthCapacity();
 			QueuePrivilegeReceiverUpdate(targetPlayerId);
 		}
@@ -1543,7 +1620,7 @@ public class BuildingPrivlidge : StorageContainer, IPrivilege
 
 	[RPC_Server]
 	[RPC_Server.IsVisible(3f)]
-	[RPC_Server.CallsPerSecond(5uL)]
+	[RPC_Server.CallsPerSecond(1uL)]
 	public void ClearList(RPCMessage rpc)
 	{
 		if (rpc.player.CanInteract() && CanAdministrate(rpc.player) && Interface.CallHook("OnCupboardClearList", this, rpc.player) == null)

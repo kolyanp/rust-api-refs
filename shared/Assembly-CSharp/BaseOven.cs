@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using ConVar;
 using Facepunch;
 using Facepunch.Rust;
@@ -1014,12 +1013,12 @@ public class BaseOven : StorageContainer, ISplashable, IIndustrialStorage, IAlwa
 	{
 		if (_materialOutputCache == null)
 		{
-			BuildMaterialOutputCache();
+			_materialOutputCache = new Dictionary<float, HashSet<ItemDefinition>>();
 		}
 		if (!_materialOutputCache.TryGetValue(cookingTemperature, out var value))
 		{
-			Debug.LogError((object)"Can't find smeltable item list for oven");
-			return true;
+			value = BuildMaterialOutputs(cookingTemperature);
+			_materialOutputCache.Add(cookingTemperature, value);
 		}
 		return value.Contains(item.info);
 	}
@@ -1033,28 +1032,20 @@ public class BaseOven : StorageContainer, ISplashable, IIndustrialStorage, IAlwa
 		return true;
 	}
 
-	private void BuildMaterialOutputCache()
+	private static HashSet<ItemDefinition> BuildMaterialOutputs(float temperature)
 	{
-		_materialOutputCache = new Dictionary<float, HashSet<ItemDefinition>>();
-		float[] array = (from x in GameManager.server.preProcessed.prefabList.Values
-			select x.GetComponent<BaseOven>() into x
-			where (Object)(object)x != (Object)null
-			select x.cookingTemperature).Distinct().ToArray();
-		foreach (float temperature in array)
+		HashSet<ItemDefinition> outputs = new HashSet<ItemDefinition>();
+		foreach (ItemDefinition item in ItemManager.itemList)
 		{
-			HashSet<ItemDefinition> validOutputs = new HashSet<ItemDefinition>();
-			_materialOutputCache[temperature] = validOutputs;
-			foreach (ItemDefinition item in ItemManager.itemList)
+			TryAddCookable(item.ItemModCookable);
+			TryAddCookable(item.ItemModCompostable);
+		}
+		return outputs;
+		void TryAddCookable(CookableItemInfo cookable)
+		{
+			if (cookable != null && cookable.CanBeCookedByAtTemperature(temperature))
 			{
-				TryAddCookable(item.ItemModCookable);
-				TryAddCookable(item.ItemModCompostable);
-			}
-			void TryAddCookable(CookableItemInfo cookable)
-			{
-				if (cookable != null && cookable.CanBeCookedByAtTemperature(temperature))
-				{
-					validOutputs.Add(cookable.becomeOnCooked);
-				}
+				outputs.Add(cookable.becomeOnCooked);
 			}
 		}
 	}

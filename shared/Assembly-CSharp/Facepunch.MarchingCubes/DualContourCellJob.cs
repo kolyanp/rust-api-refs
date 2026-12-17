@@ -43,11 +43,17 @@ internal struct DualContourCellJob : IJobParallelFor
 
 	public Writer quads;
 
+	[NativeDisableParallelForRestriction]
+	public NativeArray<int> vertexStart;
+
+	[NativeDisableParallelForRestriction]
+	public NativeArray<int> quadStart;
+
 	public void Execute(int z)
 	{
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
 		cellVertices.BeginForEachIndex(z);
 		quads.BeginForEachIndex(z);
 		int width = sampler.Width;
@@ -56,44 +62,61 @@ internal struct DualContourCellJob : IJobParallelFor
 		int num = cells.x * cells.y;
 		int num2 = (int)math.ceil(iso);
 		NativeArray<byte> flatArray = sampler.FlatArray;
+		int num3 = 0;
+		int num4 = 0;
 		for (int i = 0; i < cells.y; i++)
 		{
-			int num3 = i * width + z * widthHeight;
-			int num4 = i * x + z * num;
-			int num5 = 0;
-			while (num5 < cells.x)
+			int num5 = i * width + z * widthHeight;
+			int num6 = i * x + z * num;
+			int num7 = 0;
+			while (num7 < cells.x)
 			{
-				int num6 = ((flatArray[num3] < num2) ? 1 : 0) | ((flatArray[num3 + 1] < num2) ? 2 : 0) | ((flatArray[num3 + 1 + widthHeight] < num2) ? 4 : 0) | ((flatArray[num3 + widthHeight] < num2) ? 8 : 0) | ((flatArray[num3 + width] < num2) ? 16 : 0) | ((flatArray[num3 + 1 + width] < num2) ? 32 : 0) | ((flatArray[num3 + 1 + width + widthHeight] < num2) ? 64 : 0) | ((flatArray[num3 + width + widthHeight] < num2) ? 128 : 0);
-				if (num6 != 0 && num6 != 255)
+				int num8 = ((flatArray[num5] < num2) ? 1 : 0) | ((flatArray[num5 + 1] < num2) ? 2 : 0) | ((flatArray[num5 + 1 + widthHeight] < num2) ? 4 : 0) | ((flatArray[num5 + widthHeight] < num2) ? 8 : 0) | ((flatArray[num5 + width] < num2) ? 16 : 0) | ((flatArray[num5 + 1 + width] < num2) ? 32 : 0) | ((flatArray[num5 + 1 + width + widthHeight] < num2) ? 64 : 0) | ((flatArray[num5 + width + widthHeight] < num2) ? 128 : 0);
+				if (num8 != 0 && num8 != 255)
 				{
-					PlaceVertex(new int3(num5, i, z), num3, num4, num6);
-					EmitQuads(num5, i, z, num4, num6, x, num);
+					PlaceVertex(new int3(num7, i, z), num5, num6, num8);
+					num3++;
+					num4 += EmitQuads(num7, i, z, num6, num8, x, num);
 				}
+				num7++;
 				num5++;
-				num3++;
-				num4++;
+				num6++;
 			}
 		}
 		cellVertices.EndForEachIndex();
 		quads.EndForEachIndex();
+		vertexStart[z + 1] = num3;
+		quadStart[z + 1] = num4;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private void EmitQuads(int x, int y, int z, int cell, int mask, int cellRow, int cellSlice)
+	private int EmitQuads(int x, int y, int z, int cell, int mask, int cellRow, int cellSlice)
 	{
 		bool inside = (mask & 1) != 0;
-		if (y > 0 && z > 0 && ((mask ^ (mask >> 1)) & 1) != 0)
+		int num;
+		if (y > 0 && z > 0)
 		{
-			Quad(inside, cell - cellRow - cellSlice, cell - cellSlice, cell, cell - cellRow);
+			num = ((((mask ^ (mask >> 1)) & 1) != 0) ? 1 : 0);
+			if (num != 0)
+			{
+				Quad(inside, cell - cellRow - cellSlice, cell - cellSlice, cell, cell - cellRow);
+			}
 		}
-		if (z > 0 && x > 0 && ((mask ^ (mask >> 4)) & 1) != 0)
+		else
+		{
+			num = 0;
+		}
+		bool flag = z > 0 && x > 0 && ((mask ^ (mask >> 4)) & 1) != 0;
+		if (flag)
 		{
 			Quad(inside, cell - cellSlice - 1, cell - 1, cell, cell - cellSlice);
 		}
-		if (x > 0 && y > 0 && ((mask ^ (mask >> 3)) & 1) != 0)
+		bool flag2 = x > 0 && y > 0 && ((mask ^ (mask >> 3)) & 1) != 0;
+		if (flag2)
 		{
 			Quad(inside, cell - 1 - cellRow, cell - cellRow, cell, cell - 1);
 		}
+		return ((num != 0) ? 1 : 0) + (flag ? 1 : 0) + (flag2 ? 1 : 0);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -314,22 +337,92 @@ internal struct DualContourCellJob : IJobParallelFor
 
 	private float3 SampleGradient(int3 c, int flatIndex, out float curvature)
 	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
+		float3 result = CentralGradient(c, flatIndex);
+		curvature = 0f;
+		if (!withCurvature)
+		{
+			return result;
+		}
+		int3 val = sampler.Bounds - 1;
+		int width = sampler.Width;
+		int widthHeight = sampler.WidthHeight;
+		int num = ((c.x > 0) ? 1 : 0);
+		int num2 = ((c.x < val.x) ? 1 : 0);
+		int num3 = ((c.y > 0) ? 1 : 0);
+		int num4 = ((c.y < val.y) ? 1 : 0);
+		int num5 = ((c.z > 0) ? 1 : 0);
+		int num6 = ((c.z < val.z) ? 1 : 0);
+		float num7 = (UnitNormal(c + new int3(num2, 0, 0), flatIndex + num2).x - UnitNormal(c - new int3(num, 0, 0), flatIndex - num).x) / (float)math.max(num + num2, 1) + (UnitNormal(c + new int3(0, num4, 0), flatIndex + num4 * width).y - UnitNormal(c - new int3(0, num3, 0), flatIndex - num3 * width).y) / (float)math.max(num3 + num4, 1) + (UnitNormal(c + new int3(0, 0, num6), flatIndex + num6 * widthHeight).z - UnitNormal(c - new int3(0, 0, num5), flatIndex - num5 * widthHeight).z) / (float)math.max(num5 + num6, 1);
+		curvature = 0.5f * num7 / scale;
+		return result;
+	}
+
+	private float3 UnitNormal(int3 c, int flatIndex)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		return math.normalizesafe(CentralGradient(c, flatIndex), default(float3));
+	}
+
+	private float3 CentralGradient(int3 c, int flatIndex)
+	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
 		int3 val = sampler.Bounds - 1;
 		int width = sampler.Width;
 		int widthHeight = sampler.WidthHeight;
@@ -339,17 +432,6 @@ internal struct DualContourCellJob : IJobParallelFor
 		float num4 = (int)sampler.FlatArray[(c.y < val.y) ? (flatIndex + width) : flatIndex];
 		float num5 = (int)sampler.FlatArray[(c.z > 0) ? (flatIndex - widthHeight) : flatIndex];
 		float num6 = (int)sampler.FlatArray[(c.z < val.z) ? (flatIndex + widthHeight) : flatIndex];
-		float3 val2 = new float3(num2 - num, num4 - num3, num6 - num5);
-		curvature = 0f;
-		if (!withCurvature)
-		{
-			return val2;
-		}
-		float num7 = math.length(val2);
-		if (num7 > 1E-06f)
-		{
-			curvature = (num + num2 + num3 + num4 + num5 + num6 - 6f * (float)(int)sampler.FlatArray[flatIndex]) / (num7 * scale);
-		}
-		return val2;
+		return new float3(num2 - num, num4 - num3, num6 - num5);
 	}
 }

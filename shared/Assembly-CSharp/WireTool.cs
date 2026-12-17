@@ -61,6 +61,14 @@ public class WireTool : HeldEntity
 
 	public SoundDefinition clearSoundDef;
 
+	public GameObjectRef slotHandle;
+
+	public GameObjectRef slotHandleInUse;
+
+	public GameObjectRef slotHandleSelected;
+
+	public GameObjectRef slotHandlePending;
+
 	[NonSerialized]
 	public PendingPlug pendingPlug;
 

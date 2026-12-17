@@ -606,7 +606,6 @@ public class TutorialIsland : BaseEntity, IEntityPingSource
 			Debug.LogWarning((object)$"Attempting to complete tutorial for non-matching player {ForPlayer.Get(serverside: true)} != {player}");
 			return;
 		}
-		_ = player.IsInTutorial;
 		if (triggerAnalytics)
 		{
 			if (isQuit)

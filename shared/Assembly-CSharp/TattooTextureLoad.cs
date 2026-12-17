@@ -687,6 +687,8 @@ public class TattooTextureLoad
 
 	private bool released;
 
+	public Exception Error => decode.Exception?.GetBaseException();
+
 	public unsafe TattooTextureLoad(string path, int maxWidth, int maxHeight)
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)

@@ -1,11 +1,3 @@
-using UnityEngine;
-using UnityEngine.UI;
-
-public class CraftingQueue : SingletonComponent<CraftingQueue>
+public static class CraftingQueue
 {
-	public GameObject queueContainer;
-
-	public GameObject queueItemPrefab;
-
-	private ScrollRect scrollRect;
 }

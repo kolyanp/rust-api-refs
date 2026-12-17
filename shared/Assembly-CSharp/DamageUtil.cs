@@ -113,7 +113,7 @@ public static class DamageUtil
 			{
 				BaseEntity baseEntity3 = list2[j];
 				HitInfo info = list[j];
-				if (!ignoreAttackingPlayer || !((Object)(object)attackingPlayer != (Object)null) || !baseEntity3.EqualNetID((BaseNetworkable)attackingPlayer))
+				if (!baseEntity3.IsDestroyed && (!ignoreAttackingPlayer || !((Object)(object)attackingPlayer != (Object)null) || !baseEntity3.EqualNetID((BaseNetworkable)attackingPlayer)))
 				{
 					baseEntity3.OnAttacked(info);
 				}

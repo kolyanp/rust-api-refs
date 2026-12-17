@@ -19,6 +19,8 @@ public class ResourceEntity : BaseEntity
 
 	protected ResourceDispenser resourceDispenser;
 
+	private const float MinHeightAboveTerrain = 0.1f;
+
 	[NonSerialized]
 	protected bool isKilled;
 
@@ -73,6 +75,17 @@ public class ResourceEntity : BaseEntity
 
 	protected virtual void OnHealthChanged()
 	{
+	}
+
+	public static bool IsAboveTerrain(Vector3 worldPos)
+	{
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		if (!((Object)(object)TerrainMeta.HeightMap == (Object)null))
+		{
+			return worldPos.y >= TerrainMeta.HeightMap.GetHeight(worldPos) + 0.1f;
+		}
+		return true;
 	}
 
 	public override void OnAttacked(HitInfo info)

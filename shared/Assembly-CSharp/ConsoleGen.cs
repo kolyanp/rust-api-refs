@@ -19,7 +19,7 @@ public class ConsoleGen
 
 	public static ConsoleSystem.Command[] Build()
 	{
-		return new ConsoleSystem.Command[2437]
+		return new ConsoleSystem.Command[2442]
 		{
 			new ConsoleSystem.Command
 			{
@@ -18172,6 +18172,32 @@ public class ConsoleGen
 			},
 			new ConsoleSystem.Command
 			{
+				Name = "perfsnapshot_instrument",
+				Parent = "profile",
+				FullName = "profile.perfsnapshot_instrument",
+				ServerAdmin = true,
+				Description = "Instruments the server ahead of perf snapshots, in builds whose profiler needs it, so its code has settled by the time they're taken. Costs a little every frame until profile.perfsnapshot_revert",
+				Variable = false,
+				Call = (ConsoleSystem.Arg arg) =>
+				{
+					Profile.PerfSnapshot_Instrument(arg);
+				}
+			},
+			new ConsoleSystem.Command
+			{
+				Name = "perfsnapshot_revert",
+				Parent = "profile",
+				FullName = "profile.perfsnapshot_revert",
+				ServerAdmin = true,
+				Description = "Reverts what profile.perfsnapshot_instrument did",
+				Variable = false,
+				Call = (ConsoleSystem.Arg arg) =>
+				{
+					Profile.PerfSnapshot_Revert(arg);
+				}
+			},
+			new ConsoleSystem.Command
+			{
 				Name = "perfsnapshot_stream",
 				Parent = "profile",
 				FullName = "profile.perfsnapshot_stream",
@@ -34034,6 +34060,46 @@ public class ConsoleGen
 				SetOveride = (string str) =>
 				{
 					ScrapTransportHelicopter.population = StringExtensions.ToFloat(str, 0f);
+				}
+			},
+			new ConsoleSystem.Command
+			{
+				Name = "listsavedsculptables",
+				Parent = "sculptablerock",
+				FullName = "sculptablerock.listsavedsculptables",
+				ServerAdmin = true,
+				Description = "Lists the carves saved with sculptablerock.savesculptable",
+				Variable = false,
+				Call = (ConsoleSystem.Arg arg) =>
+				{
+					SculptableRock.ListSavedSculptables(arg);
+				}
+			},
+			new ConsoleSystem.Command
+			{
+				Name = "loadsculptable",
+				Parent = "sculptablerock",
+				FullName = "sculptablerock.loadsculptable",
+				ServerAdmin = true,
+				ClientAdmin = true,
+				Description = "Loads a saved carve onto the sculptable rock in your hands: sculptablerock.loadsculptable <name>",
+				Variable = false,
+				Call = (ConsoleSystem.Arg arg) =>
+				{
+					SculptableRock.LoadSculptable(arg);
+				}
+			},
+			new ConsoleSystem.Command
+			{
+				Name = "savesculptable",
+				Parent = "sculptablerock",
+				FullName = "sculptablerock.savesculptable",
+				ServerAdmin = true,
+				Description = "Saves the carve of the sculptable rock in your hands to a file: sculptablerock.savesculptable <name>",
+				Variable = false,
+				Call = (ConsoleSystem.Arg arg) =>
+				{
+					SculptableRock.SaveSculptable(arg);
 				}
 			},
 			new ConsoleSystem.Command

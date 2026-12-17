@@ -639,8 +639,8 @@ public class BaseGameMode : BaseEntity
 
 	private void DeleteEntities()
 	{
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)SingletonComponent<ServerMgr>.Instance == (Object)null || !SingletonComponent<ServerMgr>.Instance.runFrameUpdate)
 		{
 			Invoke(DeleteEntities, 5f);
@@ -652,19 +652,7 @@ public class BaseGameMode : BaseEntity
 			{
 				if ((monument.IsSafeZone || monument.Type == MonumentType.Town) && !safeZone)
 				{
-					List<BaseEntity> list = new List<BaseEntity>();
-					Vis.Entities(new OBB(((Component)monument).transform, monument.Bounds), list, -1, (QueryTriggerInteraction)2);
-					foreach (BaseEntity item in list)
-					{
-						if (item is HumanNPC || item is NPCAutoTurret || item is Marketplace)
-						{
-							item.Kill();
-						}
-						else if (!missionSystem && item is NPCSimpleMissionProvider)
-						{
-							item.Kill();
-						}
-					}
+					DeleteSafeZoneEntities(new OBB(((Component)monument).transform, monument.Bounds));
 					NPCSpawner[] componentsInChildren = ((Component)monument).GetComponentsInChildren<NPCSpawner>();
 					for (int i = 0; i < componentsInChildren.Length; i++)
 					{
@@ -685,6 +673,7 @@ public class BaseGameMode : BaseEntity
 				}
 			}
 		}
+		DeleteFloatingCityEntities();
 		BaseNetworkable[] array = BaseNetworkable.serverEntities.ToArray();
 		foreach (BaseNetworkable baseNetworkable in array)
 		{
@@ -692,11 +681,8 @@ public class BaseGameMode : BaseEntity
 			{
 				baseNetworkable.Kill();
 			}
-			if (!missionSystem && baseNetworkable is NPCMissionProvider)
-			{
-				baseNetworkable.Kill();
-			}
 		}
+		DeleteMissionProviders();
 		if (mlrs || !((Object)(object)SingletonComponent<SpawnHandler>.Instance != (Object)null))
 		{
 			return;
@@ -709,6 +695,73 @@ public class BaseGameMode : BaseEntity
 			{
 				SingletonComponent<SpawnHandler>.Instance.SpawnIndividuals.RemoveAt(j);
 				j--;
+			}
+		}
+	}
+
+	public void OnDeepSeaSpawned()
+	{
+		DeleteFloatingCityEntities();
+		DeleteMissionProviders();
+	}
+
+	private void DeleteFloatingCityEntities()
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		if (safeZone)
+		{
+			return;
+		}
+		Enumerator<DeepSeaFloatingCity> enumerator = DeepSeaManager.ServerFloatingCities.GetEnumerator();
+		try
+		{
+			while (enumerator.MoveNext())
+			{
+				DeepSeaFloatingCity current = enumerator.Current;
+				DeleteSafeZoneEntities(current.WorldSpaceBounds());
+			}
+		}
+		finally
+		{
+			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+		}
+	}
+
+	private void DeleteSafeZoneEntities(OBB area)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		PooledList<BaseEntity> val = Pool.Get<PooledList<BaseEntity>>();
+		try
+		{
+			Vis.Entities(area, (List<BaseEntity>)(object)val, -1, (QueryTriggerInteraction)2);
+			foreach (BaseEntity item in (List<BaseEntity>)(object)val)
+			{
+				if (item is HumanNPC || item is NPCAutoTurret || item is Marketplace)
+				{
+					item.Kill();
+				}
+			}
+		}
+		finally
+		{
+			((IDisposable)val)?.Dispose();
+		}
+	}
+
+	private void DeleteMissionProviders()
+	{
+		if (missionSystem)
+		{
+			return;
+		}
+		IMissionProvider[] array = ((IEnumerable<IMissionProvider>)NPCTalking.serverMissionProviders).ToArray();
+		foreach (IMissionProvider missionProvider in array)
+		{
+			if (!(missionProvider is TutorialNPC) && missionProvider is BaseEntity baseEntity)
+			{
+				baseEntity.Kill();
 			}
 		}
 	}

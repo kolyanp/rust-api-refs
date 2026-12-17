@@ -1321,7 +1321,7 @@ public class CameraRenderer : IPooled
 			val.grade = (int)buildingBlock.grade;
 			val.skin = buildingBlock.skinID;
 			val.modelState = buildingBlock.modelState;
-			val.color = buildingBlock.customColour;
+			val.color = buildingBlock.colorId;
 			val.wallpaperSkin = buildingBlock.wallpaperID;
 			val.wallpaperSkin2 = buildingBlock.wallpaperID2;
 			val.wallpaperRotation = buildingBlock.wallpaperRotation;
@@ -1694,7 +1694,7 @@ public class CameraRenderer : IPooled
 		}
 		if (ent is BuildingBlock buildingBlock)
 		{
-			if (buildingBlock.grade == (BuildingGrade.Enum)sent.grade && buildingBlock.skinID == sent.skin && buildingBlock.modelState == sent.modelState && buildingBlock.customColour == sent.color && buildingBlock.wallpaperID == sent.wallpaperSkin && buildingBlock.wallpaperID2 == sent.wallpaperSkin2 && buildingBlock.wallpaperRotation == sent.wallpaperRotation)
+			if (buildingBlock.grade == (BuildingGrade.Enum)sent.grade && buildingBlock.skinID == sent.skin && buildingBlock.modelState == sent.modelState && buildingBlock.colorId == sent.color && buildingBlock.wallpaperID == sent.wallpaperSkin && buildingBlock.wallpaperID2 == sent.wallpaperSkin2 && buildingBlock.wallpaperRotation == sent.wallpaperRotation)
 			{
 				return buildingBlock.wallpaperRotation2 == sent.wallpaperRotation2;
 			}

@@ -51,6 +51,8 @@ public class MarketTerminal : StorageContainer
 
 	public RustText userLabel;
 
+	public PanelsWorldText printedUserLabel;
+
 	public Color validColor = Color.green;
 
 	public Color invalidColor = Color.red;

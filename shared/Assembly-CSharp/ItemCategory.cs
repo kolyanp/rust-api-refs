@@ -17,5 +17,6 @@ public enum ItemCategory
 	Search,
 	Favourite,
 	Electrical,
-	Fun
+	Fun,
+	Recent
 }

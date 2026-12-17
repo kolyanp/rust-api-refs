@@ -2,7 +2,7 @@ using Rust.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class VitalNoteInfo : MonoBehaviour, IClientComponent, IVitalNotice
+public class VitalInfo : MonoBehaviour, IClientComponent, IVitalNotice
 {
 	public enum Vital
 	{
@@ -48,7 +48,7 @@ public class VitalNoteInfo : MonoBehaviour, IClientComponent, IVitalNotice
 
 	public static readonly Phrase RaidOpensAt = new Phrase("raid.opensat", "Raiding opens at {0}");
 
-	static VitalNoteInfo()
+	static VitalInfo()
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0014: Expected Obj, but got Unknown

@@ -80,6 +80,9 @@
     <Reference Include="Newtonsoft.Json" />
     <Reference Include="UnityEngine.DirectorModule" />
     <Reference Include="Unity.Timeline" />
+    <Reference Include="System.Numerics">
+      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Numerics.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.InputSystem" />
     <Reference Include="UnityEngine.TextRenderingModule" />
     <Reference Include="RTLTMPro" />
@@ -117,9 +120,6 @@
     <Reference Include="Rust.Harmony" />
     <Reference Include="UnityEngine.InputLegacyModule" />
     <Reference Include="UnityEngine.TilemapModule" />
-    <Reference Include="System.Numerics">
-      <HintPath>../../../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/System.Numerics.dll</HintPath>
-    </Reference>
     <Reference Include="Oxide.Core">
       <HintPath>../../../../../../../tmp/oxide-extract/RustDedicated_Data/Managed/Oxide.Core.dll</HintPath>
     </Reference>

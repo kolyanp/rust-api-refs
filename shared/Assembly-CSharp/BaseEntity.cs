@@ -6597,6 +6597,22 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	}
 
 	[PoolAnalyzerNonCaching]
+	public void ClientRPC(RpcTarget target, ulong arg1, float arg2, uint arg3, ReadOnlySpan<byte> arg4)
+	{
+		if (Net.sv.IsConnected() && net != null)
+		{
+			GetRpcTargetNetworkGroup(ref target);
+			NetWrite netWrite = ClientRPCStart(target.Function);
+			netWrite.UInt64(arg1);
+			netWrite.Float(arg2);
+			netWrite.UInt32(arg3);
+			netWrite.Bytes(arg4);
+			ClientRPCSend(netWrite, target.Connections);
+			FreeRPCTarget(target);
+		}
+	}
+
+	[PoolAnalyzerNonCaching]
 	public void ClientRPC(RpcTarget target, EntityIdList arg1)
 	{
 		if (Net.sv.IsConnected() && net != null)
@@ -6692,6 +6708,21 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 			NetWrite netWrite = ClientRPCStart(target.Function);
 			netWrite.Int32(arg1);
 			netWrite.EntityID(arg2);
+			ClientRPCSend(netWrite, target.Connections);
+			FreeRPCTarget(target);
+		}
+	}
+
+	[PoolAnalyzerNonCaching]
+	public void ClientRPC(RpcTarget target, NetworkableId arg1, uint arg2)
+	{
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		if (Net.sv.IsConnected() && net != null)
+		{
+			GetRpcTargetNetworkGroup(ref target);
+			NetWrite netWrite = ClientRPCStart(target.Function);
+			netWrite.EntityID(arg1);
+			netWrite.UInt32(arg2);
 			ClientRPCSend(netWrite, target.Connections);
 			FreeRPCTarget(target);
 		}
@@ -7128,6 +7159,21 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 	}
 
 	[PoolAnalyzerNonCaching]
+	public void ClientRPC(RpcTarget target, int arg1, ulong arg2, uint arg3)
+	{
+		if (Net.sv.IsConnected() && net != null)
+		{
+			GetRpcTargetNetworkGroup(ref target);
+			NetWrite netWrite = ClientRPCStart(target.Function);
+			netWrite.Int32(arg1);
+			netWrite.UInt64(arg2);
+			netWrite.UInt32(arg3);
+			ClientRPCSend(netWrite, target.Connections);
+			FreeRPCTarget(target);
+		}
+	}
+
+	[PoolAnalyzerNonCaching]
 	public void ClientRPC(RpcTarget target, bool arg1, bool arg2)
 	{
 		if (Net.sv.IsConnected() && net != null)
@@ -7480,6 +7526,23 @@ public class BaseEntity : BaseNetworkable, IOnParentSpawning, IPrefabPreProcess
 			GetRpcTargetNetworkGroup(ref target);
 			NetWrite netWrite = ClientRPCStart(target.Function);
 			netWrite.Proto<SpectateTeamInfo>(arg1);
+			ClientRPCSend(netWrite, target.Connections);
+			FreeRPCTarget(target);
+		}
+	}
+
+	[PoolAnalyzerNonCaching]
+	public void ClientRPC(RpcTarget target, float arg1, uint arg2, ReadOnlySpan<byte> arg3, uint arg4, ReadOnlySpan<byte> arg5)
+	{
+		if (Net.sv.IsConnected() && net != null)
+		{
+			GetRpcTargetNetworkGroup(ref target);
+			NetWrite netWrite = ClientRPCStart(target.Function);
+			netWrite.Float(arg1);
+			netWrite.UInt32(arg2);
+			netWrite.Bytes(arg3);
+			netWrite.UInt32(arg4);
+			netWrite.Bytes(arg5);
 			ClientRPCSend(netWrite, target.Connections);
 			FreeRPCTarget(target);
 		}

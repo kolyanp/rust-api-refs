@@ -4,6 +4,8 @@ public sealed class LootPanelLayout
 {
 	public int SlotCount;
 
+	public string Class;
+
 	public bool TallHeader;
 
 	public bool HideInvalidSlots;

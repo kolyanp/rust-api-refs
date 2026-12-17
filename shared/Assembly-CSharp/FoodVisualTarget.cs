@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FoodVisualTarget : MonoBehaviour, IClientComponent
+public class FoodVisualTarget : MonoBehaviour, IClientComponent, IItemWorldModel
 {
 	public MeshFilter TopperFilter;
 

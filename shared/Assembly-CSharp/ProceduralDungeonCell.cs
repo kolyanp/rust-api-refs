@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ProceduralDungeonCell : BaseMonoBehaviour
+public class ProceduralDungeonCell : BaseMonoBehaviour, IPrefabPreProcess
 {
 	public bool north;
 
@@ -20,8 +20,16 @@ public class ProceduralDungeonCell : BaseMonoBehaviour
 
 	public RendererLOD[] mapRendererLods;
 
+	[HideInInspector]
+	public uint PrefabID;
+
 	public void Awake()
 	{
 		spawnGroups = ((Component)this).GetComponentsInChildren<SpawnGroup>();
+	}
+
+	public void PreProcess(IPrefabProcessor preProcess, GameObject rootObj, string name, bool serverside, bool clientside, bool bundling)
+	{
+		PrefabID = StringPool.Get(name);
 	}
 }

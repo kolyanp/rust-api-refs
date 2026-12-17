@@ -2,73 +2,73 @@ using Facepunch;
 using ProtoBuf;
 using UnityEngine;
 
-public class SprayCanColorChangeEntityComponent : EntityComponent<BaseEntity>
+public class SprayCanColorChangeEntityComponent : EntityComponent<BaseEntity>, ISprayCanColorable
 {
+	[ColorDatasetIdentifier]
+	public string colorDatasetIdentifier;
+
 	public Renderer[] renderersToApplyColor;
 
-	public uint currentColorIndex { get; private set; }
+	public uint colorId { get; private set; }
+
+	public EntityColorSwapLookup.ColorDataset colorDataset
+	{
+		get
+		{
+			if (!EntityColorSwapLookup.instance.TryGetColorDataset(colorDatasetIdentifier, out var result))
+			{
+				return null;
+			}
+			return result;
+		}
+	}
 
 	public override void OnEntityDeployed(BaseEntity parent, BasePlayer deployedBy, Item fromItem)
 	{
 		base.OnEntityDeployed(parent, deployedBy, fromItem);
-		Server_UpdateFromPlayerPreferredColor(deployedBy);
+		ApplyPlayerPreference(deployedBy);
 	}
 
-	public void Server_UpdateFromPlayerPreferredColor(BasePlayer player)
+	public void ApplyPlayerPreference(BasePlayer player)
 	{
-		Server_UpdateColor(Server_GetPreferredColorIndexForPlayer(player));
-	}
-
-	public uint Server_GetPreferredColorIndexForPlayer(BasePlayer player)
-	{
-		if ((Object)(object)player == (Object)null)
+		EntityColorSwapLookup.ColorDataset colorDataset = this.colorDataset;
+		if (colorDataset != null)
 		{
-			return 0u;
-		}
-		if (!baseEntity.TryGetColorDataset(out var colorDataset))
-		{
-			return 0u;
-		}
-		string clientConVar = colorDataset.clientConVar;
-		if (string.IsNullOrWhiteSpace(clientConVar))
-		{
-			return 0u;
-		}
-		int infoInt = player.GetInfoInt(clientConVar, 0);
-		if (infoInt < 0 || infoInt >= colorDataset.colorDataEntries.Length)
-		{
-			return 0u;
-		}
-		return (uint)infoInt;
-	}
-
-	public void Server_UpdateColor(uint newColorIndex)
-	{
-		if (newColorIndex != currentColorIndex && baseEntity.TryGetColorDataset(out var colorDataset))
-		{
-			int num = colorDataset.colorDataEntries.Length;
-			if (newColorIndex >= num)
+			uint playerPreference = colorDataset.GetPlayerPreference(player);
+			if (playerPreference != 0)
 			{
-				newColorIndex = (uint)(num - 1);
+				SetColorId(playerPreference);
 			}
-			currentColorIndex = newColorIndex;
-			baseEntity.SendNetworkUpdateImmediate();
+		}
+	}
+
+	public void SetColorId(uint newColorId)
+	{
+		if (newColorId != colorId)
+		{
+			EntityColorSwapLookup.ColorDataset colorDataset = this.colorDataset;
+			if (colorDataset != null && (newColorId == 0 || colorDataset.IsValidId(newColorId)))
+			{
+				colorId = newColorId;
+				baseEntity.SendNetworkUpdateImmediate();
+			}
 		}
 	}
 
 	public override void SaveComponent(BaseNetworkable.SaveInfo info)
 	{
 		base.SaveComponent(info);
-		if (currentColorIndex != 0)
+		if (colorId != 0)
 		{
 			info.msg.simpleUint = Pool.Get<SimpleUInt>();
-			info.msg.simpleUint.value = currentColorIndex;
+			info.msg.simpleUint.value = colorId;
 		}
 	}
 
 	public override void LoadComponent(BaseNetworkable.LoadInfo info)
 	{
 		base.LoadComponent(info);
-		currentColorIndex = info.msg.simpleUint?.value ?? 0;
+		_ = colorId;
+		colorId = info.msg.simpleUint?.value ?? 0;
 	}
 }

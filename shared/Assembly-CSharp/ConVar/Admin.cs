@@ -181,7 +181,7 @@ public class Admin : ConsoleSystem
 		if (!flag && text.Length == 0)
 		{
 			text2 = text2 + "hostname: " + Server.hostname + "\n";
-			text2 = text2 + "version : " + 2637 + " secure (secure mode enabled, connected to Steam3)\n";
+			text2 = text2 + "version : " + 2638 + " secure (secure mode enabled, connected to Steam3)\n";
 			text2 = text2 + "map     : " + Server.level + "\n";
 			text2 += string.Format("players : {0} ({1} max) ({2} queued) ({3} joining)\n\n", new object[4]
 			{
@@ -734,12 +734,11 @@ public class Admin : ConsoleSystem
 			arg.ReplyWith("No building blocks found");
 			return;
 		}
-		uint shippingContainerBlockColourForPlayer = BuildingBlock.GetShippingContainerBlockColourForPlayer(basePlayer);
 		foreach (BuildingBlock block in blocks)
 		{
 			if (!block.isClient && ((block.grade == buildingGrade.type) | changeAnyGrade))
 			{
-				block.ChangeGradeAndSkin(buildingGrade.type, buildingGrade.skin, playEffect: false, updateSkin: true, shippingContainerBlockColourForPlayer);
+				block.ChangeGradeAndSkin(buildingGrade.type, buildingGrade.skin, playEffect: false, updateSkin: true, basePlayer);
 			}
 		}
 	}
@@ -2699,7 +2698,7 @@ public class Admin : ConsoleSystem
 			NetworkOut = (int)((Net.sv != null) ? Net.sv.GetStat(null, BaseNetwork.StatTypeLong.BytesSent_LastSecond) : 0),
 			Restarting = SingletonComponent<ServerMgr>.Instance.Restarting,
 			SaveCreatedTime = SaveRestore.SaveCreatedTime.ToString(),
-			Version = 2637,
+			Version = 2638,
 			Protocol = Protocol.printable
 		};
 	}

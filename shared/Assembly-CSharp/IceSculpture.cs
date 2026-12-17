@@ -4,6 +4,7 @@ using System.Threading;
 using ConVar;
 using Facepunch;
 using Network;
+using ProtoBuf;
 using Rust;
 using UnityEngine;
 using UnityEngine.Assertions;
@@ -153,6 +154,36 @@ public class IceSculpture : BaseSculpture, IChildIOEntityProvider, IFlagNotify
 			{
 				colorIndex = num;
 			}
+		}
+	}
+
+	public override void OnPickedUpPreItemMove(Item createdItem, BasePlayer player)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Expected Obj, but got Unknown
+		base.OnPickedUpPreItemMove(createdItem, player);
+		if (colorIndex != 0)
+		{
+			if (createdItem.instanceData == null)
+			{
+				createdItem.instanceData = new InstanceData
+				{
+					ShouldPool = false
+				};
+			}
+			createdItem.instanceData.dataInt = colorIndex;
+			createdItem.MarkDirty();
+		}
+	}
+
+	public override void OnDeployed(BaseEntity parent, BasePlayer deployedBy, Item fromItem)
+	{
+		base.OnDeployed(parent, deployedBy, fromItem);
+		int num = fromItem.instanceData?.dataInt ?? 0;
+		if (num > 0 && num < colorSettings.Length)
+		{
+			colorIndex = num;
 		}
 	}
 

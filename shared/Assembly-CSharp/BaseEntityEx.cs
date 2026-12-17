@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public static class BaseEntityEx
@@ -52,13 +53,26 @@ public static class BaseEntityEx
 		return false;
 	}
 
-	public static bool HasColorData(this BaseEntity entity)
+	public static bool TryGetSprayCanColorable(this BaseEntity entity, out ISprayCanColorable colorable)
 	{
-		return EntityColorSwapLookup.instance.EntityHasColorData(entity);
-	}
-
-	public static bool TryGetColorDataset(this BaseEntity entity, out EntityColorSwapLookup.ColorDataset colorDataset)
-	{
-		return EntityColorSwapLookup.instance.TryGetEntityColorDataset(entity, out colorDataset);
+		colorable = entity as ISprayCanColorable;
+		if (colorable == null && (Object)(object)entity != (Object)null)
+		{
+			List<EntityComponentBase> components = entity.Components;
+			int i = 0;
+			for (int count = components.Count; i < count; i++)
+			{
+				if (components[i] is ISprayCanColorable sprayCanColorable)
+				{
+					colorable = sprayCanColorable;
+					break;
+				}
+			}
+		}
+		if (colorable != null)
+		{
+			return colorable.colorDataset != null;
+		}
+		return false;
 	}
 }

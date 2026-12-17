@@ -32,8 +32,6 @@ public class BuildingGrade : ScriptableObject
 
 	public ProtectionProperties damageProtecton;
 
-	public bool supportsColourChange;
-
 	public BaseEntity.Menu.Option upgradeMenu;
 
 	public const string ValidCommandNames = "Valid skins are:\ntwig\nwood | frontier | gingerbread\nstone | adobe | brick | brutalist | jungle | crypt\nmetal | shipping | scrapking\nhqm | space";

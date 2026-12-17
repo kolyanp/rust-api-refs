@@ -362,6 +362,8 @@ public class BaseVehicle : BaseMountable, VehicleSpawner.IVehicleSpawnUser
 
 	public event Action<HitInfo> BeenAttacked;
 
+	public event Action<HitInfo> MounteeAttacked;
+
 	public event Action OnDismountAll;
 
 	public event Action Died;
@@ -745,6 +747,7 @@ public class BaseVehicle : BaseMountable, VehicleSpawner.IVehicleSpawnUser
 
 	public override void MounteeTookDamage(BasePlayer mountee, HitInfo info)
 	{
+		MounteeAttacked?.Invoke(info);
 	}
 
 	public override void DismountAllPlayers()

@@ -152,19 +152,19 @@ internal static class SDFChunkJobs
 			//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0206: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0300: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0305: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0240: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0220: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0227: Unknown result type (might be due to invalid IL or missing references)
 			//IL_022e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0311: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0319: Unknown result type (might be due to invalid IL or missing references)
-			//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0302: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0307: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0251: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0258: Unknown result type (might be due to invalid IL or missing references)
 			//IL_025f: Unknown result type (might be due to invalid IL or missing references)
@@ -244,10 +244,10 @@ internal static class SDFChunkJobs
 			{
 				if (touched[k] == 0 && !(DataArray.Sample(k) >= Iso))
 				{
-					DataArray.FlatArray[k] = byte.MaxValue;
 					int3 val4 = new int3(k % width, k / width % DataArray.Height, k / widthHeight);
 					if (!math.any(val4 < new int3(num2, num4, num6)) && !math.any(val4 > new int3(num3, num5, num7)))
 					{
+						DataArray.FlatArray[k] = byte.MaxValue;
 						val2 = math.min(val2, val4);
 						val3 = math.max(val3, val4);
 					}
@@ -577,36 +577,73 @@ internal static class SDFChunkJobs
 
 		public void Execute()
 		{
-			byte outside = (byte)(Iso + 1f);
-			for (int i = 0; i < DataArray.Width; i++)
+			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+			float num = Iso + 1f;
+			int num2 = (int)math.ceil(5f);
+			for (int i = 0; i <= num2; i++)
 			{
-				for (int j = 0; j < DataArray.Height; j++)
+				int3 val = new int3(i);
+				int3 val2 = DataArray.Bounds - 1 - i;
+				if (math.any(val > val2))
 				{
-					Close(i, j, 0, outside);
-					Close(i, j, DataArray.Depth - 1, outside);
+					break;
 				}
-			}
-			for (int k = 0; k < DataArray.Width; k++)
-			{
-				for (int l = 0; l < DataArray.Depth; l++)
+				byte limit = (byte)math.max(num - (float)i / (10f / 255f), 0f);
+				for (int j = val.y; j <= val2.y; j++)
 				{
-					Close(k, 0, l, outside);
-					Close(k, DataArray.Height - 1, l, outside);
+					for (int k = val.x; k <= val2.x; k++)
+					{
+						Limit(k, j, val.z, limit);
+						Limit(k, j, val2.z, limit);
+					}
 				}
-			}
-			for (int m = 0; m < DataArray.Height; m++)
-			{
-				for (int n = 0; n < DataArray.Depth; n++)
+				for (int l = val.z; l <= val2.z; l++)
 				{
-					Close(0, m, n, outside);
-					Close(DataArray.Width - 1, m, n, outside);
+					for (int m = val.x; m <= val2.x; m++)
+					{
+						Limit(m, val.y, l, limit);
+						Limit(m, val2.y, l, limit);
+					}
+				}
+				for (int n = val.z; n <= val2.z; n++)
+				{
+					for (int num3 = val.y; num3 <= val2.y; num3++)
+					{
+						Limit(val.x, num3, n, limit);
+						Limit(val2.x, num3, n, limit);
+					}
 				}
 			}
 		}
 
-		private void Close(int x, int y, int z, byte outside)
+		private void Limit(int x, int y, int z, byte limit)
 		{
-			DataArray.SetByte(x, y, z, Math.Max(DataArray.GetByte(x, y, z), outside));
+			DataArray.SetByte(x, y, z, Math.Max(DataArray.GetByte(x, y, z), limit));
 		}
 	}
 

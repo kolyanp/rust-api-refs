@@ -671,15 +671,15 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 			}
 			DebugEx.Log("Not kicking " + packet.connection?.ToString() + " for their branch '" + text + "' (is a developer)", (StackTraceLogType)0);
 		}
-		if (packet.connection.protocol > 2637)
+		if (packet.connection.protocol > 2638)
 		{
-			DebugEx.Log("Kicking " + packet.connection?.ToString() + " - their protocol is " + packet.connection.protocol + " not " + 2637, (StackTraceLogType)0);
+			DebugEx.Log("Kicking " + packet.connection?.ToString() + " - their protocol is " + packet.connection.protocol + " not " + 2638, (StackTraceLogType)0);
 			Net.sv.Kick(packet.connection, "Wrong Connection Protocol: Server update required!");
 			return;
 		}
-		if (packet.connection.protocol < 2637)
+		if (packet.connection.protocol < 2638)
 		{
-			DebugEx.Log("Kicking " + packet.connection?.ToString() + " - their protocol is " + packet.connection.protocol + " not " + 2637, (StackTraceLogType)0);
+			DebugEx.Log("Kicking " + packet.connection?.ToString() + " - their protocol is " + packet.connection.protocol + " not " + 2638, (StackTraceLogType)0);
 			Net.sv.Kick(packet.connection, "Wrong Connection Protocol: Client update required!");
 			return;
 		}
@@ -2063,7 +2063,7 @@ public class ServerMgr : SingletonComponent<ServerMgr>, IServerCallback
 				Net.sv.ProtocolId,
 				SingletonComponent<ServerMgr>.Instance.connectionQueue.Queued,
 				text10,
-				2637,
+				2638,
 				text3,
 				text5,
 				text,

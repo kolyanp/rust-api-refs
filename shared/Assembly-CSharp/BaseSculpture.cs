@@ -375,7 +375,7 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 			for (int i = 0; i < ServerUpdateProcessQueue.Count; i++)
 			{
 				BaseSculpture baseSculpture = ServerUpdateProcessQueue[i];
-				if (!((Object)(object)baseSculpture == (Object)null))
+				if (!((Object)(object)baseSculpture == (Object)null) && baseSculpture.SDFSet.IsCreated)
 				{
 					Debug.Assert(baseSculpture.isServer, "Added client sculpture to server process queue");
 					baseSculpture.ServerSculptureUpdate();
@@ -535,19 +535,23 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 	[ServerVar(ServerAdmin = true)]
 	public static void ListSavedSculptures(ConsoleSystem.Arg arg)
 	{
-		string sculpturePath = SculpturePath;
+		ReplyWithSculptFiles(arg, SculpturePath, "Sculptures");
+	}
+
+	internal static void ReplyWithSculptFiles(ConsoleSystem.Arg arg, string folder, string title)
+	{
 		TextTable val = Pool.Get<TextTable>();
 		val.Clear();
-		val.AddColumn("Sculptures");
-		foreach (string item in Directory.EnumerateFiles(sculpturePath))
+		val.AddColumn(title);
+		foreach (string item in Directory.EnumerateFiles(folder))
 		{
-			val.AddRow(new string[1] { Path.GetRelativePath(sculpturePath, item) });
+			val.AddRow(new string[1] { Path.GetRelativePath(folder, item) });
 		}
 		arg.ReplyWith(((object)val).ToString());
 		Pool.Free<TextTable>(ref val);
 	}
 
-	private static bool TryGetSculptureFilePath(ConsoleSystem.Arg arg, out string path)
+	internal static bool TryGetSculptFilePath(ConsoleSystem.Arg arg, string folder, out string path)
 	{
 		string text = arg.GetString(0);
 		if (string.IsNullOrEmpty(text) || text.Contains("..") || text.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
@@ -556,15 +560,15 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 			path = null;
 			return false;
 		}
-		path = Path.Combine(SculpturePath, Path.ChangeExtension(text, ".sculpt"));
+		path = Path.Combine(folder, Path.ChangeExtension(text, ".sculpt"));
 		return true;
 	}
 
 	[ServerVar(ServerAdmin = true)]
 	public static void SaveSculpture(ConsoleSystem.Arg arg)
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		if (TryGetSculptureFilePath(arg, out var path))
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		if (TryGetSculptFilePath(arg, SculpturePath, out var path))
 		{
 			if (!Directory.Exists(SculpturePath))
 			{
@@ -598,12 +602,12 @@ public class BaseSculpture : BaseCombatEntity, IUGCBrowserEntity, IServerFileRec
 	[ServerVar(ClientAdmin = true)]
 	public static void LoadSculpture(ConsoleSystem.Arg arg)
 	{
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		if (!TryGetSculptureFilePath(arg, out var path) || !File.Exists(path))
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		if (!TryGetSculptFilePath(arg, SculpturePath, out var path) || !File.Exists(path))
 		{
 			return;
 		}

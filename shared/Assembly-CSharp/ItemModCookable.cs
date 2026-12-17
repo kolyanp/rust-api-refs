@@ -1,5 +1,6 @@
 using System;
 using Facepunch.Rust;
+using Network.Visibility;
 using UnityEngine;
 
 public class ItemModCookable : ItemMod
@@ -33,15 +34,15 @@ public class ItemModCookable : ItemMod
 
 	public static void CycleCooking(Item item, float delta)
 	{
-		//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0310: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0315: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0331: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_039f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0329: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0341: Unknown result type (might be due to invalid IL or missing references)
 		CookableItemInfo cookableItemInfo = item.info.ItemModCookable;
 		if (item.GetEntityOwner() is Composter)
 		{
@@ -99,7 +100,11 @@ public class ItemModCookable : ItemMod
 			}
 			float num5 = cookableItemInfo.amountOfBecome * (float)num4;
 			int num6 = Mathf.FloorToInt(num5);
-			if (num5 != (float)num6)
+			if (baseOven is Composter composter)
+			{
+				num6 = composter.AddFertilizerProgress(num5);
+			}
+			else if (num5 != (float)num6)
 			{
 				float num7 = num5 - (float)num6;
 				if (Random.value < num7)
@@ -123,21 +128,24 @@ public class ItemModCookable : ItemMod
 				}
 			}
 			Analytics.Azure.AddPendingItems(baseOven, cookableItemInfo.becomeOnCooked.shortname, num6, "smelt", consumed: false);
-			if ((Object)(object)item.parent.entityOwner != (Object)null && item.parent.entityOwner.net.group.restricted)
+			BaseEntity entityOwner = item.parent.entityOwner;
+			if ((Object)(object)entityOwner != (Object)null && entityOwner.net != null)
 			{
-				TutorialIsland closestTutorialIsland = TutorialIsland.GetClosestTutorialIsland(((Component)item.parent.entityOwner).transform.position, 50f);
-				if ((Object)(object)closestTutorialIsland != (Object)null)
+				TutorialIsland tutorialIsland = null;
+				Group obj = entityOwner.net.group;
+				if (obj != null && obj.restricted)
 				{
-					BasePlayer basePlayer = closestTutorialIsland.ForPlayer.Get(serverside: true);
-					if ((Object)(object)basePlayer != (Object)null)
+					tutorialIsland = TutorialIsland.GetClosestTutorialIsland(((Component)entityOwner).transform.position, 50f);
+				}
+				BasePlayer basePlayer = (((Object)(object)tutorialIsland != (Object)null) ? tutorialIsland.ForPlayer.Get(serverside: true) : null);
+				if ((Object)(object)basePlayer != (Object)null)
+				{
+					basePlayer.ProcessMissionEvent(BaseMission.MissionEventType.COOK, new BaseMission.MissionEventPayload
 					{
-						basePlayer.ProcessMissionEvent(BaseMission.MissionEventType.COOK, new BaseMission.MissionEventPayload
-						{
-							IntIdentifier = cookableItemInfo.becomeOnCooked.itemid,
-							WorldPosition = ((Component)item.parent.entityOwner).transform.position,
-							NetworkIdentifier = item.parent.entityOwner.net.ID
-						}, num6);
-					}
+						IntIdentifier = cookableItemInfo.becomeOnCooked.itemid,
+						WorldPosition = ((Component)entityOwner).transform.position,
+						NetworkIdentifier = entityOwner.net.ID
+					}, num6);
 				}
 			}
 			if (flag)

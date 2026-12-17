@@ -56,9 +56,9 @@ public class BasePet : NPCPlayer, IThinker
 
 	public static void ProcessMovementQueue()
 	{
-		float realtimeSinceStartup = Time.realtimeSinceStartup;
+		double realtimeSinceStartupAsDouble = Time.realtimeSinceStartupAsDouble;
 		float num = movementupdatebudgetms / 1000f;
-		while (_movementProcessQueue.Count > 0 && Time.realtimeSinceStartup < realtimeSinceStartup + num)
+		while (_movementProcessQueue.Count > 0 && Time.realtimeSinceStartupAsDouble < realtimeSinceStartupAsDouble + (double)num)
 		{
 			BasePet basePet = _movementProcessQueue.Dequeue();
 			if ((Object)(object)basePet != (Object)null)

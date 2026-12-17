@@ -1,12 +1,16 @@
-using UnityEngine;
-
-public class UICrafting : SingletonComponent<UICrafting>
+public static class UICrafting
 {
-	public GameObject skinViewerPrefab;
+	public static bool isOpen
+	{
+		get
+		{
+			return UICraftingUGui.isOpen;
+		}
+		set
+		{
+			UICraftingUGui.isOpen = value;
+		}
+	}
 
-	public GamepadCraftingHints GamepadHints;
-
-	public static bool isOpen;
-
-	public static float LastOpened;
+	public static float LastOpened => UICraftingUGui.LastOpened;
 }

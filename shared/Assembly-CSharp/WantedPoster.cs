@@ -21,6 +21,8 @@ public class WantedPoster : DecayEntity, ISignage, IUGCBrowserEntity, ILOD, ISer
 
 	public TextMeshPro WantedNameText;
 
+	public PanelsWorldText PrintedName;
+
 	public GameObjectRef AssignDialog;
 
 	public const Flags HasTarget = Flags.Reserved1;
@@ -116,6 +118,47 @@ public class WantedPoster : DecayEntity, ISignage, IUGCBrowserEntity, ILOD, ISer
 				}
 				return true;
 			}
+			if (rpc == 579663683 && (Object)(object)player != (Object)null)
+			{
+				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
+				if (Global.developer > 2)
+				{
+					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - SV_RequestPhotoTattoo"));
+				}
+				using (TimeWarning.New("SV_RequestPhotoTattoo"))
+				{
+					using (TimeWarning.New("Conditions"))
+					{
+						if (!RPC_Server.CallsPerSecond.Test(579663683u, "SV_RequestPhotoTattoo", this, player, 1uL))
+						{
+							return true;
+						}
+						if (!RPC_Server.IsVisible.Test(579663683u, "SV_RequestPhotoTattoo", this, player, 3f))
+						{
+							return true;
+						}
+					}
+					try
+					{
+						using (TimeWarning.New("Call"))
+						{
+							RPCMessage msg3 = new RPCMessage
+							{
+								connection = msg.connection,
+								player = player,
+								read = msg.read
+							};
+							SV_RequestPhotoTattoo(msg3);
+						}
+					}
+					catch (Exception ex2)
+					{
+						Debug.LogException(ex2);
+						player.Kick("RPC Error in SV_RequestPhotoTattoo");
+					}
+				}
+				return true;
+			}
 			if (rpc == 657465493 && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
@@ -140,18 +183,18 @@ public class WantedPoster : DecayEntity, ISignage, IUGCBrowserEntity, ILOD, ISer
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg3 = new RPCMessage
+							RPCMessage msg4 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							UpdatePoster(msg3);
+							UpdatePoster(msg4);
 						}
 					}
-					catch (Exception ex2)
+					catch (Exception ex3)
 					{
-						Debug.LogException(ex2);
+						Debug.LogException(ex3);
 						player.Kick("RPC Error in UpdatePoster");
 					}
 				}
@@ -196,6 +239,24 @@ public class WantedPoster : DecayEntity, ISignage, IUGCBrowserEntity, ILOD, ISer
 			UGCModeration.Send(msg.player, this, "wanted_poster", imageCrc, FileType);
 		}
 		SendNetworkUpdate();
+	}
+
+	[RPC_Server]
+	[RPC_Server.IsVisible(3f)]
+	[RPC_Server.CallsPerSecond(1uL)]
+	private void SV_RequestPhotoTattoo(RPCMessage msg)
+	{
+		if (!((Object)(object)msg.player == (Object)null) && CanUpdateSign(msg.player))
+		{
+			ulong num = msg.read.UInt64();
+			BasePlayer basePlayer = BasePlayer.FindAwakeOrSleepingByID(num);
+			byte[] array = (((Object)(object)basePlayer != (Object)null && !basePlayer.HasFlag(Flags.Reserved15)) ? basePlayer.GetStoredTattooFile(BasePlayer.TattooPart.Head) : null);
+			if (array == null)
+			{
+				array = Array.Empty<byte>();
+			}
+			ClientRPC(RpcTarget.Player("CL_ReceivePhotoTattoo", msg.player), num, ((Object)(object)basePlayer != (Object)null) ? basePlayer.tattooFade : 0f, (uint)array.Length, array);
+		}
 	}
 
 	[RPC_Server]

@@ -152,8 +152,8 @@ public class AIBrainSenses
 
 	public void UpdateKnownPlayersLOS()
 	{
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
 		if (Time.time < nextKnownPlayersLOSUpdateTime)
 		{
 			return;
@@ -163,7 +163,7 @@ public class AIBrainSenses
 		{
 			if (!((Object)(object)player == (Object)null) && !player.IsNpc)
 			{
-				bool flag = ownerAttack.CanSeeTarget(player);
+				bool flag = (ignorePlayer == null || !(player is BasePlayer arg) || !ignorePlayer(arg)) && ownerAttack.CanSeeTarget(player);
 				Memory.SetLOS(player, flag);
 				if (refreshKnownLOS && (Object)(object)owner != (Object)null && flag && Vector3.Distance(((Component)player).transform.position, ((Component)owner).transform.position) <= TargetLostRange)
 				{

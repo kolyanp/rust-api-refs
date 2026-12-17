@@ -242,6 +242,36 @@ public class ComputerStation : BaseMountable
 				}
 				return true;
 			}
+			if (rpc == 692807273 && (Object)(object)player != (Object)null)
+			{
+				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
+				if (Global.developer > 2)
+				{
+					Debug.Log((object)("SV_RPCMessage: " + ((object)player)?.ToString() + " - MoveBookmark"));
+				}
+				using (TimeWarning.New("MoveBookmark"))
+				{
+					try
+					{
+						using (TimeWarning.New("Call"))
+						{
+							RPCMessage msg8 = new RPCMessage
+							{
+								connection = msg.connection,
+								player = player,
+								read = msg.read
+							};
+							MoveBookmark(msg8);
+						}
+					}
+					catch (Exception ex7)
+					{
+						Debug.LogException(ex7);
+						player.Kick("RPC Error in MoveBookmark");
+					}
+				}
+				return true;
+			}
 			if (rpc == 2139261430 && (Object)(object)player != (Object)null)
 			{
 				Assert.IsTrue(player.isServer, "SV_RPC Message is using a clientside player!");
@@ -255,18 +285,18 @@ public class ComputerStation : BaseMountable
 					{
 						using (TimeWarning.New("Call"))
 						{
-							RPCMessage msg8 = new RPCMessage
+							RPCMessage msg9 = new RPCMessage
 							{
 								connection = msg.connection,
 								player = player,
 								read = msg.read
 							};
-							Server_DisconnectControl(msg8);
+							Server_DisconnectControl(msg9);
 						}
 					}
-					catch (Exception ex7)
+					catch (Exception ex8)
 					{
-						Debug.LogException(ex7);
+						Debug.LogException(ex8);
 						player.Kick("RPC Error in Server_DisconnectControl");
 					}
 				}
@@ -468,6 +498,24 @@ public class ComputerStation : BaseMountable
 		{
 			string identifier = msg.read.String();
 			RemoveBookmark(identifier, player);
+		}
+	}
+
+	[RPC_Server]
+	public void MoveBookmark(RPCMessage msg)
+	{
+		BasePlayer player = msg.player;
+		if (IsPlayerAtStation(player) && !isStatic)
+		{
+			string item = msg.read.String();
+			int num = msg.read.Int32();
+			int num2 = controlBookmarks.IndexOf(item);
+			if (num2 >= 0 && num >= 0 && num < controlBookmarks.Count && num != num2)
+			{
+				controlBookmarks.RemoveAt(num2);
+				controlBookmarks.Insert(num, item);
+				SendControlBookmarks(player);
+			}
 		}
 	}
 

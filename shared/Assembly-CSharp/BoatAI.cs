@@ -719,6 +719,7 @@ public class BoatAI : BaseEntity
 		{
 			_boatAI.OnAdd(vehicle);
 			vehicle.BeenAttacked += _boatAI.BoatAttacked;
+			vehicle.MounteeAttacked += _boatAI.CrewAttacked;
 			vehicle.Died += _boatAI.BoatDied;
 			vehicle.OnDismountAll += _boatAI.KillAllRemainingScientists;
 			_boatAI.OnAttached();
@@ -737,6 +738,7 @@ public class BoatAI : BaseEntity
 		{
 			_boatAI.OnRemove(vehicle);
 			vehicle.BeenAttacked -= _boatAI.BoatAttacked;
+			vehicle.MounteeAttacked -= _boatAI.CrewAttacked;
 			vehicle.Died -= _boatAI.BoatDied;
 			vehicle.OnDismountAll -= _boatAI.KillAllRemainingScientists;
 		}
@@ -843,6 +845,8 @@ public class BoatAI : BaseEntity
 
 	private const float ROAM_BEACH_RANGE = 50f;
 
+	private const float ROAM_BOARDING_RANGE = 5f;
+
 	private const float SHORE_RUN_DISTANCE = 20f;
 
 	private const float SHORE_RUN_TIME_MIN = 60f;
@@ -863,9 +867,19 @@ public class BoatAI : BaseEntity
 
 	private const float GIVE_UP_IGNORE_TIME = 120f;
 
+	private const float MAX_TARGET_DEPTH = 1f;
+
+	private const float MAX_CHASE_DEPTH = 5f;
+
+	private const float MAX_TARGET_HEIGHT = 20f;
+
+	private const float RETALIATE_TIME = 45f;
+
+	private const float CLIMB_AWAY_GRACE_TIME = 10f;
+
 	private const float RETARGET_INTERVAL = 1f;
 
-	private const float DRIVER_SWAP_DELAY = 3f;
+	private const float DRIVER_SWAP_DELAY = 6f;
 
 	private const int CONTEXT_RESOLUTION = 16;
 
@@ -874,6 +888,8 @@ public class BoatAI : BaseEntity
 	private Vector3 _chaseStartPosition;
 
 	private readonly Dictionary<ulong, float> _ignoredUntil = new Dictionary<ulong, float>();
+
+	private readonly Dictionary<ulong, float> _engageAtAnyHeightUntil = new Dictionary<ulong, float>();
 
 	private bool _isLeaving;
 
@@ -1767,7 +1783,7 @@ public class BoatAI : BaseEntity
 			_replacingDriver = true;
 			_timeSinceDriverDied = TimeSince.op_Implicit(0f);
 		}
-		if (TimeSince.op_Implicit(_timeSinceDriverDied) < 3f || baseMountable.AnyMounted())
+		if (TimeSince.op_Implicit(_timeSinceDriverDied) < 6f || baseMountable.AnyMounted())
 		{
 			return true;
 		}
@@ -1913,6 +1929,7 @@ public class BoatAI : BaseEntity
 			if ((Object)(object)mounted != (Object)null && mounted is HumanNPC humanNPC && (Object)(object)humanNPC != (Object)null)
 			{
 				humanNPC.Brain.SetThinkMode(AIThinkMode.None);
+				humanNPC.Brain.Navigator.ClearFacingDirectionOverride();
 			}
 		}
 	}
@@ -2158,8 +2175,8 @@ public class BoatAI : BaseEntity
 
 	public bool IsPlayerTargetValid(BasePlayer ply)
 	{
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
 		if ((Object)(object)ply == (Object)null)
 		{
 			if (PRINT_DEBUGS)
@@ -2200,6 +2217,14 @@ public class BoatAI : BaseEntity
 			}
 			return false;
 		}
+		if (IsTooHighToEngage(ply))
+		{
+			if (PRINT_DEBUGS)
+			{
+				Debug.LogWarning((object)("[BoatAI] Invalid target: " + ply.displayName + " too high up to engage"));
+			}
+			return false;
+		}
 		object obj = Interface.CallHook("IOnNpcTarget", this, ply);
 		if (obj is bool)
 		{
@@ -2217,14 +2242,59 @@ public class BoatAI : BaseEntity
 		return true;
 	}
 
-	public bool HasLineOfSightToPlayer(BasePlayer ply)
+	public static bool IsTooDeepToSee(BasePlayer ply)
+	{
+		return GetHeadDepth(ply) > 1f;
+	}
+
+	public static bool IsTooDeepToChase(BasePlayer ply)
+	{
+		return GetHeadDepth(ply) > 5f;
+	}
+
+	public static float GetHeadDepth(BasePlayer ply)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		return WaterSystem.OceanLevel - ply.eyes.position.y;
+	}
+
+	private bool IsTooHighToEngage(BasePlayer ply)
+	{
+		if (IsAboveTargetHeight(ply))
+		{
+			if (_engageAtAnyHeightUntil.TryGetValue(ply.userID, out var value))
+			{
+				return !(Time.time < value);
+			}
+			return true;
+		}
+		return false;
+	}
+
+	private static bool IsAboveTargetHeight(BasePlayer ply)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		return ply.eyes.position.y - WaterSystem.OceanLevel > 20f;
+	}
+
+	private void EngageAtAnyHeightFor(ulong userID, float duration)
+	{
+		_engageAtAnyHeightUntil.TryGetValue(userID, out var value);
+		_engageAtAnyHeightUntil[userID] = Mathf.Max(value, Time.time + duration);
+	}
+
+	public bool HasLineOfSightToPlayer(BasePlayer ply)
+	{
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		if (IsTooDeepToSee(ply))
+		{
+			return false;
+		}
 		return GamePhysics.LineOfSight(_boat.CenterPoint() + Vector3.up * _boat.bounds.extents.y, ply.eyes.position, 161546496, _boat);
 	}
 
@@ -2245,18 +2315,27 @@ public class BoatAI : BaseEntity
 		return playerTarget.Player.userID == ply.userID;
 	}
 
-	private static bool IsThreat(BasePlayer ply)
+	private bool IsThreat(BasePlayer ply)
 	{
-		return ply.GetThreatLevel() > 0.5f;
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		if (!(ply.GetThreatLevel() > 0.5f))
+		{
+			return _boat.Distance(((Component)ply).transform.position) < 5f;
+		}
+		return true;
 	}
 
 	private bool IsIgnoredByCrew(BasePlayer ply)
 	{
-		if (Roaming && !IsThreat(ply))
+		if (!IsTooDeepToSee(ply) && !IsTooHighToEngage(ply))
 		{
-			return !IsSameAsActiveTarget(ply);
+			if (Roaming && !IsThreat(ply))
+			{
+				return !IsSameAsActiveTarget(ply);
+			}
+			return false;
 		}
-		return false;
+		return true;
 	}
 
 	public static void SpawnBoatGroup(Vector2 pos, Quaternion rot, HashSet<RHIB> ActiveRHIBS = null, bool registerWithDeepSea = false, bool spawnsPT = true)
@@ -2694,6 +2773,7 @@ public class BoatAI : BaseEntity
 			ExitState();
 			_boat.RemoveAIDriver(runCallbacks: false);
 			_boat.BeenAttacked -= BoatAttacked;
+			_boat.MounteeAttacked -= CrewAttacked;
 			BoatAICoordination.Unregister(this);
 			if (InGroup)
 			{
@@ -3029,10 +3109,24 @@ public class BoatAI : BaseEntity
 		{
 			return;
 		}
+		if (!IsAboveTargetHeight(playerTarget.Player))
+		{
+			EngageAtAnyHeightFor(playerTarget.Player.userID, 10f);
+		}
 		bool flag = HasLineOfSightToPlayer(playerTarget.Player);
 		if (flag)
 		{
 			ShareSighting(playerTarget.Player);
+		}
+		else if (PRINT_DEBUGS && IsTooDeepToSee(playerTarget.Player))
+		{
+			Debug.Log((object)string.Format("[BoatAI] {0} is {1:F1}m under, too deep to see. Dropping them at {2}m or after {3:F0}s unseen", new object[4]
+			{
+				playerTarget.Player.displayName,
+				GetHeadDepth(playerTarget.Player),
+				5f,
+				45f - (Time.time - playerTarget.LastSeen)
+			}));
 		}
 		if (!flag || playerTarget.Player.IsWounded())
 		{
@@ -3152,10 +3246,9 @@ public class BoatAI : BaseEntity
 	private BasePlayer FindClosestPlayerTarget(BasePlayer ignore = null)
 	{
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("BoatAI.FindTarget"))
 		{
 			PooledList<BasePlayer> val = Pool.Get<PooledList<BasePlayer>>();
@@ -3166,7 +3259,7 @@ public class BoatAI : BaseEntity
 				float num = float.MaxValue;
 				foreach (BasePlayer item in (List<BasePlayer>)(object)val)
 				{
-					if (!((Object)(object)item == (Object)(object)ignore) && IsPlayerTargetValid(item) && IsPlayerInRange(item, _searchRange) && !(((Component)item).transform.position.y < -5f) && (!Roaming || IsThreat(item)) && !BoatAICoordination.IsTargetClaimedByAnotherGroup(this, item) && HasLineOfSightToPlayer(item))
+					if (!((Object)(object)item == (Object)(object)ignore) && IsPlayerTargetValid(item) && IsPlayerInRange(item, _searchRange) && (!Roaming || IsThreat(item)) && !BoatAICoordination.IsTargetClaimedByAnotherGroup(this, item) && HasLineOfSightToPlayer(item))
 					{
 						float num2 = Vector3.SqrMagnitude(((Component)item).transform.position - ((Component)_boat).transform.position);
 						if (item.IsWounded())
@@ -3191,27 +3284,47 @@ public class BoatAI : BaseEntity
 
 	private void BoatAttacked(HitInfo info)
 	{
-		if (!((Object)(object)info.InitiatorPlayer != (Object)null))
+		BasePlayer initiatorPlayer = info.InitiatorPlayer;
+		if (!((Object)(object)initiatorPlayer == (Object)null) && !initiatorPlayer.IsNpc)
+		{
+			RememberAttacker(initiatorPlayer);
+			if (IsPlayerTargetValid(initiatorPlayer))
+			{
+				PursuePlayer(initiatorPlayer, Time.time);
+			}
+		}
+	}
+
+	private void CrewAttacked(HitInfo info)
+	{
+		BasePlayer initiatorPlayer = info.InitiatorPlayer;
+		if (!((Object)(object)initiatorPlayer == (Object)null) && !initiatorPlayer.IsNpc)
+		{
+			RememberAttacker(initiatorPlayer);
+			if (!IsSameAsActiveTarget(initiatorPlayer) && IsPlayerTargetValid(initiatorPlayer))
+			{
+				PursuePlayer(initiatorPlayer, Time.time);
+			}
+		}
+	}
+
+	private void RememberAttacker(BasePlayer attacker)
+	{
+		ulong userID = attacker.userID;
+		_ignoredUntil.Remove(userID);
+		EngageAtAnyHeightFor(userID, 45f);
+		ListHashSet<BoatAI> val = (InGroup ? BoatAICoordination.GetGroupMembers(GroupId) : null);
+		if (val == null)
 		{
 			return;
 		}
-		BasePlayer initiatorPlayer = info.InitiatorPlayer;
-		ulong userID = initiatorPlayer.userID;
-		_ignoredUntil.Remove(userID);
-		ListHashSet<BoatAI> val = (InGroup ? BoatAICoordination.GetGroupMembers(GroupId) : null);
-		if (val != null)
+		for (int i = 0; i < val.Count; i++)
 		{
-			for (int i = 0; i < val.Count; i++)
+			if ((Object)(object)val[i] != (Object)null)
 			{
-				if ((Object)(object)val[i] != (Object)null)
-				{
-					val[i]._ignoredUntil.Remove(userID);
-				}
+				val[i]._ignoredUntil.Remove(userID);
+				val[i].EngageAtAnyHeightFor(userID, 45f);
 			}
-		}
-		if (IsPlayerTargetValid(initiatorPlayer))
-		{
-			PursuePlayer(info.InitiatorPlayer, Time.time);
 		}
 	}
 

@@ -59,7 +59,7 @@ public class HorseModifiers : BaseModifiers<RidableHorse>
 		{
 			if (modifier2 != null && (!fromDisk || modifier2.source != 2))
 			{
-				Modifier modifier = new Modifier();
+				Modifier modifier = Pool.Get<Modifier>();
 				modifier.Init((Modifier.ModifierType)modifier2.type, (Modifier.ModifierSource)modifier2.source, modifier2.value, modifier2.duration, modifier2.timeRemaining);
 				Add(modifier);
 			}
