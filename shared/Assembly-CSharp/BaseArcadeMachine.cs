@@ -257,7 +257,7 @@ public class BaseArcadeMachine : BaseVehicle
 		base.PlayerMounted(player, seat);
 		ClientRPC(RpcTarget.Player("BeginHosting", player));
 		using FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate);
-		flagsUpdateScope.Set(Flags.Reserved6, b: true, recursive: true);
+		flagsUpdateScope.Set(Flags.Reserved6, b: true);
 	}
 
 	public override void PlayerDismounted(BasePlayer player, BaseMountable seat)
@@ -266,7 +266,7 @@ public class BaseArcadeMachine : BaseVehicle
 		ClientRPC(RpcTarget.Player("EndHosting", player));
 		using (FlagsUpdateScope flagsUpdateScope = StartSetFlags(FlagsUpdateMode.SendNetworkUpdate))
 		{
-			flagsUpdateScope.Set(Flags.Reserved6, b: false, recursive: true);
+			flagsUpdateScope.Set(Flags.Reserved6, b: false);
 		}
 		if (!AnyMounted())
 		{

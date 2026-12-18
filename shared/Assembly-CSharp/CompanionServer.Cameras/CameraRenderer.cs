@@ -33,7 +33,7 @@ public class CameraRenderer : IPooled
 		public EntityId ColliderId;
 	}
 
-	private readonly Dictionary<EntityId, BaseEntity> _colliderToEntity = new Dictionary<EntityId, BaseEntity>();
+	private readonly Dictionary<BasePlayer, int> _rayPlayers = new Dictionary<BasePlayer, int>();
 
 	private ulong? _cachedViewerSteamId;
 
@@ -116,6 +116,10 @@ public class CameraRenderer : IPooled
 	public static float probeRadius = 0f;
 
 	private const int MaxCachedColliderEntities = 8192;
+
+	private const int PlayerLayerMask = 131072;
+
+	private const float PlayerRayMargin = 2f;
 
 	private const float PositionTolerance = 0.01f;
 
@@ -232,69 +236,58 @@ public class CameraRenderer : IPooled
 
 	private void ResetRays()
 	{
-		_colliderToEntity.Clear();
+		_rayPlayers.Clear();
 		_cachedViewerSteamId = null;
 		_cachedViewer = null;
 	}
 
-	private void TrackRayEntity(EntityId colliderId, BaseEntity ent)
+	private void BroadcastRays(List<Connection> viewers, List<BasePlayer> seenPlayers, byte[] dataBuffer, int dataBufferLength, int sampleCount)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		if (ent is BasePlayer)
-		{
-			_colliderToEntity[colliderId] = ent;
-		}
-	}
-
-	private void ForgetRayEntity(EntityId colliderId)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		_colliderToEntity.Remove(colliderId);
-	}
-
-	private void BroadcastRays(List<Connection> viewers, byte[] dataBuffer, int dataBufferLength, int sampleCount)
-	{
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0257: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0289: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0293: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0233: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0311: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0316: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0318: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0321: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0330: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0339: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0342: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0347: Unknown result type (might be due to invalid IL or missing references)
+		foreach (BasePlayer seenPlayer in seenPlayers)
+		{
+			_rayPlayers[seenPlayer] = _renderCount;
+		}
 		ulong num = rc.ControllingViewerId?.SteamId ?? 0;
 		if (num == 0L)
 		{
@@ -328,28 +321,35 @@ public class CameraRenderer : IPooled
 			val.cameraRays.cameraRotation = _renderRotation.eulerAngles * (MathF.PI / 180f);
 			val.cameraRays.sampleRotation = rotation.eulerAngles * (MathF.PI / 180f);
 			val.cameraRays.time = _renderTime;
-			HashSet<BaseEntity> hashSet = Pool.Get<HashSet<BaseEntity>>();
-			foreach (BaseEntity value in _colliderToEntity.Values)
+			List<BasePlayer> list = Pool.Get<List<BasePlayer>>();
+			foreach (var (basePlayer2, num3) in _rayPlayers)
 			{
-				if (value.IsValid() && hashSet.Add(value))
+				if (!basePlayer2.IsValid() || _renderCount - num3 > entityMaxAge)
 				{
-					Vector3 position2 = ((Component)value).transform.position;
-					float num2 = Vector3.Distance(position2, position);
-					if (!(num2 > (float)playerMaxDistance))
-					{
-						Entity val2 = Pool.Get<Entity>();
-						val2.type = (EntityType)2;
-						val2.entityId = ObscureEntityId(value.net.ID);
-						val2.position = inverse.MultiplyPoint3x4(position2);
-						Quaternion val3 = Quaternion.Inverse(((Component)value).transform.rotation) * rotation;
-						val2.rotation = val3.eulerAngles * (MathF.PI / 180f);
-						val2.size = Vector3.Scale(value.bounds.size, ((Component)value).transform.localScale);
-						val2.name = ((num2 <= (float)playerNameMaxDistance) ? ((BasePlayer)value).displayName : null);
-						val.cameraRays.entities.Add(val2);
-					}
+					list.Add(basePlayer2);
+					continue;
+				}
+				Vector3 position2 = ((Component)basePlayer2).transform.position;
+				float num4 = Vector3.Distance(position2, position);
+				if (!(num4 > (float)playerMaxDistance))
+				{
+					Entity val2 = Pool.Get<Entity>();
+					val2.type = (EntityType)2;
+					val2.entityId = ObscureEntityId(basePlayer2.net.ID);
+					val2.position = inverse.MultiplyPoint3x4(position2);
+					Quaternion val3 = Quaternion.Inverse(((Component)basePlayer2).transform.rotation) * rotation;
+					val2.rotation = val3.eulerAngles * (MathF.PI / 180f);
+					Bounds colliderBounds = basePlayer2.GetColliderBounds();
+					val2.size = colliderBounds.size;
+					val2.name = ((num4 <= (float)playerNameMaxDistance) ? basePlayer2.displayName : null);
+					val.cameraRays.entities.Add(val2);
 				}
 			}
-			Pool.FreeUnmanaged<BaseEntity>(ref hashSet);
+			foreach (BasePlayer item in list)
+			{
+				_rayPlayers.Remove(item);
+			}
+			Pool.FreeUnmanaged<BasePlayer>(ref list);
 			val.cameraRays.entities.Sort((Entity x, Entity y) => x.entityId.Value.CompareTo(y.entityId.Value));
 			Server.Broadcast(viewers, val);
 		}
@@ -489,14 +489,15 @@ public class CameraRenderer : IPooled
 		}));
 		ChooseProbes(in cameraTransform);
 		_task = instance.BorrowTask();
-		_nextSampleOffset = _task.Start(width, height, _fieldOfView, nearPlane, farPlane, layerMask, in cameraTransform, _sampleCount, _sampleOffset, SampleJitter, _jitterSeed, _knownColliders, _probeTargets);
+		float playerDistance = Mathf.Min((float)playerMaxDistance + 2f, farPlane);
+		_nextSampleOffset = _task.Start(width, height, _fieldOfView, nearPlane, farPlane, layerMask & -131073, layerMask & 0x20000, playerDistance, in cameraTransform, _sampleCount, _sampleOffset, SampleJitter, _jitterSeed, _knownColliders, _probeTargets);
 		state = CameraRendererState.Rendering;
 	}
 
 	public void CompleteRender()
 	{
 		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0233: Unknown result type (might be due to invalid IL or missing references)
 		CameraRendererManager instance = SingletonComponent<CameraRendererManager>.Instance;
 		if ((Object)(object)instance == (Object)null)
 		{
@@ -536,31 +537,41 @@ public class CameraRenderer : IPooled
 			Server.GetCameraViewers(new CameraTarget(entity.net.ID), list, list2, list3);
 			byte[] array = Shared.ArrayPool.Rent(_sampleCount * 4);
 			List<EntityId> list4 = Pool.Get<List<EntityId>>();
-			int dataBufferLength = _task.ExtractRayData(array, list4);
+			List<EntityId> list5 = Pool.Get<List<EntityId>>();
+			int dataBufferLength = _task.ExtractRayData(array, list4, list5);
 			List<ProbeResult> probed = Pool.Get<List<ProbeResult>>();
 			ReadProbes(probed);
 			instance.ReturnTask(ref _task);
 			double realtimeSinceStartup = TimeEx.realtimeSinceStartup;
 			_renderCount++;
+			List<BasePlayer> list6 = Pool.Get<List<BasePlayer>>();
+			FindSeenPlayers(list5, list6);
+			Pool.FreeUnmanaged<EntityId>(ref list5);
 			if (list3.Count > 0)
 			{
-				MarkEntitiesSeen(list4, probed);
+				MarkEntitiesSeen(list4, list6, probed);
 			}
 			else if (_visibleEntities.Count > 0)
 			{
 				ForgetVisibleEntities();
 			}
 			Pool.FreeUnmanaged<ProbeResult>(ref probed);
+			if (_colliderEntities.Count > 8192)
+			{
+				TrimColliderEntities();
+			}
 			UpdateCollidersMap(list4, list2.Count > 0);
 			Pool.FreeUnmanaged<EntityId>(ref list4);
 			if (list2.Count > 0)
 			{
-				BroadcastRays(list2, array, dataBufferLength, _sampleCount);
+				BroadcastRays(list2, list6, array, dataBufferLength, _sampleCount);
 			}
 			else
 			{
+				_rayPlayers.Clear();
 				Shared.ArrayPool.Return(array);
 			}
+			Pool.FreeUnmanaged<BasePlayer>(ref list6);
 			if (list3.Count > 0)
 			{
 				BroadcastView(list3, realtimeSinceStartup);
@@ -641,14 +652,12 @@ public class CameraRenderer : IPooled
 		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
 		List<EntityId> list = Pool.Get<List<EntityId>>();
 		foreach (EntityId key in _knownColliders.Keys)
 		{
@@ -673,7 +682,6 @@ public class CameraRenderer : IPooled
 		foreach (EntityId item3 in list2)
 		{
 			_knownColliders.Remove(item3);
-			ForgetRayEntity(item3);
 		}
 		Pool.FreeUnmanaged<EntityId>(ref list2);
 		List<(EntityId, int)> evictable = Pool.Get<List<(EntityId, int)>>();
@@ -692,25 +700,14 @@ public class CameraRenderer : IPooled
 					continue;
 				}
 				bool flag = _knownColliders.Count >= 512;
-				if (flag && i >= 512)
+				if (!flag || i < 512)
 				{
-					continue;
-				}
-				Collider collider = CameraBurstUtil.GetCollider(val);
-				if (!((Object)(object)collider == (Object)null) && (!flag || FreeColliderSlot(evictable, ref nextEvictable)))
-				{
-					byte item;
-					if (collider is TerrainCollider)
+					Collider collider = CameraBurstUtil.GetCollider(val);
+					if (!((Object)(object)collider == (Object)null) && (!flag || FreeColliderSlot(evictable, ref nextEvictable)))
 					{
-						item = 1;
+						byte item = (byte)((collider is TerrainCollider) ? 1 : GetMaterialIndex(collider.sharedMaterial));
+						_knownColliders[val] = (item, 0);
 					}
-					else
-					{
-						BaseEntity ent = GameObjectEx.ToBaseEntity(collider);
-						item = GetMaterialIndex(collider.sharedMaterial, ent);
-						TrackRayEntity(val, ServerEntityOf(ent));
-					}
-					_knownColliders[val] = (item, 0);
 				}
 			}
 		}
@@ -723,7 +720,6 @@ public class CameraRenderer : IPooled
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
@@ -745,24 +741,43 @@ public class CameraRenderer : IPooled
 			if (_knownColliders.TryGetValue(item2, out (byte, int) value) && value.Item2 > 0)
 			{
 				_knownColliders.Remove(item2);
-				ForgetRayEntity(item2);
 				return true;
 			}
 		}
 		return false;
 	}
 
-	private void MarkEntitiesSeen(List<EntityId> colliderIds, List<ProbeResult> probed)
+	private void FindSeenPlayers(List<EntityId> colliderIds, List<BasePlayer> players)
+	{
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		int lookups = 0;
+		foreach (EntityId colliderId in colliderIds)
+		{
+			if (TryEntityOf(colliderId, ref lookups, out var ent) && ent is BasePlayer basePlayer && basePlayer.IsValid() && !players.Contains(basePlayer))
+			{
+				players.Add(basePlayer);
+			}
+		}
+	}
+
+	private void MarkEntitiesSeen(List<EntityId> colliderIds, List<BasePlayer> seenPlayers, List<ProbeResult> probed)
 	{
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 position = ((Component)entity).transform.position;
+		foreach (BasePlayer seenPlayer in seenPlayers)
+		{
+			TryMarkSeen(seenPlayer, position);
+		}
 		int lookups = 0;
 		foreach (EntityId colliderId in colliderIds)
 		{
@@ -777,10 +792,6 @@ public class CameraRenderer : IPooled
 			{
 				TryMarkSeen(item.Entity, position);
 			}
-		}
-		if (_colliderEntities.Count > 8192)
-		{
-			TrimColliderEntities();
 		}
 	}
 
@@ -1928,27 +1939,17 @@ public class CameraRenderer : IPooled
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private static byte GetMaterialIndex(PhysicsMaterial material, BaseEntity entity)
+	private static byte GetMaterialIndex(PhysicsMaterial material)
 	{
-		switch (AssetNameCache.GetName(material))
+		return AssetNameCache.GetName(material) switch
 		{
-		case "Water":
-			return 2;
-		case "Rock":
-			return 3;
-		case "Stones":
-			return 4;
-		case "Wood":
-			return 5;
-		case "Metal":
-			return 6;
-		default:
-			if ((Object)(object)entity != (Object)null && entity is BasePlayer)
-			{
-				return 7;
-			}
-			return 0;
-		}
+			"Water" => (byte)2, 
+			"Rock" => (byte)3, 
+			"Stones" => (byte)4, 
+			"Wood" => (byte)5, 
+			"Metal" => (byte)6, 
+			_ => (byte)0, 
+		};
 	}
 
 	static CameraRenderer()

@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using ConVar;
 using Epic.OnlineServices;
 using Epic.OnlineServices.AntiCheatCommon;
 using Epic.OnlineServices.AntiCheatServer;
 using Epic.OnlineServices.Connect;
 using Epic.OnlineServices.Reports;
+using Facepunch.Rust;
 using Network;
 using Oxide.Core;
 using Unity.Collections;
@@ -13,6 +15,17 @@ using UnityEngine;
 
 public static class EACServer
 {
+	private class PendingClient
+	{
+		public Connection Connection;
+
+		public string ProductUserId;
+
+		public EAC.SystemConfig RequiredSystemConfig;
+
+		public float Deadline;
+	}
+
 	private static AntiCheatServerInterface Interface = null;
 
 	private static ReportsInterface Reports = null;
@@ -22,6 +35,10 @@ public static class EACServer
 	private static ConcurrentDictionary<Connection, uint> connection2client = new ConcurrentDictionary<Connection, uint>();
 
 	private static ConcurrentDictionary<Connection, AntiCheatCommonClientAuthStatus> connection2status = new ConcurrentDictionary<Connection, AntiCheatCommonClientAuthStatus>();
+
+	private const float TokenVerifyTimeoutSeconds = 20f;
+
+	private static ConcurrentDictionary<uint, PendingClient> pendingClients = new ConcurrentDictionary<uint, PendingClient>();
 
 	private static uint clientHandleCounter = 0u;
 
@@ -156,75 +173,67 @@ public static class EACServer
 		connection2status[connection] = (AntiCheatCommonClientAuthStatus)2;
 	}
 
+	private static void KickForToken(Connection connection, string reason)
+	{
+		Debug.Log((object)$"[EAC] Kicking {connection.userid} / {connection.username} ({reason})");
+		connection.authStatusEAC = "eactoken";
+		Net.sv.Kick(connection, "EAC: " + reason);
+	}
+
 	private static void OnVerifyIdToken(ref VerifyIdTokenCallbackInfo data)
 	{
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Invalid comparison between Unknown and I4
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		if (!ConVar.Server.anticheattoken)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Invalid comparison between Unknown and I4
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0086: Invalid comparison between Unknown and I4
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)data.ResultCode == 19)
 		{
-			Debug.LogWarning((object)"[EAC] Verify ID token skipped: server.anticheattoken == false");
 			return;
 		}
-		IntPtr client = (IntPtr)data.ClientData;
-		Connection connection = GetConnection(client);
-		if (connection == null)
+		IntPtr intPtr = (IntPtr)data.ClientData;
+		if (!pendingClients.TryRemove((uint)(int)intPtr, out var value))
 		{
-			Debug.LogError((object)("[EAC] Verify ID token for invalid client: " + client));
+			Debug.LogWarning((object)("[EAC] Verify ID token result for a client that left or timed out: " + intPtr));
 			return;
 		}
-		if (connection.IsDevelopmentBuild())
-		{
-			Debug.LogWarning((object)("[EAC] Verify ID token skipped for unprotected client: " + connection.ToString()));
-			return;
-		}
+		Connection connection = value.Connection;
 		if ((int)data.ResultCode != 0)
 		{
-			string text = "Verify ID token " + ((object)data.ResultCode/*cast due to constrained. prefix*/).ToString();
-			Debug.Log((object)$"[EAC] Kicking {connection.userid} / {connection.username} ({text})");
-			connection.authStatusEAC = "eactoken";
-			Net.sv.Kick(connection, "EAC: " + text);
+			KickForToken(connection, "Verify ID token " + ((object)data.ResultCode/*cast due to constrained. prefix*/).ToString());
 			return;
 		}
 		if (!data.IsAccountInfoPresent || (int)data.AccountIdType != 1 || data.AccountId == (Utf8String)null)
 		{
-			string text2 = "Verify ID token missing Steam account (" + (data.IsAccountInfoPresent ? ((object)data.AccountIdType/*cast due to constrained. prefix*/).ToString() : "none") + ")";
-			Debug.Log((object)$"[EAC] Kicking {connection.userid} / {connection.username} ({text2})");
-			connection.authStatusEAC = "eactoken";
-			Net.sv.Kick(connection, "EAC: " + text2);
+			KickForToken(connection, "Verify ID token missing Steam account (" + (data.IsAccountInfoPresent ? ((object)data.AccountIdType/*cast due to constrained. prefix*/).ToString() : "none") + ")");
 			return;
 		}
-		string text3 = ((object)data.AccountId).ToString();
-		string text4 = connection.userid.ToString();
-		if (text3 != text4)
+		string text = ((object)data.AccountId).ToString();
+		string text2 = connection.userid.ToString();
+		if (text != text2)
 		{
-			string text5 = "Verify ID token account mismatch with " + text3 + " != " + text4;
-			Debug.Log((object)$"[EAC] Kicking {connection.userid} / {connection.username} ({text5})");
-			connection.authStatusEAC = "eactoken";
-			Net.sv.Kick(connection, "EAC: " + text5);
+			KickForToken(connection, "Verify ID token account mismatch with " + text + " != " + text2);
+		}
+		else
+		{
+			RegisterClient(connection, intPtr, value.ProductUserId, unprotected: false, tokenVerified: true, value.RequiredSystemConfig);
 		}
 	}
 
 	private static void OnClientAuthStatusChanged(ref OnClientAuthStatusChangedCallbackInfo data)
 	{
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Invalid comparison between Unknown and I4
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Invalid comparison between Unknown and I4
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Expected Obj, but got Unknown
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Invalid comparison between Unknown and I4
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Invalid comparison between Unknown and I4
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 		using (TimeWarning.New("AntiCheatKickPlayer", 10))
 		{
 			IntPtr clientHandle = data.ClientHandle;
@@ -245,11 +254,6 @@ public static class EACServer
 			else if ((int)data.ClientAuthStatus == 2)
 			{
 				OnAuthenticatedRemote(connection);
-				IdToken val3 = default;
-				val3.ProductUserId = ProductUserId.FromString(Utf8String.op_Implicit(connection.anticheatId));
-				val3.JsonWebToken = Utf8String.op_Implicit(connection.anticheatToken);
-				IdToken val4 = val3;
-				EOS.VerifyIdToken(clientHandle, val4, (OnVerifyIdTokenCallback)OnVerifyIdToken);
 			}
 		}
 	}
@@ -331,38 +335,39 @@ public static class EACServer
 
 	public static void DoStartup()
 	{
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Expected Obj, but got Unknown
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Expected Obj, but got Unknown
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0129: Expected Obj, but got Unknown
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Expected Obj, but got Unknown
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Expected Obj, but got Unknown
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Expected Obj, but got Unknown
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
 		if (Net.sv.secure && !Application.isEditor)
 		{
 			client2connection.Clear();
 			connection2client.Clear();
 			connection2status.Clear();
+			pendingClients.Clear();
 			AddNotifyClientActionRequiredOptions val = default;
 			AddNotifyClientAuthStatusChangedOptions val2 = default;
 			AddNotifyMessageToClientOptions val3 = default;
@@ -401,23 +406,37 @@ public static class EACServer
 
 	public static void DoUpdate()
 	{
-		if (Net.sv.secure && !Application.isEditor)
+		if (!Net.sv.secure || Application.isEditor)
 		{
-			EOS.Tick();
+			return;
+		}
+		EOS.Tick();
+		if (pendingClients.IsEmpty)
+		{
+			return;
+		}
+		float realtimeSinceStartup = Time.realtimeSinceStartup;
+		foreach (KeyValuePair<uint, PendingClient> pendingClient in pendingClients)
+		{
+			if (realtimeSinceStartup > pendingClient.Value.Deadline && pendingClients.TryRemove(pendingClient.Key, out var value))
+			{
+				KickForToken(value.Connection, "Verify ID token timed out");
+			}
 		}
 	}
 
 	public static void DoShutdown()
 	{
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 		if (Net.sv.secure && !Application.isEditor)
 		{
 			client2connection.Clear();
 			connection2client.Clear();
 			connection2status.Clear();
+			pendingClients.Clear();
 			if ((Handle)(object)Interface != (Handle)null)
 			{
 				Debug.Log((object)"EasyAntiCheat Server Shutting Down");
@@ -437,85 +456,133 @@ public static class EACServer
 
 	public static void OnLeaveGame(Connection connection)
 	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		AntiCheatCommonClientAuthStatus value3;
-		if (Net.sv.secure && !Application.isEditor)
-		{
-			if ((Handle)(object)Interface != (Handle)null)
-			{
-				IntPtr client = GetClient(connection);
-				if (client != IntPtr.Zero)
-				{
-					UnregisterClientOptions val = default;
-					val.ClientHandle = client;
-					UnregisterClientOptions val2 = val;
-					Interface.UnregisterClient(ref val2);
-					client2connection.TryRemove((uint)(int)client, out var _);
-				}
-				connection2client.TryRemove(connection, out var _);
-				connection2status.TryRemove(connection, out value3);
-			}
-		}
-		else
-		{
-			connection2status.TryRemove(connection, out value3);
-		}
-	}
-
-	public static void OnJoinGame(Connection connection, EAC.SystemConfig requiredSystemConfig)
-	{
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0103: Invalid comparison between Unknown and I4
-		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		AntiCheatCommonClientAuthStatus value4;
 		if (Net.sv.secure && !Application.isEditor)
 		{
 			if (!((Handle)(object)Interface != (Handle)null))
 			{
 				return;
 			}
-			IntPtr intPtr = GenerateCompatibilityClient();
-			if (intPtr == IntPtr.Zero)
+			foreach (KeyValuePair<uint, PendingClient> pendingClient in pendingClients)
 			{
-				Debug.LogError((object)("[EAC] GenerateCompatibilityClient returned invalid client: " + intPtr));
-				return;
+				if (pendingClient.Value.Connection == connection)
+				{
+					pendingClients.TryRemove(pendingClient.Key, out var _);
+				}
 			}
-			RegisterClientOptions val = default;
-			val.ClientHandle = intPtr;
-			val.UserId = ProductUserId.FromString(Utf8String.op_Implicit(connection.anticheatId));
-			val.IpAddress = Utf8String.op_Implicit(connection.IPAddressWithoutPort());
-			val.ClientType = (AntiCheatCommonClientType)(connection.IsDevelopmentBuild() ? 1 : 0);
-			val.ClientPlatform = (AntiCheatCommonClientPlatform)((connection.os == "windows") ? 1 : ((connection.os == "linux") ? 3 : ((connection.os == "mac") ? 2 : 0)));
-			val.Reserved01 = (int)((!connection.IsDevelopmentBuild()) ? requiredSystemConfig : EAC.SystemConfig.None);
-			RegisterClientOptions val2 = val;
-			if ((int)val2.ClientType == 1)
+			IntPtr client = GetClient(connection);
+			if (client != IntPtr.Zero)
 			{
-				Debug.LogWarning((object)("[EAC] Joining game as unprotected client: " + connection.ToString()));
+				UnregisterClientOptions val = default;
+				val.ClientHandle = client;
+				UnregisterClientOptions val2 = val;
+				Interface.UnregisterClient(ref val2);
+				client2connection.TryRemove((uint)(int)client, out var _);
 			}
-			SetClientDetailsOptions val3 = default;
-			val3.ClientHandle = intPtr;
-			val3.ClientFlags = (AntiCheatCommonClientFlags)(connection.authLevel != 0);
-			SetClientDetailsOptions val4 = val3;
-			Interface.RegisterClient(ref val2);
-			Interface.SetClientDetails(ref val4);
-			client2connection.TryAdd((uint)(int)intPtr, connection);
-			connection2client.TryAdd(connection, (uint)(int)intPtr);
-			connection2status.TryAdd(connection, (AntiCheatCommonClientAuthStatus)0);
+			connection2client.TryRemove(connection, out var _);
+			connection2status.TryRemove(connection, out value4);
+		}
+		else
+		{
+			connection2status.TryRemove(connection, out value4);
+		}
+	}
+
+	public static void OnJoinGame(Connection connection, EAC.SystemConfig requiredSystemConfig)
+	{
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Expected Obj, but got Unknown
+		if (Net.sv.secure && !Application.isEditor)
+		{
+			if ((Handle)(object)Interface != (Handle)null)
+			{
+				IntPtr intPtr = GenerateCompatibilityClient();
+				if (intPtr == IntPtr.Zero)
+				{
+					Debug.LogError((object)("[EAC] GenerateCompatibilityClient returned invalid client: " + intPtr));
+					return;
+				}
+				if (connection.IsDevelopmentBuild())
+				{
+					RegisterClient(connection, intPtr, connection.anticheatId, unprotected: true, tokenVerified: false, requiredSystemConfig);
+					return;
+				}
+				if (!ConVar.Server.anticheattoken)
+				{
+					Debug.LogWarning((object)"[EAC] Verify ID token skipped: server.anticheattoken == false");
+					RegisterClient(connection, intPtr, connection.anticheatId, unprotected: false, tokenVerified: false, requiredSystemConfig);
+					return;
+				}
+				string anticheatId = connection.anticheatId;
+				pendingClients[(uint)(int)intPtr] = new PendingClient
+				{
+					Connection = connection,
+					ProductUserId = anticheatId,
+					RequiredSystemConfig = requiredSystemConfig,
+					Deadline = Time.realtimeSinceStartup + 20f
+				};
+				IdToken val = default;
+				val.ProductUserId = ProductUserId.FromString(Utf8String.op_Implicit(anticheatId));
+				val.JsonWebToken = Utf8String.op_Implicit(connection.anticheatToken);
+				IdToken val2 = val;
+				EOS.VerifyIdToken(intPtr, val2, (OnVerifyIdTokenCallback)OnVerifyIdToken);
+			}
 		}
 		else
 		{
 			connection2status.TryAdd(connection, (AntiCheatCommonClientAuthStatus)0);
 			OnAuthenticatedLocal(connection);
 			OnAuthenticatedRemote(connection);
+		}
+	}
+
+	private static void RegisterClient(Connection connection, IntPtr client, string productUserId, bool unprotected, bool tokenVerified, EAC.SystemConfig requiredSystemConfig)
+	{
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Invalid comparison between Unknown and I4
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		if (!((Handle)(object)Interface == (Handle)null))
+		{
+			RegisterClientOptions val = default;
+			val.ClientHandle = client;
+			val.UserId = ProductUserId.FromString(Utf8String.op_Implicit(productUserId));
+			val.IpAddress = Utf8String.op_Implicit(connection.IPAddressWithoutPort());
+			val.ClientType = (AntiCheatCommonClientType)(unprotected ? 1 : 0);
+			val.ClientPlatform = (AntiCheatCommonClientPlatform)((connection.os == "windows") ? 1 : ((connection.os == "linux") ? 3 : ((connection.os == "mac") ? 2 : 0)));
+			val.Reserved01 = (int)((!unprotected) ? requiredSystemConfig : EAC.SystemConfig.None);
+			RegisterClientOptions val2 = val;
+			if ((int)val2.ClientType == 1)
+			{
+				Debug.LogWarning((object)("[EAC] Joining game as unprotected client: " + connection.ToString()));
+			}
+			SetClientDetailsOptions val3 = default;
+			val3.ClientHandle = client;
+			val3.ClientFlags = (AntiCheatCommonClientFlags)(connection.authLevel != 0);
+			SetClientDetailsOptions val4 = val3;
+			Result val5 = Interface.RegisterClient(ref val2);
+			Interface.SetClientDetails(ref val4);
+			Facepunch.Rust.Analytics.Azure.OnEACRegister(connection, productUserId, ((object)val2.ClientType/*cast due to constrained. prefix*/).ToString(), ((object)val5/*cast due to constrained. prefix*/).ToString(), tokenVerified);
+			client2connection.TryAdd((uint)(int)client, connection);
+			connection2client.TryAdd(connection, (uint)(int)client);
+			connection2status.TryAdd(connection, (AntiCheatCommonClientAuthStatus)0);
 		}
 	}
 

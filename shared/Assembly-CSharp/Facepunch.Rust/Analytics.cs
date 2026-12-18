@@ -286,6 +286,8 @@ public static class Analytics
 
 			public const string SteamAuth = "steam_auth";
 
+			public const string EacRegister = "eac_register";
+
 			public const string ParachuteUsed = "parachute_used";
 
 			public const string MountEntity = "mount";
@@ -2790,6 +2792,34 @@ public static class Analytics
 			{
 				SubmitPoint(EventRecord.New("steam_auth").AddField("user", userId).AddField("owner", ownerUserId)
 					.AddField("response", authResponse)
+					.AddField("server_port", Net.sv.port)
+					.AddField("network_mode", Net.sv.ProtocolId)
+					.AddField("player_count", BasePlayer.activePlayerList.Count)
+					.AddField("max_players", ConVar.Server.maxplayers)
+					.AddField("hostname", ConVar.Server.hostname)
+					.AddField("secure", Net.sv.secure));
+			}
+			catch (Exception ex)
+			{
+				Debug.LogException(ex);
+			}
+		}
+
+		public static void OnEACRegister(Connection connection, string productUserId, string clientType, string result, bool tokenVerified)
+		{
+			if (connection == null)
+			{
+				return;
+			}
+			try
+			{
+				SubmitPoint(EventRecord.New("eac_register").AddField("steam_id", connection.userid).AddField("owner_steam_id", connection.ownerid)
+					.AddField("product_user_id", productUserId ?? string.Empty)
+					.AddField("client_type", clientType)
+					.AddField("result", result)
+					.AddField("token_verified", tokenVerified)
+					.AddField("os", connection.os ?? string.Empty)
+					.AddField("auth_level", connection.authLevel)
 					.AddField("server_port", Net.sv.port)
 					.AddField("network_mode", Net.sv.ProtocolId)
 					.AddField("player_count", BasePlayer.activePlayerList.Count)

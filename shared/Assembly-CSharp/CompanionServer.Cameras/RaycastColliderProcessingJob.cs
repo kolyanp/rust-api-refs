@@ -13,38 +13,52 @@ public struct RaycastColliderProcessingJob : IJob
 
 	public NativeArray<EntityId> foundColliders;
 
+	public NativeArray<int> foundPlayersLength;
+
+	public NativeArray<EntityId> foundPlayers;
+
 	public void Execute()
 	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		int num = math.min(foundCollidersLength[0], foundColliders.Length);
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		SortByHits(foundCollidersLength, foundColliders);
+		SortByHits(foundPlayersLength, foundPlayers);
+	}
+
+	private static void SortByHits(NativeArray<int> foundLength, NativeArray<EntityId> found)
+	{
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		int num = math.min(foundLength[0], found.Length);
 		if (num <= 1)
 		{
 			return;
 		}
-		SortAscending(ref foundColliders, 0, num - 1);
+		SortAscending(ref found, 0, num - 1);
 		NativeArray<int> counts = new NativeArray<int>(num, (Allocator)2, (NativeArrayOptions)0);
 		int num2 = 0;
 		int i = 0;
 		while (i < num)
 		{
-			EntityId val = foundColliders[i];
+			EntityId val = found[i];
 			int num3 = 0;
-			for (; i < num && foundColliders[i] == val; i++)
+			for (; i < num && found[i] == val; i++)
 			{
 				num3++;
 			}
-			foundColliders[num2] = val;
+			found[num2] = val;
 			counts[num2] = num3;
 			num2++;
 		}
-		SortByDescending(ref foundColliders, ref counts, 0, num2 - 1);
+		SortByDescending(ref found, ref counts, 0, num2 - 1);
 		counts.Dispose();
-		foundCollidersLength[0] = num2;
+		foundLength[0] = num2;
 	}
 
 	private static void SortByDescending(ref NativeArray<EntityId> colliders, ref NativeArray<int> counts, int leftIndex, int rightIndex)

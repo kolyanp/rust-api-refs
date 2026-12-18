@@ -79,6 +79,12 @@ public static class Os
 		}
 	}
 
+	public static void OpenFile(string file)
+	{
+		string fullPath = Path.GetFullPath(file);
+		StartProcess(Environment.GetEnvironmentVariable("windir") + "\\explorer.exe", "\"" + fullPath + "\"");
+	}
+
 	public static bool StartProcess(string executable, string arguments)
 	{
 		PROCESS_INFORMATION lpProcessInformation = default;
