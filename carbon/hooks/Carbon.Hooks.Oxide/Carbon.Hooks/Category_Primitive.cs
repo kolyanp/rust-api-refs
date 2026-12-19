@@ -14,14 +14,14 @@ public class Category_Primitive
 	public class Primitive_BaseMountedWeapon
 	{
 		[Patch("OnMountedWeaponReload", "OnMountedWeaponReload", "BaseMountedWeapon", "ServerStartReload", new string[] { "BasePlayer" })]
-		[Identifier("ef6449dc28f54aa1be9f30032fff2662")]
+		[Identifier("81ab1fafcc104423b90de665ae8d23ef")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseMountedWeapon", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("Primitive")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Primitive_BaseMountedWeapon_ef6449dc28f54aa1be9f30032fff2662 : Patch
+		public class Primitive_BaseMountedWeapon_81ab1fafcc104423b90de665ae8d23ef : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -66,7 +66,7 @@ public class Category_Primitive
 	public class Primitive_Catapult
 	{
 		[Patch("OnCatapultFireForce", "OnCatapultFireForce", "Catapult", "Fire", new string[] { "BasePlayer", "System.Single" })]
-		[Identifier("3ac637080a5c4acb861f2c1e44901ee8")]
+		[Identifier("1424334face14e64a2cdef9cb70baa0b")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Catapult", false)]
 		[Parameter("shooter", "BasePlayer", false)]
@@ -74,7 +74,7 @@ public class Category_Primitive
 		[Return(typeof(float), Continues = true)]
 		[Category("Primitive")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Primitive_Catapult_3ac637080a5c4acb861f2c1e44901ee8 : Patch
+		public class Primitive_Catapult_1424334face14e64a2cdef9cb70baa0b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -115,14 +115,14 @@ public class Category_Primitive
 		}
 
 		[Patch("OnSiegeWeaponFire", "OnSiegeWeaponFire [Catapult]", "Catapult", "SERVER_WantsFire", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("14aadb4aefc142c58754ba9f2d488003")]
+		[Identifier("a212bf1e1bdb4c29b2be82b50732d542")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Catapult", false)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Primitive")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Primitive_Catapult_14aadb4aefc142c58754ba9f2d488003 : Patch
+		public class Primitive_Catapult_a212bf1e1bdb4c29b2be82b50732d542 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -157,14 +157,14 @@ public class Category_Primitive
 	public class Primitive_BatteringRam
 	{
 		[Patch("OnSiegeWeaponFire", "OnSiegeWeaponFire [BatteringRam]", "BatteringRam", "SERVER_WantsAttack", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("4de35e9390a546659d1099bb120c3071")]
+		[Identifier("7e6dbe1fc6d3458faafc564bdd0104fd")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BatteringRam", false)]
 		[Parameter("local1", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Primitive")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Primitive_BatteringRam_4de35e9390a546659d1099bb120c3071 : Patch
+		public class Primitive_BatteringRam_7e6dbe1fc6d3458faafc564bdd0104fd : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -198,14 +198,14 @@ public class Category_Primitive
 		}
 
 		[Patch("OnSiegeWeaponDoorOpen", "OnSiegeWeaponDoorOpen [BatteringRam]", "BatteringRam", "RPC_OpenDoor", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("08592105474c4c16bc82066eff568ad6")]
+		[Identifier("0ff99fb031474aaca6918b1d3e6119a8")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BatteringRam", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Primitive")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Primitive_BatteringRam_08592105474c4c16bc82066eff568ad6 : Patch
+		public class Primitive_BatteringRam_0ff99fb031474aaca6918b1d3e6119a8 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -238,14 +238,14 @@ public class Category_Primitive
 		}
 
 		[Patch("OnSiegeWeaponDoorClose", "OnSiegeWeaponDoorClose [BatteringRam]", "BatteringRam", "RPC_CloseDoor", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("01b47ea541cc4db5935040f240af86b8")]
+		[Identifier("b7fd1d33cacb4137bc6d083c91997ebf")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BatteringRam", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Primitive")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Primitive_BatteringRam_01b47ea541cc4db5935040f240af86b8 : Patch
+		public class Primitive_BatteringRam_b7fd1d33cacb4137bc6d083c91997ebf : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -281,14 +281,14 @@ public class Category_Primitive
 	public class Primitive_BaseSiegeWeapon
 	{
 		[Patch("OnSiegeWeaponPull", "OnSiegeWeaponPull", "BaseSiegeWeapon", "SERVER_StartPulling", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("3d612d2756e94f51a1f6094c7e07dfc9")]
+		[Identifier("05c1dc38e1664563a1b6f7706ab62fba")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseSiegeWeapon", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Primitive")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Primitive_BaseSiegeWeapon_3d612d2756e94f51a1f6094c7e07dfc9 : Patch
+		public class Primitive_BaseSiegeWeapon_05c1dc38e1664563a1b6f7706ab62fba : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

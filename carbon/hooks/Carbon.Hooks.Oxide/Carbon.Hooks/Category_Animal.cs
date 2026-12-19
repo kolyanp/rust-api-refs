@@ -14,14 +14,14 @@ public class Category_Animal
 	public class Animal_RidableHorse
 	{
 		[Patch("OnHorseLead", "OnHorseLead [RidableHorse]", "RidableHorse", "SERVER_Lead", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("c1b9c3276c564ea5ac3009b79648c30c")]
+		[Identifier("a9015d02f22341549a837026dfb94ce9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "RidableHorse", false)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RidableHorse_c1b9c3276c564ea5ac3009b79648c30c : Patch
+		public class Animal_RidableHorse_a9015d02f22341549a837026dfb94ce9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -53,7 +53,7 @@ public class Category_Animal
 		}
 
 		[Patch("OnRidableAnimalClaim", "OnRidableAnimalClaim [RidableHorse]", "RidableHorse", "SERVER_Claim", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("c80137f5d0434a10b23d59d06394185c")]
+		[Identifier("e126c283b78b440ba2b130a0e079d6c0")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "RidableHorse", false)]
 		[Parameter("local0", "BasePlayer", false)]
@@ -61,7 +61,7 @@ public class Category_Animal
 		[Return(typeof(void))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RidableHorse_c80137f5d0434a10b23d59d06394185c : Patch
+		public class Animal_RidableHorse_e126c283b78b440ba2b130a0e079d6c0 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -97,7 +97,7 @@ public class Category_Animal
 		}
 
 		[Patch("OnRidableAnimalClaimed", "OnRidableAnimalClaimed [RidableHorse]", "RidableHorse", "SERVER_Claim", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("25fc278447ef4f3ca8d4dbec41d55e0f")]
+		[Identifier("9546ec745c6c4cba99fba62cb22a83dd")]
 		[Dependencies(new string[] { "OnRidableAnimalClaim [RidableHorse]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "RidableHorse", false)]
@@ -105,7 +105,7 @@ public class Category_Animal
 		[Return(typeof(void), Discarded = true)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RidableHorse_25fc278447ef4f3ca8d4dbec41d55e0f : Patch
+		public class Animal_RidableHorse_9546ec745c6c4cba99fba62cb22a83dd : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -133,13 +133,13 @@ public class Category_Animal
 		}
 
 		[Patch("OnAnimalDungProduce", "OnAnimalDungProduce [RidableHorse]", "RidableHorse", "DoDung", new string[] { })]
-		[Identifier("8d6460fc287246588a2a3ad6cb2643ce")]
+		[Identifier("74bb9015e3954690833d2bd5cb976161")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "RidableHorse", false)]
 		[Return(typeof(void))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RidableHorse_8d6460fc287246588a2a3ad6cb2643ce : Patch
+		public class Animal_RidableHorse_74bb9015e3954690833d2bd5cb976161 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -169,14 +169,14 @@ public class Category_Animal
 		}
 
 		[Patch("OnAnimalDungProduced", "OnAnimalDungProduced [RidableHorse]", "RidableHorse", "DoDung", new string[] { })]
-		[Identifier("c37e29d109a34b2e9135d2618aa6d91c")]
+		[Identifier("6989a055e00140dea9cc273e2e0c94be")]
 		[Dependencies(new string[] { "OnAnimalDungProduced [RidableHorse] [Variable]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "RidableHorse", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RidableHorse_c37e29d109a34b2e9135d2618aa6d91c : Patch
+		public class Animal_RidableHorse_6989a055e00140dea9cc273e2e0c94be : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -204,12 +204,12 @@ public class Category_Animal
 		}
 
 		[Patch("OnAnimalDungProduced", "OnAnimalDungProduced [RidableHorse] [Variable]", "RidableHorse", "DoDung", new string[] { })]
-		[Identifier("68e79d704adb42a5a4f127e038c899a4")]
+		[Identifier("ff5fd51cfef748a2864392e29b8786aa")]
 		[Dependencies(new string[] { "OnAnimalDungProduce [RidableHorse]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RidableHorse_68e79d704adb42a5a4f127e038c899a4 : Patch
+		public class Animal_RidableHorse_ff5fd51cfef748a2864392e29b8786aa : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -230,12 +230,12 @@ public class Category_Animal
 	public class Animal_HitchTrough
 	{
 		[Patch("OnHorseHitch", "OnHorseHitch", "HitchTrough", "AttemptToHitch", new string[] { "HitchTrough/IHitchable", "HitchTrough/HitchSpot" })]
-		[Identifier("3e7253e288da424cafc87ce2377b5a81")]
+		[Identifier("84e5653de08a4afc8f0d079bca07ee56")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(bool))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_HitchTrough_3e7253e288da424cafc87ce2377b5a81 : Patch
+		public class Animal_HitchTrough_84e5653de08a4afc8f0d079bca07ee56 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -273,14 +273,14 @@ public class Category_Animal
 		}
 
 		[Patch("OnHorseUnhitch", "OnHorseUnhitch", "HitchTrough", "UnHitch", new string[] { "HitchTrough/IHitchable" })]
-		[Identifier("01d2c0c1a4324dc9ad2174bfd656e7fd")]
+		[Identifier("0e31cd667b7b40b7ac9b4d07fb9bf265")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("hitchable", "HitchTrough+IHitchable", false)]
 		[Parameter("local2", "HitchTrough+HitchSpot", false)]
 		[Return(typeof(void))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_HitchTrough_01d2c0c1a4324dc9ad2174bfd656e7fd : Patch
+		public class Animal_HitchTrough_0e31cd667b7b40b7ac9b4d07fb9bf265 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -315,13 +315,13 @@ public class Category_Animal
 	public class Animal_RustAiGen2LivestockAnimal
 	{
 		[Patch("OnLivestockAnimalFamiliarityAdd", "OnLivestockAnimalFamiliarityAdd", "Rust.Ai.Gen2.LivestockAnimal", "AddFamiliarity", new string[] { "System.UInt64", "System.Single" })]
-		[Identifier("245ff2f06640469bab9298f70f02defd")]
+		[Identifier("5d976b6161ee4177ad5bd01aa96bafbf")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.LivestockAnimal", false)]
 		[Return(typeof(void))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2LivestockAnimal_245ff2f06640469bab9298f70f02defd : Patch
+		public class Animal_RustAiGen2LivestockAnimal_5d976b6161ee4177ad5bd01aa96bafbf : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -357,14 +357,14 @@ public class Category_Animal
 		}
 
 		[Patch("OnLivestockAnimalFamiliarityAdded", "OnLivestockAnimalFamiliarityAdded", "Rust.Ai.Gen2.LivestockAnimal", "AddFamiliarity", new string[] { "System.UInt64", "System.Single" })]
-		[Identifier("58e1a243ec6549659f9685b3e7b00b8c")]
+		[Identifier("d71bb8ce42e346c48b7fe62c00faee1a")]
 		[Dependencies(new string[] { "OnLivestockAnimalFamiliarityAdd" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.LivestockAnimal", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2LivestockAnimal_58e1a243ec6549659f9685b3e7b00b8c : Patch
+		public class Animal_RustAiGen2LivestockAnimal_d71bb8ce42e346c48b7fe62c00faee1a : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -396,14 +396,14 @@ public class Category_Animal
 		}
 
 		[Patch("OnLivestockAnimalFamiliarityAdded", "OnLivestockAnimalFamiliarityAdded [new]", "Rust.Ai.Gen2.LivestockAnimal", "AddFamiliarity", new string[] { "System.UInt64", "System.Single" })]
-		[Identifier("03a7bd1e3e5a450f98c7ed4cac387297")]
+		[Identifier("4385e8daa94441f3bceeeb8fbac2cbf7")]
 		[Dependencies(new string[] { "OnLivestockAnimalFamiliarityAdded" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.LivestockAnimal", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2LivestockAnimal_03a7bd1e3e5a450f98c7ed4cac387297 : Patch
+		public class Animal_RustAiGen2LivestockAnimal_4385e8daa94441f3bceeeb8fbac2cbf7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -435,14 +435,14 @@ public class Category_Animal
 		}
 
 		[Patch("OnLivestockAnimalFamiliarityAdded", "OnLivestockAnimalFamiliarityAdded [probation]", "Rust.Ai.Gen2.LivestockAnimal", "AddFamiliarity", new string[] { "System.UInt64", "System.Single" })]
-		[Identifier("a7bbc035c97f44d48574a7388125cf6c")]
+		[Identifier("ecf85e7f97f4431398855219032ecce8")]
 		[Dependencies(new string[] { "OnLivestockAnimalFamiliarityAdded [new]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.LivestockAnimal", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2LivestockAnimal_a7bbc035c97f44d48574a7388125cf6c : Patch
+		public class Animal_RustAiGen2LivestockAnimal_ecf85e7f97f4431398855219032ecce8 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -474,14 +474,14 @@ public class Category_Animal
 		}
 
 		[Patch("CanLivestockAnimalRefuseTarget", "CanLivestockAnimalRefuseTarget", "Rust.Ai.Gen2.LivestockAnimal", "RefusesToTarget", new string[] { "BaseEntity" })]
-		[Identifier("a9d7e695bce04f0cb393c1e748a66bd6")]
+		[Identifier("ef8fdd9345a649f4b71855b0fb05bde0")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.LivestockAnimal", false)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2LivestockAnimal_a9d7e695bce04f0cb393c1e748a66bd6 : Patch
+		public class Animal_RustAiGen2LivestockAnimal_ef8fdd9345a649f4b71855b0fb05bde0 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -519,14 +519,14 @@ public class Category_Animal
 		}
 
 		[Patch("OnLivestockAnimalClaim", "OnLivestockAnimalClaim", "Rust.Ai.Gen2.LivestockAnimal", "ClaimByTrough", new string[] { "HitchTrough" })]
-		[Identifier("13c70a04161c4ee0a988da08c0ee09ee")]
+		[Identifier("f6f0f23bef214672a9ee09d3503a8845")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.LivestockAnimal", false)]
 		[Parameter("trough", "HitchTrough", false)]
 		[Return(typeof(void))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2LivestockAnimal_13c70a04161c4ee0a988da08c0ee09ee : Patch
+		public class Animal_RustAiGen2LivestockAnimal_f6f0f23bef214672a9ee09d3503a8845 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -561,7 +561,7 @@ public class Category_Animal
 	public class Animal_RustAiGen2Cow
 	{
 		[Patch("OnCowMilk", "OnCowMilk", "Rust.Ai.Gen2.Cow", "TryMilk", new string[] { "BasePlayer" })]
-		[Identifier("1a79ac0c74094a64aa7a639b5781fe11")]
+		[Identifier("e3cfcd28e58d42ce83f62b710378e352")]
 		[Dependencies(new string[] { "OnCowMilk [patch 1]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.Cow", false)]
@@ -569,7 +569,7 @@ public class Category_Animal
 		[Return(typeof(bool))]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2Cow_1a79ac0c74094a64aa7a639b5781fe11 : Patch
+		public class Animal_RustAiGen2Cow_e3cfcd28e58d42ce83f62b710378e352 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -613,7 +613,7 @@ public class Category_Animal
 		}
 
 		[Patch("OnCowMilked", "OnCowMilked", "Rust.Ai.Gen2.Cow", "TryMilk", new string[] { "BasePlayer" })]
-		[Identifier("b5a010626d3f47f7a1495033522d94e0")]
+		[Identifier("d2c21c5ad54b484db7a96864d8668d57")]
 		[Dependencies(new string[] { "OnCowMilk [patch 2]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Rust.Ai.Gen2.Cow", false)]
@@ -621,7 +621,7 @@ public class Category_Animal
 		[Return(typeof(void), Discarded = true)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2Cow_b5a010626d3f47f7a1495033522d94e0 : Patch
+		public class Animal_RustAiGen2Cow_d2c21c5ad54b484db7a96864d8668d57 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -651,11 +651,11 @@ public class Category_Animal
 		}
 
 		[Patch("OnCowMilk", "OnCowMilk [patch 1]", "Rust.Ai.Gen2.Cow", "TryMilk", new string[] { "BasePlayer" })]
-		[Identifier("ec6d47660ea64a329c9862e2e847f112")]
+		[Identifier("1bdec8e19546462fbf9fa70a92005128")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2Cow_ec6d47660ea64a329c9862e2e847f112 : Patch
+		public class Animal_RustAiGen2Cow_1bdec8e19546462fbf9fa70a92005128 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -679,12 +679,12 @@ public class Category_Animal
 		}
 
 		[Patch("OnCowMilk", "OnCowMilk [patch 2]", "Rust.Ai.Gen2.Cow", "TryMilk", new string[] { "BasePlayer" })]
-		[Identifier("30e97dba35b341f199be6778fb85cb7a")]
+		[Identifier("1606184e823542a7b489e31986ac33d0")]
 		[Dependencies(new string[] { "OnCowMilk" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Animal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Animal_RustAiGen2Cow_30e97dba35b341f199be6778fb85cb7a : Patch
+		public class Animal_RustAiGen2Cow_1606184e823542a7b489e31986ac33d0 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

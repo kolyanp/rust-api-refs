@@ -118,7 +118,13 @@ public static class InternalCallHookEmitter
 				list2.Add(string.Format("narg{0} is {1} {2} ? {3} : ({4})default", new object[5] { i, patternTypeName, text, text, internalCallHookParameterModel.TypeName }));
 				continue;
 			}
-			AppendLine(builder, indent, $"var {text2} = narg{i} is {GetPatternTypeName(internalCallHookParameterModel.TypeName)} or null;");
+			AppendLine(builder, indent, string.Format("var {0} = narg{1} is null || narg{2} is {3} _;", new object[4]
+			{
+				text2,
+				i,
+				i,
+				GetPatternTypeName(internalCallHookParameterModel.TypeName)
+			}));
 			AppendLine(builder, indent, string.Format("var {0} = {1} ? ({2})(narg{3} ?? ({4})default) : ({5})default;", new object[6] { text, text2, internalCallHookParameterModel.TypeName, i, internalCallHookParameterModel.TypeName, internalCallHookParameterModel.TypeName }));
 			if (internalCallHookParameterModel.RequiresGuard)
 			{

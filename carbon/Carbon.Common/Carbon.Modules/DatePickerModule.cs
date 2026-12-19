@@ -205,7 +205,7 @@ public class DatePickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 			{
 			case 388755728u:
 			{
-				bool flag3 = obj is Arg || obj == null;
+				bool flag3 = obj == null || obj is Arg;
 				Arg args3 = ((!flag3) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag3)
 				{
@@ -216,7 +216,7 @@ public class DatePickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 			}
 			case 2637635139u:
 			{
-				bool flag2 = obj is Arg || obj == null;
+				bool flag2 = obj == null || obj is Arg;
 				Arg args2 = ((!flag2) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag2)
 				{
@@ -227,9 +227,9 @@ public class DatePickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 			}
 			case 3586261805u:
 			{
-				bool flag4 = obj is BasePlayer || obj == null;
+				bool flag4 = obj == null || obj is BasePlayer;
 				BasePlayer player2 = ((!flag4) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag5 = obj2 is Action<DateTime> || obj2 == null;
+				bool flag5 = obj2 == null || obj2 is Action<DateTime>;
 				Action<DateTime> onDatePicked = (flag5 ? ((Action<DateTime>)(obj2 ?? null)) : null);
 				if (flag4 & flag5)
 				{
@@ -240,7 +240,7 @@ public class DatePickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 			}
 			case 3895172637u:
 			{
-				bool flag = obj is BasePlayer || obj == null;
+				bool flag = obj == null || obj is BasePlayer;
 				BasePlayer player = ((!flag) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag)
 				{

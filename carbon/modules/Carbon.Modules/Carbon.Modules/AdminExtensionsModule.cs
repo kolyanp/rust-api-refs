@@ -427,9 +427,9 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			{
 			case 1045800646u:
 			{
-				bool flag11 = obj is string || obj == null;
+				bool flag11 = obj == null || obj is string;
 				string username = (flag11 ? ((string)(obj ?? null)) : null);
-				bool flag12 = obj2 is string || obj2 == null;
+				bool flag12 = obj2 == null || obj2 is string;
 				string userid = (flag12 ? ((string)(obj2 ?? null)) : null);
 				if (flag11 & flag12)
 				{
@@ -439,11 +439,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 3858352595u:
 			{
-				bool flag28 = obj is BasePlayer || obj == null;
+				bool flag28 = obj == null || obj is BasePlayer;
 				BasePlayer player11 = ((!flag28) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag29 = obj2 is string || obj2 == null;
+				bool flag29 = obj2 == null || obj2 is string;
 				string cmd6 = (flag29 ? ((string)(obj2 ?? null)) : null);
-				bool flag30 = obj3 is string[] || obj3 == null;
+				bool flag30 = obj3 == null || obj3 is string[];
 				string[] args9 = (flag30 ? ((string[])(obj3 ?? null)) : null);
 				if (flag28 & flag29 & flag30)
 				{
@@ -454,11 +454,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 3316594012u:
 			{
-				bool flag31 = obj is BasePlayer || obj == null;
+				bool flag31 = obj == null || obj is BasePlayer;
 				BasePlayer player12 = ((!flag31) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag32 = obj2 is string || obj2 == null;
+				bool flag32 = obj2 == null || obj2 is string;
 				string _3 = (flag32 ? ((string)(obj2 ?? null)) : null);
-				bool flag33 = obj3 is string[] || obj3 == null;
+				bool flag33 = obj3 == null || obj3 is string[];
 				string[] args10 = (flag33 ? ((string[])(obj3 ?? null)) : null);
 				if (flag31 & flag32 & flag33)
 				{
@@ -469,11 +469,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 268148139u:
 			{
-				bool flag8 = obj is BasePlayer || obj == null;
+				bool flag8 = obj == null || obj is BasePlayer;
 				BasePlayer player4 = ((!flag8) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag9 = obj2 is string || obj2 == null;
+				bool flag9 = obj2 == null || obj2 is string;
 				string _ = (flag9 ? ((string)(obj2 ?? null)) : null);
-				bool flag10 = obj3 is string[] || obj3 == null;
+				bool flag10 = obj3 == null || obj3 is string[];
 				string[] args4 = (flag10 ? ((string[])(obj3 ?? null)) : null);
 				if (flag8 & flag9 & flag10)
 				{
@@ -484,11 +484,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 3356795315u:
 			{
-				bool flag20 = obj is BasePlayer || obj == null;
+				bool flag20 = obj == null || obj is BasePlayer;
 				BasePlayer player8 = ((!flag20) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag21 = obj2 is string || obj2 == null;
+				bool flag21 = obj2 == null || obj2 is string;
 				string cmd4 = (flag21 ? ((string)(obj2 ?? null)) : null);
-				bool flag22 = obj3 is string[] || obj3 == null;
+				bool flag22 = obj3 == null || obj3 is string[];
 				string[] args7 = (flag22 ? ((string[])(obj3 ?? null)) : null);
 				if (flag20 & flag21 & flag22)
 				{
@@ -499,11 +499,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 3318094191u:
 			{
-				bool flag16 = obj is BasePlayer || obj == null;
+				bool flag16 = obj == null || obj is BasePlayer;
 				BasePlayer player6 = ((!flag16) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag17 = obj2 is string || obj2 == null;
+				bool flag17 = obj2 == null || obj2 is string;
 				string cmd3 = (flag17 ? ((string)(obj2 ?? null)) : null);
-				bool flag18 = obj3 is string[] || obj3 == null;
+				bool flag18 = obj3 == null || obj3 is string[];
 				string[] args6 = (flag18 ? ((string[])(obj3 ?? null)) : null);
 				if (flag16 & flag17 & flag18)
 				{
@@ -514,11 +514,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 3317529770u:
 			{
-				bool flag5 = obj is BasePlayer || obj == null;
+				bool flag5 = obj == null || obj is BasePlayer;
 				BasePlayer player3 = ((!flag5) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag6 = obj2 is string || obj2 == null;
+				bool flag6 = obj2 == null || obj2 is string;
 				string cmd2 = (flag6 ? ((string)(obj2 ?? null)) : null);
-				bool flag7 = obj3 is string[] || obj3 == null;
+				bool flag7 = obj3 == null || obj3 is string[];
 				string[] args3 = (flag7 ? ((string[])(obj3 ?? null)) : null);
 				if (flag5 & flag6 & flag7)
 				{
@@ -529,7 +529,7 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 4200947581u:
 			{
-				bool flag19 = obj is BasePlayer || obj == null;
+				bool flag19 = obj == null || obj is BasePlayer;
 				BasePlayer player7 = ((!flag19) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag19)
 				{
@@ -540,11 +540,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 2256174198u:
 			{
-				bool flag23 = obj is BasePlayer || obj == null;
+				bool flag23 = obj == null || obj is BasePlayer;
 				BasePlayer player9 = ((!flag23) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag24 = obj2 is string || obj2 == null;
+				bool flag24 = obj2 == null || obj2 is string;
 				string cmd5 = (flag24 ? ((string)(obj2 ?? null)) : null);
-				bool flag25 = obj3 is string[] || obj3 == null;
+				bool flag25 = obj3 == null || obj3 is string[];
 				string[] args8 = (flag25 ? ((string[])(obj3 ?? null)) : null);
 				if (flag23 & flag24 & flag25)
 				{
@@ -555,11 +555,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 3797902375u:
 			{
-				bool flag13 = obj is BasePlayer || obj == null;
+				bool flag13 = obj == null || obj is BasePlayer;
 				BasePlayer player5 = ((!flag13) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag14 = obj2 is string || obj2 == null;
+				bool flag14 = obj2 == null || obj2 is string;
 				string _2 = (flag14 ? ((string)(obj2 ?? null)) : null);
-				bool flag15 = obj3 is string[] || obj3 == null;
+				bool flag15 = obj3 == null || obj3 is string[];
 				string[] args5 = (flag15 ? ((string[])(obj3 ?? null)) : null);
 				if (flag13 & flag14 & flag15)
 				{
@@ -570,11 +570,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 1004786013u:
 			{
-				bool flag34 = obj is BasePlayer || obj == null;
+				bool flag34 = obj == null || obj is BasePlayer;
 				BasePlayer player13 = ((!flag34) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag35 = obj2 is string || obj2 == null;
+				bool flag35 = obj2 == null || obj2 is string;
 				string _4 = (flag35 ? ((string)(obj2 ?? null)) : null);
-				bool flag36 = obj3 is string[] || obj3 == null;
+				bool flag36 = obj3 == null || obj3 is string[];
 				string[] args11 = (flag36 ? ((string[])(obj3 ?? null)) : null);
 				if (flag34 & flag35 & flag36)
 				{
@@ -585,11 +585,11 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 109812738u:
 			{
-				bool flag2 = obj is BasePlayer || obj == null;
+				bool flag2 = obj == null || obj is BasePlayer;
 				BasePlayer player2 = ((!flag2) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag3 = obj2 is string || obj2 == null;
+				bool flag3 = obj2 == null || obj2 is string;
 				string cmd = (flag3 ? ((string)(obj2 ?? null)) : null);
-				bool flag4 = obj3 is string[] || obj3 == null;
+				bool flag4 = obj3 == null || obj3 is string[];
 				string[] args2 = (flag4 ? ((string[])(obj3 ?? null)) : null);
 				if (flag2 & flag3 & flag4)
 				{
@@ -600,9 +600,9 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 1405948638u:
 			{
-				bool flag26 = obj is BasePlayer || obj == null;
+				bool flag26 = obj == null || obj is BasePlayer;
 				BasePlayer player10 = ((!flag26) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag27 = obj2 is MapNote || obj2 == null;
+				bool flag27 = obj2 == null || obj2 is MapNote;
 				MapNote note = ((!flag27) ? ((MapNote)null) : ((MapNote)(obj2 ?? null)));
 				if (flag26 & flag27)
 				{
@@ -613,7 +613,7 @@ public class AdminExtensionsModule : CarbonModule<AdminExtensionsConfig, EmptyMo
 			}
 			case 2848347654u:
 			{
-				bool flag = obj is BasePlayer || obj == null;
+				bool flag = obj == null || obj is BasePlayer;
 				BasePlayer player = ((!flag) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag)
 				{

@@ -17,14 +17,14 @@ public class Category_Player
 	public class Player_ServerMgr
 	{
 		[Patch("OnPlayerDisconnected", "OnPlayerDisconnected", "ServerMgr", "OnDisconnected", new string[] { "System.String", "Network.Connection" })]
-		[Identifier("3bb0a50e022c43b9b36142feabea5b78")]
+		[Identifier("00a91a2a06f8423282b3cd830e4fd8eb")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("strReason", "System.String", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ServerMgr_3bb0a50e022c43b9b36142feabea5b78 : Patch
+		public class Player_ServerMgr_00a91a2a06f8423282b3cd830e4fd8eb : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -52,13 +52,13 @@ public class Category_Player
 		}
 
 		[Patch("OnClientAuth", "OnClientAuth", "ServerMgr", "OnGiveUserInformation", new string[] { "Network.Message" })]
-		[Identifier("bfdaee0784b54982a0bbdb6c5e3a7ea3")]
+		[Identifier("95c4aea2e8e24eb0968cc22817633e0e")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("connection", "Network.Connection", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ServerMgr_bfdaee0784b54982a0bbdb6c5e3a7ea3 : Patch
+		public class Player_ServerMgr_95c4aea2e8e24eb0968cc22817633e0e : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -85,7 +85,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerSetInfo", "OnPlayerSetInfo [server]", "ServerMgr", "ClientReady", new string[] { "Network.Message" })]
-		[Identifier("369b9de7d3f4424093134d6df1b35658")]
+		[Identifier("5e281586999e44379272aaa62bdbd4a3")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("connection", "Network.Connection", false)]
 		[Parameter("name", "System.String", false)]
@@ -93,7 +93,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ServerMgr_369b9de7d3f4424093134d6df1b35658 : Patch
+		public class Player_ServerMgr_5e281586999e44379272aaa62bdbd4a3 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -126,14 +126,14 @@ public class Category_Player
 		}
 
 		[Patch("IOnPlayerBanned", "IOnPlayerBanned [Publisher/VAC]", "ServerMgr", "OnValidateAuthTicketResponse", new string[] { "System.UInt64", "System.UInt64", "AuthResponse" })]
-		[Identifier("58b36a174d4f421484c39a2d4b132c3b")]
+		[Identifier("2cbe7efefb6a4c55a120dc795c3277dd")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "Network.Connection", false)]
 		[Parameter("status", "AuthResponse", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ServerMgr_58b36a174d4f421484c39a2d4b132c3b : Patch
+		public class Player_ServerMgr_2cbe7efefb6a4c55a120dc795c3277dd : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -155,12 +155,12 @@ public class Category_Player
 		}
 
 		[Patch("OnFindSpawnPoint", "OnFindSpawnPoint", "ServerMgr", "FindSpawnPoint", new string[] { "BasePlayer", "System.UInt64" })]
-		[Identifier("5df1a530944346afbcffb145596554f0")]
+		[Identifier("0073be6e5c014cfa86d23f0a4f9b7d92")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(SpawnPoint))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ServerMgr_5df1a530944346afbcffb145596554f0 : Patch
+		public class Player_ServerMgr_0073be6e5c014cfa86d23f0a4f9b7d92 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -199,14 +199,14 @@ public class Category_Player
 		}
 
 		[Patch("OnClientDisconnect", "OnClientDisconnect", "ServerMgr", "ReadDisconnectReason", new string[] { "Network.Message" })]
-		[Identifier("e5ba688789174ce1b048c1500951f8f7")]
+		[Identifier("2aecb0a1c99d411ba6d56bb8988f0744")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("connection", "Network.Connection", false)]
 		[Parameter("local0", "System.String", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ServerMgr_e5ba688789174ce1b048c1500951f8f7 : Patch
+		public class Player_ServerMgr_2aecb0a1c99d411ba6d56bb8988f0744 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -235,14 +235,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerVoice", "OnPlayerVoice", "ServerMgr", "OnPlayerVoice", new string[] { "Network.Message" })]
-		[Identifier("85cd5c48d33b4603aa2322360818c06c")]
+		[Identifier("39224cc38f134a9f80785e57d22221ec")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("local1", "System.ArraySegment`1[System.Byte]", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ServerMgr_85cd5c48d33b4603aa2322360818c06c : Patch
+		public class Player_ServerMgr_39224cc38f134a9f80785e57d22221ec : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -275,11 +275,11 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerSpawn", "OnPlayerSpawn", "ServerMgr", "SpawnNewPlayer", new string[] { "Network.Connection" })]
-		[Identifier("54602101d07d4a4d9c2db9e348c3eb49")]
+		[Identifier("ea81b809707b4c4cab974a17d517a0aa")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ServerMgr_54602101d07d4a4d9c2db9e348c3eb49 : Patch
+		public class Player_ServerMgr_ea81b809707b4c4cab974a17d517a0aa : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -323,14 +323,14 @@ public class Category_Player
 	public class Player_CodeLock
 	{
 		[Patch("CanUseLockedEntity", "CanUseLockedEntity [CodeLock, open]", "CodeLock", "OnTryToOpen", new string[] { "BasePlayer" })]
-		[Identifier("137f0f378da248eca7a87293948d185a")]
+		[Identifier("bccff6ef67d546d0953cc2413e28afb9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "CodeLock", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_CodeLock_137f0f378da248eca7a87293948d185a : Patch
+		public class Player_CodeLock_bccff6ef67d546d0953cc2413e28afb9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -368,14 +368,14 @@ public class Category_Player
 		}
 
 		[Patch("CanUseLockedEntity", "CanUseLockedEntity [CodeLock, close]", "CodeLock", "OnTryToClose", new string[] { "BasePlayer" })]
-		[Identifier("a9608a22815c40f9bd7171c86668a858")]
+		[Identifier("9c4b81d5a96d402caa28f9c783ee77fc")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "CodeLock", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_CodeLock_a9608a22815c40f9bd7171c86668a858 : Patch
+		public class Player_CodeLock_9c4b81d5a96d402caa28f9c783ee77fc : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -413,14 +413,14 @@ public class Category_Player
 		}
 
 		[Patch("CanUnlock", "CanUnlock [CodeLock]", "CodeLock", "TryUnlock", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("90e281e12ab948bd885381f31fe906e2")]
+		[Identifier("e2584fef5b9c42f480df4077f1a8fb19")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "CodeLock", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_CodeLock_90e281e12ab948bd885381f31fe906e2 : Patch
+		public class Player_CodeLock_e2584fef5b9c42f480df4077f1a8fb19 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -453,14 +453,14 @@ public class Category_Player
 		}
 
 		[Patch("CanLock", "CanLock [code]", "CodeLock", "TryLock", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("ff73c2f19e9e4f9daf5e0b2b5735c7df")]
+		[Identifier("177925add79f46eba2fdb3b2dfa2b5e9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "CodeLock", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_CodeLock_ff73c2f19e9e4f9daf5e0b2b5735c7df : Patch
+		public class Player_CodeLock_177925add79f46eba2fdb3b2dfa2b5e9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -493,7 +493,7 @@ public class Category_Player
 		}
 
 		[Patch("CanChangeCode", "CanChangeCode", "CodeLock", "RPC_ChangeCode", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("2af7417c8f24419b9fcec427f5235c8e")]
+		[Identifier("60db8f092a36476b9bffcf66ef5724a1")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "CodeLock", false)]
@@ -502,7 +502,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_CodeLock_2af7417c8f24419b9fcec427f5235c8e : Patch
+		public class Player_CodeLock_60db8f092a36476b9bffcf66ef5724a1 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -545,14 +545,14 @@ public class Category_Player
 	public class Player_KeyLock
 	{
 		[Patch("CanUseLockedEntity", "CanUseLockedEntity [KeyLock, close]", "KeyLock", "OnTryToClose", new string[] { "BasePlayer" })]
-		[Identifier("8661495bd4ef4ead85f7caaa0d4902b1")]
+		[Identifier("7c281dceabad4f2cafd1ecab1f2496fc")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "KeyLock", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_KeyLock_8661495bd4ef4ead85f7caaa0d4902b1 : Patch
+		public class Player_KeyLock_7c281dceabad4f2cafd1ecab1f2496fc : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -590,14 +590,14 @@ public class Category_Player
 		}
 
 		[Patch("CanUseLockedEntity", "CanUseLockedEntity [KeyLock, open]", "KeyLock", "OnTryToOpen", new string[] { "BasePlayer" })]
-		[Identifier("932dd600e670429ab08ba908a1d8f321")]
+		[Identifier("cbc58ed9240e472b9ab3769a424c8832")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "KeyLock", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_KeyLock_932dd600e670429ab08ba908a1d8f321 : Patch
+		public class Player_KeyLock_cbc58ed9240e472b9ab3769a424c8832 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -635,14 +635,14 @@ public class Category_Player
 		}
 
 		[Patch("CanUnlock", "CanUnlock [KeyLock]", "KeyLock", "RPC_Unlock", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("4c04617832404c009b1ad066b0550f5b")]
+		[Identifier("5c154f0f6022479e8611ce926d484383")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "KeyLock", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_KeyLock_4c04617832404c009b1ad066b0550f5b : Patch
+		public class Player_KeyLock_5c154f0f6022479e8611ce926d484383 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -675,14 +675,14 @@ public class Category_Player
 		}
 
 		[Patch("CanLock", "CanLock [key]", "KeyLock", "Lock", new string[] { "BasePlayer" })]
-		[Identifier("06abbf2d5f2a420f83c0712864ae40eb")]
+		[Identifier("9402ccb5782947d1a6efac032c6db845")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "KeyLock", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_KeyLock_06abbf2d5f2a420f83c0712864ae40eb : Patch
+		public class Player_KeyLock_9402ccb5782947d1a6efac032c6db845 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -717,14 +717,14 @@ public class Category_Player
 	public class Player_PlayerLoot
 	{
 		[Patch("OnLootEntity", "OnLootEntity", "PlayerLoot", "StartLootingEntity", new string[] { "BaseEntity", "System.Boolean" })]
-		[Identifier("72b4d1a80c4347b9ae02dd8743f4fa0c")]
+		[Identifier("bfaf520df2eb475caaefbc8fc0023ab1")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerLoot", false)]
 		[Parameter("targetEntity", "BaseEntity", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerLoot_72b4d1a80c4347b9ae02dd8743f4fa0c : Patch
+		public class Player_PlayerLoot_bfaf520df2eb475caaefbc8fc0023ab1 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -752,14 +752,14 @@ public class Category_Player
 		}
 
 		[Patch("OnLootItem", "OnLootItem", "PlayerLoot", "StartLootingItem", new string[] { "Item" })]
-		[Identifier("120b449906194edca2bc8eace8f1876b")]
+		[Identifier("e5e1dfc3dce544469208aeee51c86039")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerLoot", false)]
 		[Parameter("item", "Item", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerLoot_120b449906194edca2bc8eace8f1876b : Patch
+		public class Player_PlayerLoot_e5e1dfc3dce544469208aeee51c86039 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -787,13 +787,13 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerLootEnd", "OnPlayerLootEnd", "PlayerLoot", "Clear", new string[] { })]
-		[Identifier("b300e72cc28f45d08be8e6fa749d81fd")]
+		[Identifier("f4d0e94d27cb4255a0ca6f055aea9870")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerLoot", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerLoot_b300e72cc28f45d08be8e6fa749d81fd : Patch
+		public class Player_PlayerLoot_f4d0e94d27cb4255a0ca6f055aea9870 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -819,13 +819,13 @@ public class Category_Player
 		}
 
 		[Patch("OnLootNetworkUpdate", "OnLootNetworkUpdate", "PlayerLoot", "SendUpdate", new string[] { })]
-		[Identifier("b483ab7f83054478a7afcc5e46e37e1c")]
+		[Identifier("807a1022d2244103ae0990b07aea84b4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerLoot", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerLoot_b483ab7f83054478a7afcc5e46e37e1c : Patch
+		public class Player_PlayerLoot_807a1022d2244103ae0990b07aea84b4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -860,14 +860,14 @@ public class Category_Player
 	public class Player_BaseMelee
 	{
 		[Patch("OnPlayerAttack", "OnPlayerAttack [Melee]", "BaseMelee", "DoAttackShared", new string[] { "HitInfo" })]
-		[Identifier("14c33ba436bd46739a26ca66d85dcc52")]
+		[Identifier("17c6c097c13044f192ac842d1b3ab754")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseMelee", false)]
 		[Parameter("info", "HitInfo", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMelee_14c33ba436bd46739a26ca66d85dcc52 : Patch
+		public class Player_BaseMelee_17c6c097c13044f192ac842d1b3ab754 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -901,14 +901,14 @@ public class Category_Player
 		}
 
 		[Patch("OnMeleeAttack", "OnMeleeAttack", "BaseMelee", "PlayerAttack", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("66d65984fb0c4bf18b509e17d1581a3a")]
+		[Identifier("f72932ce15cb44d1b4ade1efae555d80")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("local3", "HitInfo", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMelee_66d65984fb0c4bf18b509e17d1581a3a : Patch
+		public class Player_BaseMelee_f72932ce15cb44d1b4ade1efae555d80 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -945,14 +945,14 @@ public class Category_Player
 	public class Player_BasePlayer
 	{
 		[Patch("OnPlayerAttack", "OnPlayerAttack [Projectile]", "BasePlayer", "OnProjectileAttack", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("d9a6e5cd8c574d5da6f68019bb6b751f")]
+		[Identifier("46b893e892184d40941bd1f9f4806a3f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("hitInfo", "HitInfo", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_d9a6e5cd8c574d5da6f68019bb6b751f : Patch
+		public class Player_BasePlayer_46b893e892184d40941bd1f9f4806a3f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -987,13 +987,13 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerSleepEnd", "OnPlayerSleepEnd", "BasePlayer", "EndSleeping", new string[] { })]
-		[Identifier("da9136b788364970b1092e25cb074ef8")]
+		[Identifier("eb0aacf25655417e9a1ad79c29159c08")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_da9136b788364970b1092e25cb074ef8 : Patch
+		public class Player_BasePlayer_eb0aacf25655417e9a1ad79c29159c08 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1023,13 +1023,13 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerTick", "OnPlayerTick", "BasePlayer", "OnReceiveTick", new string[] { "PlayerTick", "System.Boolean" })]
-		[Identifier("558debd8cd224750af731fa404082efb")]
+		[Identifier("14d246b735a74c8a8fa1d712b1c34d58")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_558debd8cd224750af731fa404082efb : Patch
+		public class Player_BasePlayer_14d246b735a74c8a8fa1d712b1c34d58 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1066,13 +1066,13 @@ public class Category_Player
 		}
 
 		[Patch("IOnBasePlayerAttacked", "IOnBasePlayerAttacked", "BasePlayer", "OnAttacked", new string[] { "HitInfo" })]
-		[Identifier("9925a39bfe874e1b8b38b2d0847f4725")]
+		[Identifier("6f88ab8585ce41a58d63982500d316f3")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_9925a39bfe874e1b8b38b2d0847f4725 : Patch
+		public class Player_BasePlayer_6f88ab8585ce41a58d63982500d316f3 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1098,13 +1098,13 @@ public class Category_Player
 		}
 
 		[Patch("IOnBasePlayerHurt", "IOnBasePlayerHurt", "BasePlayer", "Hurt", new string[] { "HitInfo" })]
-		[Identifier("b4ed96afbfb74a88af324b20ef855745")]
+		[Identifier("1098ad3501f24002b3bed49dc6aed579")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_b4ed96afbfb74a88af324b20ef855745 : Patch
+		public class Player_BasePlayer_1098ad3501f24002b3bed49dc6aed579 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1130,13 +1130,13 @@ public class Category_Player
 		}
 
 		[Patch("CanLootPlayer", "CanLootPlayer", "BasePlayer", "CanBeLooted", new string[] { "BasePlayer" })]
-		[Identifier("8bc24f2aa6104371a37fdc57c8f0d1ec")]
+		[Identifier("5df3d2725c9f4d8cae277053f33347a5")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_8bc24f2aa6104371a37fdc57c8f0d1ec : Patch
+		public class Player_BasePlayer_5df3d2725c9f4d8cae277053f33347a5 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1174,13 +1174,13 @@ public class Category_Player
 		}
 
 		[Patch("CanBeWounded", "CanBeWounded", "BasePlayer", "EligibleForWounding", new string[] { "HitInfo" })]
-		[Identifier("e12183b0582a42b3bf16aa84936649b7")]
+		[Identifier("7ccb70dc84aa47f380c6815aa2f0d7ef")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_e12183b0582a42b3bf16aa84936649b7 : Patch
+		public class Player_BasePlayer_7ccb70dc84aa47f380c6815aa2f0d7ef : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1218,20 +1218,20 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerRespawned", "OnPlayerRespawned", "BasePlayer", "RespawnAt", new string[] { "UnityEngine.Vector3", "UnityEngine.Quaternion", "BaseEntity" })]
-		[Identifier("028f46e515724b19815e6b2273f67a0c")]
+		[Identifier("ce8cbfd7eb724e41af1f0364819c9fcc")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_028f46e515724b19815e6b2273f67a0c : Patch
+		public class Player_BasePlayer_ce8cbfd7eb724e41af1f0364819c9fcc : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
 				int x = 0;
 				foreach (CodeInstruction instruction in Instructions)
 				{
-					if (x++ != 206)
+					if (x++ != 209)
 					{
 						yield return instruction;
 						continue;
@@ -1250,14 +1250,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerSpectate", "OnPlayerSpectate", "BasePlayer", "StartSpectating", new string[] { })]
-		[Identifier("e2cbdc29e8264ee9bc5e0f7530abdcea")]
+		[Identifier("1039c2a0a6114b3392c735c8d44abc30")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("spectateFilter", "System.String", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_e2cbdc29e8264ee9bc5e0f7530abdcea : Patch
+		public class Player_BasePlayer_1039c2a0a6114b3392c735c8d44abc30 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1290,14 +1290,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerSpectateEnd", "OnPlayerSpectateEnd", "BasePlayer", "StopSpectating", new string[] { })]
-		[Identifier("a1803b4175a84276848a2d76be668fca")]
+		[Identifier("6047cee83e294451bbba7e7909a3f90b")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("spectateFilter", "System.String", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_a1803b4175a84276848a2d76be668fca : Patch
+		public class Player_BasePlayer_6047cee83e294451bbba7e7909a3f90b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1332,7 +1332,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerHealthChange", "OnPlayerHealthChange", "BasePlayer", "OnHealthChanged", new string[] { "System.Single", "System.Single" })]
-		[Identifier("db326c2c43a346ff93e3a0cfc5e512ba")]
+		[Identifier("5c262ae2880c4b27ae6750a8dfc2a104")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("oldvalue", "System.Single", false)]
@@ -1340,7 +1340,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_db326c2c43a346ff93e3a0cfc5e512ba : Patch
+		public class Player_BasePlayer_5c262ae2880c4b27ae6750a8dfc2a104 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1376,13 +1376,13 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerSleep", "OnPlayerSleep", "BasePlayer", "StartSleeping", new string[] { })]
-		[Identifier("af9f9287221f4035922b5f3da7e51819")]
+		[Identifier("6125a151e33b434b99c4719662435500")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_af9f9287221f4035922b5f3da7e51819 : Patch
+		public class Player_BasePlayer_6125a151e33b434b99c4719662435500 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1408,14 +1408,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerDeath", "OnPlayerDeath", "BasePlayer", "Die", new string[] { "HitInfo" })]
-		[Identifier("7b0fff2349a24097ac4529e728efc503")]
+		[Identifier("4fbfadf33aec466bbb7620152e3d0c6a")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("info", "HitInfo", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_7b0fff2349a24097ac4529e728efc503 : Patch
+		public class Player_BasePlayer_4fbfadf33aec466bbb7620152e3d0c6a : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1449,14 +1449,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerRespawn", "OnPlayerRespawn", "BasePlayer", "Respawn", new string[] { })]
-		[Identifier("92835a06b0d7477495134e5cfc93ed05")]
+		[Identifier("caf6c2823a9b4e6ead70d5695bbb93dc")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("local1", "BasePlayer+SpawnPoint", false)]
 		[Return(typeof(SpawnPoint), Continues = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_92835a06b0d7477495134e5cfc93ed05 : Patch
+		public class Player_BasePlayer_caf6c2823a9b4e6ead70d5695bbb93dc : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1494,13 +1494,13 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerKicked", "OnPlayerKicked", "BasePlayer", "Kick", new string[] { "System.String", "System.Boolean" })]
-		[Identifier("11ba536b545a4d69a3ea2159f27545f4")]
+		[Identifier("e7b5a30de94a46869f30d408cbc1e30e")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_11ba536b545a4d69a3ea2159f27545f4 : Patch
+		public class Player_BasePlayer_e7b5a30de94a46869f30d408cbc1e30e : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1531,13 +1531,13 @@ public class Category_Player
 		}
 
 		[Patch("CanDropActiveItem", "CanDropActiveItem", "BasePlayer", "ShouldDropActiveItem", new string[] { })]
-		[Identifier("7340f50e8cd9471eae52f65b35722922")]
+		[Identifier("39d15c4fb5bb45ca8234d3bec5be619b")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_7340f50e8cd9471eae52f65b35722922 : Patch
+		public class Player_BasePlayer_39d15c4fb5bb45ca8234d3bec5be619b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1573,7 +1573,7 @@ public class Category_Player
 		}
 
 		[Patch("OnActiveItemChange", "OnActiveItemChange", "BasePlayer", "UpdateActiveItem", new string[] { "ItemId" })]
-		[Identifier("f86c070c35a84091b2682c5433c3e733")]
+		[Identifier("5883da03329948dca39fddd0754c799a")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("local1", "Item", false)]
@@ -1581,7 +1581,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_f86c070c35a84091b2682c5433c3e733 : Patch
+		public class Player_BasePlayer_5883da03329948dca39fddd0754c799a : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1616,7 +1616,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerInput", "OnPlayerInput", "BasePlayer", "OnReceiveTick", new string[] { "PlayerTick", "System.Boolean" })]
-		[Identifier("14b07266ed614f769906edfb2a52a5ba")]
+		[Identifier("a7d3bd9ab3dc49fd9962b1caa085cf47")]
 		[Dependencies(new string[] { "OnPlayerTick" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
@@ -1624,7 +1624,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_14b07266ed614f769906edfb2a52a5ba : Patch
+		public class Player_BasePlayer_a7d3bd9ab3dc49fd9962b1caa085cf47 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1659,14 +1659,14 @@ public class Category_Player
 		}
 
 		[Patch("OnLootPlayer", "OnLootPlayer", "BasePlayer", "RPC_LootPlayer", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("2689846c8a724c15ae9c519423f23823")]
+		[Identifier("6f86491eb2e44dae9ac187461966fe8d")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_2689846c8a724c15ae9c519423f23823 : Patch
+		public class Player_BasePlayer_6f86491eb2e44dae9ac187461966fe8d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1694,14 +1694,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerLand", "OnPlayerLand", "BasePlayer", "ApplyFallDamageFromVelocity", new string[] { "System.Single" })]
-		[Identifier("77610488efe34493bc90817cfba8e5ee")]
+		[Identifier("cddb5efaa8ac4902b717071a96f9e36c")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("local0", "System.Single", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_77610488efe34493bc90817cfba8e5ee : Patch
+		public class Player_BasePlayer_cddb5efaa8ac4902b717071a96f9e36c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1734,7 +1734,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerLanded", "OnPlayerLanded", "BasePlayer", "ApplyFallDamageFromVelocity", new string[] { "System.Single" })]
-		[Identifier("ffa3310aff33496890945d29a5ad2043")]
+		[Identifier("11f9052fff264844a17529562e7731c1")]
 		[Dependencies(new string[] { "OnPlayerLand" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
@@ -1742,7 +1742,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_ffa3310aff33496890945d29a5ad2043 : Patch
+		public class Player_BasePlayer_11f9052fff264844a17529562e7731c1 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1771,14 +1771,14 @@ public class Category_Player
 		}
 
 		[Patch("CanSpectateTarget", "CanSpectateTarget", "BasePlayer", "UpdateSpectateTarget", new string[] { "System.String", "System.Boolean", "System.Boolean" })]
-		[Identifier("0b554a5ad83d47fd90b0c7862f1232a9")]
+		[Identifier("62814fc94f9d45d1a20db41d06945f3b")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("strName", "System.String", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_0b554a5ad83d47fd90b0c7862f1232a9 : Patch
+		public class Player_BasePlayer_62814fc94f9d45d1a20db41d06945f3b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1812,7 +1812,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerSetInfo", "OnPlayerSetInfo", "BasePlayer", "SetInfo", new string[] { "System.String", "System.String" })]
-		[Identifier("d3d1943b809848a188a05166b05b90e3")]
+		[Identifier("b3036028b5704619910a09aec547d56f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("connection", "Network.Connection", false)]
 		[Parameter("key", "System.String", false)]
@@ -1820,7 +1820,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_d3d1943b809848a188a05166b05b90e3 : Patch
+		public class Player_BasePlayer_b3036028b5704619910a09aec547d56f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1852,14 +1852,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerAssist", "OnPlayerAssist", "BasePlayer", "RPC_Assist", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("94b5994fedd148249bcfa81435639a1d")]
+		[Identifier("225b7c5f90014dbaa708e5cb481cd494")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_94b5994fedd148249bcfa81435639a1d : Patch
+		public class Player_BasePlayer_225b7c5f90014dbaa708e5cb481cd494 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1892,14 +1892,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerKeepAlive", "OnPlayerKeepAlive", "BasePlayer", "RPC_KeepAlive", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("fa390d9eda6241bf97640229ebb78c1d")]
+		[Identifier("9fd3e31fe3764f8583215e8f5f499ddf")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_fa390d9eda6241bf97640229ebb78c1d : Patch
+		public class Player_BasePlayer_9fd3e31fe3764f8583215e8f5f499ddf : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1932,7 +1932,7 @@ public class Category_Player
 		}
 
 		[Patch("OnActiveItemChanged", "OnActiveItemChanged", "BasePlayer", "UpdateActiveItem", new string[] { "ItemId" })]
-		[Identifier("305afb16527e4e3fbabdc9871e5eec3b")]
+		[Identifier("30a338c3b2fd47409524a42bedb0da9e")]
 		[Dependencies(new string[] { "OnActiveItemChange" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
@@ -1941,7 +1941,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_305afb16527e4e3fbabdc9871e5eec3b : Patch
+		public class Player_BasePlayer_30a338c3b2fd47409524a42bedb0da9e : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -1971,14 +1971,14 @@ public class Category_Player
 		}
 
 		[Patch("OnMapMarkersClear", "OnMapMarkersClear", "BasePlayer", "Server_ClearMapMarkers", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("9fee24907c7d448ea31f4b52e38facb1")]
+		[Identifier("740739392ff74e659c5d84e4a0e30862")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("pointsOfInterest", "System.Collections.Generic.List`1[ProtoBuf.MapNote]", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_9fee24907c7d448ea31f4b52e38facb1 : Patch
+		public class Player_BasePlayer_740739392ff74e659c5d84e4a0e30862 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2014,14 +2014,14 @@ public class Category_Player
 		}
 
 		[Patch("OnMapMarkersCleared", "OnMapMarkersCleared", "BasePlayer", "Server_ClearMapMarkers", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("ff53de78124e44bd9b3c7ab0703be1a4")]
+		[Identifier("144f2d660bea46acb64bf23d47adb773")]
 		[Dependencies(new string[] { "OnMapMarkersClear" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_ff53de78124e44bd9b3c7ab0703be1a4 : Patch
+		public class Player_BasePlayer_144f2d660bea46acb64bf23d47adb773 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2047,13 +2047,13 @@ public class Category_Player
 		}
 
 		[Patch("CanNetworkTo", "CanNetworkTo [BasePlayer]", "BasePlayer", "ShouldNetworkTo", new string[] { "BasePlayer" })]
-		[Identifier("cce32fff3df545a5a17343dab5d71efc")]
+		[Identifier("08086bc70b894f9693e0f6966d3846d3")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_cce32fff3df545a5a17343dab5d71efc : Patch
+		public class Player_BasePlayer_08086bc70b894f9693e0f6966d3846d3 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2091,13 +2091,13 @@ public class Category_Player
 		}
 
 		[Patch("IOnPlayerConnected", "IOnPlayerConnected", "BasePlayer", "PlayerInit", new string[] { "Network.Connection" })]
-		[Identifier("79404d9fd3d24c9480f334413eb8adfd")]
+		[Identifier("4debc97e04104ec98cb151ec6561069d")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_79404d9fd3d24c9480f334413eb8adfd : Patch
+		public class Player_BasePlayer_4debc97e04104ec98cb151ec6561069d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2118,7 +2118,7 @@ public class Category_Player
 		}
 
 		[Patch("OnMapMarkerRemove", "OnMapMarkerRemove", "BasePlayer", "Server_RemovePointOfInterest", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("3f917e5b9fb94c4cbdc813cba7f87308")]
+		[Identifier("c49ae4447bde41a683400cfe6025dd15")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("pointsOfInterest", "System.Collections.Generic.List`1[ProtoBuf.MapNote]", false)]
@@ -2126,7 +2126,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_3f917e5b9fb94c4cbdc813cba7f87308 : Patch
+		public class Player_BasePlayer_c49ae4447bde41a683400cfe6025dd15 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2163,7 +2163,7 @@ public class Category_Player
 		}
 
 		[Patch("OnMapMarkerAdded", "OnMapMarkerAdded", "BasePlayer", "Server_AddMarker", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("0b4c6c8f93404552abc2558a38712d68")]
+		[Identifier("1e41132ee4c244a1b07fc496bcbdfc50")]
 		[Dependencies(new string[] { "OnMapMarkerAdd [patch]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
@@ -2171,7 +2171,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_0b4c6c8f93404552abc2558a38712d68 : Patch
+		public class Player_BasePlayer_1e41132ee4c244a1b07fc496bcbdfc50 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2199,7 +2199,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerCorpseSpawned", "OnPlayerCorpseSpawned", "BasePlayer", "CreateCorpse", new string[] { "BasePlayer/PlayerFlags", "UnityEngine.Vector3", "UnityEngine.Quaternion", "System.Collections.Generic.List`1<TriggerBase>", "System.Boolean" })]
-		[Identifier("7dfc6be3553a4f0281a564df75b3a6da")]
+		[Identifier("8f967b2e29bc4c9da98ac71f9f28660d")]
 		[Dependencies(new string[] { "OnPlayerCorpseSpawn" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
@@ -2207,7 +2207,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_7dfc6be3553a4f0281a564df75b3a6da : Patch
+		public class Player_BasePlayer_8f967b2e29bc4c9da98ac71f9f28660d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2235,14 +2235,14 @@ public class Category_Player
 		}
 
 		[Patch("OnDemoRecordingStart", "OnDemoRecordingStart", "BasePlayer", "StartServerDemoRecording", new string[] { })]
-		[Identifier("a9ca74b326b649dc8dd9b45965d2f673")]
+		[Identifier("8694cdd7c16a471490e8f8dcbcf4c3c4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "System.String", false)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_a9ca74b326b649dc8dd9b45965d2f673 : Patch
+		public class Player_BasePlayer_8694cdd7c16a471490e8f8dcbcf4c3c4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2274,7 +2274,7 @@ public class Category_Player
 		}
 
 		[Patch("OnDemoRecordingStarted", "OnDemoRecordingStarted", "BasePlayer", "StartServerDemoRecording", new string[] { })]
-		[Identifier("ec05124f45694c9f9e7873f2c4ceeff6")]
+		[Identifier("cac248a3bb084ba38a6b7d817d29c9b2")]
 		[Dependencies(new string[] { "OnDemoRecordingStart" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "System.String", false)]
@@ -2282,7 +2282,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_ec05124f45694c9f9e7873f2c4ceeff6 : Patch
+		public class Player_BasePlayer_cac248a3bb084ba38a6b7d817d29c9b2 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2310,14 +2310,14 @@ public class Category_Player
 		}
 
 		[Patch("OnDemoRecordingStop", "OnDemoRecordingStop", "BasePlayer", "StopServerDemoRecording", new string[] { })]
-		[Identifier("1fcc188581f349a6bca928a6fb228a34")]
+		[Identifier("0aa5f68cd2f1459590335828fb364c37")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("recordFilename", "System.String", false)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_1fcc188581f349a6bca928a6fb228a34 : Patch
+		public class Player_BasePlayer_0aa5f68cd2f1459590335828fb364c37 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2352,7 +2352,7 @@ public class Category_Player
 		}
 
 		[Patch("OnDemoRecordingStopped", "OnDemoRecordingStopped", "BasePlayer", "StopServerDemoRecording", new string[] { })]
-		[Identifier("64fcdc2efbf9484f8c94947c4aee9118")]
+		[Identifier("5d55aa80a0244ddfb9b58f711dcd9ab8")]
 		[Dependencies(new string[] { "OnDemoRecordingStop" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("recordFilename", "System.String", false)]
@@ -2360,7 +2360,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_64fcdc2efbf9484f8c94947c4aee9118 : Patch
+		public class Player_BasePlayer_5d55aa80a0244ddfb9b58f711dcd9ab8 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2391,13 +2391,13 @@ public class Category_Player
 		}
 
 		[Patch("OnThreatLevelUpdate", "OnThreatLevelUpdate", "BasePlayer", "EnsureUpdated", new string[] { })]
-		[Identifier("1860c975693f45988a3e4138adc3e005")]
+		[Identifier("daaf042d7689466297564238e8ce7172")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_1860c975693f45988a3e4138adc3e005 : Patch
+		public class Player_BasePlayer_daaf042d7689466297564238e8ce7172 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2429,14 +2429,14 @@ public class Category_Player
 		}
 
 		[Patch("OnRespawnInformationGiven", "OnRespawnInformationGiven", "BasePlayer", "SendRespawnOptions", new string[] { })]
-		[Identifier("ec65fb6b679b4e3080225013eab5ded5")]
+		[Identifier("977d249b225948c2828db8fb3b134f36")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("local0", "System.Collections.Generic.List`1[ProtoBuf.RespawnInformation+SpawnOptions]", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_ec65fb6b679b4e3080225013eab5ded5 : Patch
+		public class Player_BasePlayer_977d249b225948c2828db8fb3b134f36 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2464,13 +2464,13 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerRecover", "OnPlayerRecover", "BasePlayer", "RecoverFromWounded", new string[] { })]
-		[Identifier("3bdabde9b1224614b0696831df22ba02")]
+		[Identifier("8cad12e0f7db4c6291aa857c5d1fe951")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_3bdabde9b1224614b0696831df22ba02 : Patch
+		public class Player_BasePlayer_8cad12e0f7db4c6291aa857c5d1fe951 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2500,14 +2500,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerWound", "OnPlayerWound", "BasePlayer", "BecomeWounded", new string[] { "HitInfo" })]
-		[Identifier("20249b30e77d4992a18061d0b1d5f5d1")]
+		[Identifier("51517c628e474d4784537a19dd767053")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("info", "HitInfo", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_20249b30e77d4992a18061d0b1d5f5d1 : Patch
+		public class Player_BasePlayer_51517c628e474d4784537a19dd767053 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2539,14 +2539,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerRecovered", "OnPlayerRecovered", "BasePlayer", "RecoverFromWounded", new string[] { })]
-		[Identifier("e7d769f6d2cb4cec9be4528930c3fdb0")]
+		[Identifier("d4afeaa10fe547979ca6ccf7bf2c3d6b")]
 		[Dependencies(new string[] { "OnPlayerRecover" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_e7d769f6d2cb4cec9be4528930c3fdb0 : Patch
+		public class Player_BasePlayer_d4afeaa10fe547979ca6ccf7bf2c3d6b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2572,14 +2572,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerColliderEnable", "OnPlayerColliderEnable", "BasePlayer", "EnablePlayerCollider", new string[] { })]
-		[Identifier("6604c3a0df1546e1a8316be743b8ee01")]
+		[Identifier("47bec479d3cf4a2db235e3b48a33d2aa")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("playerCollider", "UnityEngine.CapsuleCollider", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_6604c3a0df1546e1a8316be743b8ee01 : Patch
+		public class Player_BasePlayer_47bec479d3cf4a2db235e3b48a33d2aa : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2612,14 +2612,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerSleepEnded", "OnPlayerSleepEnded", "BasePlayer", "EndSleeping", new string[] { })]
-		[Identifier("82d9fd8b858742dab009c88b9ee78c94")]
+		[Identifier("7a6ecab353de49ed86b5e66e4504edfb")]
 		[Dependencies(new string[] { "OnPlayerSleepEnd" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_82d9fd8b858742dab009c88b9ee78c94 : Patch
+		public class Player_BasePlayer_7a6ecab353de49ed86b5e66e4504edfb : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2645,7 +2645,7 @@ public class Category_Player
 		}
 
 		[Patch("CanBeSplashed", "CanBeSplashed", "BasePlayer", "WantsSplash", new string[] { "ItemDefinition", "System.Int32" })]
-		[Identifier("3c3a6fc57c824c51a8b4d3815a6fce89")]
+		[Identifier("997db124cfb44fe4a2519055b76c558b")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("splashType", "ItemDefinition", false)]
@@ -2653,7 +2653,7 @@ public class Category_Player
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_3c3a6fc57c824c51a8b4d3815a6fce89 : Patch
+		public class Player_BasePlayer_997db124cfb44fe4a2519055b76c558b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2694,13 +2694,13 @@ public class Category_Player
 		}
 
 		[Patch("CanStartTattooSession", "CanStartTattooSession", "BasePlayer", "StartTattooSession", new string[] { "BasePlayer" })]
-		[Identifier("5af037e4baa64fa3b0ced2d106a64ecf")]
+		[Identifier("5eac8aba53fd4866b2b0c121e60198f7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_5af037e4baa64fa3b0ced2d106a64ecf : Patch
+		public class Player_BasePlayer_5eac8aba53fd4866b2b0c121e60198f7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2737,21 +2737,27 @@ public class Category_Player
 			}
 		}
 
-		[Patch("OnTattooApplied", "OnTattooApplied", "BasePlayer", "ApplyTattoo", new string[] { "BasePlayer", "System.Byte[]", "System.Byte[]", "System.Boolean" })]
-		[Identifier("80fe3b450b6045e48b3696d054ecadfd")]
+		[Patch("OnTattooApplied", "OnTattooApplied", "BasePlayer", "ApplyTattoo", new string[] { "BasePlayer", "System.Byte[]", "System.Byte[]", "System.Byte[]", "System.Byte[]", "System.Boolean" })]
+		[Identifier("31b60b163fea47bf830aec5a159e0c3c")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
+		[Parameter("artist", "BasePlayer", false)]
+		[Parameter("headPng", "System.Byte[]", false)]
+		[Parameter("bodyPng", "System.Byte[]", false)]
+		[Parameter("moderate", "System.Boolean", false)]
+		[Parameter("headOriginal", "System.Byte[]", false)]
+		[Parameter("bodyOriginal", "System.Byte[]", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_80fe3b450b6045e48b3696d054ecadfd : Patch
+		public class Player_BasePlayer_31b60b163fea47bf830aec5a159e0c3c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
 				int x = 0;
 				foreach (CodeInstruction instruction in Instructions)
 				{
-					if (x++ != 64)
+					if (x++ != 84)
 					{
 						yield return instruction;
 						continue;
@@ -2761,11 +2767,15 @@ public class Category_Player
 					yield return new CodeInstruction(OpCodes.Ldarg_1, (object)null);
 					yield return new CodeInstruction(OpCodes.Ldarg_2, (object)null);
 					yield return new CodeInstruction(OpCodes.Ldarg_3, (object)null);
-					yield return new CodeInstruction(OpCodes.Ldarg_S, (object)4);
+					yield return new CodeInstruction(OpCodes.Ldarg_S, (object)6);
 					yield return new CodeInstruction(OpCodes.Box, (object)typeof(bool));
-					yield return new CodeInstruction(OpCodes.Call, (object)AccessTools.Method(typeof(HookCaller), "CallStaticHook", new Type[6]
+					yield return new CodeInstruction(OpCodes.Ldarg_S, (object)4);
+					yield return new CodeInstruction(OpCodes.Ldarg_S, (object)5);
+					yield return new CodeInstruction(OpCodes.Call, (object)AccessTools.Method(typeof(HookCaller), "CallStaticHook", new Type[8]
 					{
 						typeof(uint),
+						typeof(object),
+						typeof(object),
 						typeof(object),
 						typeof(object),
 						typeof(object),
@@ -2779,14 +2789,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerMarkersSend", "OnPlayerMarkersSend", "BasePlayer", "SendMarkersToClient", new string[] { })]
-		[Identifier("7a9502bb5cf244b191606baf84efa528")]
+		[Identifier("651b5a7c7f1c422b81386c65d9bcdb97")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("local0", "ProtoBuf.MapNoteList", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_7a9502bb5cf244b191606baf84efa528 : Patch
+		public class Player_BasePlayer_651b5a7c7f1c422b81386c65d9bcdb97 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2814,14 +2824,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerPingsSend", "OnPlayerPingsSend", "BasePlayer", "SendPingsToClient", new string[] { })]
-		[Identifier("6df20949a0d44b41ab12b22a1bc6f121")]
+		[Identifier("cc194a879a4149118787325790aa3492")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("local0", "ProtoBuf.MapNoteList", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_6df20949a0d44b41ab12b22a1bc6f121 : Patch
+		public class Player_BasePlayer_cc194a879a4149118787325790aa3492 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2849,13 +2859,13 @@ public class Category_Player
 		}
 
 		[Patch("OnActiveTelephoneUpdated", "OnActiveTelephoneUpdated [BasePlayer]", "BasePlayer", "SetActiveTelephone", new string[] { "PhoneController" })]
-		[Identifier("3699a52aa4e047cbb5529eb1bb68b67b")]
+		[Identifier("b8bbf683a7d14fc3bd3ce7510af44299")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_3699a52aa4e047cbb5529eb1bb68b67b : Patch
+		public class Player_BasePlayer_b8bbf683a7d14fc3bd3ce7510af44299 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2883,14 +2893,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerRevive", "OnPlayerRevive", "BasePlayer", "OnMedicalToolApplied", new string[] { "BasePlayer", "ItemDefinition", "ItemModConsumable", "MedicalTool", "System.Boolean" })]
-		[Identifier("ea57c542d9a444d9b811d5109e1adc04")]
+		[Identifier("302661bb87044f52b545ff1a8b39e3c3")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("fromPlayer", "BasePlayer", false)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_ea57c542d9a444d9b811d5109e1adc04 : Patch
+		public class Player_BasePlayer_302661bb87044f52b545ff1a8b39e3c3 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2924,13 +2934,13 @@ public class Category_Player
 		}
 
 		[Patch("OnFogOfWarStale", "OnFogOfWarStale", "BasePlayer", "OnFogOfWarStale", new string[] { })]
-		[Identifier("cdc939f9447f47dface04d02edffe4d5")]
+		[Identifier("74edc5f9535b411d9847869d3e137eea")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_cdc939f9447f47dface04d02edffe4d5 : Patch
+		public class Player_BasePlayer_74edc5f9535b411d9847869d3e137eea : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2956,7 +2966,7 @@ public class Category_Player
 		}
 
 		[Patch("OnFogOfWarCleared", "OnFogOfWarCleared", "BasePlayer", "ServerClearFog", new string[] { "System.Boolean", "System.Boolean" })]
-		[Identifier("6bdfac9ed9d84aeb9aaccd55cb4981d8")]
+		[Identifier("f8c551b14d474389a5f591367d9799b4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("mainland", "System.Boolean", false)]
@@ -2964,7 +2974,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_6bdfac9ed9d84aeb9aaccd55cb4981d8 : Patch
+		public class Player_BasePlayer_f8c551b14d474389a5f591367d9799b4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -2996,7 +3006,7 @@ public class Category_Player
 		}
 
 		[Patch("OnFogOfWarImageUpdate", "OnFogOfWarImageUpdate", "BasePlayer", "FogImageUpdate", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("5170c7ae17a845eaa02f16e0ca45cc25")]
+		[Identifier("ed03247544b642d3ac39a358c78a0f43")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BasePlayer", false)]
 		[Parameter("local0", "System.UInt32", false)]
@@ -3005,7 +3015,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_5170c7ae17a845eaa02f16e0ca45cc25 : Patch
+		public class Player_BasePlayer_ed03247544b642d3ac39a358c78a0f43 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3043,11 +3053,11 @@ public class Category_Player
 		}
 
 		[Patch("OnMapMarkerAdd", "OnMapMarkerAdd", "BasePlayer", "Server_AddMarker", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("d773f9cdc2444cc4a1ee263d47bae5d9")]
+		[Identifier("fc2c6c382dfe48d6856388661e1c7d0d")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_d773f9cdc2444cc4a1ee263d47bae5d9 : Patch
+		public class Player_BasePlayer_fc2c6c382dfe48d6856388661e1c7d0d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3100,12 +3110,12 @@ public class Category_Player
 		}
 
 		[Patch("OnMapMarkerAdd [patch]", "OnMapMarkerAdd [patch]", "BasePlayer", "Server_AddMarker", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("17260ab9f971419a85ddd537f5426308")]
+		[Identifier("67bea9f9c7f24a858e1926bac0c931d9")]
 		[Dependencies(new string[] { "OnMapMarkerAdd" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_17260ab9f971419a85ddd537f5426308 : Patch
+		public class Player_BasePlayer_67bea9f9c7f24a858e1926bac0c931d9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3162,11 +3172,11 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerCorpseSpawn", "OnPlayerCorpseSpawn", "BasePlayer", "CreateCorpse", new string[] { "BasePlayer/PlayerFlags", "UnityEngine.Vector3", "UnityEngine.Quaternion", "System.Collections.Generic.List`1<TriggerBase>", "System.Boolean" })]
-		[Identifier("404fa0cf3b9e410cbafd7f1f45ccb285")]
+		[Identifier("97bfdc982f4c42d09a35df194bafb551")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_404fa0cf3b9e410cbafd7f1f45ccb285 : Patch
+		public class Player_BasePlayer_97bfdc982f4c42d09a35df194bafb551 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3207,11 +3217,11 @@ public class Category_Player
 		}
 
 		[Patch("OnSendModelState", "OnSendModelState", "BasePlayer", "SendModelState", new string[] { "System.Boolean" })]
-		[Identifier("b219ffcaf8ce4b34b6f7abe67fead3b6")]
+		[Identifier("237ea63af6214aaab36a952bc83765f4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayer_b219ffcaf8ce4b34b6f7abe67fead3b6 : Patch
+		public class Player_BasePlayer_237ea63af6214aaab36a952bc83765f4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3266,13 +3276,13 @@ public class Category_Player
 	public class Player_PlayerMetabolism
 	{
 		[Patch("OnRunPlayerMetabolism", "OnRunPlayerMetabolism", "PlayerMetabolism", "RunMetabolism", new string[] { "BaseCombatEntity", "System.Single" })]
-		[Identifier("6a26d65fbae44e2d8dc7387a7b4358f7")]
+		[Identifier("320e10cc909744818878120fe23c7755")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerMetabolism", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerMetabolism_6a26d65fbae44e2d8dc7387a7b4358f7 : Patch
+		public class Player_PlayerMetabolism_320e10cc909744818878120fe23c7755 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3307,7 +3317,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerMetabolize", "OnPlayerMetabolize", "PlayerMetabolism", "ServerUpdate", new string[] { "BaseCombatEntity", "System.Single" })]
-		[Identifier("1a6b04fd6bff484eb7bc2aec3e766ef3")]
+		[Identifier("d53490454add412d80385e9084041f1f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerMetabolism", false)]
 		[Parameter("ownerEntity", "BaseCombatEntity", false)]
@@ -3315,7 +3325,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerMetabolism_1a6b04fd6bff484eb7bc2aec3e766ef3 : Patch
+		public class Player_PlayerMetabolism_d53490454add412d80385e9084041f1f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3349,13 +3359,13 @@ public class Category_Player
 	public class Player_ConnectionAuth
 	{
 		[Patch("IOnUserApprove", "IOnUserApprove", "ConnectionAuth", "OnNewConnection", new string[] { "Network.Connection" })]
-		[Identifier("f2087629205d4db8a115b6d7faaf3c52")]
+		[Identifier("d55964da3dcc4a3b969969c47a9792c6")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("connection", "Network.Connection", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConnectionAuth_f2087629205d4db8a115b6d7faaf3c52 : Patch
+		public class Player_ConnectionAuth_d55964da3dcc4a3b969969c47a9792c6 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3383,14 +3393,14 @@ public class Category_Player
 	public class Player_Signage
 	{
 		[Patch("CanUpdateSign", "CanUpdateSign [Signage]", "Signage", "CanUpdateSign", new string[] { "BasePlayer" })]
-		[Identifier("d000ada90039470dbb3bd9415530e0d3")]
+		[Identifier("9bc3fca5e7cb4d6fb059f0800839bccf")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "Signage", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_Signage_d000ada90039470dbb3bd9415530e0d3 : Patch
+		public class Player_Signage_9bc3fca5e7cb4d6fb059f0800839bccf : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3431,14 +3441,14 @@ public class Category_Player
 	public class Player_ResearchTable
 	{
 		[Patch("CanResearchItem", "CanResearchItem", "ResearchTable", "DoResearch", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("a911c75d41294345afc1184e06e722fb")]
+		[Identifier("83f1b0e34cb04f4a98bc865eb2fd2c2c")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("local1", "Item", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ResearchTable_a911c75d41294345afc1184e06e722fb : Patch
+		public class Player_ResearchTable_83f1b0e34cb04f4a98bc865eb2fd2c2c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3473,14 +3483,14 @@ public class Category_Player
 	public class Player_AutoTurret
 	{
 		[Patch("CanBeTargeted", "CanBeTargeted [AutoTurret]", "AutoTurret", "ObjectVisible", new string[] { "BaseCombatEntity" })]
-		[Identifier("98b0cfcaf95a40ab8615e51567fa19a4")]
+		[Identifier("c6f5ff908b444c1180629175229da325")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("obj", "BaseCombatEntity", false)]
 		[Parameter("self", "AutoTurret", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_AutoTurret_98b0cfcaf95a40ab8615e51567fa19a4 : Patch
+		public class Player_AutoTurret_c6f5ff908b444c1180629175229da325 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3521,14 +3531,14 @@ public class Category_Player
 	public class Player_HelicopterTurret
 	{
 		[Patch("CanBeTargeted", "CanBeTargeted [HelicopterTurret]", "HelicopterTurret", "InFiringArc", new string[] { "BaseCombatEntity" })]
-		[Identifier("bf0b61326f2544379be97dadf172fed0")]
+		[Identifier("a32428f040b34239b583beb0d4e0cec9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("potentialtarget", "BaseCombatEntity", false)]
 		[Parameter("self", "HelicopterTurret", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_HelicopterTurret_bf0b61326f2544379be97dadf172fed0 : Patch
+		public class Player_HelicopterTurret_a32428f040b34239b583beb0d4e0cec9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3569,14 +3579,14 @@ public class Category_Player
 	public class Player_LootableCorpse
 	{
 		[Patch("OnLootEntityEnd", "OnLootEntityEnd [LootableCorpse]", "LootableCorpse", "PlayerStoppedLooting", new string[] { "BasePlayer" })]
-		[Identifier("16805fb64fbe4cdc9bf98520fc1a8245")]
+		[Identifier("22a2f06bab2541aebaa6e027d2be5bbd")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "LootableCorpse", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_LootableCorpse_16805fb64fbe4cdc9bf98520fc1a8245 : Patch
+		public class Player_LootableCorpse_22a2f06bab2541aebaa6e027d2be5bbd : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3604,14 +3614,14 @@ public class Category_Player
 		}
 
 		[Patch("CanLootEntity", "CanLootEntity [LootableCorpse]", "LootableCorpse", "RPC_LootCorpse", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("e78a94ff56444fbc811d0d6466fae2cc")]
+		[Identifier("c17a8c2b29e14558a9ea1f56cd2c1da4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("self", "LootableCorpse", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_LootableCorpse_e78a94ff56444fbc811d0d6466fae2cc : Patch
+		public class Player_LootableCorpse_c17a8c2b29e14558a9ea1f56cd2c1da4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3648,14 +3658,14 @@ public class Category_Player
 	public class Player_StorageContainer
 	{
 		[Patch("OnLootEntityEnd", "OnLootEntityEnd [StorageContainer]", "StorageContainer", "PlayerStoppedLooting", new string[] { "BasePlayer" })]
-		[Identifier("f800ac9b0f6245aaabcd9c30e001374c")]
+		[Identifier("27a47052c8fa4cffacd6477bd639dca5")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "StorageContainer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_StorageContainer_f800ac9b0f6245aaabcd9c30e001374c : Patch
+		public class Player_StorageContainer_27a47052c8fa4cffacd6477bd639dca5 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3683,11 +3693,11 @@ public class Category_Player
 		}
 
 		[Patch("CanLootEntity", "CanLootEntity [StorageContainer]", "StorageContainer", "PlayerOpenLoot", new string[] { "BasePlayer", "System.String", "System.Boolean" })]
-		[Identifier("825ea36725c64097aa7f2f853425aa31")]
+		[Identifier("b2bd7966d9d24043a28a609e31a63c53")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_StorageContainer_825ea36725c64097aa7f2f853425aa31 : Patch
+		public class Player_StorageContainer_b2bd7966d9d24043a28a609e31a63c53 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3735,12 +3745,12 @@ public class Category_Player
 	public class Player_ConnectionQueue
 	{
 		[Patch("CanBypassQueue", "CanBypassQueue", "ConnectionQueue", "CanJumpQueue", new string[] { "Network.Connection" })]
-		[Identifier("e171ce56803f4715a17eb91721597afb")]
+		[Identifier("5d20d3cb2fbd4a16a01afef02265b8c9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConnectionQueue_e171ce56803f4715a17eb91721597afb : Patch
+		public class Player_ConnectionQueue_5d20d3cb2fbd4a16a01afef02265b8c9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3779,14 +3789,14 @@ public class Category_Player
 	public class Player_FlameTurret
 	{
 		[Patch("CanBeTargeted", "CanBeTargeted [FlameTurret]", "FlameTurret", "CheckTrigger", new string[] { })]
-		[Identifier("b729b6ca781249f3914545e8fc87b1a7")]
+		[Identifier("a5ca3466f848428dbe92cb30dc37a15c")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local7", "BasePlayer", false)]
 		[Parameter("self", "FlameTurret", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_FlameTurret_b729b6ca781249f3914545e8fc87b1a7 : Patch
+		public class Player_FlameTurret_a5ca3466f848428dbe92cb30dc37a15c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3824,12 +3834,12 @@ public class Category_Player
 		}
 
 		[Patch("CanBeTargeted [patch]", "CanBeTargeted [FlameTurret] [cleanup]", "FlameTurret", "CheckTrigger", new string[] { })]
-		[Identifier("6c297679b14a40a9a00ba19017def72a")]
+		[Identifier("13be4f09825b4760ba467b99c3d3c687")]
 		[Dependencies(new string[] { "CanBeTargeted [FlameTurret]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_FlameTurret_6c297679b14a40a9a00ba19017def72a : Patch
+		public class Player_FlameTurret_13be4f09825b4760ba467b99c3d3c687 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3859,14 +3869,14 @@ public class Category_Player
 	public class Player_BaseCombatEntity
 	{
 		[Patch("CanPickupEntity", "CanPickupEntity", "BaseCombatEntity", "CanCompletePickup", new string[] { "BasePlayer" })]
-		[Identifier("4578fda5a0b6466d9df0b58bdd53d8a7")]
+		[Identifier("8e59ac9a00d14670891d8b344d0e5564")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BaseCombatEntity", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseCombatEntity_4578fda5a0b6466d9df0b58bdd53d8a7 : Patch
+		public class Player_BaseCombatEntity_8e59ac9a00d14670891d8b344d0e5564 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3907,7 +3917,7 @@ public class Category_Player
 	public class Player_SleepingBag
 	{
 		[Patch("CanAssignBed", "CanAssignBed", "SleepingBag", "AssignToFriend", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("97d642e2c97346d4a6f7dd3bd8addb8c")]
+		[Identifier("3b4b36ba99ec4a4ba941a7214d615918")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "SleepingBag", false)]
@@ -3915,7 +3925,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_SleepingBag_97d642e2c97346d4a6f7dd3bd8addb8c : Patch
+		public class Player_SleepingBag_3b4b36ba99ec4a4ba941a7214d615918 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3951,14 +3961,14 @@ public class Category_Player
 		}
 
 		[Patch("CanSetBedPublic", "CanSetBedPublic", "SleepingBag", "RPC_MakePublic", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("8fcf9c1732514605883a332e57facfe9")]
+		[Identifier("0ea637fa85db446c8a1597a911f995b1")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "SleepingBag", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_SleepingBag_8fcf9c1732514605883a332e57facfe9 : Patch
+		public class Player_SleepingBag_0ea637fa85db446c8a1597a911f995b1 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -3991,7 +4001,7 @@ public class Category_Player
 		}
 
 		[Patch("CanRenameBed", "CanRenameBed", "SleepingBag", "Rename", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("ddeae8abdee5465c92b9f63106197fdf")]
+		[Identifier("f7c7c6b877cb42779346037c27096f61")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "SleepingBag", false)]
@@ -3999,7 +4009,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_SleepingBag_ddeae8abdee5465c92b9f63106197fdf : Patch
+		public class Player_SleepingBag_f7c7c6b877cb42779346037c27096f61 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4034,14 +4044,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerRespawn", "OnPlayerRespawn [SleepingBag]", "SleepingBag", "SpawnPlayer", new string[] { "BasePlayer", "NetworkableId" })]
-		[Identifier("1e99cc74e85c410eaf7073b6160fc21b")]
+		[Identifier("ea108310483a4396af3d8b67bea8340c")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("local1", "SleepingBag", false)]
 		[Return(typeof(SleepingBag), Continues = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_SleepingBag_1e99cc74e85c410eaf7073b6160fc21b : Patch
+		public class Player_SleepingBag_ea108310483a4396af3d8b67bea8340c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4082,14 +4092,14 @@ public class Category_Player
 	public class Player_StashContainer
 	{
 		[Patch("CanHideStash", "CanHideStash", "StashContainer", "RPC_HideStash", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("3b0999999cb94cd8a5ad9a2714af9a43")]
+		[Identifier("27586f5c585d4017a112dd748f9f19c0")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "StashContainer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_StashContainer_3b0999999cb94cd8a5ad9a2714af9a43 : Patch
+		public class Player_StashContainer_27586f5c585d4017a112dd748f9f19c0 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4125,12 +4135,12 @@ public class Category_Player
 	public class Player_AntiHack
 	{
 		[Patch("OnPlayerViolation", "OnPlayerViolation", "AntiHack", "AddViolation", new string[] { "BasePlayer", "AntiHackType", "System.Single", "UnityEngine.GameObject" })]
-		[Identifier("985a3cd3ca5d4445a824b20ba6a95bdd")]
+		[Identifier("723bff18760a4fc695630a2488db800d")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_AntiHack_985a3cd3ca5d4445a824b20ba6a95bdd : Patch
+		public class Player_AntiHack_723bff18760a4fc695630a2488db800d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4173,14 +4183,14 @@ public class Category_Player
 	public class Player_Mailbox
 	{
 		[Patch("CanUseMailbox", "CanUseMailbox", "Mailbox", "PlayerIsOwner", new string[] { "BasePlayer" })]
-		[Identifier("86dfbadd02034f20964ca974fb7efe99")]
+		[Identifier("cb16f11e04d64fdfb2a1620cf7023f7f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "Mailbox", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_Mailbox_86dfbadd02034f20964ca974fb7efe99 : Patch
+		public class Player_Mailbox_cb16f11e04d64fdfb2a1620cf7023f7f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4221,14 +4231,14 @@ public class Category_Player
 	public class Player_SpinnerWheel
 	{
 		[Patch("OnSpinWheel", "OnSpinWheel", "SpinnerWheel", "RPC_Spin", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("5bffe2073ce042c091875656a52264de")]
+		[Identifier("b0d0382dfdaf4a87908c83bc3515896e")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "SpinnerWheel", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_SpinnerWheel_5bffe2073ce042c091875656a52264de : Patch
+		public class Player_SpinnerWheel_b0d0382dfdaf4a87908c83bc3515896e : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4264,14 +4274,14 @@ public class Category_Player
 	public class Player_GunTrap
 	{
 		[Patch("CanBeTargeted", "CanBeTargeted [GunTrap]", "GunTrap", "CheckTrigger", new string[] { })]
-		[Identifier("d2ee197acdf64a5aa7e45a8cdfbbfe22")]
+		[Identifier("b8b079dc47af4485a0a6a56f05d15f5d")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local7", "BasePlayer", false)]
 		[Parameter("self", "GunTrap", false)]
 		[Return(typeof(bool), Continues = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_GunTrap_d2ee197acdf64a5aa7e45a8cdfbbfe22 : Patch
+		public class Player_GunTrap_b8b079dc47af4485a0a6a56f05d15f5d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4309,12 +4319,12 @@ public class Category_Player
 		}
 
 		[Patch("CanBeTargeted", "CanBeTargeted [GunTrap] [patch]", "GunTrap", "CheckTrigger", new string[] { })]
-		[Identifier("d96c81d07721473a91f3e986711d04bc")]
+		[Identifier("90c2627ab5a34a96bd3751200553dfe4")]
 		[Dependencies(new string[] { "CanBeTargeted [GunTrap]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_GunTrap_d96c81d07721473a91f3e986711d04bc : Patch
+		public class Player_GunTrap_90c2627ab5a34a96bd3751200553dfe4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4335,12 +4345,12 @@ public class Category_Player
 		}
 
 		[Patch("CanBeTargeted", "CanBeTargeted [GunTrap] [patch2]", "GunTrap", "CheckTrigger", new string[] { })]
-		[Identifier("e1432a3eb5e7481db68742a37e3d9141")]
+		[Identifier("7a880dbcdc814a649df3d81673c33a6b")]
 		[Dependencies(new string[] { "CanBeTargeted [GunTrap] [patch]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_GunTrap_e1432a3eb5e7481db68742a37e3d9141 : Patch
+		public class Player_GunTrap_7a880dbcdc814a649df3d81673c33a6b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4370,14 +4380,14 @@ public class Category_Player
 	public class Player_BaseLock
 	{
 		[Patch("CanPickupLock", "CanPickupLock", "BaseLock", "RPC_TakeLock", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("7d60e2afdb0440b5872a98008dda9182")]
+		[Identifier("4e25fe8417d64f86a721d84788d07eb2")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BaseLock", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseLock_7d60e2afdb0440b5872a98008dda9182 : Patch
+		public class Player_BaseLock_4e25fe8417d64f86a721d84788d07eb2 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4413,14 +4423,14 @@ public class Category_Player
 	public class Player_BaseMountable
 	{
 		[Patch("CanDismountEntity", "CanDismountEntity", "BaseMountable", "DismountPlayer", new string[] { "BasePlayer", "System.Boolean" })]
-		[Identifier("8dedb72521984efe89be7f14b71d7e6b")]
+		[Identifier("33b1827c306b40b5bb4a107b3970e588")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BaseMountable", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMountable_8dedb72521984efe89be7f14b71d7e6b : Patch
+		public class Player_BaseMountable_33b1827c306b40b5bb4a107b3970e588 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4452,14 +4462,14 @@ public class Category_Player
 		}
 
 		[Patch("CanMountEntity", "CanMountEntity", "BaseMountable", "MountPlayer", new string[] { "BasePlayer" })]
-		[Identifier("1b4c4708f2e445da91d065d5890c8ad1")]
+		[Identifier("5a3b0d72fce54fe8975a512b8dccc246")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BaseMountable", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMountable_1b4c4708f2e445da91d065d5890c8ad1 : Patch
+		public class Player_BaseMountable_5a3b0d72fce54fe8975a512b8dccc246 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4491,14 +4501,14 @@ public class Category_Player
 		}
 
 		[Patch("OnEntityMounted", "OnEntityMounted", "BaseMountable", "MountPlayer", new string[] { "BasePlayer" })]
-		[Identifier("3ccbb165545f40bc8f555f853207594e")]
+		[Identifier("dfe2621d02b244e8a6b6b8bac90bb896")]
 		[Dependencies(new string[] { "CanMountEntity" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseMountable", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMountable_3ccbb165545f40bc8f555f853207594e : Patch
+		public class Player_BaseMountable_dfe2621d02b244e8a6b6b8bac90bb896 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4526,14 +4536,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerWantsDismount", "OnPlayerWantsDismount", "BaseMountable", "RPC_WantsDismount", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("ee155e037e9e4a66a71d4647c05685c8")]
+		[Identifier("2dd879248dba4d5e804459db23889845")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("self", "BaseMountable", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMountable_ee155e037e9e4a66a71d4647c05685c8 : Patch
+		public class Player_BaseMountable_2dd879248dba4d5e804459db23889845 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4565,14 +4575,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerWantsMount", "OnPlayerWantsMount", "BaseMountable", "WantsMount", new string[] { "BasePlayer" })]
-		[Identifier("793ebc9b29a94b439028fc78c9ea10bf")]
+		[Identifier("a9cdd28519df4ecc825e5ee5deb2ad74")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BaseMountable", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMountable_793ebc9b29a94b439028fc78c9ea10bf : Patch
+		public class Player_BaseMountable_a9cdd28519df4ecc825e5ee5deb2ad74 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4604,14 +4614,14 @@ public class Category_Player
 		}
 
 		[Patch("CanSwapToSeat", "CanSwapToSeat [BaseMountable]", "BaseMountable", "CanSwapToThis", new string[] { "BasePlayer" })]
-		[Identifier("a7e9883023334d578d148817ae8c4752")]
+		[Identifier("411ec066346040f4bd81255cbce9d194")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BaseMountable", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMountable_a7e9883023334d578d148817ae8c4752 : Patch
+		public class Player_BaseMountable_411ec066346040f4bd81255cbce9d194 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4649,7 +4659,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerDismountFailed", "OnPlayerDismountFailed", "BaseMountable", "RPC_WantsDismount", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("5de7d8f02acf409bbb1121e292623643")]
+		[Identifier("07c8eef459b54a54a56e8a571734186a")]
 		[Dependencies(new string[] { "OnPlayerWantsDismount" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
@@ -4657,7 +4667,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMountable_5de7d8f02acf409bbb1121e292623643 : Patch
+		public class Player_BaseMountable_07c8eef459b54a54a56e8a571734186a : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4688,14 +4698,14 @@ public class Category_Player
 	public class Player_PlayerBelt
 	{
 		[Patch("OnPlayerActiveShieldDrop", "OnPlayerActiveShieldDrop", "PlayerBelt", "DropActive", new string[] { "UnityEngine.Vector3", "UnityEngine.Vector3" })]
-		[Identifier("1f907d5528ca4ea0b9ce84a666284496")]
+		[Identifier("f51b7fa37f8842bea4b1b70cc1a84a1a")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("local0", "Shield", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerBelt_1f907d5528ca4ea0b9ce84a666284496 : Patch
+		public class Player_PlayerBelt_f51b7fa37f8842bea4b1b70cc1a84a1a : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4730,7 +4740,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerDropActiveItem", "OnPlayerDropActiveItem", "PlayerBelt", "DropActive", new string[] { "UnityEngine.Vector3", "UnityEngine.Vector3" })]
-		[Identifier("ae881d79dbdc4679a6df0e04b1d1e9ed")]
+		[Identifier("56bfe806647549d49e707e102806ee49")]
 		[Dependencies(new string[] { "OnPlayerActiveShieldDrop" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
@@ -4738,7 +4748,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerBelt_ae881d79dbdc4679a6df0e04b1d1e9ed : Patch
+		public class Player_PlayerBelt_56bfe806647549d49e707e102806ee49 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4776,14 +4786,14 @@ public class Category_Player
 	public class Player_ResourceContainer
 	{
 		[Patch("CanLootEntity", "CanLootEntity [ResourceContainer]", "ResourceContainer", "StartLootingContainer", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("3d91f46c51d248b48628dc01edbcd1bc")]
+		[Identifier("f087c2a1e6bb4e4a9f1f13bbbb1e5f1a")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("self", "ResourceContainer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ResourceContainer_3d91f46c51d248b48628dc01edbcd1bc : Patch
+		public class Player_ResourceContainer_f087c2a1e6bb4e4a9f1f13bbbb1e5f1a : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4818,14 +4828,14 @@ public class Category_Player
 	public class Player_DroppedItemContainer
 	{
 		[Patch("CanLootEntity", "CanLootEntity [DroppedItemContainer]", "DroppedItemContainer", "PlayerOpenLoot", new string[] { "BasePlayer" })]
-		[Identifier("d8d7206641c84117800b7e5e53a18998")]
+		[Identifier("c07e9f869ea74b12b44762f450bcba11")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "DroppedItemContainer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_DroppedItemContainer_d8d7206641c84117800b7e5e53a18998 : Patch
+		public class Player_DroppedItemContainer_c07e9f869ea74b12b44762f450bcba11 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4857,14 +4867,14 @@ public class Category_Player
 		}
 
 		[Patch("OnLootEntityEnd", "OnLootEntityEnd [DroppedItemContainer]", "DroppedItemContainer", "PlayerStoppedLooting", new string[] { "BasePlayer" })]
-		[Identifier("2f0f26e322904ff99147e9e09481521d")]
+		[Identifier("5278f8f97aca4050903ba8bf69d44a4b")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "DroppedItemContainer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_DroppedItemContainer_2f0f26e322904ff99147e9e09481521d : Patch
+		public class Player_DroppedItemContainer_5278f8f97aca4050903ba8bf69d44a4b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4895,14 +4905,14 @@ public class Category_Player
 	public class Player_HackableLockedCrate
 	{
 		[Patch("CanHackCrate", "CanHackCrate", "HackableLockedCrate", "RPC_Hack", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("eed2a4a4338b400dbbcd8dc2bba2758f")]
+		[Identifier("f308426053ce4906aff4652cad428912")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "HackableLockedCrate", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_HackableLockedCrate_eed2a4a4338b400dbbcd8dc2bba2758f : Patch
+		public class Player_HackableLockedCrate_f308426053ce4906aff4652cad428912 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4938,14 +4948,14 @@ public class Category_Player
 	public class Player_DoorCloser
 	{
 		[Patch("ICanPickupEntity", "ICanPickupEntity [DoorCloser]", "DoorCloser", "RPC_Take", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("e9d8177153824243bed9785efc797e55")]
+		[Identifier("00e6294f54a34597b3a7e5177d5c5a6c")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "DoorCloser", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_DoorCloser_e9d8177153824243bed9785efc797e55 : Patch
+		public class Player_DoorCloser_00e6294f54a34597b3a7e5177d5c5a6c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -4975,14 +4985,14 @@ public class Category_Player
 	public class Player_GrowableEntity
 	{
 		[Patch("CanTakeCutting", "CanTakeCutting", "GrowableEntity", "TakeClones", new string[] { "BasePlayer" })]
-		[Identifier("db629b1b7b3a4cfcbeb1b635eec69fb2")]
+		[Identifier("e1620cf3eebf4ff09c4c25c48f6b838c")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "GrowableEntity", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_GrowableEntity_db629b1b7b3a4cfcbeb1b635eec69fb2 : Patch
+		public class Player_GrowableEntity_e1620cf3eebf4ff09c4c25c48f6b838c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5014,7 +5024,7 @@ public class Category_Player
 		}
 
 		[Patch("OnCuttingTake", "OnCuttingTake", "GrowableEntity", "TakeClones", new string[] { "BasePlayer" })]
-		[Identifier("8e97d651c4d1475aad2442100b1b5b39")]
+		[Identifier("85f669b261404ae1889b2fe6bcecaa40")]
 		[Dependencies(new string[] { "CanTakeCutting" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "GrowableEntity", false)]
@@ -5023,7 +5033,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_GrowableEntity_8e97d651c4d1475aad2442100b1b5b39 : Patch
+		public class Player_GrowableEntity_85f669b261404ae1889b2fe6bcecaa40 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5057,7 +5067,7 @@ public class Category_Player
 		}
 
 		[Patch("OnCuttingTaken", "OnCuttingTaken", "GrowableEntity", "TakeClones", new string[] { "BasePlayer" })]
-		[Identifier("63f5c5fd40b34d41a35f7ba7596c4d9e")]
+		[Identifier("8403c0bfdf514d7982b103039d99a354")]
 		[Dependencies(new string[] { "OnCuttingTake [Patch]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "GrowableEntity", false)]
@@ -5066,7 +5076,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_GrowableEntity_63f5c5fd40b34d41a35f7ba7596c4d9e : Patch
+		public class Player_GrowableEntity_8403c0bfdf514d7982b103039d99a354 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5096,12 +5106,12 @@ public class Category_Player
 		}
 
 		[Patch("OnCuttingTake", "OnCuttingTake [Patch]", "GrowableEntity", "TakeClones", new string[] { "BasePlayer" })]
-		[Identifier("521bc07129f84176acd072dbacac2499")]
+		[Identifier("260b8b89a48a4fefa7730ae697034e4b")]
 		[Dependencies(new string[] { "OnCuttingTake" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_GrowableEntity_521bc07129f84176acd072dbacac2499 : Patch
+		public class Player_GrowableEntity_260b8b89a48a4fefa7730ae697034e4b : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5127,7 +5137,7 @@ public class Category_Player
 	public class Player_BuildingBlock
 	{
 		[Patch("OnPayForUpgrade", "OnPayForUpgrade", "BuildingBlock", "PayForUpgrade", new string[] { "ConstructionGrade", "BasePlayer" })]
-		[Identifier("7cc7de8408d74810b38b6c8f836929cb")]
+		[Identifier("c64eaefbf1aa42ce9232ab9c040fe119")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BuildingBlock", false)]
@@ -5135,7 +5145,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BuildingBlock_7cc7de8408d74810b38b6c8f836929cb : Patch
+		public class Player_BuildingBlock_c64eaefbf1aa42ce9232ab9c040fe119 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5174,7 +5184,7 @@ public class Category_Player
 	public class Player_Planner
 	{
 		[Patch("OnPayForPlacement", "OnPayForPlacement [Planner]", "Planner", "PayForPlacement", new string[] { "BasePlayer", "Construction" })]
-		[Identifier("861a479f034a42fea10ce707147dbdb1")]
+		[Identifier("c6008f67f6f04a95b30d2a2a05975cc7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "Planner", false)]
@@ -5182,7 +5192,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_Planner_861a479f034a42fea10ce707147dbdb1 : Patch
+		public class Player_Planner_c6008f67f6f04a95b30d2a2a05975cc7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5221,7 +5231,7 @@ public class Category_Player
 	public class Player_WallpaperPlanner
 	{
 		[Patch("OnPayForPlacement", "OnPayForPlacement [WallpaperPlanner]", "WallpaperPlanner", "PayForPlacement", new string[] { "BasePlayer", "Construction" })]
-		[Identifier("b5001c4f7a7d4d778b6faac381cf2016")]
+		[Identifier("f548c59179054543acc6aff4e3a3fdf4")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "WallpaperPlanner", false)]
@@ -5229,7 +5239,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_WallpaperPlanner_b5001c4f7a7d4d778b6faac381cf2016 : Patch
+		public class Player_WallpaperPlanner_f548c59179054543acc6aff4e3a3fdf4 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5266,7 +5276,7 @@ public class Category_Player
 	public class Player_WireTool
 	{
 		[Patch("OnWireConnect", "OnWireConnect", "WireTool", "RPC_MakeConnection", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("b75aa42ff021458f928935942e6de0fe")]
+		[Identifier("f0336176785a471c8d5357250fea2ede")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("local5", "IOEntity", false)]
@@ -5278,7 +5288,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_WireTool_b75aa42ff021458f928935942e6de0fe : Patch
+		public class Player_WireTool_f0336176785a471c8d5357250fea2ede : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5325,12 +5335,12 @@ public class Category_Player
 		}
 
 		[Patch("CanUseWires", "CanUseWires", "WireTool", "CanPlayerUseWires", new string[] { "BasePlayer", "System.Boolean", "System.Single", "IOEntity" })]
-		[Identifier("6421da585e094ca386c63b63c08e6767")]
+		[Identifier("3629a75a60244ae6b3b9810c728a0fc3")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_WireTool_6421da585e094ca386c63b63c08e6767 : Patch
+		public class Player_WireTool_3629a75a60244ae6b3b9810c728a0fc3 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5377,14 +5387,14 @@ public class Category_Player
 	public class Player_ItemModStudyBlueprint
 	{
 		[Patch("OnPlayerStudyBlueprint", "OnPlayerStudyBlueprint", "ItemModStudyBlueprint", "ServerCommand", new string[] { "Item", "System.String", "BasePlayer" })]
-		[Identifier("4d491aef311147b982dba63e45090b01")]
+		[Identifier("04972f49a3f646f59bcdb4f995dd7655")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("item", "Item", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ItemModStudyBlueprint_4d491aef311147b982dba63e45090b01 : Patch
+		public class Player_ItemModStudyBlueprint_04972f49a3f646f59bcdb4f995dd7655 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5421,14 +5431,14 @@ public class Category_Player
 	public class Player_RidableHorse
 	{
 		[Patch("CanLootEntity", "CanLootEntity [RidableHorse]", "RidableHorse", "SERVER_OpenLoot", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("f2c50e24765b4b8ab34864ab93b9721f")]
+		[Identifier("669258860c8544b1857df25af88fc645")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Parameter("self", "RidableHorse", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_RidableHorse_f2c50e24765b4b8ab34864ab93b9721f : Patch
+		public class Player_RidableHorse_669258860c8544b1857df25af88fc645 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5463,7 +5473,7 @@ public class Category_Player
 	public class Player_PlayerInventory
 	{
 		[Patch("OnClothingItemChanged", "OnClothingItemChanged", "PlayerInventory", "OnClothingChanged", new string[] { "Item", "System.Boolean", "BasePlayer" })]
-		[Identifier("1fa099386c1a489f957f8fc871fb514f")]
+		[Identifier("f5a7b541f6764899976ebf24d31578ac")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerInventory", false)]
 		[Parameter("item", "Item", false)]
@@ -5471,7 +5481,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerInventory_1fa099386c1a489f957f8fc871fb514f : Patch
+		public class Player_PlayerInventory_f5a7b541f6764899976ebf24d31578ac : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5502,13 +5512,13 @@ public class Category_Player
 		}
 
 		[Patch("OnDefaultItemsReceive", "OnDefaultItemsReceive", "PlayerInventory", "GiveDefaultItems", new string[] { })]
-		[Identifier("dfa9e732919545ebabd4248137cf8cd8")]
+		[Identifier("489232573da24c3a85127b6ea4568a89")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerInventory", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerInventory_dfa9e732919545ebabd4248137cf8cd8 : Patch
+		public class Player_PlayerInventory_489232573da24c3a85127b6ea4568a89 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5538,14 +5548,14 @@ public class Category_Player
 		}
 
 		[Patch("OnDefaultItemsReceived", "OnDefaultItemsReceived", "PlayerInventory", "GiveDefaultItems", new string[] { })]
-		[Identifier("2480b3b3be384c1099a03253223acd74")]
+		[Identifier("fd92e8fab778446e9fbf66c047b10320")]
 		[Dependencies(new string[] { "OnDefaultItemsReceive" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerInventory", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerInventory_2480b3b3be384c1099a03253223acd74 : Patch
+		public class Player_PlayerInventory_fd92e8fab778446e9fbf66c047b10320 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5571,7 +5581,7 @@ public class Category_Player
 		}
 
 		[Patch("OnInventoryNetworkUpdate", "OnInventoryNetworkUpdate", "PlayerInventory", "SendUpdatedInventoryInternal", new string[] { "PlayerInventory/Type", "ItemContainer", "PlayerInventory/NetworkInventoryMode" })]
-		[Identifier("c086a78699664ae8b54740e5a1e77238")]
+		[Identifier("809bc52a1e924794a205c9b195d701d3")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "PlayerInventory", false)]
 		[Parameter("container", "ItemContainer", false)]
@@ -5581,7 +5591,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PlayerInventory_c086a78699664ae8b54740e5a1e77238 : Patch
+		public class Player_PlayerInventory_809bc52a1e924794a205c9b195d701d3 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5626,14 +5636,14 @@ public class Category_Player
 	public class Player_BaseRagdoll
 	{
 		[Patch("CanRagdollDismount", "CanRagdollDismount", "BaseRagdoll", "AllowPlayerInstigatedDismount", new string[] { "BasePlayer" })]
-		[Identifier("78402896affc4b1692bf2ef6f2fdb2bd")]
+		[Identifier("a8358eaf5a034554a80bc98bd66acea7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseRagdoll", false)]
 		[Parameter("player", "BasePlayer", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseRagdoll_78402896affc4b1692bf2ef6f2fdb2bd : Patch
+		public class Player_BaseRagdoll_a8358eaf5a034554a80bc98bd66acea7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5674,14 +5684,14 @@ public class Category_Player
 	public class Player_PhotoFrame
 	{
 		[Patch("CanUpdateSign", "CanUpdateSign [PhotoFrame]", "PhotoFrame", "CanUpdateSign", new string[] { "BasePlayer" })]
-		[Identifier("8946ca21740b4789af30c13e524dab62")]
+		[Identifier("d300ef2d31064c759da758d3bf7b4093")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "PhotoFrame", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_PhotoFrame_8946ca21740b4789af30c13e524dab62 : Patch
+		public class Player_PhotoFrame_d300ef2d31064c759da758d3bf7b4093 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5722,14 +5732,14 @@ public class Category_Player
 	public class Player_ContainerIOEntity
 	{
 		[Patch("OnLootEntityEnd", "OnLootEntityEnd [ContainerIOEntity]", "ContainerIOEntity", "PlayerStoppedLooting", new string[] { "BasePlayer" })]
-		[Identifier("eb4498c7efaa4d02879f93dccb725a74")]
+		[Identifier("de4059b984b5445691609276a0339e8f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "ContainerIOEntity", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ContainerIOEntity_eb4498c7efaa4d02879f93dccb725a74 : Patch
+		public class Player_ContainerIOEntity_de4059b984b5445691609276a0339e8f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5757,11 +5767,11 @@ public class Category_Player
 		}
 
 		[Patch("CanLootEntity", "CanLootEntity [ContainerIOEntity]", "ContainerIOEntity", "PlayerOpenLoot", new string[] { "BasePlayer", "System.String", "System.Boolean" })]
-		[Identifier("a819223ca6a94516b1a9b526e38ba37b")]
+		[Identifier("55a3b75ea5d84c9b917554019d6d6292")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ContainerIOEntity_a819223ca6a94516b1a9b526e38ba37b : Patch
+		public class Player_ContainerIOEntity_55a3b75ea5d84c9b917554019d6d6292 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5809,14 +5819,14 @@ public class Category_Player
 	public class Player_ModularCarSeat
 	{
 		[Patch("CanSwapToSeat", "CanSwapToSeat [ModularCarSeat]", "ModularCarSeat", "CanSwapToThis", new string[] { "BasePlayer" })]
-		[Identifier("9264ee913f38483d9d07dec95e864400")]
+		[Identifier("28d187ec30c74ac8bc53a5b6fb35a282")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "ModularCarSeat", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ModularCarSeat_9264ee913f38483d9d07dec95e864400 : Patch
+		public class Player_ModularCarSeat_28d187ec30c74ac8bc53a5b6fb35a282 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5857,14 +5867,14 @@ public class Category_Player
 	public class Player_GestureConfig
 	{
 		[Patch("CanUseGesture", "CanUseGesture", "GestureConfig", "IsOwnedBy", new string[] { "BasePlayer", "System.Boolean" })]
-		[Identifier("a5074a54b7b8429e9e34d7dd2c5046d9")]
+		[Identifier("9ac52c0321d044c5a1e3362c8b6a0022")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "GestureConfig", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_GestureConfig_a5074a54b7b8429e9e34d7dd2c5046d9 : Patch
+		public class Player_GestureConfig_9ac52c0321d044c5a1e3362c8b6a0022 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5905,14 +5915,14 @@ public class Category_Player
 	public class Player_ConsoleNetwork
 	{
 		[Patch("OnClientCommand", "OnClientCommand", "ConsoleNetwork", "OnClientCommand", new string[] { "Network.Message" })]
-		[Identifier("8b34689a7ef640289c4a1906a757722a")]
+		[Identifier("2e596a41d7a049bbb3072739441992d7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("connection", "Network.Connection", false)]
 		[Parameter("local0", "System.String", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConsoleNetwork_8b34689a7ef640289c4a1906a757722a : Patch
+		public class Player_ConsoleNetwork_2e596a41d7a049bbb3072739441992d7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5948,7 +5958,7 @@ public class Category_Player
 	public class Player_RelationshipManager
 	{
 		[Patch("CanSetRelationship", "CanSetRelationship", "RelationshipManager", "SetRelationship", new string[] { "BasePlayer", "BasePlayer", "RelationshipManager/RelationshipType", "System.Int32", "System.Boolean" })]
-		[Identifier("1515be9b6ef444ce8e12c0a7253b5b86")]
+		[Identifier("4998bb9fe0cd4d72a9ac618069614f89")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("otherPlayer", "BasePlayer", false)]
@@ -5957,7 +5967,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_RelationshipManager_1515be9b6ef444ce8e12c0a7253b5b86 : Patch
+		public class Player_RelationshipManager_4998bb9fe0cd4d72a9ac618069614f89 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -5998,14 +6008,14 @@ public class Category_Player
 	public class Player_LiquidContainer
 	{
 		[Patch("OnPlayerDrink", "OnPlayerDrink", "LiquidContainer", "SVDrink", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("4d37418b605f45f8873f0bd8febbcf66")]
+		[Identifier("f7b0ee8756e04b87abb6efb0e68e120d")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "LiquidContainer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_LiquidContainer_4d37418b605f45f8873f0bd8febbcf66 : Patch
+		public class Player_LiquidContainer_f7b0ee8756e04b87abb6efb0e68e120d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6043,14 +6053,14 @@ public class Category_Player
 	public class Player_ItemBasedFlowRestrictor
 	{
 		[Patch("OnLootEntityEnd", "OnLootEntityEnd [FuseBox]", "ItemBasedFlowRestrictor", "PlayerStoppedLooting", new string[] { "BasePlayer" })]
-		[Identifier("dec7d465ad804a40a3400bee54873dfd")]
+		[Identifier("77c0cc97ed894918a2fcf7679e54b955")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "ItemBasedFlowRestrictor", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ItemBasedFlowRestrictor_dec7d465ad804a40a3400bee54873dfd : Patch
+		public class Player_ItemBasedFlowRestrictor_77c0cc97ed894918a2fcf7679e54b955 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6081,14 +6091,14 @@ public class Category_Player
 	public class Player_CarvablePumpkin
 	{
 		[Patch("CanUpdateSign", "CanUpdateSign [CarvablePumpkin]", "CarvablePumpkin", "CanUpdateSign", new string[] { "BasePlayer" })]
-		[Identifier("17e838fd50e54ed5a69f55afd4a6d926")]
+		[Identifier("731d1d3443764ae6bd3f927c7b300bb9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "CarvablePumpkin", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_CarvablePumpkin_17e838fd50e54ed5a69f55afd4a6d926 : Patch
+		public class Player_CarvablePumpkin_731d1d3443764ae6bd3f927c7b300bb9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6129,7 +6139,7 @@ public class Category_Player
 	public class Player_AttackEntity
 	{
 		[Patch("OnEyePosValidate", "OnEyePosValidate", "AttackEntity", "ValidateEyePos", new string[] { "BasePlayer", "UnityEngine.Vector3", "System.Boolean" })]
-		[Identifier("13ae1cdb803c4dd5bca3eb646f5b05ac")]
+		[Identifier("5dceec5e1c154d9ab90235269157c4d2")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "AttackEntity", false)]
 		[Parameter("player", "BasePlayer", false)]
@@ -6138,7 +6148,7 @@ public class Category_Player
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_AttackEntity_13ae1cdb803c4dd5bca3eb646f5b05ac : Patch
+		public class Player_AttackEntity_5dceec5e1c154d9ab90235269157c4d2 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6185,7 +6195,7 @@ public class Category_Player
 	public class Player_BaseProjectile
 	{
 		[Patch("OnClientProjectileEffectCreate", "OnClientProjectileEffectCreate", "BaseProjectile", "CreateProjectileEffectClientside", new string[] { "System.String", "UnityEngine.Vector3", "UnityEngine.Vector3", "System.Int32", "Network.Connection", "System.Boolean", "System.Boolean", "System.Collections.Generic.List`1<Network.Connection>", "System.Single" })]
-		[Identifier("c4d48ce8e9d24e178be242f5e956b882")]
+		[Identifier("a194a4d8494d41539d2dbd398a34d14e")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("sourceConnection", "Network.Connection", false)]
 		[Parameter("self", "BaseProjectile", false)]
@@ -6193,7 +6203,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseProjectile_c4d48ce8e9d24e178be242f5e956b882 : Patch
+		public class Player_BaseProjectile_a194a4d8494d41539d2dbd398a34d14e : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6230,14 +6240,14 @@ public class Category_Player
 	public class Player_EACServer
 	{
 		[Patch("OnPlayerBanned", "OnPlayerBanned [EAC]", "EACServer", "OnClientActionRequired", new string[] { "Epic.OnlineServices.AntiCheatCommon.OnClientActionRequiredCallbackInfo&" })]
-		[Identifier("3b6daf48ed7e4785b2073b9443d452d0")]
+		[Identifier("937e4481e9d04c5eb90779e928f22f96")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local2", "Network.Connection", false)]
 		[Parameter("toString()", "System.String", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_EACServer_3b6daf48ed7e4785b2073b9443d452d0 : Patch
+		public class Player_EACServer_937e4481e9d04c5eb90779e928f22f96 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6266,7 +6276,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerKicked", "OnPlayerKicked [EAC]", "EACServer", "OnClientActionRequired", new string[] { "Epic.OnlineServices.AntiCheatCommon.OnClientActionRequiredCallbackInfo&" })]
-		[Identifier("d964090cf746477993bdf8163c5ef856")]
+		[Identifier("564baf9ad6944207a01d38dbffd69871")]
 		[Dependencies(new string[] { "OnPlayerBanned [EAC]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local2", "Network.Connection", false)]
@@ -6274,7 +6284,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_EACServer_d964090cf746477993bdf8163c5ef856 : Patch
+		public class Player_EACServer_564baf9ad6944207a01d38dbffd69871 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6306,14 +6316,14 @@ public class Category_Player
 	public class Player_BasePortal
 	{
 		[Patch("OnPortalUse", "OnPortalUse", "BasePortal", "UsePortal", new string[] { "BasePlayer" })]
-		[Identifier("4244a85480664dd28bb2e05feb324b33")]
+		[Identifier("730d3fca6ffb4a72a3e76ce001b2c8fa")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BasePortal", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePortal_4244a85480664dd28bb2e05feb324b33 : Patch
+		public class Player_BasePortal_730d3fca6ffb4a72a3e76ce001b2c8fa : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6345,7 +6355,7 @@ public class Category_Player
 		}
 
 		[Patch("OnPortalUsed", "OnPortalUsed", "BasePortal", "UsePortal", new string[] { "BasePlayer" })]
-		[Identifier("5a618fe53f274648a378a1a4047a8947")]
+		[Identifier("57dc9624fbeb438692bac6bb07a35361")]
 		[Dependencies(new string[] { "OnPortalUse" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
@@ -6353,7 +6363,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePortal_5a618fe53f274648a378a1a4047a8947 : Patch
+		public class Player_BasePortal_57dc9624fbeb438692bac6bb07a35361 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6384,7 +6394,7 @@ public class Category_Player
 	public class Player_ModularCarCodeLock
 	{
 		[Patch("CanUnlock", "CanUnlock [ModularCarCodeLock]", "ModularCarCodeLock", "TryOpenWithCode", new string[] { "BasePlayer", "System.String" })]
-		[Identifier("9eddfe04bd024dd586b8b05452082796")]
+		[Identifier("c6bdde98ae4545ca85996f9f278086a6")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "ModularCarCodeLock", false)]
@@ -6392,7 +6402,7 @@ public class Category_Player
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ModularCarCodeLock_9eddfe04bd024dd586b8b05452082796 : Patch
+		public class Player_ModularCarCodeLock_c6bdde98ae4545ca85996f9f278086a6 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6435,14 +6445,14 @@ public class Category_Player
 	public class Player_BaseDiggableEntity
 	{
 		[Patch("OnPlayerDig", "OnPlayerDig", "BaseDiggableEntity", "Dig", new string[] { "BasePlayer" })]
-		[Identifier("9e2f701df9544217add501df12770dec")]
+		[Identifier("c4af067d0dd44352a1bf53112ae67fb6")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BaseDiggableEntity", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseDiggableEntity_9e2f701df9544217add501df12770dec : Patch
+		public class Player_BaseDiggableEntity_c4af067d0dd44352a1bf53112ae67fb6 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6474,14 +6484,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerDigComplete", "OnPlayerDigComplete", "BaseDiggableEntity", "OnFullyDug", new string[] { "BasePlayer" })]
-		[Identifier("23dd2fa41557493e8f0ffc1a586930a0")]
+		[Identifier("dea95fe9e8594b199d17bc7b2aa5e64f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "BaseDiggableEntity", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseDiggableEntity_23dd2fa41557493e8f0ffc1a586930a0 : Patch
+		public class Player_BaseDiggableEntity_dea95fe9e8594b199d17bc7b2aa5e64f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6516,14 +6526,14 @@ public class Category_Player
 	public class Player_MetalDetectorFlag
 	{
 		[Patch("OnPlayerDigComplete", "OnPlayerDigComplete [MetalDetectorFlag]", "MetalDetectorFlag", "OnFullyDug", new string[] { "BasePlayer" })]
-		[Identifier("371e4c58badd4feea36e0afa5844da07")]
+		[Identifier("d5f25025abfc429ab6b4035606243364")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "MetalDetectorFlag", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_MetalDetectorFlag_371e4c58badd4feea36e0afa5844da07 : Patch
+		public class Player_MetalDetectorFlag_d5f25025abfc429ab6b4035606243364 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6558,7 +6568,7 @@ public class Category_Player
 	public class Player_BaseMetalDetector
 	{
 		[Patch("OnMetalDetectorFlagRequest", "OnMetalDetectorFlagRequest", "BaseMetalDetector", "RPC_RequestFlag", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("97c8af69b86d4c15be52c658d24c7d09")]
+		[Identifier("bbc3e97727a8456da4e71fcc22df4997")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseMetalDetector", false)]
 		[Parameter("local1", "UnityEngine.Vector3", false)]
@@ -6566,7 +6576,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseMetalDetector_97c8af69b86d4c15be52c658d24c7d09 : Patch
+		public class Player_BaseMetalDetector_bbc3e97727a8456da4e71fcc22df4997 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6600,14 +6610,14 @@ public class Category_Player
 	public class Player_HBHFSensor
 	{
 		[Patch("CanUseHBHFSensor", "CanUseHBHFSensor", "HBHFSensor", "CanUse", new string[] { "BasePlayer" })]
-		[Identifier("36514527414f4824aa64660f7f21faf8")]
+		[Identifier("aa812cea836446dbadf03e578ed49acf")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "HBHFSensor", false)]
 		[Return(typeof(bool))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_HBHFSensor_36514527414f4824aa64660f7f21faf8 : Patch
+		public class Player_HBHFSensor_aa812cea836446dbadf03e578ed49acf : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6648,12 +6658,12 @@ public class Category_Player
 	public class Player_Handcuffs
 	{
 		[Patch("OnPlayerHandcuff", "OnPlayerHandcuff", "Handcuffs", "SV_HandcuffVictim", new string[] { "BasePlayer", "BasePlayer" })]
-		[Identifier("ad96283bfcd0424dbbddc47d97e1d12f")]
+		[Identifier("39492ef6ee3e4858b824a074dda7f489")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_Handcuffs_ad96283bfcd0424dbbddc47d97e1d12f : Patch
+		public class Player_Handcuffs_39492ef6ee3e4858b824a074dda7f489 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6685,13 +6695,13 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerHandcuffed", "OnPlayerHandcuffed", "Handcuffs", "SV_HandcuffVictim", new string[] { "BasePlayer", "BasePlayer" })]
-		[Identifier("bd4e0f6364fa4d07aa8f7d90e702e4e9")]
+		[Identifier("28803d7786764819bbe18f9cafdf1de7")]
 		[Dependencies(new string[] { "OnPlayerHandcuff" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_Handcuffs_bd4e0f6364fa4d07aa8f7d90e702e4e9 : Patch
+		public class Player_Handcuffs_28803d7786764819bbe18f9cafdf1de7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6722,13 +6732,13 @@ public class Category_Player
 	public class Player_ConVarDebugging
 	{
 		[Patch("OnPlayerVanish", "OnPlayerVanish", "ConVar.Debugging", "invis", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("49cf1e06f9e7417c8b2503bf6810232f")]
+		[Identifier("cb9e60ffc09d43be971f451203590ceb")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConVarDebugging_49cf1e06f9e7417c8b2503bf6810232f : Patch
+		public class Player_ConVarDebugging_cb9e60ffc09d43be971f451203590ceb : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6760,14 +6770,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerVanished", "OnPlayerVanished", "ConVar.Debugging", "invis", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("6c5e686d9c974465b84e70f42a0f6723")]
+		[Identifier("397cc94d9a814b00a627da7492818146")]
 		[Dependencies(new string[] { "OnPlayerVanish" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConVarDebugging_6c5e686d9c974465b84e70f42a0f6723 : Patch
+		public class Player_ConVarDebugging_397cc94d9a814b00a627da7492818146 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6793,14 +6803,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerUnvanish", "OnPlayerUnvanish", "ConVar.Debugging", "invis", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("2bb63dde23654109bd8abe1ad232ea7e")]
+		[Identifier("eb94013ef0164899b1b0cecf3f9b109d")]
 		[Dependencies(new string[] { "OnPlayerVanished" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConVarDebugging_2bb63dde23654109bd8abe1ad232ea7e : Patch
+		public class Player_ConVarDebugging_eb94013ef0164899b1b0cecf3f9b109d : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6832,14 +6842,14 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerUnvanished", "OnPlayerUnvanished", "ConVar.Debugging", "invis", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("e066ca139b064777a554ea803317c642")]
+		[Identifier("c1d4ed3333134571b9e6f783bf8b3d5f")]
 		[Dependencies(new string[] { "OnPlayerUnvanish" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local0", "BasePlayer", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConVarDebugging_e066ca139b064777a554ea803317c642 : Patch
+		public class Player_ConVarDebugging_c1d4ed3333134571b9e6f783bf8b3d5f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6865,12 +6875,12 @@ public class Category_Player
 		}
 
 		[Patch("OnPlayerUnvanished", "OnPlayerUnvanished [Patch]", "ConVar.Debugging", "invis", new string[] { "ConsoleSystem/Arg" })]
-		[Identifier("1105f43e10754a199f043fb23526dcf9")]
+		[Identifier("7ba49c6d8f2c479bbb5a3423d922c13a")]
 		[Dependencies(new string[] { "OnPlayerUnvanished" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConVarDebugging_1105f43e10754a199f043fb23526dcf9 : Patch
+		public class Player_ConVarDebugging_7ba49c6d8f2c479bbb5a3423d922c13a : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6956,14 +6966,14 @@ public class Category_Player
 	public class Player_RFTimedExplosive
 	{
 		[Patch("ICanPickupEntity", "ICanPickupEntity [RFTimedExplosive]", "RFTimedExplosive", "Pickup", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("4b841245c79e4af08fa24c0c35dd1ef6")]
+		[Identifier("eb25d41f47634981a9e2b4c20486d0a9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "RFTimedExplosive", false)]
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_RFTimedExplosive_4b841245c79e4af08fa24c0c35dd1ef6 : Patch
+		public class Player_RFTimedExplosive_eb25d41f47634981a9e2b4c20486d0a9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -6993,7 +7003,7 @@ public class Category_Player
 	public class Player_BasePlayerOnFeedbackReportd829
 	{
 		[Patch("OnFeedbackReported", "OnFeedbackReported", "BasePlayer/<OnFeedbackReport>d__829", "MoveNext", new string[] { })]
-		[Identifier("4250883343c6474780d579eb350aac86")]
+		[Identifier("8bfa028427aa4231ae28130b7d82c4b1")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "BasePlayer", false)]
 		[Parameter("local2", "System.String", false)]
@@ -7002,7 +7012,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayerOnFeedbackReportd829_4250883343c6474780d579eb350aac86 : Patch
+		public class Player_BasePlayerOnFeedbackReportd829_8bfa028427aa4231ae28130b7d82c4b1 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -7038,7 +7048,7 @@ public class Category_Player
 	public class Player_BasePlayerOnPlayerReportedd828
 	{
 		[Patch("OnPlayerReported", "OnPlayerReported", "BasePlayer/<OnPlayerReported>d__828", "MoveNext", new string[] { })]
-		[Identifier("c89ad8a651194f6aa0bf59be737438c1")]
+		[Identifier("32b450b63a894cd2813f89ae39f9fca6")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "BasePlayer", false)]
 		[Parameter("local6", "System.String", false)]
@@ -7049,7 +7059,7 @@ public class Category_Player
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BasePlayerOnPlayerReportedd828_c89ad8a651194f6aa0bf59be737438c1 : Patch
+		public class Player_BasePlayerOnPlayerReportedd828_32b450b63a894cd2813f89ae39f9fca6 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -7089,13 +7099,13 @@ public class Category_Player
 	public class Player_SteamInventoryUpdateSteamInventoryd12
 	{
 		[Patch("OnSteamInventoryUpdated", "OnSteamInventoryUpdated", "SteamInventory/<UpdateSteamInventory>d__12", "MoveNext", new string[] { })]
-		[Identifier("ad9ffeefa68240269d7aa23fab4a543c")]
+		[Identifier("fb5b34cc17ab40d0a6ac559e1f156e38")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("local1", "SteamInventory", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_SteamInventoryUpdateSteamInventoryd12_ad9ffeefa68240269d7aa23fab4a543c : Patch
+		public class Player_SteamInventoryUpdateSteamInventoryd12_fb5b34cc17ab40d0a6ac559e1f156e38 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -7124,7 +7134,7 @@ public class Category_Player
 	public class Player_BaseEntity
 	{
 		[Patch("OnSignalBroadcast", "OnSignalBroadcast", "BaseEntity", "SignalBroadcast", new string[] { "BaseEntity/Signal", "System.String", "Network.Connection" })]
-		[Identifier("eb0f2b64bfd8434094eac625cceb6b5d")]
+		[Identifier("257df94333254a2aa8fbd4c7cbe80e3f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "BaseEntity", false)]
 		[Parameter("sourceConnection", "Network.Connection", false)]
@@ -7133,7 +7143,7 @@ public class Category_Player
 		[Return(typeof(void))]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_BaseEntity_eb0f2b64bfd8434094eac625cceb6b5d : Patch
+		public class Player_BaseEntity_257df94333254a2aa8fbd4c7cbe80e3f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -7173,11 +7183,11 @@ public class Category_Player
 	public class Player_ItemModConsume
 	{
 		[Patch("OnPlayerAddModifiers", "OnPlayerAddModifiers", "ItemModConsume", "DoAction", new string[] { "Item", "BasePlayer" })]
-		[Identifier("9ba1e46dff2f4528b649a16b8e56de1d")]
+		[Identifier("9f27ee641188444fb9d66350ee0f47db")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ItemModConsume_9ba1e46dff2f4528b649a16b8e56de1d : Patch
+		public class Player_ItemModConsume_9f27ee641188444fb9d66350ee0f47db : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -7224,11 +7234,11 @@ public class Category_Player
 	public class Player_AuthCentralizedBansRund0
 	{
 		[Patch("OnCentralizedBanCheck", "OnCentralizedBanCheck", "Auth_CentralizedBans/<Run>d__0", "MoveNext", new string[] { })]
-		[Identifier("97f0da5bd88d4b50802bd7aa9b3a542d")]
+		[Identifier("710f2f769af848529f46660b6d233ee9")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_AuthCentralizedBansRund0_97f0da5bd88d4b50802bd7aa9b3a542d : Patch
+		public class Player_AuthCentralizedBansRund0_710f2f769af848529f46660b6d233ee9 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -7278,11 +7288,11 @@ public class Category_Player
 	public class Player_IndustrialCrafter
 	{
 		[Patch("CanLootEntity", "CanLootEntity [IndustrialCrafter]", "IndustrialCrafter", "PlayerOpenLoot", new string[] { "BasePlayer", "System.String", "System.Boolean" })]
-		[Identifier("5aa6cb0b419e4438b1220f2c4f22e4b7")]
+		[Identifier("87cf33956c3d4a9a8200cddf31c6a2c5")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_IndustrialCrafter_5aa6cb0b419e4438b1220f2c4f22e4b7 : Patch
+		public class Player_IndustrialCrafter_87cf33956c3d4a9a8200cddf31c6a2c5 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -7330,12 +7340,12 @@ public class Category_Player
 	public class Player_ConVarChatsayAsd22
 	{
 		[Patch("IOnPlayerChat[patch2]", "IOnPlayerChat[patch2]", "ConVar.Chat/<sayAs>d__22", "MoveNext", new string[] { })]
-		[Identifier("41c14b75fb194fd3bd3f7add62ab7ea6")]
+		[Identifier("5adfa39d916f4de7b79aff6a93965503")]
 		[Dependencies(new string[] { "IOnPlayerChat[patch]" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Player")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Player_ConVarChatsayAsd22_41c14b75fb194fd3bd3f7add62ab7ea6 : Patch
+		public class Player_ConVarChatsayAsd22_5adfa39d916f4de7b79aff6a93965503 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -7365,14 +7375,14 @@ public class Category_Player
 	public class Player_NetworkServer
 	{
 		[Patch("OnClientDisconnected", "OnClientDisconnected", "Network.Server", "OnDisconnected", new string[] { "System.String", "Network.Connection" })]
-		[Identifier("87fe1c9c1a6b41cd9fb2f61a3bd654c9")]
+		[Identifier("4d0b42c5a84f4396965c38b8324786bd")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("cn", "Network.Connection", false)]
 		[Parameter("strReason", "System.String", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Player")]
 		[Assembly("Facepunch.Network.dll")]
-		public class Player_NetworkServer_87fe1c9c1a6b41cd9fb2f61a3bd654c9 : Patch
+		public class Player_NetworkServer_4d0b42c5a84f4396965c38b8324786bd : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

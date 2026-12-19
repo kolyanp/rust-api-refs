@@ -287,7 +287,7 @@ public class ColorPickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData
 			{
 			case 3488114070u:
 			{
-				bool flag7 = obj is Arg || obj == null;
+				bool flag7 = obj == null || obj is Arg;
 				Arg args3 = ((!flag7) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag7)
 				{
@@ -298,9 +298,9 @@ public class ColorPickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData
 			}
 			case 3586261805u:
 			{
-				bool flag2 = obj is BasePlayer || obj == null;
+				bool flag2 = obj == null || obj is BasePlayer;
 				BasePlayer player = ((!flag2) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag3 = obj2 is Action<string, string, float> || obj2 == null;
+				bool flag3 = obj2 == null || obj2 is Action<string, string, float>;
 				Action<string, string, float> onColorPicked = (flag3 ? ((Action<string, string, float>)(obj2 ?? null)) : null);
 				if (flag2 & flag3)
 				{
@@ -311,7 +311,7 @@ public class ColorPickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData
 			}
 			case 3895172637u:
 			{
-				bool flag4 = obj is BasePlayer || obj == null;
+				bool flag4 = obj == null || obj is BasePlayer;
 				BasePlayer player2 = ((!flag4) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag4)
 				{
@@ -322,7 +322,7 @@ public class ColorPickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData
 			}
 			case 877006401u:
 			{
-				bool flag5 = obj is Arg || obj == null;
+				bool flag5 = obj == null || obj is Arg;
 				Arg args2 = ((!flag5) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag5)
 				{
@@ -333,7 +333,7 @@ public class ColorPickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData
 			}
 			case 2210168706u:
 			{
-				bool flag6 = obj is Arg || obj == null;
+				bool flag6 = obj == null || obj is Arg;
 				Arg arg2 = ((!flag6) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag6)
 				{
@@ -344,7 +344,7 @@ public class ColorPickerModule : CarbonModule<EmptyModuleConfig, EmptyModuleData
 			}
 			case 1750458046u:
 			{
-				bool flag = obj is Arg || obj == null;
+				bool flag = obj == null || obj is Arg;
 				Arg arg = ((!flag) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag)
 				{

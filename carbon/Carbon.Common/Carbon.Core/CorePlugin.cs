@@ -5182,7 +5182,7 @@ public class CorePlugin : CarbonPlugin
 			{
 			case 3617829410u:
 			{
-				bool flag46 = obj is Arg || obj == null;
+				bool flag46 = obj == null || obj is Arg;
 				Arg arg36 = ((!flag46) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag46)
 				{
@@ -5193,7 +5193,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1461696666u:
 			{
-				bool flag91 = obj is Arg || obj == null;
+				bool flag91 = obj == null || obj is Arg;
 				Arg arg66 = ((!flag91) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag91)
 				{
@@ -5204,7 +5204,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1310794640u:
 			{
-				bool flag62 = obj is Arg || obj == null;
+				bool flag62 = obj == null || obj is Arg;
 				Arg arg45 = ((!flag62) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag62)
 				{
@@ -5215,7 +5215,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1569187096u:
 			{
-				bool flag19 = obj is Arg || obj == null;
+				bool flag19 = obj == null || obj is Arg;
 				Arg arg16 = ((!flag19) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag19)
 				{
@@ -5228,7 +5228,7 @@ public class CorePlugin : CarbonPlugin
 				return CanUnlockTechTreeNode();
 			case 2522567266u:
 			{
-				bool flag80 = obj is Arg || obj == null;
+				bool flag80 = obj == null || obj is Arg;
 				Arg arg60 = ((!flag80) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag80)
 				{
@@ -5239,7 +5239,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 8097725u:
 			{
-				bool flag31 = obj is Arg || obj == null;
+				bool flag31 = obj == null || obj is Arg;
 				Arg arg25 = ((!flag31) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag31)
 				{
@@ -5250,7 +5250,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3026698837u:
 			{
-				bool flag37 = obj is Arg || obj == null;
+				bool flag37 = obj == null || obj is Arg;
 				Arg arg28 = ((!flag37) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag37)
 				{
@@ -5261,7 +5261,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3716440972u:
 			{
-				bool flag109 = obj is Arg || obj == null;
+				bool flag109 = obj == null || obj is Arg;
 				Arg arg76 = ((!flag109) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag109)
 				{
@@ -5272,7 +5272,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2486811342u:
 			{
-				bool flag67 = obj is Arg || obj == null;
+				bool flag67 = obj == null || obj is Arg;
 				Arg arg50 = ((!flag67) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag67)
 				{
@@ -5283,7 +5283,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 212981081u:
 			{
-				bool flag15 = obj is Arg || obj == null;
+				bool flag15 = obj == null || obj is Arg;
 				Arg arg12 = ((!flag15) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag15)
 				{
@@ -5294,7 +5294,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 121761328u:
 			{
-				bool flag111 = obj is Arg || obj == null;
+				bool flag111 = obj == null || obj is Arg;
 				Arg arg78 = ((!flag111) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag111)
 				{
@@ -5305,7 +5305,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1813333766u:
 			{
-				bool flag26 = obj is Arg || obj == null;
+				bool flag26 = obj == null || obj is Arg;
 				Arg arg20 = ((!flag26) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag26)
 				{
@@ -5316,7 +5316,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2563024626u:
 			{
-				bool flag76 = obj is Arg || obj == null;
+				bool flag76 = obj == null || obj is Arg;
 				Arg arg57 = ((!flag76) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag76)
 				{
@@ -5327,7 +5327,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1566035725u:
 			{
-				bool flag84 = obj is Arg || obj == null;
+				bool flag84 = obj == null || obj is Arg;
 				Arg arg63 = ((!flag84) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag84)
 				{
@@ -5338,7 +5338,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2179227208u:
 			{
-				bool flag47 = obj is Arg || obj == null;
+				bool flag47 = obj == null || obj is Arg;
 				Arg arg37 = ((!flag47) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag47)
 				{
@@ -5349,7 +5349,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2215751651u:
 			{
-				bool flag64 = obj is Arg || obj == null;
+				bool flag64 = obj == null || obj is Arg;
 				Arg arg47 = ((!flag64) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag64)
 				{
@@ -5363,7 +5363,7 @@ public class CorePlugin : CarbonPlugin
 				return null;
 			case 1012871006u:
 			{
-				bool flag3 = obj is Arg || obj == null;
+				bool flag3 = obj == null || obj is Arg;
 				Arg arg3 = ((!flag3) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag3)
 				{
@@ -5374,7 +5374,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2557278796u:
 			{
-				bool flag82 = obj is Arg || obj == null;
+				bool flag82 = obj == null || obj is Arg;
 				Arg arg61 = ((!flag82) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag82)
 				{
@@ -5385,7 +5385,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2822243214u:
 			{
-				bool flag12 = obj is Arg || obj == null;
+				bool flag12 = obj == null || obj is Arg;
 				Arg arg10 = ((!flag12) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag12)
 				{
@@ -5396,7 +5396,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3993433097u:
 			{
-				bool flag90 = obj is Arg || obj == null;
+				bool flag90 = obj == null || obj is Arg;
 				Arg arg65 = ((!flag90) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag90)
 				{
@@ -5407,7 +5407,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 4128227484u:
 			{
-				bool flag51 = obj is Arg || obj == null;
+				bool flag51 = obj == null || obj is Arg;
 				Arg arg40 = ((!flag51) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag51)
 				{
@@ -5418,7 +5418,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2362460257u:
 			{
-				bool flag108 = obj is Arg || obj == null;
+				bool flag108 = obj == null || obj is Arg;
 				Arg arg75 = ((!flag108) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag108)
 				{
@@ -5429,7 +5429,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3167076070u:
 			{
-				bool flag60 = obj is Arg || obj == null;
+				bool flag60 = obj == null || obj is Arg;
 				Arg arg43 = ((!flag60) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag60)
 				{
@@ -5440,7 +5440,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 879858435u:
 			{
-				bool flag6 = obj is Arg || obj == null;
+				bool flag6 = obj == null || obj is Arg;
 				Arg arg4 = ((!flag6) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag6)
 				{
@@ -5451,7 +5451,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 126019937u:
 			{
-				bool flag112 = obj is Arg || obj == null;
+				bool flag112 = obj == null || obj is Arg;
 				Arg arg79 = ((!flag112) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag112)
 				{
@@ -5462,7 +5462,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1224025706u:
 			{
-				bool flag66 = obj is Arg || obj == null;
+				bool flag66 = obj == null || obj is Arg;
 				Arg arg49 = ((!flag66) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag66)
 				{
@@ -5473,7 +5473,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 14884890u:
 			{
-				bool flag30 = obj is Arg || obj == null;
+				bool flag30 = obj == null || obj is Arg;
 				Arg arg24 = ((!flag30) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag30)
 				{
@@ -5484,7 +5484,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2465598932u:
 			{
-				bool flag87 = obj is Arg || obj == null;
+				bool flag87 = obj == null || obj is Arg;
 				Arg arg64 = ((!flag87) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag87)
 				{
@@ -5495,7 +5495,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1110553926u:
 			{
-				bool flag77 = obj is Arg || obj == null;
+				bool flag77 = obj == null || obj is Arg;
 				Arg args3 = ((!flag77) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag77)
 				{
@@ -5506,11 +5506,11 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2966092386u:
 			{
-				bool flag95 = obj is ItemBlueprint || obj == null;
+				bool flag95 = obj == null || obj is ItemBlueprint;
 				ItemBlueprint bp = ((!flag95) ? ((ItemBlueprint)null) : ((ItemBlueprint)(obj ?? null)));
-				bool flag96 = obj2 is float || obj2 == null;
+				bool flag96 = obj2 == null || obj2 is float;
 				float workbenchLevel = (flag96 ? ((float)(obj2 ?? ((object)0f))) : 0f);
-				bool flag97 = obj3 is bool || obj3 == null;
+				bool flag97 = obj3 == null || obj3 is bool;
 				bool isInTutorial = flag97 && (bool)(obj3 ?? ((object)false));
 				if (flag95 & flag96 & flag97)
 				{
@@ -5520,9 +5520,9 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1211592203u:
 			{
-				bool flag35 = obj is MixingTable || obj == null;
+				bool flag35 = obj == null || obj is MixingTable;
 				MixingTable table = ((!flag35) ? ((MixingTable)null) : ((MixingTable)(obj ?? null)));
-				bool flag36 = obj2 is float || obj2 == null;
+				bool flag36 = obj2 == null || obj2 is float;
 				float originalValue = (flag36 ? ((float)(obj2 ?? ((object)0f))) : 0f);
 				if (flag35 & flag36)
 				{
@@ -5532,7 +5532,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1112160822u:
 			{
-				bool flag106 = obj is ExcavatorArm || obj == null;
+				bool flag106 = obj == null || obj is ExcavatorArm;
 				ExcavatorArm arm = ((!flag106) ? ((ExcavatorArm)null) : ((ExcavatorArm)(obj ?? null)));
 				if (flag106)
 				{
@@ -5543,7 +5543,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 4155259925u:
 			{
-				bool flag70 = obj is bool || obj == null;
+				bool flag70 = obj == null || obj is bool;
 				bool inited = flag70 && (bool)(obj ?? ((object)false));
 				if (flag70)
 				{
@@ -5553,7 +5553,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3923985155u:
 			{
-				bool flag44 = obj is BaseOven || obj == null;
+				bool flag44 = obj == null || obj is BaseOven;
 				BaseOven oven = ((!flag44) ? ((BaseOven)null) : ((BaseOven)(obj ?? null)));
 				if (flag44)
 				{
@@ -5563,7 +5563,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3134346010u:
 			{
-				bool flag119 = obj is Recycler || obj == null;
+				bool flag119 = obj == null || obj is Recycler;
 				Recycler recycler = ((!flag119) ? ((Recycler)null) : ((Recycler)(obj ?? null)));
 				if (flag119)
 				{
@@ -5578,7 +5578,7 @@ public class CorePlugin : CarbonPlugin
 				return IVendingBuyDuration();
 			case 2370971930u:
 			{
-				bool flag105 = obj is Arg || obj == null;
+				bool flag105 = obj == null || obj is Arg;
 				Arg arg73 = ((!flag105) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag105)
 				{
@@ -5592,7 +5592,7 @@ public class CorePlugin : CarbonPlugin
 				return null;
 			case 1175002629u:
 			{
-				bool flag72 = obj is Arg || obj == null;
+				bool flag72 = obj == null || obj is Arg;
 				Arg arg53 = ((!flag72) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag72)
 				{
@@ -5603,7 +5603,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2699051938u:
 			{
-				bool flag17 = obj is Arg || obj == null;
+				bool flag17 = obj == null || obj is Arg;
 				Arg arg14 = ((!flag17) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag17)
 				{
@@ -5614,7 +5614,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3768797615u:
 			{
-				bool flag20 = obj is Arg || obj == null;
+				bool flag20 = obj == null || obj is Arg;
 				Arg arg17 = ((!flag20) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag20)
 				{
@@ -5625,7 +5625,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2009737156u:
 			{
-				bool flag103 = obj is Arg || obj == null;
+				bool flag103 = obj == null || obj is Arg;
 				Arg arg71 = ((!flag103) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag103)
 				{
@@ -5636,7 +5636,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2539568543u:
 			{
-				bool flag69 = obj is Arg || obj == null;
+				bool flag69 = obj == null || obj is Arg;
 				Arg arg51 = ((!flag69) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag69)
 				{
@@ -5647,7 +5647,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 4209386718u:
 			{
-				bool flag53 = obj is Arg || obj == null;
+				bool flag53 = obj == null || obj is Arg;
 				Arg arg41 = ((!flag53) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag53)
 				{
@@ -5658,7 +5658,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3694325137u:
 			{
-				bool flag25 = obj is Arg || obj == null;
+				bool flag25 = obj == null || obj is Arg;
 				Arg arg19 = ((!flag25) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag25)
 				{
@@ -5669,7 +5669,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 346822591u:
 			{
-				bool flag117 = obj is Arg || obj == null;
+				bool flag117 = obj == null || obj is Arg;
 				Arg arg84 = ((!flag117) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag117)
 				{
@@ -5680,7 +5680,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2263673102u:
 			{
-				bool flag93 = obj is Connection || obj == null;
+				bool flag93 = obj == null || obj is Connection;
 				Connection connection = ((!flag93) ? ((Connection)null) : ((Connection)(obj ?? null)));
 				if (flag93)
 				{
@@ -5691,11 +5691,11 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2032160890u:
 			{
-				bool flag22 = obj is BasePlayer || obj == null;
+				bool flag22 = obj == null || obj is BasePlayer;
 				BasePlayer player2 = ((!flag22) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag23 = obj2 is string || obj2 == null;
+				bool flag23 = obj2 == null || obj2 is string;
 				string message = (flag23 ? ((string)(obj2 ?? null)) : null);
-				bool flag24 = obj3 is ChatChannel || obj3 == null;
+				bool flag24 = obj3 == null || obj3 is ChatChannel;
 				ChatChannel channel = (ChatChannel)(flag24 ? ((int)(ChatChannel)(obj3 ?? ((object)(ChatChannel)0))) : 0);
 				if (flag22 & flag23 & flag24)
 				{
@@ -5706,9 +5706,9 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 72085565u:
 			{
-				bool flag4 = obj is BasePlayer || obj == null;
+				bool flag4 = obj == null || obj is BasePlayer;
 				BasePlayer player = ((!flag4) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag5 = obj2 is string || obj2 == null;
+				bool flag5 = obj2 == null || obj2 is string;
 				string reason = (flag5 ? ((string)(obj2 ?? null)) : null);
 				if (flag4 & flag5)
 				{
@@ -5719,9 +5719,9 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1321158727u:
 			{
-				bool flag85 = obj is BasePlayer || obj == null;
+				bool flag85 = obj == null || obj is BasePlayer;
 				BasePlayer basePlayer3 = ((!flag85) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag86 = obj2 is string || obj2 == null;
+				bool flag86 = obj2 == null || obj2 is string;
 				string reason3 = (flag86 ? ((string)(obj2 ?? null)) : null);
 				if (flag85 & flag86)
 				{
@@ -5732,7 +5732,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1546340674u:
 			{
-				bool flag52 = obj is BasePlayer || obj == null;
+				bool flag52 = obj == null || obj is BasePlayer;
 				BasePlayer basePlayer2 = ((!flag52) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag52)
 				{
@@ -5742,7 +5742,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 458523914u:
 			{
-				bool flag34 = obj is BasePlayer || obj == null;
+				bool flag34 = obj == null || obj is BasePlayer;
 				BasePlayer basePlayer = ((!flag34) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag34)
 				{
@@ -5753,11 +5753,11 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2283023029u:
 			{
-				bool flag99 = obj is Connection || obj == null;
+				bool flag99 = obj == null || obj is Connection;
 				Connection connection2 = ((!flag99) ? ((Connection)null) : ((Connection)(obj ?? null)));
-				bool flag100 = obj2 is string || obj2 == null;
+				bool flag100 = obj2 == null || obj2 is string;
 				string key = (flag100 ? ((string)(obj2 ?? null)) : null);
-				bool flag101 = obj3 is string || obj3 == null;
+				bool flag101 = obj3 == null || obj3 is string;
 				string val2 = (flag101 ? ((string)(obj3 ?? null)) : null);
 				if (flag99 & flag100 & flag101)
 				{
@@ -5768,7 +5768,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3051933177u:
 			{
-				bool flag89 = obj is RustPlugin || obj == null;
+				bool flag89 = obj == null || obj is RustPlugin;
 				RustPlugin plugin2 = (flag89 ? ((RustPlugin)(obj ?? null)) : null);
 				if (flag89)
 				{
@@ -5779,7 +5779,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1250294368u:
 			{
-				bool flag68 = obj is RustPlugin || obj == null;
+				bool flag68 = obj == null || obj is RustPlugin;
 				RustPlugin plugin = (flag68 ? ((RustPlugin)(obj ?? null)) : null);
 				if (flag68)
 				{
@@ -5790,7 +5790,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3757699682u:
 			{
-				bool flag48 = obj is EventArgs || obj == null;
+				bool flag48 = obj == null || obj is EventArgs;
 				EventArgs args2 = (flag48 ? ((EventArgs)(obj ?? null)) : null);
 				if (flag48)
 				{
@@ -5810,7 +5810,7 @@ public class CorePlugin : CarbonPlugin
 				return null;
 			case 2043356880u:
 			{
-				bool flag14 = obj is ulong || obj == null;
+				bool flag14 = obj == null || obj is ulong;
 				ulong steamId = (flag14 ? ((ulong)(obj ?? ((object)0uL))) : 0);
 				if (flag14)
 				{
@@ -5821,15 +5821,15 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 931424179u:
 			{
-				bool flag55 = obj is ulong || obj == null;
+				bool flag55 = obj == null || obj is ulong;
 				ulong steamId2 = (flag55 ? ((ulong)(obj ?? ((object)0uL))) : 0);
-				bool flag56 = obj2 is UserGroup || obj2 == null;
+				bool flag56 = obj2 == null || obj2 is UserGroup;
 				UserGroup val = (UserGroup)(flag56 ? ((int)(UserGroup)(obj2 ?? ((object)(UserGroup)0))) : 0);
-				bool flag57 = obj3 is string || obj3 == null;
+				bool flag57 = obj3 == null || obj3 is string;
 				string playerName = (flag57 ? ((string)(obj3 ?? null)) : null);
-				bool flag58 = obj4 is string || obj4 == null;
+				bool flag58 = obj4 == null || obj4 is string;
 				string reason2 = (flag58 ? ((string)(obj4 ?? null)) : null);
-				bool flag59 = obj5 is long || obj5 == null;
+				bool flag59 = obj5 == null || obj5 is long;
 				long expiry = (flag59 ? ((long)(obj5 ?? ((object)0L))) : 0);
 				if (flag55 & flag56 & flag57 & flag58 & flag59)
 				{
@@ -5840,7 +5840,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2601596680u:
 			{
-				bool flag39 = obj is Arg || obj == null;
+				bool flag39 = obj == null || obj is Arg;
 				Arg arg30 = ((!flag39) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag39)
 				{
@@ -5851,7 +5851,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2529893848u:
 			{
-				bool flag27 = obj is Arg || obj == null;
+				bool flag27 = obj == null || obj is Arg;
 				Arg arg21 = ((!flag27) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag27)
 				{
@@ -5862,7 +5862,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3168678498u:
 			{
-				bool flag9 = obj is Arg || obj == null;
+				bool flag9 = obj == null || obj is Arg;
 				Arg arg7 = ((!flag9) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag9)
 				{
@@ -5873,7 +5873,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 113708137u:
 			{
-				bool flag118 = obj is Arg || obj == null;
+				bool flag118 = obj == null || obj is Arg;
 				Arg arg85 = ((!flag118) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag118)
 				{
@@ -5884,7 +5884,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2745846876u:
 			{
-				bool flag110 = obj is Arg || obj == null;
+				bool flag110 = obj == null || obj is Arg;
 				Arg arg77 = ((!flag110) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag110)
 				{
@@ -5895,7 +5895,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1539167114u:
 			{
-				bool flag75 = obj is Arg || obj == null;
+				bool flag75 = obj == null || obj is Arg;
 				Arg arg56 = ((!flag75) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag75)
 				{
@@ -5906,7 +5906,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1290689173u:
 			{
-				bool flag71 = obj is Arg || obj == null;
+				bool flag71 = obj == null || obj is Arg;
 				Arg arg52 = ((!flag71) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag71)
 				{
@@ -5917,7 +5917,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3801308235u:
 			{
-				bool flag45 = obj is Arg || obj == null;
+				bool flag45 = obj == null || obj is Arg;
 				Arg arg35 = ((!flag45) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag45)
 				{
@@ -5928,7 +5928,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2180218250u:
 			{
-				bool flag29 = obj is Arg || obj == null;
+				bool flag29 = obj == null || obj is Arg;
 				Arg arg23 = ((!flag29) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag29)
 				{
@@ -5939,7 +5939,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1853185048u:
 			{
-				bool flag8 = obj is Arg || obj == null;
+				bool flag8 = obj == null || obj is Arg;
 				Arg arg6 = ((!flag8) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag8)
 				{
@@ -5950,7 +5950,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2730263207u:
 			{
-				bool flag116 = obj is Arg || obj == null;
+				bool flag116 = obj == null || obj is Arg;
 				Arg arg83 = ((!flag116) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag116)
 				{
@@ -5961,7 +5961,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1778989243u:
 			{
-				bool flag104 = obj is Arg || obj == null;
+				bool flag104 = obj == null || obj is Arg;
 				Arg arg72 = ((!flag104) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag104)
 				{
@@ -5972,7 +5972,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 958120911u:
 			{
-				bool flag92 = obj is Arg || obj == null;
+				bool flag92 = obj == null || obj is Arg;
 				Arg arg67 = ((!flag92) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag92)
 				{
@@ -5983,7 +5983,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1503455692u:
 			{
-				bool flag78 = obj is Arg || obj == null;
+				bool flag78 = obj == null || obj is Arg;
 				Arg arg58 = ((!flag78) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag78)
 				{
@@ -5994,7 +5994,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 869177234u:
 			{
-				bool flag54 = obj is Arg || obj == null;
+				bool flag54 = obj == null || obj is Arg;
 				Arg arg42 = ((!flag54) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag54)
 				{
@@ -6005,7 +6005,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2285912444u:
 			{
-				bool flag42 = obj is Arg || obj == null;
+				bool flag42 = obj == null || obj is Arg;
 				Arg arg33 = ((!flag42) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag42)
 				{
@@ -6016,7 +6016,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2235018487u:
 			{
-				bool flag38 = obj is Arg || obj == null;
+				bool flag38 = obj == null || obj is Arg;
 				Arg arg29 = ((!flag38) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag38)
 				{
@@ -6027,7 +6027,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1282370872u:
 			{
-				bool flag13 = obj is Arg || obj == null;
+				bool flag13 = obj == null || obj is Arg;
 				Arg arg11 = ((!flag13) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag13)
 				{
@@ -6038,7 +6038,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1400659095u:
 			{
-				bool flag10 = obj is Arg || obj == null;
+				bool flag10 = obj == null || obj is Arg;
 				Arg arg8 = ((!flag10) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag10)
 				{
@@ -6049,7 +6049,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1603732279u:
 			{
-				bool flag114 = obj is Arg || obj == null;
+				bool flag114 = obj == null || obj is Arg;
 				Arg arg81 = ((!flag114) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag114)
 				{
@@ -6060,7 +6060,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 4118252168u:
 			{
-				bool flag98 = obj is Arg || obj == null;
+				bool flag98 = obj == null || obj is Arg;
 				Arg arg69 = ((!flag98) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag98)
 				{
@@ -6071,7 +6071,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1669471309u:
 			{
-				bool flag79 = obj is Arg || obj == null;
+				bool flag79 = obj == null || obj is Arg;
 				Arg arg59 = ((!flag79) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag79)
 				{
@@ -6082,7 +6082,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 407700441u:
 			{
-				bool flag74 = obj is Arg || obj == null;
+				bool flag74 = obj == null || obj is Arg;
 				Arg arg55 = ((!flag74) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag74)
 				{
@@ -6093,7 +6093,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3607291287u:
 			{
-				bool flag61 = obj is Arg || obj == null;
+				bool flag61 = obj == null || obj is Arg;
 				Arg arg44 = ((!flag61) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag61)
 				{
@@ -6104,7 +6104,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 165571558u:
 			{
-				bool flag41 = obj is Arg || obj == null;
+				bool flag41 = obj == null || obj is Arg;
 				Arg arg32 = ((!flag41) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag41)
 				{
@@ -6115,7 +6115,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3053121748u:
 			{
-				bool flag33 = obj is Arg || obj == null;
+				bool flag33 = obj == null || obj is Arg;
 				Arg arg27 = ((!flag33) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag33)
 				{
@@ -6126,7 +6126,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1983852833u:
 			{
-				bool flag16 = obj is Arg || obj == null;
+				bool flag16 = obj == null || obj is Arg;
 				Arg arg13 = ((!flag16) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag16)
 				{
@@ -6137,7 +6137,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3408782460u:
 			{
-				bool flag2 = obj is Arg || obj == null;
+				bool flag2 = obj == null || obj is Arg;
 				Arg arg2 = ((!flag2) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag2)
 				{
@@ -6148,7 +6148,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 523784464u:
 			{
-				bool flag113 = obj is Arg || obj == null;
+				bool flag113 = obj == null || obj is Arg;
 				Arg arg80 = ((!flag113) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag113)
 				{
@@ -6159,7 +6159,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2303807553u:
 			{
-				bool flag102 = obj is Arg || obj == null;
+				bool flag102 = obj == null || obj is Arg;
 				Arg arg70 = ((!flag102) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag102)
 				{
@@ -6170,7 +6170,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 4206019811u:
 			{
-				bool flag88 = obj is Arg || obj == null;
+				bool flag88 = obj == null || obj is Arg;
 				Arg module = ((!flag88) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag88)
 				{
@@ -6181,7 +6181,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1624709752u:
 			{
-				bool flag81 = obj is Arg || obj == null;
+				bool flag81 = obj == null || obj is Arg;
 				Arg webControlPanelPort = ((!flag81) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag81)
 				{
@@ -6192,7 +6192,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3296300873u:
 			{
-				bool flag65 = obj is Arg || obj == null;
+				bool flag65 = obj == null || obj is Arg;
 				Arg arg48 = ((!flag65) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag65)
 				{
@@ -6203,7 +6203,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 414928410u:
 			{
-				bool flag50 = obj is Arg || obj == null;
+				bool flag50 = obj == null || obj is Arg;
 				Arg arg39 = ((!flag50) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag50)
 				{
@@ -6214,7 +6214,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1867912083u:
 			{
-				bool flag43 = obj is Arg || obj == null;
+				bool flag43 = obj == null || obj is Arg;
 				Arg arg34 = ((!flag43) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag43)
 				{
@@ -6227,7 +6227,7 @@ public class CorePlugin : CarbonPlugin
 				return StartPluginProfile();
 			case 2977018099u:
 			{
-				bool flag28 = obj is Arg || obj == null;
+				bool flag28 = obj == null || obj is Arg;
 				Arg arg22 = ((!flag28) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag28)
 				{
@@ -6238,7 +6238,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 275530773u:
 			{
-				bool flag18 = obj is Arg || obj == null;
+				bool flag18 = obj == null || obj is Arg;
 				Arg arg15 = ((!flag18) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag18)
 				{
@@ -6249,7 +6249,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3547710285u:
 			{
-				bool flag7 = obj is Arg || obj == null;
+				bool flag7 = obj == null || obj is Arg;
 				Arg arg5 = ((!flag7) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag7)
 				{
@@ -6260,7 +6260,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1342457948u:
 			{
-				bool flag115 = obj is Arg || obj == null;
+				bool flag115 = obj == null || obj is Arg;
 				Arg arg82 = ((!flag115) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag115)
 				{
@@ -6271,7 +6271,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2108743044u:
 			{
-				bool flag107 = obj is Arg || obj == null;
+				bool flag107 = obj == null || obj is Arg;
 				Arg arg74 = ((!flag107) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag107)
 				{
@@ -6282,7 +6282,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 297788813u:
 			{
-				bool flag94 = obj is Arg || obj == null;
+				bool flag94 = obj == null || obj is Arg;
 				Arg arg68 = ((!flag94) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag94)
 				{
@@ -6293,7 +6293,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1579191406u:
 			{
-				bool flag83 = obj is Arg || obj == null;
+				bool flag83 = obj == null || obj is Arg;
 				Arg arg62 = ((!flag83) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag83)
 				{
@@ -6304,7 +6304,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 3912190147u:
 			{
-				bool flag73 = obj is Arg || obj == null;
+				bool flag73 = obj == null || obj is Arg;
 				Arg arg54 = ((!flag73) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag73)
 				{
@@ -6315,7 +6315,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 340806103u:
 			{
-				bool flag63 = obj is Arg || obj == null;
+				bool flag63 = obj == null || obj is Arg;
 				Arg arg46 = ((!flag63) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag63)
 				{
@@ -6326,7 +6326,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1847800369u:
 			{
-				bool flag49 = obj is Arg || obj == null;
+				bool flag49 = obj == null || obj is Arg;
 				Arg arg38 = ((!flag49) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag49)
 				{
@@ -6337,7 +6337,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 1250811332u:
 			{
-				bool flag40 = obj is Arg || obj == null;
+				bool flag40 = obj == null || obj is Arg;
 				Arg arg31 = ((!flag40) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag40)
 				{
@@ -6348,7 +6348,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 4236641972u:
 			{
-				bool flag32 = obj is Arg || obj == null;
+				bool flag32 = obj == null || obj is Arg;
 				Arg arg26 = ((!flag32) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag32)
 				{
@@ -6359,7 +6359,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 473670306u:
 			{
-				bool flag21 = obj is Arg || obj == null;
+				bool flag21 = obj == null || obj is Arg;
 				Arg arg18 = ((!flag21) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag21)
 				{
@@ -6370,7 +6370,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 683585953u:
 			{
-				bool flag11 = obj is Arg || obj == null;
+				bool flag11 = obj == null || obj is Arg;
 				Arg arg9 = ((!flag11) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag11)
 				{
@@ -6381,7 +6381,7 @@ public class CorePlugin : CarbonPlugin
 			}
 			case 2426236348u:
 			{
-				bool flag = obj is Arg || obj == null;
+				bool flag = obj == null || obj is Arg;
 				Arg arg = ((!flag) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag)
 				{

@@ -14,13 +14,13 @@ public class Category_Seasonal
 	public class Seasonal_XMasRefill
 	{
 		[Patch("OnXmasLootDistribute", "OnXmasLootDistribute", "XMasRefill", "ServerInit", new string[] { })]
-		[Identifier("6de5c074b88f43f484834c4504b2a752")]
+		[Identifier("049272a8d34c48c8b0eea12af4f41c42")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "XMasRefill", false)]
 		[Return(typeof(void))]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_XMasRefill_6de5c074b88f43f484834c4504b2a752 : Patch
+		public class Seasonal_XMasRefill_049272a8d34c48c8b0eea12af4f41c42 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -50,11 +50,11 @@ public class Category_Seasonal
 		}
 
 		[Patch("OnXmasGiftsDistribute", "OnXmasGiftsDistribute", "XMasRefill", "DistributeGiftsForPlayer", new string[] { "BasePlayer" })]
-		[Identifier("4d2674039b374f23977fcc4e55ea6a61")]
+		[Identifier("2edff7c87c634762a3351e1f3d60bcc2")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_XMasRefill_4d2674039b374f23977fcc4e55ea6a61 : Patch
+		public class Seasonal_XMasRefill_2edff7c87c634762a3351e1f3d60bcc2 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -105,13 +105,13 @@ public class Category_Seasonal
 	public class Seasonal_Stocking
 	{
 		[Patch("OnXmasStockingFill", "OnXmasStockingFill", "Stocking", "SpawnLoot", new string[] { })]
-		[Identifier("dca851fa7d9747db90402f64500b04df")]
+		[Identifier("5686dd7d7d06434c866c85b3d2b62a69")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "Stocking", false)]
 		[Return(typeof(void))]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_Stocking_dca851fa7d9747db90402f64500b04df : Patch
+		public class Seasonal_Stocking_5686dd7d7d06434c866c85b3d2b62a69 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -146,13 +146,13 @@ public class Category_Seasonal
 	public class Seasonal_AdventCalendar
 	{
 		[Patch("OnAdventGiftAward", "OnAdventGiftAward", "AdventCalendar", "AwardGift", new string[] { "BasePlayer" })]
-		[Identifier("92f5bf01b88d4ebaaef02ad5768133da")]
+		[Identifier("5415677f56154bf29ebd5244f8cba5b7")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "AdventCalendar", false)]
 		[Return(typeof(void))]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_AdventCalendar_92f5bf01b88d4ebaaef02ad5768133da : Patch
+		public class Seasonal_AdventCalendar_5415677f56154bf29ebd5244f8cba5b7 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -184,21 +184,21 @@ public class Category_Seasonal
 		}
 
 		[Patch("OnAdventGiftAwarded", "OnAdventGiftAwarded", "AdventCalendar", "AwardGift", new string[] { "BasePlayer" })]
-		[Identifier("0948a0d028a442d3975ff8fa9adf0e2b")]
+		[Identifier("f90d226dadff4d4fa4cb6564d3abc256")]
 		[Dependencies(new string[] { "OnAdventGiftAward" })]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "AdventCalendar", false)]
 		[Return(typeof(void), Discarded = true)]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_AdventCalendar_0948a0d028a442d3975ff8fa9adf0e2b : Patch
+		public class Seasonal_AdventCalendar_f90d226dadff4d4fa4cb6564d3abc256 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
 				int x = 0;
 				foreach (CodeInstruction instruction in Instructions)
 				{
-					if (x++ != 169)
+					if (x++ != 163)
 					{
 						yield return instruction;
 						continue;
@@ -219,11 +219,11 @@ public class Category_Seasonal
 		}
 
 		[Patch("CanBeAwardedAdventGift", "CanBeAwardedAdventGift", "AdventCalendar", "WasAwardedTodaysGift", new string[] { "BasePlayer" })]
-		[Identifier("9d7c28b9923f412699c10590524246f6")]
+		[Identifier("6903b09c2eb54d4eadeef726be32178e")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_AdventCalendar_9d7c28b9923f412699c10590524246f6 : Patch
+		public class Seasonal_AdventCalendar_6903b09c2eb54d4eadeef726be32178e : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -258,13 +258,13 @@ public class Category_Seasonal
 					typeof(object),
 					typeof(object)
 				}, (Type[])null)));
-				list.Add(__GeneratorRuntime.CreateStoreLocalInstruction(Generator, Method, 2, typeof(object)));
-				list.Add(__GeneratorRuntime.CreateLoadLocalInstruction(Generator, Method, 2, typeof(object)));
+				list.Add(__GeneratorRuntime.CreateStoreLocalInstruction(Generator, Method, 4, typeof(object)));
+				list.Add(__GeneratorRuntime.CreateLoadLocalInstruction(Generator, Method, 4, typeof(object)));
 				list.Add(new CodeInstruction(OpCodes.Isinst, (object)typeof(bool)));
 				Label label = Generator.DefineLabel();
 				CodeInstruction val = list2[0];
 				list.Add(new CodeInstruction(OpCodes.Brfalse_S, (object)label));
-				list.Add(__GeneratorRuntime.CreateLoadLocalInstruction(Generator, Method, 2, typeof(object)));
+				list.Add(__GeneratorRuntime.CreateLoadLocalInstruction(Generator, Method, 4, typeof(object)));
 				list.Add(new CodeInstruction(OpCodes.Unbox_Any, (object)typeof(bool)));
 				list.Add(new CodeInstruction(OpCodes.Ldc_I4_0, (object)null));
 				list.Add(new CodeInstruction(OpCodes.Ceq, (object)null));
@@ -283,14 +283,14 @@ public class Category_Seasonal
 	public class Seasonal_CollectableEasterEgg
 	{
 		[Patch("OnEventCollectablePickup", "OnEventCollectablePickup", "CollectableEasterEgg", "RPC_PickUp", new string[] { "BaseEntity/RPCMessage" })]
-		[Identifier("b2d601a30e484badbe7f29362b787667")]
+		[Identifier("b4fe129397464e298930c3b22de1ea49")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("player", "BasePlayer", false)]
 		[Parameter("self", "CollectableEasterEgg", false)]
 		[Return(typeof(void))]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_CollectableEasterEgg_b2d601a30e484badbe7f29362b787667 : Patch
+		public class Seasonal_CollectableEasterEgg_b4fe129397464e298930c3b22de1ea49 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -326,13 +326,13 @@ public class Category_Seasonal
 	public class Seasonal_EggHuntEvent
 	{
 		[Patch("OnHuntEventStart", "OnHuntEventStart", "EggHuntEvent", "StartEvent", new string[] { })]
-		[Identifier("bca1803825574b4bbbcb8e45b55d3a81")]
+		[Identifier("9229693622354bd9ad12e3d88b950c4c")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "EggHuntEvent", false)]
 		[Return(typeof(void))]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_EggHuntEvent_bca1803825574b4bbbcb8e45b55d3a81 : Patch
+		public class Seasonal_EggHuntEvent_9229693622354bd9ad12e3d88b950c4c : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -362,13 +362,13 @@ public class Category_Seasonal
 		}
 
 		[Patch("OnHuntEventEnd", "OnHuntEventEnd", "EggHuntEvent", "Update", new string[] { })]
-		[Identifier("d014d6da763045569fa25f29da40ed42")]
+		[Identifier("248cc32d7851403f9bd40b3ead3e3077")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Parameter("self", "EggHuntEvent", false)]
 		[Return(typeof(void))]
 		[Category("Seasonal")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Seasonal_EggHuntEvent_d014d6da763045569fa25f29da40ed42 : Patch
+		public class Seasonal_EggHuntEvent_248cc32d7851403f9bd40b3ead3e3077 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

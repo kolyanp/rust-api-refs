@@ -666,11 +666,11 @@ public class AutoWipeModule : CarbonModule<AutoWipeConfig, AutoWipeData>
 				return null;
 			case 252653938u:
 			{
-				bool flag2 = obj is BasePlayer || obj == null;
+				bool flag2 = obj == null || obj is BasePlayer;
 				BasePlayer player = ((!flag2) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag3 = obj2 is string || obj2 == null;
+				bool flag3 = obj2 == null || obj2 is string;
 				string cmd = (flag3 ? ((string)(obj2 ?? null)) : null);
-				bool flag4 = obj3 is string[] || obj3 == null;
+				bool flag4 = obj3 == null || obj3 is string[];
 				string[] args2 = (flag4 ? ((string[])(obj3 ?? null)) : null);
 				if (flag2 & flag3 & flag4)
 				{
@@ -684,7 +684,7 @@ public class AutoWipeModule : CarbonModule<AutoWipeConfig, AutoWipeData>
 				return null;
 			case 769232612u:
 			{
-				bool flag8 = obj is Arg || obj == null;
+				bool flag8 = obj == null || obj is Arg;
 				Arg arg5 = ((!flag8) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag8)
 				{
@@ -695,7 +695,7 @@ public class AutoWipeModule : CarbonModule<AutoWipeConfig, AutoWipeData>
 			}
 			case 2453418844u:
 			{
-				bool flag10 = obj is Arg || obj == null;
+				bool flag10 = obj == null || obj is Arg;
 				Arg arg7 = ((!flag10) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag10)
 				{
@@ -706,7 +706,7 @@ public class AutoWipeModule : CarbonModule<AutoWipeConfig, AutoWipeData>
 			}
 			case 1791877600u:
 			{
-				bool flag5 = obj is Arg || obj == null;
+				bool flag5 = obj == null || obj is Arg;
 				Arg arg2 = ((!flag5) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag5)
 				{
@@ -717,7 +717,7 @@ public class AutoWipeModule : CarbonModule<AutoWipeConfig, AutoWipeData>
 			}
 			case 2562168397u:
 			{
-				bool flag7 = obj is Arg || obj == null;
+				bool flag7 = obj == null || obj is Arg;
 				Arg arg4 = ((!flag7) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag7)
 				{
@@ -728,7 +728,7 @@ public class AutoWipeModule : CarbonModule<AutoWipeConfig, AutoWipeData>
 			}
 			case 1689166025u:
 			{
-				bool flag6 = obj is Arg || obj == null;
+				bool flag6 = obj == null || obj is Arg;
 				Arg arg3 = ((!flag6) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag6)
 				{
@@ -739,7 +739,7 @@ public class AutoWipeModule : CarbonModule<AutoWipeConfig, AutoWipeData>
 			}
 			case 2650953489u:
 			{
-				bool flag9 = obj is Arg || obj == null;
+				bool flag9 = obj == null || obj is Arg;
 				Arg arg6 = ((!flag9) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag9)
 				{
@@ -750,7 +750,7 @@ public class AutoWipeModule : CarbonModule<AutoWipeConfig, AutoWipeData>
 			}
 			case 4226930406u:
 			{
-				bool flag = obj is Arg || obj == null;
+				bool flag = obj == null || obj is Arg;
 				Arg arg = ((!flag) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag)
 				{

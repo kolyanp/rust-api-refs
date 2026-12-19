@@ -272,7 +272,7 @@ public class FileModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 		{
 			if (hook == 2520824062u)
 			{
-				bool flag = obj is Arg || obj == null;
+				bool flag = obj == null || obj is Arg;
 				Arg arg = ((!flag) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag)
 				{

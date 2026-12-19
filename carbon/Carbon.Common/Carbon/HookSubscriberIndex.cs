@@ -14,17 +14,19 @@ public static class HookSubscriberIndex
 {
 	private const BindingFlags DefaultFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
-	private static readonly Dictionary<uint, BaseHookable[]> _index = new Dictionary<uint, BaseHookable[]>();
+	private static readonly object _lock = new object();
+
+	private static Dictionary<uint, BaseHookable[]> _index = new Dictionary<uint, BaseHookable[]>();
 
 	private static int _version;
 
 	private static int _builtVersion = -1;
 
-	public static int Version => _version;
+	public static int Version => Volatile.Read(in _version);
 
-	public static int BuiltVersion => _builtVersion;
+	public static int BuiltVersion => Volatile.Read(in _builtVersion);
 
-	public static IReadOnlyDictionary<uint, BaseHookable[]> Current => _index;
+	public static IReadOnlyDictionary<uint, BaseHookable[]> Current => Volatile.Read(in _index);
 
 	public static void Invalidate()
 	{
@@ -38,20 +40,31 @@ public static class HookSubscriberIndex
 
 	public static BaseHookable[] Get(uint hookId, BindingFlags flag)
 	{
-		if (_builtVersion != _version)
+		if (Volatile.Read(in _builtVersion) == Volatile.Read(in _version) && Volatile.Read(in _index).TryGetValue(hookId, out var value))
 		{
-			Refresh(flag);
+			return value;
 		}
-		if (!_index.TryGetValue(hookId, out var value))
+		lock (_lock)
 		{
-			value = (_index[hookId] = Collect(hookId));
+			if (_builtVersion != Volatile.Read(in _version))
+			{
+				Refresh(flag);
+			}
+			Dictionary<uint, BaseHookable[]> index = _index;
+			if (index.TryGetValue(hookId, out value))
+			{
+				return value;
+			}
+			value = Collect(hookId);
+			Volatile.Write(ref _index, new Dictionary<uint, BaseHookable[]>(index) { [hookId] = value });
+			return value;
 		}
-		return value;
 	}
 
 	private static void Refresh(BindingFlags flag)
 	{
-		_index.Clear();
+		int value = Volatile.Read(in _version);
+		Volatile.Write(ref _index, new Dictionary<uint, BaseHookable[]>());
 		List<BaseHookable> modules = Community.Runtime.ModuleProcessor.Modules;
 		for (int i = 0; i < modules.Count; i++)
 		{
@@ -73,7 +86,7 @@ public static class HookSubscriberIndex
 				}
 			}
 		}
-		_builtVersion = _version;
+		Volatile.Write(ref _builtVersion, value);
 	}
 
 	private static void EnsureCache(BaseHookable hookable, BindingFlags flag)

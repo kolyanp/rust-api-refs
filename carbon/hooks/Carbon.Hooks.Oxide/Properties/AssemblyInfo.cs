@@ -10,7 +10,7 @@ using System.Security.Permissions;
 [assembly: AssemblyCopyright("Copyright © 2022-2026 Carbon Community")]
 [assembly: AssemblyDescription("A very lightweight and modular Harmony-based modding framework")]
 [assembly: AssemblyFileVersion("2026.12.03.1")]
-[assembly: AssemblyInformationalVersion("2.0.0-Release+c114de3bdead90407cfe58f769d2f626ef9df774")]
+[assembly: AssemblyInformationalVersion("2.0.0-Release+f7152153f29b6758a1cf9d2816ca802eb9f8b920")]
 [assembly: AssemblyProduct("Carbon.Hooks.Oxide")]
 [assembly: AssemblyTitle("Carbon.Hooks.Oxide")]
 [assembly: AssemblyMetadata("RepositoryUrl", "https://github.com/CarbonCommunity/Carbon")]

@@ -1839,9 +1839,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			{
 			case 3176354530u:
 			{
-				bool flag21 = obj is HammerEditor || obj == null;
+				bool flag21 = obj == null || obj is HammerEditor;
 				HammerEditor editor3 = (flag21 ? ((HammerEditor)(obj ?? null)) : null);
-				bool flag22 = obj2 is List<BaseEntity> || obj2 == null;
+				bool flag22 = obj2 == null || obj2 is List<BaseEntity>;
 				List<BaseEntity> entities2 = (flag22 ? ((List<BaseEntity>)(obj2 ?? null)) : null);
 				if (flag21 & flag22)
 				{
@@ -1851,7 +1851,7 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 3750013587u:
 			{
-				bool flag14 = obj is Arg || obj == null;
+				bool flag14 = obj == null || obj is Arg;
 				Arg arg = ((!flag14) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag14)
 				{
@@ -1862,9 +1862,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 1994070204u:
 			{
-				bool flag19 = obj is HammerEditor || obj == null;
+				bool flag19 = obj == null || obj is HammerEditor;
 				HammerEditor editor2 = (flag19 ? ((HammerEditor)(obj ?? null)) : null);
-				bool flag20 = obj2 is BaseEntity || obj2 == null;
+				bool flag20 = obj2 == null || obj2 is BaseEntity;
 				BaseEntity entity2 = ((!flag20) ? ((BaseEntity)null) : ((BaseEntity)(obj2 ?? null)));
 				if (flag19 & flag20)
 				{
@@ -1874,9 +1874,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 2268037981u:
 			{
-				bool flag10 = obj is BasePlayer || obj == null;
+				bool flag10 = obj == null || obj is BasePlayer;
 				BasePlayer player5 = ((!flag10) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag11 = obj2 is Item || obj2 == null;
+				bool flag11 = obj2 == null || obj2 is Item;
 				Item oldItem = ((!flag11) ? ((Item)null) : ((Item)(obj2 ?? null)));
 				if (flag10 & flag11)
 				{
@@ -1887,13 +1887,13 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 1614693435u:
 			{
-				bool flag15 = obj is BasePlayer || obj == null;
+				bool flag15 = obj == null || obj is BasePlayer;
 				BasePlayer player8 = ((!flag15) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag16 = obj2 is string || obj2 == null;
+				bool flag16 = obj2 == null || obj2 is string;
 				string name = (flag16 ? ((string)(obj2 ?? null)) : null);
-				bool flag17 = obj3 is Vector3 || obj3 == null;
+				bool flag17 = obj3 == null || obj3 is Vector3;
 				Vector3 position = (flag17 ? ((Vector3)(obj3 ?? ((object)default(Vector3)))) : default(Vector3));
-				bool flag18 = obj4 is DraggablePositionSendType || obj4 == null;
+				bool flag18 = obj4 == null || obj4 is DraggablePositionSendType;
 				DraggablePositionSendType type = (DraggablePositionSendType)(flag18 ? ((int)(DraggablePositionSendType)(obj4 ?? ((object)(DraggablePositionSendType)0))) : 0);
 				if (flag15 & flag16 & flag17 & flag18)
 				{
@@ -1904,9 +1904,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 4229965862u:
 			{
-				bool flag7 = obj is BasePlayer || obj == null;
+				bool flag7 = obj == null || obj is BasePlayer;
 				BasePlayer player4 = ((!flag7) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag8 = obj2 is HitInfo || obj2 == null;
+				bool flag8 = obj2 == null || obj2 is HitInfo;
 				HitInfo info = ((!flag8) ? ((HitInfo)null) : ((HitInfo)(obj2 ?? null)));
 				if (flag7 & flag8)
 				{
@@ -1916,7 +1916,7 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 2848347654u:
 			{
-				bool flag6 = obj is BasePlayer || obj == null;
+				bool flag6 = obj == null || obj is BasePlayer;
 				BasePlayer player3 = ((!flag6) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag6)
 				{
@@ -1927,7 +1927,7 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 3560982762u:
 			{
-				bool flag13 = obj is BasePlayer || obj == null;
+				bool flag13 = obj == null || obj is BasePlayer;
 				BasePlayer player7 = ((!flag13) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag13)
 				{
@@ -1938,7 +1938,7 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 72085565u:
 			{
-				bool flag12 = obj is BasePlayer || obj == null;
+				bool flag12 = obj == null || obj is BasePlayer;
 				BasePlayer player6 = ((!flag12) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag12)
 				{
@@ -1949,9 +1949,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 3411611961u:
 			{
-				bool flag4 = obj is BasePlayer || obj == null;
+				bool flag4 = obj == null || obj is BasePlayer;
 				BasePlayer player2 = ((!flag4) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag5 = obj2 is InputState || obj2 == null;
+				bool flag5 = obj2 == null || obj2 is InputState;
 				InputState state = ((!flag5) ? ((InputState)null) : ((InputState)(obj2 ?? null)));
 				if (flag4 & flag5)
 				{
@@ -1962,7 +1962,7 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 4058415132u:
 			{
-				bool flag3 = obj is BasePlayer || obj == null;
+				bool flag3 = obj == null || obj is BasePlayer;
 				BasePlayer player = ((!flag3) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag3)
 				{
@@ -1973,7 +1973,7 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 3047062756u:
 			{
-				bool flag9 = obj is BaseEntity || obj == null;
+				bool flag9 = obj == null || obj is BaseEntity;
 				BaseEntity entity = ((!flag9) ? ((BaseEntity)null) : ((BaseEntity)(obj ?? null)));
 				if (flag9)
 				{
@@ -1984,9 +1984,9 @@ public class HammerModule : CarbonModule<HammerModule.HammerConfig, HammerModule
 			}
 			case 1897255792u:
 			{
-				bool flag = obj is HammerEditor || obj == null;
+				bool flag = obj == null || obj is HammerEditor;
 				HammerEditor editor = (flag ? ((HammerEditor)(obj ?? null)) : null);
-				bool flag2 = obj2 is List<BaseCombatEntity> || obj2 == null;
+				bool flag2 = obj2 == null || obj2 is List<BaseCombatEntity>;
 				List<BaseCombatEntity> entities = (flag2 ? ((List<BaseCombatEntity>)(obj2 ?? null)) : null);
 				if (flag & flag2)
 				{

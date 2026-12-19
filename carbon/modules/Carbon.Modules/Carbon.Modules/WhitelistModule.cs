@@ -115,11 +115,11 @@ public class WhitelistModule : CarbonModule<WhitelistConfig, EmptyModuleData>
 		{
 			if (hook == 1045800646)
 			{
-				bool flag = obj is string || obj == null;
+				bool flag = obj == null || obj is string;
 				string name = (flag ? ((string)(obj ?? null)) : null);
-				bool flag2 = obj2 is string || obj2 == null;
+				bool flag2 = obj2 == null || obj2 is string;
 				string id = (flag2 ? ((string)(obj2 ?? null)) : null);
-				bool flag3 = obj3 is string || obj3 == null;
+				bool flag3 = obj3 == null || obj3 is string;
 				string ipAddress = (flag3 ? ((string)(obj3 ?? null)) : null);
 				if (flag & flag2 & flag3)
 				{

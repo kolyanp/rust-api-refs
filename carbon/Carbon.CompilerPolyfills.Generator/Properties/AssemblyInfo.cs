@@ -5,8 +5,8 @@ using System.Runtime.Versioning;
 
 [assembly: AssemblyCompany("Carbon.CompilerPolyfills.Generator")]
 [assembly: AssemblyConfiguration("Release")]
-[assembly: AssemblyFileVersion("2.0.271.0")]
-[assembly: AssemblyInformationalVersion("2.0.271+f7152153f29b6758a1cf9d2816ca802eb9f8b920")]
+[assembly: AssemblyFileVersion("2.0.273.0")]
+[assembly: AssemblyInformationalVersion("2.0.273+bf625d1155fd098a60e9fc93ef9531f1bc0ff6a8")]
 [assembly: AssemblyProduct("Carbon.CompilerPolyfills.Generator")]
 [assembly: AssemblyTitle("Carbon.CompilerPolyfills.Generator")]
-[assembly: AssemblyVersion("2.0.271.0")]
+[assembly: AssemblyVersion("2.0.273.0")]

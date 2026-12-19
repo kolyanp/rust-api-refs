@@ -745,9 +745,9 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 			{
 			case 3161252930u:
 			{
-				bool flag13 = obj is BradleyAPC || obj == null;
+				bool flag13 = obj == null || obj is BradleyAPC;
 				BradleyAPC apc = ((!flag13) ? ((BradleyAPC)null) : ((BradleyAPC)(obj ?? null)));
-				bool flag14 = obj2 is BasePlayer || obj2 == null;
+				bool flag14 = obj2 == null || obj2 is BasePlayer;
 				BasePlayer player7 = ((!flag14) ? ((BasePlayer)null) : ((BasePlayer)(obj2 ?? null)));
 				if (flag13 & flag14)
 				{
@@ -757,9 +757,9 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 			}
 			case 1627232611u:
 			{
-				bool flag2 = obj is BasePlayer || obj == null;
+				bool flag2 = obj == null || obj is BasePlayer;
 				BasePlayer player2 = ((!flag2) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag3 = obj2 is ContainerIOEntity || obj2 == null;
+				bool flag3 = obj2 == null || obj2 is ContainerIOEntity;
 				ContainerIOEntity container = ((!flag3) ? ((ContainerIOEntity)null) : ((ContainerIOEntity)(obj2 ?? null)));
 				if (flag2 & flag3)
 				{
@@ -770,9 +770,9 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 			}
 			case 3615154331u:
 			{
-				bool flag8 = obj is BasePlayer || obj == null;
+				bool flag8 = obj == null || obj is BasePlayer;
 				BasePlayer player5 = ((!flag8) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag9 = obj2 is BaseLock || obj2 == null;
+				bool flag9 = obj2 == null || obj2 is BaseLock;
 				BaseLock val = ((!flag9) ? ((BaseLock)null) : ((BaseLock)(obj2 ?? null)));
 				if (flag8 & flag9)
 				{
@@ -782,9 +782,9 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 			}
 			case 1437762689u:
 			{
-				bool flag10 = obj is BasePlayer || obj == null;
+				bool flag10 = obj == null || obj is BasePlayer;
 				BasePlayer player6 = ((!flag10) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag11 = obj2 is HitInfo || obj2 == null;
+				bool flag11 = obj2 == null || obj2 is HitInfo;
 				HitInfo hit = ((!flag11) ? ((HitInfo)null) : ((HitInfo)(obj2 ?? null)));
 				if (flag10 & flag11)
 				{
@@ -794,7 +794,7 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 			}
 			case 3025469128u:
 			{
-				bool flag12 = obj is BasePlayer || obj == null;
+				bool flag12 = obj == null || obj is BasePlayer;
 				BasePlayer self = ((!flag12) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag12)
 				{
@@ -805,11 +805,11 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 			}
 			case 2358926271u:
 			{
-				bool flag5 = obj is BasePlayer || obj == null;
+				bool flag5 = obj == null || obj is BasePlayer;
 				BasePlayer player4 = ((!flag5) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
-				bool flag6 = obj2 is string || obj2 == null;
+				bool flag6 = obj2 == null || obj2 is string;
 				string cmd = (flag6 ? ((string)(obj2 ?? null)) : null);
-				bool flag7 = obj3 is string[] || obj3 == null;
+				bool flag7 = obj3 == null || obj3 is string[];
 				string[] args2 = (flag7 ? ((string[])(obj3 ?? null)) : null);
 				if (flag5 & flag6 & flag7)
 				{
@@ -820,7 +820,7 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 			}
 			case 2343271809u:
 			{
-				bool flag4 = obj is BasePlayer || obj == null;
+				bool flag4 = obj == null || obj is BasePlayer;
 				BasePlayer player3 = ((!flag4) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag4)
 				{
@@ -831,7 +831,7 @@ public class VanishModule : CarbonModule<VanishConfig, EmptyModuleData>
 			}
 			case 1486685506u:
 			{
-				bool flag = obj is BasePlayer || obj == null;
+				bool flag = obj == null || obj is BasePlayer;
 				BasePlayer player = ((!flag) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag)
 				{

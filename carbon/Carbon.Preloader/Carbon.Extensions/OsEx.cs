@@ -102,6 +102,6 @@ public static class OsEx
 			return false;
 		}
 		process.WaitForExit();
-		return true;
+		return process.ExitCode == 0;
 	}
 }

@@ -205,13 +205,13 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			{
 			case 729326306u:
 			{
-				bool flag13 = obj is ItemDefinition || obj == null;
+				bool flag13 = obj == null || obj is ItemDefinition;
 				ItemDefinition itemDefinition2 = ((!flag13) ? ((ItemDefinition)null) : ((ItemDefinition)(obj ?? null)));
-				bool flag14 = obj2 is int || obj2 == null;
+				bool flag14 = obj2 == null || obj2 is int;
 				int amount2 = (flag14 ? ((int)(obj2 ?? ((object)0))) : 0);
-				bool flag15 = obj3 is ulong || obj3 == null;
+				bool flag15 = obj3 == null || obj3 is ulong;
 				ulong skin = (flag15 ? ((ulong)(obj3 ?? ((object)0uL))) : 0);
-				bool flag16 = obj4 is KindTypes || obj4 == null;
+				bool flag16 = obj4 == null || obj4 is KindTypes;
 				KindTypes kind2 = (flag16 ? ((KindTypes)(obj4 ?? ((object)KindTypes.Pickup))) : KindTypes.Pickup);
 				if (flag13 & flag14 & flag15 & flag16)
 				{
@@ -221,13 +221,13 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 3391923604u:
 			{
-				bool flag20 = obj is int || obj == null;
+				bool flag20 = obj == null || obj is int;
 				int itemID = (flag20 ? ((int)(obj ?? ((object)0))) : 0);
-				bool flag21 = obj2 is int || obj2 == null;
+				bool flag21 = obj2 == null || obj2 is int;
 				int amount3 = (flag21 ? ((int)(obj2 ?? ((object)0))) : 0);
-				bool flag22 = obj3 is ulong || obj3 == null;
+				bool flag22 = obj3 == null || obj3 is ulong;
 				ulong skin2 = (flag22 ? ((ulong)(obj3 ?? ((object)0uL))) : 0);
-				bool flag23 = obj4 is KindTypes || obj4 == null;
+				bool flag23 = obj4 == null || obj4 is KindTypes;
 				KindTypes kind3 = (flag23 ? ((KindTypes)(obj4 ?? ((object)KindTypes.Pickup))) : KindTypes.Pickup);
 				if (flag20 & flag21 & flag22 & flag23)
 				{
@@ -237,11 +237,11 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 2628990431u:
 			{
-				bool flag6 = obj is ItemDefinition || obj == null;
+				bool flag6 = obj == null || obj is ItemDefinition;
 				ItemDefinition itemDefinition = ((!flag6) ? ((ItemDefinition)null) : ((ItemDefinition)(obj ?? null)));
-				bool flag7 = obj2 is int || obj2 == null;
+				bool flag7 = obj2 == null || obj2 is int;
 				int amount = (flag7 ? ((int)(obj2 ?? ((object)0))) : 0);
-				bool flag8 = obj3 is KindTypes || obj3 == null;
+				bool flag8 = obj3 == null || obj3 is KindTypes;
 				KindTypes kind = (flag8 ? ((KindTypes)(obj3 ?? ((object)KindTypes.Pickup))) : KindTypes.Pickup);
 				if (flag6 & flag7 & flag8)
 				{
@@ -251,11 +251,11 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 3290943891u:
 			{
-				bool flag26 = obj is CollectibleEntity || obj == null;
+				bool flag26 = obj == null || obj is CollectibleEntity;
 				CollectibleEntity entity3 = ((!flag26) ? ((CollectibleEntity)null) : ((CollectibleEntity)(obj ?? null)));
-				bool flag27 = obj2 is BasePlayer || obj2 == null;
+				bool flag27 = obj2 == null || obj2 is BasePlayer;
 				BasePlayer reciever = ((!flag27) ? ((BasePlayer)null) : ((BasePlayer)(obj2 ?? null)));
-				bool flag28 = obj3 is bool || obj3 == null;
+				bool flag28 = obj3 == null || obj3 is bool;
 				bool eat = flag28 && (bool)(obj3 ?? ((object)false));
 				if (flag26 & flag27 & flag28)
 				{
@@ -265,11 +265,11 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 2399681302u:
 			{
-				bool flag10 = obj is ResourceDispenser || obj == null;
+				bool flag10 = obj == null || obj is ResourceDispenser;
 				ResourceDispenser dispenser = ((!flag10) ? ((ResourceDispenser)null) : ((ResourceDispenser)(obj ?? null)));
-				bool flag11 = obj2 is BasePlayer || obj2 == null;
+				bool flag11 = obj2 == null || obj2 is BasePlayer;
 				BasePlayer player2 = ((!flag11) ? ((BasePlayer)null) : ((BasePlayer)(obj2 ?? null)));
-				bool flag12 = obj3 is Item || obj3 == null;
+				bool flag12 = obj3 == null || obj3 is Item;
 				Item item4 = ((!flag12) ? ((Item)null) : ((Item)(obj3 ?? null)));
 				if (flag10 & flag11 & flag12)
 				{
@@ -280,11 +280,11 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 2949903609u:
 			{
-				bool flag17 = obj is ResourceDispenser || obj == null;
+				bool flag17 = obj == null || obj is ResourceDispenser;
 				ResourceDispenser dispenser2 = ((!flag17) ? ((ResourceDispenser)null) : ((ResourceDispenser)(obj ?? null)));
-				bool flag18 = obj2 is BaseEntity || obj2 == null;
+				bool flag18 = obj2 == null || obj2 is BaseEntity;
 				BaseEntity entity2 = ((!flag18) ? ((BaseEntity)null) : ((BaseEntity)(obj2 ?? null)));
-				bool flag19 = obj3 is Item || obj3 == null;
+				bool flag19 = obj3 == null || obj3 is Item;
 				Item item5 = ((!flag19) ? ((Item)null) : ((Item)(obj3 ?? null)));
 				if (flag17 & flag18 & flag19)
 				{
@@ -295,9 +295,9 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 2447060701u:
 			{
-				bool flag24 = obj is ExcavatorArm || obj == null;
+				bool flag24 = obj == null || obj is ExcavatorArm;
 				ExcavatorArm arm = ((!flag24) ? ((ExcavatorArm)null) : ((ExcavatorArm)(obj ?? null)));
-				bool flag25 = obj2 is Item || obj2 == null;
+				bool flag25 = obj2 == null || obj2 is Item;
 				Item item6 = ((!flag25) ? ((Item)null) : ((Item)(obj2 ?? null)));
 				if (flag24 & flag25)
 				{
@@ -308,7 +308,7 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 1173046409u:
 			{
-				bool flag9 = obj is Item || obj == null;
+				bool flag9 = obj == null || obj is Item;
 				Item item3 = ((!flag9) ? ((Item)null) : ((Item)(obj ?? null)));
 				if (flag9)
 				{
@@ -319,11 +319,11 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 2863302180u:
 			{
-				bool flag3 = obj is GrowableEntity || obj == null;
+				bool flag3 = obj == null || obj is GrowableEntity;
 				GrowableEntity entity = ((!flag3) ? ((GrowableEntity)null) : ((GrowableEntity)(obj ?? null)));
-				bool flag4 = obj2 is Item || obj2 == null;
+				bool flag4 = obj2 == null || obj2 is Item;
 				Item item2 = ((!flag4) ? ((Item)null) : ((Item)(obj2 ?? null)));
-				bool flag5 = obj3 is BasePlayer || obj3 == null;
+				bool flag5 = obj3 == null || obj3 is BasePlayer;
 				BasePlayer player = ((!flag5) ? ((BasePlayer)null) : ((BasePlayer)(obj3 ?? null)));
 				if (flag3 & flag4 & flag5)
 				{
@@ -334,9 +334,9 @@ public class GatherManagerModule : CarbonModule<GatherManagerConfig, EmptyModule
 			}
 			case 2662773903u:
 			{
-				bool flag = obj is MiningQuarry || obj == null;
+				bool flag = obj == null || obj is MiningQuarry;
 				MiningQuarry quarry = ((!flag) ? ((MiningQuarry)null) : ((MiningQuarry)(obj ?? null)));
-				bool flag2 = obj2 is Item || obj2 == null;
+				bool flag2 = obj2 == null || obj2 is Item;
 				Item item = ((!flag2) ? ((Item)null) : ((Item)(obj2 ?? null)));
 				if (flag & flag2)
 				{

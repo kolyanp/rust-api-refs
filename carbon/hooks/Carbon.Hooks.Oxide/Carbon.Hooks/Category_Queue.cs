@@ -12,12 +12,12 @@ public class Category_Queue
 	public class Queue_ConnectionQueue
 	{
 		[Patch("OnConnectionDequeue", "OnConnectionDequeue", "ConnectionQueue", "RemoveConnection", new string[] { "Network.Connection" })]
-		[Identifier("3ce1204b5e1c4dbd8b0141a00742962f")]
+		[Identifier("6f0c191e4b2a457b99cdc3c234eefb1f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void))]
 		[Category("Queue")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Queue_ConnectionQueue_3ce1204b5e1c4dbd8b0141a00742962f : Patch
+		public class Queue_ConnectionQueue_6f0c191e4b2a457b99cdc3c234eefb1f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -47,12 +47,12 @@ public class Category_Queue
 		}
 
 		[Patch("OnConnectionQueue", "OnConnectionQueue", "ConnectionQueue", "Join", new string[] { "Network.Connection" })]
-		[Identifier("bab9c8108cbf4abc8ed2cdc28070bf27")]
+		[Identifier("ede29421e028437798fbc5326e632a5f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void))]
 		[Category("Queue")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Queue_ConnectionQueue_bab9c8108cbf4abc8ed2cdc28070bf27 : Patch
+		public class Queue_ConnectionQueue_ede29421e028437798fbc5326e632a5f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -82,12 +82,12 @@ public class Category_Queue
 		}
 
 		[Patch("OnQueueUpdate", "OnQueueUpdate", "ConnectionQueue", "SendQueueUpdate", new string[] { "Network.Connection", "System.Int32" })]
-		[Identifier("9fec0596a7bd4704bcff9b310d641fa0")]
+		[Identifier("706dab0146d4494a819c8e3fa4c47ce2")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void))]
 		[Category("Queue")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Queue_ConnectionQueue_9fec0596a7bd4704bcff9b310d641fa0 : Patch
+		public class Queue_ConnectionQueue_706dab0146d4494a819c8e3fa4c47ce2 : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{
@@ -120,12 +120,12 @@ public class Category_Queue
 		}
 
 		[Patch("OnQueueCycle", "OnQueueCycle", "ConnectionQueue", "Cycle", new string[] { "System.Int32" })]
-		[Identifier("a614efe69ad94c0abf82c417900f3d24")]
+		[Identifier("465b1f11eb1648aa9281dc2d4b12ae1f")]
 		[Options(/*Could not decode attribute arguments.*/)]
 		[Return(typeof(void))]
 		[Category("Queue")]
 		[Assembly("Assembly-CSharp.dll")]
-		public class Queue_ConnectionQueue_a614efe69ad94c0abf82c417900f3d24 : Patch
+		public class Queue_ConnectionQueue_465b1f11eb1648aa9281dc2d4b12ae1f : Patch
 		{
 			public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> Instructions, ILGenerator Generator, MethodBase Method)
 			{

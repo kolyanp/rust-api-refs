@@ -711,7 +711,7 @@ public class ImageDatabaseModule : CarbonModule<ImageDatabaseConfig, EmptyModule
 			{
 			case 3338439234u:
 			{
-				bool flag3 = obj is Arg || obj == null;
+				bool flag3 = obj == null || obj is Arg;
 				Arg arg3 = ((!flag3) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag3)
 				{
@@ -722,7 +722,7 @@ public class ImageDatabaseModule : CarbonModule<ImageDatabaseConfig, EmptyModule
 			}
 			case 2641566827u:
 			{
-				bool flag2 = obj is Arg || obj == null;
+				bool flag2 = obj == null || obj is Arg;
 				Arg arg2 = ((!flag2) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag2)
 				{
@@ -736,7 +736,7 @@ public class ImageDatabaseModule : CarbonModule<ImageDatabaseConfig, EmptyModule
 				return null;
 			case 2550838889u:
 			{
-				bool flag = obj is Arg || obj == null;
+				bool flag = obj == null || obj is Arg;
 				Arg arg = ((!flag) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag)
 				{

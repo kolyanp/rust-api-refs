@@ -527,7 +527,7 @@ public class ModalModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 			{
 			case 104934377u:
 			{
-				bool flag3 = obj is Arg || obj == null;
+				bool flag3 = obj == null || obj is Arg;
 				Arg arg3 = ((!flag3) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag3)
 				{
@@ -538,7 +538,7 @@ public class ModalModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 			}
 			case 1752466352u:
 			{
-				bool flag2 = obj is Arg || obj == null;
+				bool flag2 = obj == null || obj is Arg;
 				Arg arg2 = ((!flag2) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag2)
 				{
@@ -549,7 +549,7 @@ public class ModalModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 			}
 			case 3879514865u:
 			{
-				bool flag4 = obj is Arg || obj == null;
+				bool flag4 = obj == null || obj is Arg;
 				Arg arg4 = ((!flag4) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag4)
 				{
@@ -560,7 +560,7 @@ public class ModalModule : CarbonModule<EmptyModuleConfig, EmptyModuleData>
 			}
 			case 4001517656u:
 			{
-				bool flag = obj is Arg || obj == null;
+				bool flag = obj == null || obj is Arg;
 				Arg arg = ((!flag) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag)
 				{

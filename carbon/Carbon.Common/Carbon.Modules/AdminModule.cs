@@ -11375,7 +11375,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			{
 			case 3567215104u:
 			{
-				bool flag11 = obj is Arg || obj == null;
+				bool flag11 = obj == null || obj is Arg;
 				Arg args7 = ((!flag11) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag11)
 				{
@@ -11386,11 +11386,11 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1360889797u:
 			{
-				bool flag26 = obj is ItemContainer || obj == null;
+				bool flag26 = obj == null || obj is ItemContainer;
 				ItemContainer container = ((!flag26) ? ((ItemContainer)null) : ((ItemContainer)(obj ?? null)));
-				bool flag27 = obj2 is Item || obj2 == null;
+				bool flag27 = obj2 == null || obj2 is Item;
 				Item item = ((!flag27) ? ((Item)null) : ((Item)(obj2 ?? null)));
-				bool flag28 = obj3 is int || obj3 == null;
+				bool flag28 = obj3 == null || obj3 is int;
 				int targetPos = (flag28 ? ((int)(obj3 ?? ((object)0))) : 0);
 				if (flag26 & flag27 & flag28)
 				{
@@ -11400,7 +11400,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3983791359u:
 			{
-				bool flag49 = obj is BasePlayer || obj == null;
+				bool flag49 = obj == null || obj is BasePlayer;
 				BasePlayer player5 = ((!flag49) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag49)
 				{
@@ -11410,7 +11410,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 2673788810u:
 			{
-				bool flag21 = obj is Arg || obj == null;
+				bool flag21 = obj == null || obj is Arg;
 				Arg args9 = ((!flag21) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag21)
 				{
@@ -11421,7 +11421,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 2461250588u:
 			{
-				bool flag44 = obj is Arg || obj == null;
+				bool flag44 = obj == null || obj is Arg;
 				Arg arg13 = ((!flag44) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag44)
 				{
@@ -11432,7 +11432,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 2281510334u:
 			{
-				bool flag8 = obj is Arg || obj == null;
+				bool flag8 = obj == null || obj is Arg;
 				Arg args4 = ((!flag8) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag8)
 				{
@@ -11443,7 +11443,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 4151318565u:
 			{
-				bool flag70 = obj is Arg || obj == null;
+				bool flag70 = obj == null || obj is Arg;
 				Arg args18 = ((!flag70) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag70)
 				{
@@ -11454,7 +11454,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1294167637u:
 			{
-				bool flag22 = obj is Arg || obj == null;
+				bool flag22 = obj == null || obj is Arg;
 				Arg args10 = ((!flag22) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag22)
 				{
@@ -11465,7 +11465,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 821139628u:
 			{
-				bool flag66 = obj is Arg || obj == null;
+				bool flag66 = obj == null || obj is Arg;
 				Arg args17 = ((!flag66) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag66)
 				{
@@ -11476,9 +11476,9 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3944193281u:
 			{
-				bool flag47 = obj is BaseMountable || obj == null;
+				bool flag47 = obj == null || obj is BaseMountable;
 				BaseMountable mountable = ((!flag47) ? ((BaseMountable)null) : ((BaseMountable)(obj ?? null)));
-				bool flag48 = obj2 is BasePlayer || obj2 == null;
+				bool flag48 = obj2 == null || obj2 is BasePlayer;
 				BasePlayer player4 = ((!flag48) ? ((BasePlayer)null) : ((BasePlayer)(obj2 ?? null)));
 				if (flag47 & flag48)
 				{
@@ -11488,9 +11488,9 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 513549662u:
 			{
-				bool flag67 = obj is BaseMountable || obj == null;
+				bool flag67 = obj == null || obj is BaseMountable;
 				BaseMountable mountable2 = ((!flag67) ? ((BaseMountable)null) : ((BaseMountable)(obj ?? null)));
-				bool flag68 = obj2 is BasePlayer || obj2 == null;
+				bool flag68 = obj2 == null || obj2 is BasePlayer;
 				BasePlayer player7 = ((!flag68) ? ((BasePlayer)null) : ((BasePlayer)(obj2 ?? null)));
 				if (flag67 & flag68)
 				{
@@ -11500,7 +11500,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 2737989634u:
 			{
-				bool flag69 = obj is Arg || obj == null;
+				bool flag69 = obj == null || obj is Arg;
 				Arg arg17 = ((!flag69) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag69)
 				{
@@ -11511,7 +11511,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3688899430u:
 			{
-				bool flag64 = obj is Arg || obj == null;
+				bool flag64 = obj == null || obj is Arg;
 				Arg arg16 = ((!flag64) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag64)
 				{
@@ -11522,7 +11522,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 4063786885u:
 			{
-				bool flag41 = obj is Arg || obj == null;
+				bool flag41 = obj == null || obj is Arg;
 				Arg arg11 = ((!flag41) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag41)
 				{
@@ -11533,7 +11533,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 347761043u:
 			{
-				bool flag42 = obj is Arg || obj == null;
+				bool flag42 = obj == null || obj is Arg;
 				Arg args14 = ((!flag42) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag42)
 				{
@@ -11544,9 +11544,9 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 2026747374u:
 			{
-				bool flag51 = obj is BaseMountable || obj == null;
+				bool flag51 = obj == null || obj is BaseMountable;
 				BaseMountable entity = ((!flag51) ? ((BaseMountable)null) : ((BaseMountable)(obj ?? null)));
-				bool flag52 = obj2 is BasePlayer || obj2 == null;
+				bool flag52 = obj2 == null || obj2 is BasePlayer;
 				BasePlayer player6 = ((!flag52) ? ((BasePlayer)null) : ((BasePlayer)(obj2 ?? null)));
 				if (flag51 & flag52)
 				{
@@ -11557,15 +11557,15 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1582967250u:
 			{
-				bool flag31 = obj is BaseEntity || obj == null;
+				bool flag31 = obj == null || obj is BaseEntity;
 				BaseEntity ent2 = ((!flag31) ? ((BaseEntity)null) : ((BaseEntity)(obj ?? null)));
-				bool flag32 = obj2 is BasePlayer || obj2 == null;
+				bool flag32 = obj2 == null || obj2 is BasePlayer;
 				BasePlayer player2 = ((!flag32) ? ((BasePlayer)null) : ((BasePlayer)(obj2 ?? null)));
-				bool flag33 = obj3 is uint || obj3 == null;
+				bool flag33 = obj3 == null || obj3 is uint;
 				uint id2 = (flag33 ? ((uint)(obj3 ?? ((object)0u))) : 0u);
-				bool flag34 = obj4 is string || obj4 == null;
+				bool flag34 = obj4 == null || obj4 is string;
 				string debugName2 = (flag34 ? ((string)(obj4 ?? null)) : null);
-				bool flag35 = obj5 is float || obj5 == null;
+				bool flag35 = obj5 == null || obj5 is float;
 				float maximumDistance2 = (flag35 ? ((float)(obj5 ?? ((object)0f))) : 0f);
 				if (flag31 & flag32 & flag33 & flag34 & flag35)
 				{
@@ -11575,15 +11575,15 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3141188509u:
 			{
-				bool flag16 = obj is BaseEntity || obj == null;
+				bool flag16 = obj == null || obj is BaseEntity;
 				BaseEntity ent = ((!flag16) ? ((BaseEntity)null) : ((BaseEntity)(obj ?? null)));
-				bool flag17 = obj2 is BasePlayer || obj2 == null;
+				bool flag17 = obj2 == null || obj2 is BasePlayer;
 				BasePlayer player = ((!flag17) ? ((BasePlayer)null) : ((BasePlayer)(obj2 ?? null)));
-				bool flag18 = obj3 is uint || obj3 == null;
+				bool flag18 = obj3 == null || obj3 is uint;
 				uint id = (flag18 ? ((uint)(obj3 ?? ((object)0u))) : 0u);
-				bool flag19 = obj4 is string || obj4 == null;
+				bool flag19 = obj4 == null || obj4 is string;
 				string debugName = (flag19 ? ((string)(obj4 ?? null)) : null);
-				bool flag20 = obj5 is float || obj5 == null;
+				bool flag20 = obj5 == null || obj5 is float;
 				float maximumDistance = (flag20 ? ((float)(obj5 ?? ((object)0f))) : 0f);
 				if (flag16 & flag17 & flag18 & flag19 & flag20)
 				{
@@ -11593,11 +11593,11 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3088593565u:
 			{
-				bool flag3 = obj is string || obj == null;
+				bool flag3 = obj == null || obj is string;
 				string condition = (flag3 ? ((string)(obj ?? null)) : null);
-				bool flag4 = obj2 is string || obj2 == null;
+				bool flag4 = obj2 == null || obj2 is string;
 				string stackTrace = (flag4 ? ((string)(obj2 ?? null)) : null);
-				bool flag5 = obj3 is LogType || obj3 == null;
+				bool flag5 = obj3 == null || obj3 is LogType;
 				LogType type = (LogType)(flag5 ? ((int)(LogType)(obj3 ?? ((object)(LogType)0))) : 0);
 				if (flag3 & flag4 & flag5)
 				{
@@ -11608,7 +11608,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 72085565u:
 			{
-				bool flag46 = obj is BasePlayer || obj == null;
+				bool flag46 = obj == null || obj is BasePlayer;
 				BasePlayer player3 = ((!flag46) ? ((BasePlayer)null) : ((BasePlayer)(obj ?? null)));
 				if (flag46)
 				{
@@ -11619,7 +11619,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 78733418u:
 			{
-				bool flag15 = obj is PlayerLoot || obj == null;
+				bool flag15 = obj == null || obj is PlayerLoot;
 				PlayerLoot loot = ((!flag15) ? ((PlayerLoot)null) : ((PlayerLoot)(obj ?? null)));
 				if (flag15)
 				{
@@ -11630,7 +11630,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3051933177u:
 			{
-				bool flag45 = obj is RustPlugin || obj == null;
+				bool flag45 = obj == null || obj is RustPlugin;
 				RustPlugin plugin2 = (flag45 ? ((RustPlugin)(obj ?? null)) : null);
 				if (flag45)
 				{
@@ -11641,7 +11641,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1250294368u:
 			{
-				bool flag37 = obj is RustPlugin || obj == null;
+				bool flag37 = obj == null || obj is RustPlugin;
 				RustPlugin plugin = (flag37 ? ((RustPlugin)(obj ?? null)) : null);
 				if (flag37)
 				{
@@ -11652,7 +11652,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1575289668u:
 			{
-				bool flag7 = obj is Arg || obj == null;
+				bool flag7 = obj == null || obj is Arg;
 				Arg args3 = ((!flag7) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag7)
 				{
@@ -11663,7 +11663,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1844112064u:
 			{
-				bool flag40 = obj is Arg || obj == null;
+				bool flag40 = obj == null || obj is Arg;
 				Arg args13 = ((!flag40) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag40)
 				{
@@ -11674,7 +11674,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 2086187233u:
 			{
-				bool flag9 = obj is Arg || obj == null;
+				bool flag9 = obj == null || obj is Arg;
 				Arg args5 = ((!flag9) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag9)
 				{
@@ -11685,7 +11685,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3307168968u:
 			{
-				bool flag65 = obj is Arg || obj == null;
+				bool flag65 = obj == null || obj is Arg;
 				Arg args16 = ((!flag65) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag65)
 				{
@@ -11696,7 +11696,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3216105140u:
 			{
-				bool flag24 = obj is Arg || obj == null;
+				bool flag24 = obj == null || obj is Arg;
 				Arg arg6 = ((!flag24) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag24)
 				{
@@ -11707,7 +11707,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 2137231192u:
 			{
-				bool flag10 = obj is Arg || obj == null;
+				bool flag10 = obj == null || obj is Arg;
 				Arg args6 = ((!flag10) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag10)
 				{
@@ -11718,7 +11718,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3865171010u:
 			{
-				bool flag50 = obj is Arg || obj == null;
+				bool flag50 = obj == null || obj is Arg;
 				Arg args15 = ((!flag50) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag50)
 				{
@@ -11729,7 +11729,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1494079807u:
 			{
-				bool flag30 = obj is Arg || obj == null;
+				bool flag30 = obj == null || obj is Arg;
 				Arg arg8 = ((!flag30) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag30)
 				{
@@ -11740,7 +11740,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1286856038u:
 			{
-				bool flag12 = obj is Arg || obj == null;
+				bool flag12 = obj == null || obj is Arg;
 				Arg args8 = ((!flag12) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag12)
 				{
@@ -11751,7 +11751,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3027434422u:
 			{
-				bool flag6 = obj is Arg || obj == null;
+				bool flag6 = obj == null || obj is Arg;
 				Arg args2 = ((!flag6) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag6)
 				{
@@ -11762,7 +11762,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1756664287u:
 			{
-				bool flag39 = obj is Arg || obj == null;
+				bool flag39 = obj == null || obj is Arg;
 				Arg arg10 = ((!flag39) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag39)
 				{
@@ -11773,7 +11773,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1200368304u:
 			{
-				bool flag14 = obj is Arg || obj == null;
+				bool flag14 = obj == null || obj is Arg;
 				Arg arg4 = ((!flag14) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag14)
 				{
@@ -11784,7 +11784,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 4013736532u:
 			{
-				bool flag2 = obj is Arg || obj == null;
+				bool flag2 = obj == null || obj is Arg;
 				Arg arg2 = ((!flag2) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag2)
 				{
@@ -11795,7 +11795,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1104199099u:
 			{
-				bool flag53 = obj is Arg || obj == null;
+				bool flag53 = obj == null || obj is Arg;
 				Arg arg14 = ((!flag53) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag53)
 				{
@@ -11806,7 +11806,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 939287569u:
 			{
-				bool flag36 = obj is Arg || obj == null;
+				bool flag36 = obj == null || obj is Arg;
 				Arg arg9 = ((!flag36) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag36)
 				{
@@ -11817,7 +11817,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1496207780u:
 			{
-				bool flag23 = obj is Arg || obj == null;
+				bool flag23 = obj == null || obj is Arg;
 				Arg arg5 = ((!flag23) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag23)
 				{
@@ -11828,7 +11828,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3990053074u:
 			{
-				bool flag71 = obj is Arg || obj == null;
+				bool flag71 = obj == null || obj is Arg;
 				Arg arg18 = ((!flag71) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag71)
 				{
@@ -11839,7 +11839,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 3314827294u:
 			{
-				bool flag54 = obj is Arg || obj == null;
+				bool flag54 = obj == null || obj is Arg;
 				Arg arg15 = ((!flag54) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag54)
 				{
@@ -11850,7 +11850,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 2369215218u:
 			{
-				bool flag38 = obj is Arg || obj == null;
+				bool flag38 = obj == null || obj is Arg;
 				Arg args12 = ((!flag38) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag38)
 				{
@@ -11861,7 +11861,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1081434670u:
 			{
-				bool flag25 = obj is Arg || obj == null;
+				bool flag25 = obj == null || obj is Arg;
 				Arg args11 = ((!flag25) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag25)
 				{
@@ -11872,19 +11872,19 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1462991777u:
 			{
-				bool flag55 = obj is CUI || obj == null;
+				bool flag55 = obj == null || obj is CUI;
 				CUI cui = (flag55 ? ((CUI)(obj ?? ((object)default(CUI)))) : default(CUI));
-				bool flag56 = obj2 is CuiElementContainer || obj2 == null;
+				bool flag56 = obj2 == null || obj2 is CuiElementContainer;
 				CuiElementContainer container2 = (flag56 ? ((CuiElementContainer)(obj2 ?? null)) : null);
-				bool flag57 = obj3 is string || obj3 == null;
+				bool flag57 = obj3 == null || obj3 is string;
 				string parent = (flag57 ? ((string)(obj3 ?? null)) : null);
-				bool flag58 = obj4 is string || obj4 == null;
+				bool flag58 = obj4 == null || obj4 is string;
 				string text = (flag58 ? ((string)(obj4 ?? null)) : null);
-				bool flag59 = obj5 is string || obj5 == null;
+				bool flag59 = obj5 == null || obj5 is string;
 				string command = (flag59 ? ((string)(obj5 ?? null)) : null);
-				bool flag60 = obj6 is float || obj6 == null;
+				bool flag60 = obj6 == null || obj6 is float;
 				float width = (flag60 ? ((float)(obj6 ?? ((object)0f))) : 0f);
-				bool flag61 = obj7 is float || obj7 == null;
+				bool flag61 = obj7 == null || obj7 is float;
 				float offset = (flag61 ? ((float)(obj7 ?? ((object)0f))) : 0f);
 				if (flag55 & flag56 & flag57 & flag58 & flag59 & flag60 & flag61)
 				{
@@ -11895,7 +11895,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1709151936u:
 			{
-				bool flag43 = obj is Arg || obj == null;
+				bool flag43 = obj == null || obj is Arg;
 				Arg arg12 = ((!flag43) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag43)
 				{
@@ -11906,7 +11906,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1042898331u:
 			{
-				bool flag29 = obj is Arg || obj == null;
+				bool flag29 = obj == null || obj is Arg;
 				Arg arg7 = ((!flag29) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag29)
 				{
@@ -11917,7 +11917,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1088631640u:
 			{
-				bool flag13 = obj is Arg || obj == null;
+				bool flag13 = obj == null || obj is Arg;
 				Arg arg3 = ((!flag13) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag13)
 				{
@@ -11928,7 +11928,7 @@ public class AdminModule : CarbonModule<AdminConfig, AdminData>
 			}
 			case 1322676003u:
 			{
-				bool flag = obj is Arg || obj == null;
+				bool flag = obj == null || obj is Arg;
 				Arg arg = ((!flag) ? ((Arg)null) : ((Arg)(obj ?? null)));
 				if (flag)
 				{
